@@ -34,7 +34,10 @@ Both are GPL-3.0, and so is this. See [License](License) and [NOTICE](NOTICE).
 - **The app's own face** — OneGitSans ships as the default family, one variable file carrying every
   weight the type scale asks for.
 - **The app's own icons** — 969 Material icon call sites replaced with the Pebble set across 330
-  files. The ones that remain are glyphs the set does not draw.
+  files, and every remaining glyph moved to its filled cut, so the app draws at one weight. The
+  few that stay Material are drawn in the same family the Pebble set comes from.
+- **Pebble Pitch** — true black is the same palette with the page at #000: the page is the panel and
+  a card is the smallest lift that still reads as a slab.
 - **Pill navigation** — the bottom bar is one floating slab with a pill per tab and the accent's
   wash behind the chosen one.
 - **Slabs and pills** — a feed card is one flat card holding its picture and its text; every chip
@@ -43,7 +46,7 @@ Both are GPL-3.0, and so is this. See [License](License) and [NOTICE](NOTICE).
   a card be a flat slab with no shadow and still read as sitting on something.
 - **Frosted glass** — Kyant's backdrop engine is vendored as source (`ui/components/backdrop`,
   Apache 2.0). The page is recorded once; the chrome floating over it is glass: the nav slab blurs
-  the feed behind it, and sheets and the mini player wear the same frost.
+  the feed behind it, and sheets, the mini player and the snackbar wear the same frost.
 
 ## Building
 

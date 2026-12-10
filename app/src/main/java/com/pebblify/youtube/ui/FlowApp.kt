@@ -79,6 +79,9 @@ import com.pebblify.youtube.ui.screens.settings.wellbeing.TimesUpLaunchEffect
 import com.pebblify.youtube.ui.screens.sync.linked.LinkedSyncAlerts
 import com.pebblify.youtube.ui.screens.update.UPDATE_ROUTE
 import com.pebblify.youtube.ui.screens.update.UpdateLaunchEffect
+import com.pebblify.youtube.ui.pebble.PebbleDim
+import com.pebblify.youtube.ui.pebble.pebble
+import com.pebblify.youtube.ui.pebble.pebbleGlassSurfaceColor
 import com.pebblify.youtube.ui.pebble.pebbleBackdropSource
 import com.pebblify.youtube.ui.pebble.rememberPebbleBackdrop
 import com.pebblify.youtube.ui.theme.ThemeMode
@@ -581,7 +584,19 @@ fun FlowApp(
                         val lift = bottomInsets.floatingBottomPx(this) + 12.dp.toPx()
                         IntOffset(0, -lift.roundToInt())
                     },
-        )
+        ) { data ->
+            // A Pebble snackbar is a pill of glass, not an inverted slab: it floats over the page
+            // like the nav bar does, in the same frost, so the two never look like different apps.
+            val pal = pebble
+            androidx.compose.material3.Snackbar(
+                snackbarData = data,
+                shape = androidx.compose.foundation.shape.RoundedCornerShape(PebbleDim.pill),
+                containerColor = pebbleGlassSurfaceColor(),
+                contentColor = pal.ink,
+                actionColor = pal.accentDeep,
+                dismissActionContentColor = pal.muted,
+            )
+        }
 
         UpdateLaunchEffect(needsOnboarding = needsOnboarding) {
             navController.navigate(UPDATE_ROUTE) { launchSingleTop = true }
