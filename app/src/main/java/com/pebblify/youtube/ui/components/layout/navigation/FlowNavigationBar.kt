@@ -91,3 +91,14 @@ internal fun RowScope.FlowOverflowBarItem(
         )
     }
 }
+
+/**
+ * Whether a tab draws its name. Pebble's bar shows every label by default, because a row of glyphs
+ * alone is a puzzle; the setting exists for the listener who wants the bar shorter.
+ */
+internal fun NavBarLabels.shows(selected: Boolean): Boolean =
+    when (this) {
+        NavBarLabels.ALWAYS -> true
+        NavBarLabels.SELECTED -> selected
+        NavBarLabels.NEVER -> false
+    }

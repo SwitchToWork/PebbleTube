@@ -161,6 +161,7 @@ fun FlowNavigationChrome(
                     scrollState = barScrollState,
                     look = barLook,
                     onHeightChanged = onBarHeightChanged,
+                    glassBackdrop = glassBackdrop,
                 )
             }
         }
@@ -179,6 +180,7 @@ private fun BoxScope.NavigationBarSlot(
     scrollState: FlowNavigationScrollState?,
     look: NavBarLook,
     onHeightChanged: (Dp) -> Unit,
+    glassBackdrop: LayerBackdrop? = null,
 ) {
     val density = LocalDensity.current
     val bottomInsetPx = ShortNavigationBarDefaults.windowInsets.getBottom(density)

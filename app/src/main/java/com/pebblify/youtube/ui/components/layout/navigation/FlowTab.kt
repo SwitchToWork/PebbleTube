@@ -80,6 +80,47 @@ fun FlowTab.icon(selected: Boolean): ImageVector =
         FlowTab.LocalMedia -> PebblifyIcons.Image
     }
 
+/**
+ * Which root destinations the listener has turned on. Subscriptions and Library are not listed
+ * because they cannot be turned off: every root destination carries Notifications and Settings in
+ * its top bar, so one must always exist.
+ */
+data class NavigationVisibility(
+    val home: Boolean = true,
+    val shorts: Boolean = true,
+    val music: Boolean = true,
+    val search: Boolean = false,
+    val categories: Boolean = false,
+    val downloads: Boolean = false,
+    val localMedia: Boolean = false,
+)
+
+/**
+ * The tabs to show, in the user's order. Subscriptions and Library cannot be hidden: every root
+ * destination carries Notifications and Settings in its top bar, so one must always exist.
+ */
+fun visibleFlowTabs(
+    order: List<Int>,
+    visibility: NavigationVisibility,
+): List<FlowTab> {
+    val enabled =
+        buildSet {
+            if (visibility.home) add(FlowTab.Home)
+            if (visibility.shorts) add(FlowTab.Shorts)
+            if (visibility.music) add(FlowTab.Music)
+            add(FlowTab.Subscriptions)
+            add(FlowTab.Library)
+            if (visibility.search) add(FlowTab.Search)
+            if (visibility.categories) add(FlowTab.Explore)
+            if (visibility.downloads) add(FlowTab.Downloads)
+            if (visibility.localMedia) add(FlowTab.LocalMedia)
+        }
+    return (order + DEFAULT_NAV_TAB_ORDER)
+        .distinct()
+        .mapNotNull(FlowTab::fromId)
+        .filter(enabled::contains)
+}
+
 /** Whether top bars keep their search button; a Search tab behind "More" still counts as a tab. */
 fun topBarSearchVisible(
     tabs: List<FlowTab>,
