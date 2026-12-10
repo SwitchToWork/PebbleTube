@@ -4,7 +4,7 @@ import com.pebblify.youtube.ui.pebble.PebblifyIcons
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.AutoFixHigh
+import androidx.compose.material.icons.filled.AutoFixHigh
 import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue

@@ -4,10 +4,10 @@ import com.pebblify.youtube.ui.pebble.PebblifyIcons
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.DataUsage
-import androidx.compose.material.icons.outlined.MusicNote
-import androidx.compose.material.icons.outlined.Slideshow
-import androidx.compose.material.icons.outlined.SmartDisplay
+import androidx.compose.material.icons.filled.DataUsage
+import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material.icons.filled.Slideshow
+import androidx.compose.material.icons.filled.SmartDisplay
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -72,7 +72,7 @@ internal fun QualitySettingsScreen(
     val tabs =
         listOf(
             FlowToggleOption(SettingsTabs.QUALITY_VIDEO, stringResource(R.string.settings_quality_tab_video), PebblifyIcons.Tv),
-            FlowToggleOption(SettingsTabs.QUALITY_SHORTS, stringResource(R.string.settings_quality_tab_shorts), Icons.Outlined.Slideshow),
+            FlowToggleOption(SettingsTabs.QUALITY_SHORTS, stringResource(R.string.settings_quality_tab_shorts), Icons.Filled.Slideshow),
             FlowToggleOption(SettingsTabs.QUALITY_MUSIC, stringResource(R.string.settings_quality_tab_music), PebblifyIcons.MusicNote),
         )
     val videoWifiLabel = stringResource(videoQualityLabel(videoWifi))
@@ -111,7 +111,7 @@ internal fun QualitySettingsScreen(
                             QualityPicker.SHORTS_MOBILE
                     })
                 }
-                notice("quality.shorts.notice", text = { stringResource(R.string.shorts_quality_warning) }, icon = Icons.Outlined.DataUsage)
+                notice("quality.shorts.notice", text = { stringResource(R.string.shorts_quality_warning) }, icon = Icons.Filled.DataUsage)
             }
 
             SettingsTabs.QUALITY_MUSIC -> {
@@ -154,7 +154,7 @@ internal fun QualitySettingsScreen(
                         })
                     }
                 }
-                notice("quality.video.notice", text = { stringResource(R.string.video_quality_warning) }, icon = Icons.Outlined.DataUsage)
+                notice("quality.video.notice", text = { stringResource(R.string.video_quality_warning) }, icon = Icons.Filled.DataUsage)
                 group(key = "quality.thumbnails", header = R.string.settings_section_thumbnails) {
                     nav(QualityIndex.thumbnailsWifi, value = thumbnailsWifiLabel, showChevron = false, onClick = {
                         picker = QualityPicker.THUMBNAILS_WIFI
@@ -166,7 +166,7 @@ internal fun QualitySettingsScreen(
                 notice(
                     "quality.thumbnails.notice",
                     text = { stringResource(R.string.thumbnail_quality_notice) },
-                    icon = Icons.Outlined.DataUsage,
+                    icon = Icons.Filled.DataUsage,
                 )
             }
         }

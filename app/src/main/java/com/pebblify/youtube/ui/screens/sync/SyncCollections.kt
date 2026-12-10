@@ -3,15 +3,15 @@ package com.pebblify.youtube.ui.screens.sync
 import com.pebblify.youtube.ui.pebble.PebblifyIcons
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.PlaylistPlay
-import androidx.compose.material.icons.outlined.Folder
-import androidx.compose.material.icons.outlined.History
-import androidx.compose.material.icons.outlined.LibraryMusic
-import androidx.compose.material.icons.outlined.Psychology
-import androidx.compose.material.icons.outlined.StickyNote2
-import androidx.compose.material.icons.outlined.Subscriptions
-import androidx.compose.material.icons.outlined.ThumbUp
-import androidx.compose.material.icons.outlined.Tune
+import androidx.compose.material.icons.automirrored.filled.PlaylistPlay
+import androidx.compose.material.icons.filled.Folder
+import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.filled.LibraryMusic
+import androidx.compose.material.icons.filled.Psychology
+import androidx.compose.material.icons.filled.StickyNote2
+import androidx.compose.material.icons.filled.Subscriptions
+import androidx.compose.material.icons.filled.ThumbUp
+import androidx.compose.material.icons.filled.Tune
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
@@ -66,11 +66,11 @@ internal fun collectionIcon(key: String): ImageVector =
     when (key) {
         SyncCollection.PLAYLISTS -> PebblifyIcons.Playlist
         SyncCollection.WATCH_HISTORY -> PebblifyIcons.RefreshClockwise
-        SyncCollection.LIKES -> Icons.Outlined.ThumbUp
+        SyncCollection.LIKES -> Icons.Filled.ThumbUp
         SyncCollection.SUBSCRIBED_CHANNELS -> PebblifyIcons.Podcast
         SyncCollection.SUBSCRIPTIONS -> PebblifyIcons.Folder
         SyncCollection.SETTINGS -> PebblifyIcons.Sliders
         SyncCollection.MUSIC_BRAIN -> PebblifyIcons.Library
-        SyncCollection.NOTES -> Icons.Outlined.StickyNote2
-        else -> Icons.Outlined.Psychology
+        SyncCollection.NOTES -> Icons.Filled.StickyNote2
+        else -> Icons.Filled.Psychology
     }

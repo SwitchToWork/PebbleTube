@@ -6,7 +6,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ManageSearch
+import androidx.compose.material.icons.automirrored.filled.ManageSearch
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -31,7 +31,7 @@ internal fun DownloadsRecoveryCard(
     onAllow: () -> Unit,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
-    icon: ImageVector = Icons.AutoMirrored.Outlined.ManageSearch,
+    icon: ImageVector = Icons.AutoMirrored.Filled.ManageSearch,
     title: String = stringResource(R.string.downloads_recover_title),
     body: String = stringResource(R.string.downloads_recover_body),
     allowLabel: String = stringResource(R.string.downloads_recover_allow),

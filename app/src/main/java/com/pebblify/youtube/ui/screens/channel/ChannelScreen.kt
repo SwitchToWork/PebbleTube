@@ -35,7 +35,7 @@ import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.ViewList
-import androidx.compose.material.icons.outlined.PersonOff
+import androidx.compose.material.icons.filled.PersonOff
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -232,7 +232,7 @@ fun ChannelScreen(
                     uiState.isGone -> {
                         FlowGoneState(
                             message = uiState.error.orEmpty(),
-                            icon = Icons.Outlined.PersonOff,
+                            icon = Icons.Filled.PersonOff,
                             onBack = onBackClick,
                             modifier = Modifier.align(Alignment.Center),
                         )

@@ -3,8 +3,8 @@ package com.pebblify.youtube.ui.screens.settings.profiles
 import com.pebblify.youtube.ui.pebble.PebblifyIcons
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.PersonAdd
-import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.filled.PersonAdd
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -76,7 +76,7 @@ internal fun ProfilesScreen(
         group(key = "profiles.actions") {
             nav(
                 ProfilesIndex.add,
-                icon = Icons.Outlined.PersonAdd,
+                icon = Icons.Filled.PersonAdd,
                 showChevron = false,
                 enabled = !atLimit && !busy,
                 valueText = { if (atLimit) stringResource(R.string.profiles_limit, ProfileRegistry.MAX_PROFILES) else null },

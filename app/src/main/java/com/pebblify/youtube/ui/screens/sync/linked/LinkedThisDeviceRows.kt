@@ -3,8 +3,8 @@ package com.pebblify.youtube.ui.screens.sync.linked
 import com.pebblify.youtube.ui.pebble.PebblifyIcons
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Checklist
-import androidx.compose.material.icons.outlined.Sync
+import androidx.compose.material.icons.filled.Checklist
+import androidx.compose.material.icons.filled.Sync
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf

@@ -12,8 +12,8 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.PlaylistPlay
 import androidx.compose.material.icons.filled.WatchLater
-import androidx.compose.material.icons.outlined.SearchOff
-import androidx.compose.material.icons.outlined.ThumbUp
+import androidx.compose.material.icons.filled.SearchOff
+import androidx.compose.material.icons.filled.ThumbUp
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -88,7 +88,7 @@ internal fun PlaylistDetailList(
                 item(key = "playlist-no-results", contentType = "empty") {
                     FlowEmptyState(
                         title = stringResource(R.string.playlist_search_no_results, mode.searchQuery.trim()),
-                        icon = Icons.Outlined.SearchOff,
+                        icon = Icons.Filled.SearchOff,
                     )
                 }
             } else if (videos.isEmpty() && !hasMorePages) {
@@ -98,7 +98,7 @@ internal fun PlaylistDetailList(
                             FlowEmptyState(
                                 title = stringResource(R.string.liked_videos_empty_title),
                                 subtitle = stringResource(R.string.liked_videos_empty_body),
-                                icon = Icons.Outlined.ThumbUp,
+                                icon = Icons.Filled.ThumbUp,
                             )
                         }
 

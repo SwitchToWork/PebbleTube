@@ -3,13 +3,13 @@ package com.pebblify.youtube.ui.screens.settings.history
 import com.pebblify.youtube.ui.pebble.PebblifyIcons
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ManageSearch
-import androidx.compose.material.icons.automirrored.outlined.TrendingUp
-import androidx.compose.material.icons.outlined.AutoDelete
-import androidx.compose.material.icons.outlined.History
-import androidx.compose.material.icons.outlined.PauseCircle
-import androidx.compose.material.icons.outlined.Schedule
-import androidx.compose.material.icons.outlined.Storage
+import androidx.compose.material.icons.automirrored.filled.ManageSearch
+import androidx.compose.material.icons.automirrored.filled.TrendingUp
+import androidx.compose.material.icons.filled.AutoDelete
+import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.filled.PauseCircle
+import androidx.compose.material.icons.filled.Schedule
+import androidx.compose.material.icons.filled.Storage
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -74,7 +74,7 @@ internal fun HistorySettingsScreen(
                 HistoryIndex.pauseWatchHistory,
                 viewModel.watchHistoryPaused,
                 viewModel::setWatchHistoryPaused,
-                icon = Icons.Outlined.PauseCircle,
+                icon = Icons.Filled.PauseCircle,
             )
         }
         group(key = "history.search", header = R.string.search_history_title) {
@@ -83,7 +83,7 @@ internal fun HistorySettingsScreen(
                 HistoryIndex.suggestions,
                 viewModel.suggestionsEnabled,
                 viewModel::setSuggestionsEnabled,
-                icon = Icons.AutoMirrored.Outlined.TrendingUp,
+                icon = Icons.AutoMirrored.Filled.TrendingUp,
             )
             choice(
                 HistoryIndex.maxSize,
@@ -109,7 +109,7 @@ internal fun HistorySettingsScreen(
             }
             nav(
                 HistoryIndex.clear,
-                icon = Icons.AutoMirrored.Outlined.ManageSearch,
+                icon = Icons.AutoMirrored.Filled.ManageSearch,
                 showChevron = false,
                 onClick = { dialog = HistoryDialog.CLEAR },
             )

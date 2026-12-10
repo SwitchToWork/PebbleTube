@@ -4,14 +4,14 @@ import com.pebblify.youtube.ui.pebble.PebblifyIcons
 
 import android.content.Intent
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.OpenInNew
+import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.outlined.Album
-import androidx.compose.material.icons.outlined.BookmarkBorder
-import androidx.compose.material.icons.outlined.Radio
-import androidx.compose.material.icons.outlined.Share
-import androidx.compose.material.icons.outlined.Shuffle
+import androidx.compose.material.icons.filled.Album
+import androidx.compose.material.icons.filled.BookmarkBorder
+import androidx.compose.material.icons.filled.Radio
+import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.Shuffle
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -112,7 +112,7 @@ fun MusicCollectionQuickActionsSheet(
                     QuickActionRow("open") { shape ->
                         FlowNavRow(
                             title = stringResource(R.string.open),
-                            leadingIcon = Icons.AutoMirrored.Outlined.OpenInNew,
+                            leadingIcon = Icons.AutoMirrored.Filled.OpenInNew,
                             onClick = {
                                 if (item.isAlbum) navigator.openAlbum(item.id) else navigator.openMusicPlaylist(item.id)
                                 sheet.close()

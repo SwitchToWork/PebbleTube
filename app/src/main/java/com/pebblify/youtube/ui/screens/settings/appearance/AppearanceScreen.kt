@@ -3,20 +3,20 @@ package com.pebblify.youtube.ui.screens.settings.appearance
 import com.pebblify.youtube.ui.pebble.PebblifyIcons
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ViewList
-import androidx.compose.material.icons.outlined.Animation
-import androidx.compose.material.icons.outlined.AppShortcut
-import androidx.compose.material.icons.outlined.Autorenew
-import androidx.compose.material.icons.outlined.EdgesensorHigh
-import androidx.compose.material.icons.outlined.FiberNew
-import androidx.compose.material.icons.outlined.Gradient
-import androidx.compose.material.icons.outlined.GridView
-import androidx.compose.material.icons.outlined.Palette
-import androidx.compose.material.icons.outlined.TextFields
-import androidx.compose.material.icons.outlined.TextRotationNone
-import androidx.compose.material.icons.outlined.Timer
-import androidx.compose.material.icons.outlined.Tv
-import androidx.compose.material.icons.outlined.Vibration
+import androidx.compose.material.icons.automirrored.filled.ViewList
+import androidx.compose.material.icons.filled.Animation
+import androidx.compose.material.icons.filled.AppShortcut
+import androidx.compose.material.icons.filled.Autorenew
+import androidx.compose.material.icons.filled.EdgesensorHigh
+import androidx.compose.material.icons.filled.FiberNew
+import androidx.compose.material.icons.filled.Gradient
+import androidx.compose.material.icons.filled.GridView
+import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.TextFields
+import androidx.compose.material.icons.filled.TextRotationNone
+import androidx.compose.material.icons.filled.Timer
+import androidx.compose.material.icons.filled.Tv
+import androidx.compose.material.icons.filled.Vibration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -111,7 +111,7 @@ internal fun AppearanceScreen(
             FlowToggleOption(
                 HomeViewMode.LIST,
                 stringResource(R.string.content_settings_layout_list),
-                Icons.AutoMirrored.Outlined.ViewList,
+                Icons.AutoMirrored.Filled.ViewList,
             ),
         )
     val columnOptions =
@@ -148,7 +148,7 @@ internal fun AppearanceScreen(
             nav(
                 DestinationIndex.entry(SettingsDestination.FONT),
                 value = fontSummary,
-                icon = Icons.Outlined.TextFields,
+                icon = Icons.Filled.TextFields,
                 onClick = { onNavigate(SettingsTarget(SettingsDestination.FONT)) },
             )
             nav(
@@ -179,7 +179,7 @@ internal fun AppearanceScreen(
                 AppearanceIndex.marquee,
                 viewModel.marqueeEnabled,
                 viewModel::setMarqueeEnabled,
-                icon = Icons.Outlined.TextRotationNone,
+                icon = Icons.Filled.TextRotationNone,
             )
             switch(
                 AppearanceIndex.classicLoadingIndicator,
@@ -187,19 +187,19 @@ internal fun AppearanceScreen(
                 viewModel::setClassicLoadingIndicator,
                 icon = PebblifyIcons.Autorenew,
             )
-            switch(AppearanceIndex.haptics, haptics, viewModel::setHaptics, icon = Icons.Outlined.Vibration)
+            switch(AppearanceIndex.haptics, haptics, viewModel::setHaptics, icon = Icons.Filled.Vibration)
             switch(
                 AppearanceIndex.hapticsIgnoreSystem,
                 viewModel.hapticsIgnoreSystem,
                 viewModel::setHapticsIgnoreSystem,
                 enabled = haptics,
-                icon = Icons.Outlined.EdgesensorHigh,
+                icon = Icons.Filled.EdgesensorHigh,
             )
             switch(
                 AppearanceIndex.highlightNewSettings,
                 viewModel.newSettingsHighlight,
                 viewModel::setNewSettingsHighlight,
-                icon = Icons.Outlined.FiberNew,
+                icon = Icons.Filled.FiberNew,
             )
             if (highlightNewSettings) {
                 choice(AppearanceIndex.highlightNewSettingsDays, onClick = { showNewSettingsDialog = true }, icon = PebblifyIcons.Clock) {

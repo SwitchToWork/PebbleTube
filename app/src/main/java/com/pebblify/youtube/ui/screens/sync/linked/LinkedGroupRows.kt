@@ -4,9 +4,9 @@ import com.pebblify.youtube.ui.pebble.PebblifyIcons
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.Logout
-import androidx.compose.material.icons.outlined.Key
-import androidx.compose.material.icons.outlined.Password
+import androidx.compose.material.icons.automirrored.filled.Logout
+import androidx.compose.material.icons.filled.Key
+import androidx.compose.material.icons.filled.Password
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -62,7 +62,7 @@ internal fun LinkedGroupRows(
                     FlowNavRow(
                         title = stringResource(R.string.linked_login_change_title),
                         onClick = { changingLogin = true },
-                        leadingIcon = Icons.Outlined.Password,
+                        leadingIcon = Icons.Filled.Password,
                         enabled = !state.busy,
                         shape = shape,
                     )

@@ -11,7 +11,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.VolumeDown
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
-import androidx.compose.material.icons.outlined.SpeakerGroup
+import androidx.compose.material.icons.filled.SpeakerGroup
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -180,7 +180,7 @@ internal fun PlayOnNothingCard(modifier: Modifier = Modifier) {
         FlowEmptyState(
             title = stringResource(R.string.play_on_nothing),
             subtitle = stringResource(R.string.play_on_nothing_hint),
-            icon = Icons.Outlined.SpeakerGroup,
+            icon = Icons.Filled.SpeakerGroup,
         )
     }
 }

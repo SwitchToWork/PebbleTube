@@ -4,13 +4,13 @@ import com.pebblify.youtube.ui.pebble.PebblifyIcons
 
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Badge
-import androidx.compose.material.icons.outlined.Category
-import androidx.compose.material.icons.outlined.Image
-import androidx.compose.material.icons.outlined.Link
-import androidx.compose.material.icons.outlined.Person
-import androidx.compose.material.icons.outlined.SmartButton
-import androidx.compose.material.icons.outlined.Title
+import androidx.compose.material.icons.filled.Badge
+import androidx.compose.material.icons.filled.Category
+import androidx.compose.material.icons.filled.Image
+import androidx.compose.material.icons.filled.Link
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.SmartButton
+import androidx.compose.material.icons.filled.Title
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -42,7 +42,7 @@ private enum class DiscordTextField(
     @StringRes val defaultText: Int,
 ) {
     NAME(DiscordPresenceIndex.name, PebblifyIcons.Badge, R.string.app_name),
-    DETAILS(DiscordPresenceIndex.details, Icons.Outlined.Title, R.string.discord_template_default_title),
+    DETAILS(DiscordPresenceIndex.details, Icons.Filled.Title, R.string.discord_template_default_title),
     STATE(DiscordPresenceIndex.state, PebblifyIcons.Person, R.string.discord_template_default_creator),
     IMAGE_TEXT(DiscordPresenceIndex.imageText, PebblifyIcons.Image, R.string.discord_template_default_title),
     ;
@@ -177,7 +177,7 @@ private fun SettingsGroupScope.buttonRows(
             setting.label.ifBlank {
                 notSet
             },
-        icon = Icons.Outlined.SmartButton,
+        icon = Icons.Filled.SmartButton,
     )
     if (setting.enabled) {
         row("${entry.key}.edit") { shape ->

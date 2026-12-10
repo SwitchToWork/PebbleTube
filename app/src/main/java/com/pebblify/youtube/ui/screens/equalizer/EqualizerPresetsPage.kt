@@ -12,12 +12,12 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.ContentPaste
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.DriveFileRenameOutline
-import androidx.compose.material.icons.outlined.IosShare
-import androidx.compose.material.icons.outlined.UploadFile
+import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.filled.ContentPaste
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.DriveFileRenameOutline
+import androidx.compose.material.icons.filled.IosShare
+import androidx.compose.material.icons.filled.UploadFile
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -75,7 +75,7 @@ internal fun EqualizerPresetsPage(
                         title = stringResource(R.string.eq_import_file),
                         supportingText = stringResource(R.string.eq_import_file_desc),
                         onClick = onImportFile,
-                        leadingIcon = Icons.Outlined.UploadFile,
+                        leadingIcon = Icons.Filled.UploadFile,
                         showChevron = false,
                         shape = flowRowGroupShape(0, 2),
                     )
@@ -156,7 +156,7 @@ private fun UserPresetRow(
                     Icon(PebblifyIcons.More, contentDescription = stringResource(R.string.more_options))
                 }
                 DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-                    MenuItem(R.string.eq_rename, Icons.Outlined.DriveFileRenameOutline) {
+                    MenuItem(R.string.eq_rename, Icons.Filled.DriveFileRenameOutline) {
                         open = false
                         onRename()
                     }
@@ -164,7 +164,7 @@ private fun UserPresetRow(
                         open = false
                         onDuplicate()
                     }
-                    MenuItem(R.string.eq_export, Icons.Outlined.IosShare) {
+                    MenuItem(R.string.eq_export, Icons.Filled.IosShare) {
                         open = false
                         onExport()
                     }

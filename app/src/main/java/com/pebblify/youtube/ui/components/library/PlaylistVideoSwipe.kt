@@ -10,9 +10,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.PlaylistRemove
-import androidx.compose.material.icons.outlined.VerticalAlignBottom
-import androidx.compose.material.icons.outlined.VerticalAlignTop
+import androidx.compose.material.icons.filled.PlaylistRemove
+import androidx.compose.material.icons.filled.VerticalAlignBottom
+import androidx.compose.material.icons.filled.VerticalAlignTop
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SwipeToDismissBox
@@ -135,7 +135,7 @@ private val PlaylistSwipeAction.icon: ImageVector?
     get() =
         when (this) {
             PlaylistSwipeAction.NONE -> null
-            PlaylistSwipeAction.MOVE_TO_TOP -> Icons.Outlined.VerticalAlignTop
-            PlaylistSwipeAction.MOVE_TO_BOTTOM -> Icons.Outlined.VerticalAlignBottom
+            PlaylistSwipeAction.MOVE_TO_TOP -> Icons.Filled.VerticalAlignTop
+            PlaylistSwipeAction.MOVE_TO_BOTTOM -> Icons.Filled.VerticalAlignBottom
             PlaylistSwipeAction.REMOVE -> PebblifyIcons.PlaylistRemove
         }

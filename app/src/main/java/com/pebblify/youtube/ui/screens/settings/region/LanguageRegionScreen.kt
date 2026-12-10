@@ -3,12 +3,12 @@ package com.pebblify.youtube.ui.screens.settings.region
 import com.pebblify.youtube.ui.pebble.PebblifyIcons
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Dns
-import androidx.compose.material.icons.outlined.GTranslate
-import androidx.compose.material.icons.outlined.Language
-import androidx.compose.material.icons.outlined.Public
-import androidx.compose.material.icons.outlined.Title
-import androidx.compose.material.icons.outlined.Translate
+import androidx.compose.material.icons.filled.Dns
+import androidx.compose.material.icons.filled.GTranslate
+import androidx.compose.material.icons.filled.Language
+import androidx.compose.material.icons.filled.Public
+import androidx.compose.material.icons.filled.Title
+import androidx.compose.material.icons.filled.Translate
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -87,7 +87,7 @@ internal fun LanguageRegionScreen(
             nav(
                 LanguageRegionIndex.contentLanguage,
                 value = contentLanguageLabel,
-                icon = Icons.Outlined.Translate,
+                icon = Icons.Filled.Translate,
                 showChevron = false,
                 onClick = { dialog = LanguageRegionDialog.CONTENT_LANGUAGE },
             )
@@ -102,7 +102,7 @@ internal fun LanguageRegionScreen(
                 LanguageRegionIndex.originalTitles,
                 state = viewModel.originalTitles,
                 onCheckedChange = viewModel::setOriginalTitles,
-                icon = Icons.Outlined.Title,
+                icon = Icons.Filled.Title,
             )
         }
         group(key = "language_region.translation", header = R.string.settings_translation_header) {
@@ -119,7 +119,7 @@ internal fun LanguageRegionScreen(
                         },
                     )
                 },
-                icon = Icons.Outlined.GTranslate,
+                icon = Icons.Filled.GTranslate,
                 showChevron = false,
                 onClick = { dialog = LanguageRegionDialog.TRANSLATE_WITH },
             )

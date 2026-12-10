@@ -16,13 +16,13 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ManageSearch
-import androidx.compose.material.icons.outlined.AudioFile
-import androidx.compose.material.icons.outlined.Folder
-import androidx.compose.material.icons.outlined.FolderSpecial
-import androidx.compose.material.icons.outlined.PermMedia
-import androidx.compose.material.icons.outlined.SdStorage
-import androidx.compose.material.icons.outlined.VideoFile
+import androidx.compose.material.icons.automirrored.filled.ManageSearch
+import androidx.compose.material.icons.filled.AudioFile
+import androidx.compose.material.icons.filled.Folder
+import androidx.compose.material.icons.filled.FolderSpecial
+import androidx.compose.material.icons.filled.PermMedia
+import androidx.compose.material.icons.filled.SdStorage
+import androidx.compose.material.icons.filled.VideoFile
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
@@ -172,7 +172,7 @@ internal fun DownloadSettingsScreen(
         highlight = highlight,
     ) {
         group(key = "downloads.storage", header = R.string.storage_header) {
-            nav(DownloadsIndex.videoLocation, value = videoPath, icon = Icons.Outlined.VideoFile, showChevron = false, onClick = {
+            nav(DownloadsIndex.videoLocation, value = videoPath, icon = Icons.Filled.VideoFile, showChevron = false, onClick = {
                 locationTarget = DownloadTarget.VIDEO
             })
             nav(DownloadsIndex.musicLocation, value = musicPath, icon = PebblifyIcons.AudioFile, showChevron = false, onClick = {
@@ -220,7 +220,7 @@ internal fun DownloadSettingsScreen(
             nav(
                 DownloadsIndex.findEarlier,
                 value = earlierDownloadsValue,
-                icon = Icons.AutoMirrored.Outlined.ManageSearch,
+                icon = Icons.AutoMirrored.Filled.ManageSearch,
                 showChevron = false,
                 onClick = viewModel::findEarlierDownloads,
             )
@@ -252,7 +252,7 @@ internal fun DownloadSettingsScreen(
                 nav(
                     DownloadsIndex.allFilesAccess,
                     value = allFilesLabel,
-                    icon = Icons.Outlined.FolderSpecial,
+                    icon = Icons.Filled.FolderSpecial,
                     enabled = !access.allFiles,
                     showChevron = false,
                     onClick = { context.openAllFilesAccess() },
@@ -372,7 +372,7 @@ private fun StorageUsageRow(
         verticalAlignment = Alignment.CenterVertically,
         shapes = ListItemDefaults.shapes(shape = shape),
         colors = ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
-        leadingContent = { Icon(Icons.Outlined.SdStorage, contentDescription = null) },
+        leadingContent = { Icon(Icons.Filled.SdStorage, contentDescription = null) },
         supportingContent = {
             Column(verticalArrangement = Arrangement.spacedBy(UsageSpacing)) {
                 Text(usage)

@@ -19,8 +19,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Checklist
 import androidx.compose.material.icons.filled.SelectAll
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.FolderOpen
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -249,7 +249,7 @@ fun DownloadsScreen(
                     DownloadsRecoveryCard(
                         onAllow = { folderPicker.launch(lost.toUri()) },
                         onDismiss = { lostFolderDismissed = true },
-                        icon = Icons.Outlined.FolderOpen,
+                        icon = Icons.Filled.FolderOpen,
                         title = stringResource(R.string.downloads_folder_lost_title),
                         body = stringResource(R.string.downloads_folder_lost_body),
                         allowLabel = stringResource(R.string.downloads_folder_lost_choose),

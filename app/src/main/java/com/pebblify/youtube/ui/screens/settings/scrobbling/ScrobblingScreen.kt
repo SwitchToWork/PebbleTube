@@ -3,12 +3,12 @@ package com.pebblify.youtube.ui.screens.settings.scrobbling
 import com.pebblify.youtube.ui.pebble.PebblifyIcons
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.CloudUpload
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.Key
-import androidx.compose.material.icons.outlined.Person
-import androidx.compose.material.icons.outlined.Webhook
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.CloudUpload
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.Key
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Webhook
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -226,7 +226,7 @@ private fun SettingsGroupScope.webhookRow(
         FlowNavRow(
             title = webhook.name.ifBlank { host },
             supportingText = host,
-            leadingIcon = Icons.Outlined.Webhook,
+            leadingIcon = Icons.Filled.Webhook,
             showChevron = false,
             shape = shape,
             onClick = onClick,

@@ -9,8 +9,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.PhotoLibrary
-import androidx.compose.material.icons.outlined.VideoLibrary
+import androidx.compose.material.icons.filled.PhotoLibrary
+import androidx.compose.material.icons.filled.VideoLibrary
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
@@ -70,7 +70,7 @@ internal fun PartialAccessBanner(
             modifier = Modifier.padding(start = 16.dp, top = 12.dp, bottom = 4.dp, end = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Icon(Icons.Outlined.PhotoLibrary, contentDescription = null)
+            Icon(Icons.Filled.PhotoLibrary, contentDescription = null)
             Column(modifier = Modifier.weight(1f)) {
                 Text(stringResource(R.string.local_partial_access_title), style = MaterialTheme.typography.titleSmall)
                 Text(stringResource(R.string.local_partial_access_body), style = MaterialTheme.typography.bodyMedium)

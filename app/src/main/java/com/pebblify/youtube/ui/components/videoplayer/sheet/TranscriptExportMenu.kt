@@ -9,9 +9,9 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.SaveAlt
-import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.filled.SaveAlt
+import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -116,7 +116,7 @@ internal fun TranscriptExportMenu(
             HorizontalDivider()
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.transcript_save_file)) },
-                leadingIcon = { Icon(Icons.Outlined.SaveAlt, contentDescription = null) },
+                leadingIcon = { Icon(Icons.Filled.SaveAlt, contentDescription = null) },
                 onClick = {
                     expanded = false
                     pendingSave = transcriptText(cues, chapters, withTimestamps = true)

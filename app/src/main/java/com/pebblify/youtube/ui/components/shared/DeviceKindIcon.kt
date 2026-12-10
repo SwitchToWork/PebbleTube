@@ -3,10 +3,10 @@ package com.pebblify.youtube.ui.components.shared
 import com.pebblify.youtube.ui.pebble.PebblifyIcons
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Computer
-import androidx.compose.material.icons.outlined.PhoneAndroid
-import androidx.compose.material.icons.outlined.TabletAndroid
-import androidx.compose.material.icons.outlined.Tv
+import androidx.compose.material.icons.filled.Computer
+import androidx.compose.material.icons.filled.PhoneAndroid
+import androidx.compose.material.icons.filled.TabletAndroid
+import androidx.compose.material.icons.filled.Tv
 import androidx.compose.ui.graphics.vector.ImageVector
 
 /**
@@ -19,7 +19,7 @@ fun deviceKindIcon(
 ): ImageVector =
     when (kind ?: if (platform == "android") "phone" else "desktop") {
         "tv" -> PebblifyIcons.Tv
-        "tablet" -> Icons.Outlined.TabletAndroid
+        "tablet" -> Icons.Filled.TabletAndroid
         "desktop" -> PebblifyIcons.Computer
-        else -> Icons.Outlined.PhoneAndroid
+        else -> Icons.Filled.PhoneAndroid
     }

@@ -3,7 +3,7 @@ package com.pebblify.youtube.ui.components.library
 import android.text.format.Formatter
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.FolderOpen
+import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -31,7 +31,7 @@ internal fun DownloadCollectionsShelf(
     val context = LocalContext.current
     LibraryShelf(
         title = stringResource(R.string.downloads_collections_title),
-        icon = Icons.Outlined.FolderOpen,
+        icon = Icons.Filled.FolderOpen,
         onTitleClick = null,
         modifier = modifier,
         horizontalInset = horizontalInset,

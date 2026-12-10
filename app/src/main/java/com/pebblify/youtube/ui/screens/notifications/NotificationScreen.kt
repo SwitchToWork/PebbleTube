@@ -12,11 +12,11 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.DeleteSweep
-import androidx.compose.material.icons.outlined.NotificationsNone
-import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.outlined.Tune
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.DeleteSweep
+import androidx.compose.material.icons.filled.NotificationsNone
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
@@ -139,7 +139,7 @@ fun NotificationScreen(
                     }
                     if (notifications.isNotEmpty()) {
                         IconButton(onClick = { confirmClear = true }) {
-                            Icon(Icons.Outlined.DeleteSweep, contentDescription = stringResource(R.string.clear_all_notifications))
+                            Icon(Icons.Filled.DeleteSweep, contentDescription = stringResource(R.string.clear_all_notifications))
                         }
                     }
                 },
@@ -240,7 +240,7 @@ private fun EmptyInbox(
     FlowEmptyState(
         title = stringResource(R.string.peace_and_quiet),
         subtitle = stringResource(R.string.notifications_empty_body),
-        icon = Icons.Outlined.NotificationsNone,
+        icon = Icons.Filled.NotificationsNone,
         modifier = modifier,
         action = {
             FilledTonalButton(onClick = onOpenSettings, shapes = ButtonDefaults.shapes()) {
@@ -259,7 +259,7 @@ private fun ClearAllDialog(
 ) {
     FlowAlertDialog(
         onDismissRequest = onDismiss,
-        icon = { Icon(Icons.Outlined.DeleteSweep, contentDescription = null) },
+        icon = { Icon(Icons.Filled.DeleteSweep, contentDescription = null) },
         title = { Text(stringResource(R.string.notifications_clear_title)) },
         text = { Text(pluralStringResource(R.plurals.notifications_clear_body, count, count)) },
         confirmButton = { TextButton(onClick = onConfirm) { Text(stringResource(R.string.notifications_clear_confirm)) } },

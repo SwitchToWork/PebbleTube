@@ -12,14 +12,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.ErrorOutline
-import androidx.compose.material.icons.outlined.Lan
-import androidx.compose.material.icons.outlined.MergeType
-import androidx.compose.material.icons.outlined.Password
-import androidx.compose.material.icons.outlined.Shield
-import androidx.compose.material.icons.outlined.Sync
-import androidx.compose.material.icons.outlined.Wifi
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.ErrorOutline
+import androidx.compose.material.icons.filled.Lan
+import androidx.compose.material.icons.filled.MergeType
+import androidx.compose.material.icons.filled.Password
+import androidx.compose.material.icons.filled.Shield
+import androidx.compose.material.icons.filled.Sync
+import androidx.compose.material.icons.filled.Wifi
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -157,7 +157,7 @@ internal fun SyncQrContent(
     SyncInfoRow(icon = PebblifyIcons.Lan, text = stringResource(R.string.sync_qr_advertised_address, s.address))
     SyncInfoRow(icon = PebblifyIcons.Wifi, text = stringResource(R.string.sync_qr_network_note))
     SyncInfoRow(icon = PebblifyIcons.Shield, text = stringResource(R.string.sync_verification_after_connect))
-    SyncInfoRow(icon = Icons.Outlined.Password, text = stringResource(R.string.sync_connection_data_security_note))
+    SyncInfoRow(icon = Icons.Filled.Password, text = stringResource(R.string.sync_connection_data_security_note))
 
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -201,7 +201,7 @@ internal fun SyncSasContent(
     onConfirm: (Boolean) -> Unit,
 ) {
     SyncStepHeader(
-        icon = Icons.Outlined.Password,
+        icon = Icons.Filled.Password,
         title = stringResource(R.string.sync_sas_title),
         body = stringResource(R.string.sync_sas_body),
     )
@@ -220,7 +220,7 @@ internal fun SyncConsentContent(
     onDecision: (Boolean) -> Unit,
 ) {
     SyncStepHeader(
-        icon = Icons.Outlined.MergeType,
+        icon = Icons.Filled.MergeType,
         title = stringResource(R.string.sync_consent_title),
     )
     SyncRowGroup(count = collections.size) { index, shape ->

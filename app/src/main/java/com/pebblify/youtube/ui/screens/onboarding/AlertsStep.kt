@@ -18,9 +18,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.BatterySaver
-import androidx.compose.material.icons.outlined.NewReleases
-import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material.icons.filled.BatterySaver
+import androidx.compose.material.icons.filled.NewReleases
+import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -100,7 +100,7 @@ internal fun AlertsStep(
                 FlowSwitchRow(
                     title = stringResource(R.string.onboarding_alerts_new_videos),
                     supportingText = stringResource(R.string.onboarding_alerts_new_videos_summary),
-                    leadingIcon = Icons.Outlined.NewReleases,
+                    leadingIcon = Icons.Filled.NewReleases,
                     checked = newVideoAlerts,
                     onCheckedChange = onNewVideoAlertsChange,
                     shape = flowRowGroupShape(offset, rowCount),

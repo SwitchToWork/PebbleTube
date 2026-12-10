@@ -6,8 +6,8 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.QrCode2
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.QrCode2
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -47,7 +47,7 @@ internal fun LinkedLinkPanel(
                 // A remote lands on Cancel; above the code, focusing it leaves the whole code on screen.
                 val dpad = LocalDpadNavigation.current
                 SyncStepHeader(
-                    icon = Icons.Outlined.QrCode2,
+                    icon = Icons.Filled.QrCode2,
                     title = stringResource(R.string.linked_scan_this_code),
                     body = stringResource(R.string.linked_scan_this_code_body),
                 )

@@ -3,9 +3,9 @@ package com.pebblify.youtube.ui.screens.settings.localmedia
 import com.pebblify.youtube.ui.pebble.PebblifyIcons
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.FolderOff
-import androidx.compose.material.icons.outlined.MicOff
-import androidx.compose.material.icons.outlined.Timer
+import androidx.compose.material.icons.filled.FolderOff
+import androidx.compose.material.icons.filled.MicOff
+import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -60,7 +60,7 @@ internal fun LocalMediaSettingsScreen(
                         FlowNavRow(
                             title = folder.name,
                             onClick = { viewModel.showFolder(folder.id) },
-                            leadingIcon = Icons.Outlined.FolderOff,
+                            leadingIcon = Icons.Filled.FolderOff,
                             shape = shape,
                             trailingContent = {
                                 TextButton(

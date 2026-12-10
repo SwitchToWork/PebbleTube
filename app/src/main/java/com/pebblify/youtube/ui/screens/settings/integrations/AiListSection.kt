@@ -4,11 +4,11 @@ import com.pebblify.youtube.ui.pebble.PebblifyIcons
 
 import android.text.format.DateUtils
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.OpenInNew
-import androidx.compose.material.icons.outlined.Dns
-import androidx.compose.material.icons.outlined.Flag
-import androidx.compose.material.icons.outlined.MusicOff
-import androidx.compose.material.icons.outlined.VisibilityOff
+import androidx.compose.material.icons.automirrored.filled.OpenInNew
+import androidx.compose.material.icons.filled.Dns
+import androidx.compose.material.icons.filled.Flag
+import androidx.compose.material.icons.filled.MusicOff
+import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.pebblify.youtube.R
@@ -53,22 +53,22 @@ internal fun SettingsListScope.aiListSection(
             choice(IntegrationsIndex.aiHidden, onClick = onOpenHidden, icon = PebblifyIcons.Hidden) { hiddenText }
         }
         nav(IntegrationsIndex.aiListServer, onClick = onEditServer, value = sourceLabel, icon = PebblifyIcons.Dns)
-        nav(IntegrationsIndex.aiListSource, onClick = { onOpenSource(AISLIST_HOMEPAGE) }, icon = Icons.AutoMirrored.Outlined.OpenInNew)
+        nav(IntegrationsIndex.aiListSource, onClick = { onOpenSource(AISLIST_HOMEPAGE) }, icon = Icons.AutoMirrored.Filled.OpenInNew)
         if (musicOn) {
             nav(
                 IntegrationsIndex.aiMusicSoulSource,
                 onClick = { onOpenSource(SOUL_OVER_AI_HOMEPAGE) },
-                icon = Icons.AutoMirrored.Outlined.OpenInNew,
+                icon = Icons.AutoMirrored.Filled.OpenInNew,
             )
             nav(
                 IntegrationsIndex.aiMusicBlockerSource,
                 onClick = { onOpenSource(SPOTIFY_AI_BLOCKER_HOMEPAGE) },
-                icon = Icons.AutoMirrored.Outlined.OpenInNew,
+                icon = Icons.AutoMirrored.Filled.OpenInNew,
             )
         }
     }
     group(key = "integrations.ai_report.group", header = R.string.ai_report_header, footer = R.string.ai_report_footer) {
-        switch(IntegrationsIndex.aiReport, viewModel.aiReport, viewModel::setAiReport, icon = Icons.Outlined.Flag)
+        switch(IntegrationsIndex.aiReport, viewModel.aiReport, viewModel::setAiReport, icon = Icons.Filled.Flag)
         nav(IntegrationsIndex.aiReportName, onClick = onEditReportName, value = reportName, enabled = reportEnabled)
     }
 }

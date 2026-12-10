@@ -4,16 +4,16 @@ import com.pebblify.youtube.ui.pebble.PebblifyIcons
 
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.PlaylistPlay
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.FavoriteBorder
-import androidx.compose.material.icons.outlined.History
-import androidx.compose.material.icons.outlined.LibraryMusic
-import androidx.compose.material.icons.outlined.PermMedia
-import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.outlined.StickyNote2
-import androidx.compose.material.icons.outlined.ThumbUp
-import androidx.compose.material.icons.outlined.WatchLater
+import androidx.compose.material.icons.automirrored.filled.PlaylistPlay
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.FavoriteBorder
+import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.filled.LibraryMusic
+import androidx.compose.material.icons.filled.PermMedia
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.StickyNote2
+import androidx.compose.material.icons.filled.ThumbUp
+import androidx.compose.material.icons.filled.WatchLater
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
@@ -45,12 +45,12 @@ internal enum class LibrarySection(
                 PLAYLISTS, VIDEO_PLAYLISTS -> PebblifyIcons.Playlist
                 MUSIC_PLAYLISTS -> PebblifyIcons.Library
                 WATCH_LATER -> PebblifyIcons.Clock
-                LIKED_VIDEOS -> Icons.Outlined.ThumbUp
+                LIKED_VIDEOS -> Icons.Filled.ThumbUp
                 LIKED_MUSIC -> PebblifyIcons.Heart
                 DOWNLOADS -> PebblifyIcons.Download
                 SAVED_SHORTS -> ImageVector.vectorResource(R.drawable.ic_shorts)
                 LOCAL_MEDIA -> PebblifyIcons.Image
-                NOTES -> Icons.Outlined.StickyNote2
+                NOTES -> Icons.Filled.StickyNote2
                 SETTINGS -> PebblifyIcons.Settings
             }
 

@@ -18,18 +18,14 @@ import androidx.compose.material.icons.filled.StickyNote2
 import androidx.compose.material.icons.filled.ThumbDown
 import androidx.compose.material.icons.filled.ThumbUp
 import androidx.compose.material.icons.filled.Visibility
-import androidx.compose.material.icons.outlined.BookmarkBorder
-import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.Flag
-import androidx.compose.material.icons.outlined.Headphones
-import androidx.compose.material.icons.outlined.Link
-import androidx.compose.material.icons.outlined.Share
-import androidx.compose.material.icons.outlined.StickyNote2
-import androidx.compose.material.icons.outlined.ThumbDown
-import androidx.compose.material.icons.outlined.ThumbUp
-import androidx.compose.material.icons.outlined.Timer
-import androidx.compose.material.icons.outlined.Visibility
+import androidx.compose.material.icons.filled.BookmarkBorder
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.Flag
+import androidx.compose.material.icons.filled.Headphones
+import androidx.compose.material.icons.filled.Link
+import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -131,7 +127,7 @@ internal fun VideoActionRow(
                     onNoteClick?.let {
                         ActionToggle(
                             iconOnly = iconOnly,
-                            icon = if (hasNote) Icons.Filled.StickyNote2 else Icons.Outlined.StickyNote2,
+                            icon = if (hasNote) Icons.Filled.StickyNote2 else Icons.Filled.StickyNote2,
                             label = stringResource(if (hasNote) R.string.note_title else R.string.note_add),
                             checked = hasNote,
                             onCheckedChange = it,
@@ -193,7 +189,7 @@ internal fun VideoActionRow(
                     onReportAiClick?.let {
                         ActionButton(
                             iconOnly = iconOnly,
-                            icon = Icons.Outlined.Flag,
+                            icon = Icons.Filled.Flag,
                             label = stringResource(R.string.player_action_report_ai),
                             onClick = it,
                         )
@@ -237,7 +233,7 @@ internal fun SegmentedLikeDislikeButton(
             contentPadding = ActionContentPadding,
         ) {
             Icon(
-                imageVector = if (isLiked) Icons.Filled.ThumbUp else Icons.Outlined.ThumbUp,
+                imageVector = if (isLiked) Icons.Filled.ThumbUp else Icons.Filled.ThumbUp,
                 contentDescription = stringResource(R.string.like),
                 modifier = Modifier.size(ActionIconSize),
             )

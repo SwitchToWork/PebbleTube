@@ -4,7 +4,7 @@ import com.pebblify.youtube.ui.pebble.PebblifyIcons
 
 import android.text.format.DateUtils
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf

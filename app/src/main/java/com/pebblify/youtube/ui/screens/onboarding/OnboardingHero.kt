@@ -10,11 +10,11 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Interests
-import androidx.compose.material.icons.outlined.LibraryMusic
-import androidx.compose.material.icons.outlined.MoveToInbox
-import androidx.compose.material.icons.outlined.NotificationsActive
-import androidx.compose.material.icons.outlined.Subscriptions
+import androidx.compose.material.icons.filled.Interests
+import androidx.compose.material.icons.filled.LibraryMusic
+import androidx.compose.material.icons.filled.MoveToInbox
+import androidx.compose.material.icons.filled.NotificationsActive
+import androidx.compose.material.icons.filled.Subscriptions
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -135,11 +135,11 @@ private fun HeroMark(step: OnboardingStep) {
     val icon =
         when (step) {
             OnboardingStep.WELCOME -> null
-            OnboardingStep.INTERESTS -> Icons.Outlined.Interests
+            OnboardingStep.INTERESTS -> Icons.Filled.Interests
             OnboardingStep.CHANNELS -> PebblifyIcons.Podcast
             OnboardingStep.ARTISTS -> PebblifyIcons.Library
             OnboardingStep.ALERTS -> PebblifyIcons.CircleNotifications
-            OnboardingStep.IMPORT -> Icons.Outlined.MoveToInbox
+            OnboardingStep.IMPORT -> Icons.Filled.MoveToInbox
             OnboardingStep.READY -> PebblifyIcons.Check
         }
     if (icon != null) {

@@ -5,8 +5,8 @@ import com.pebblify.youtube.ui.pebble.PebblifyIcons
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.PersonSearch
-import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.filled.PersonSearch
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -149,7 +149,7 @@ private fun SettingsListScope.results(
             item("discover.none") {
                 FlowEmptyState(
                     title = stringResource(R.string.onboarding_channels_no_results, query),
-                    icon = Icons.Outlined.PersonSearch,
+                    icon = Icons.Filled.PersonSearch,
                 )
             }
         }

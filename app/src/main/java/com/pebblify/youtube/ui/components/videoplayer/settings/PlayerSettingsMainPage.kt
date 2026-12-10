@@ -19,7 +19,7 @@ import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.filled.Subtitles
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.WbTwilight
-import androidx.compose.material.icons.outlined.MoreTime
+import androidx.compose.material.icons.filled.MoreTime
 import androidx.compose.material.icons.rounded.Compress
 import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.Repeat
@@ -156,7 +156,7 @@ internal fun PlayerSettingsMainPage(
         FlowSectionHeader(stringResource(R.string.note_title))
         FlowRowGroup {
             FlowNavRow(
-                leadingIcon = Icons.Outlined.MoreTime,
+                leadingIcon = Icons.Filled.MoreTime,
                 title = stringResource(R.string.note_at_time, formatDurationMillis(notePositionMs)),
                 shape = flowRowGroupShape(0, 1),
                 onClick = onAddNote,

@@ -27,8 +27,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.Explicit
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Explicit
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Sensors
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -271,7 +271,7 @@ internal fun QueueTrackRow(
                     ) {
                         if (track.isExplicit == true) {
                             Icon(
-                                imageVector = Icons.Outlined.Explicit,
+                                imageVector = Icons.Filled.Explicit,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(14.dp),

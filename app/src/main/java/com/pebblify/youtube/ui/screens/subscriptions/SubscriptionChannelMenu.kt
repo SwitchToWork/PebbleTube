@@ -3,9 +3,9 @@ package com.pebblify.youtube.ui.screens.subscriptions
 import com.pebblify.youtube.ui.pebble.PebblifyIcons
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.AccountCircle
-import androidx.compose.material.icons.outlined.PushPin
-import androidx.compose.material.icons.outlined.StickyNote2
+import androidx.compose.material.icons.filled.AccountCircle
+import androidx.compose.material.icons.filled.PushPin
+import androidx.compose.material.icons.filled.StickyNote2
 import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -33,7 +33,7 @@ internal fun SubscriptionChannelMenu(
     DropdownMenu(expanded = expanded, onDismissRequest = onDismiss) {
         DropdownMenuItem(
             text = { Text(stringResource(if (isPinned) R.string.subscriptions_unpin_channel else R.string.subscriptions_pin_channel)) },
-            leadingIcon = { Icon(Icons.Outlined.PushPin, contentDescription = null) },
+            leadingIcon = { Icon(Icons.Filled.PushPin, contentDescription = null) },
             onClick = {
                 onDismiss()
                 onTogglePin()
@@ -55,7 +55,7 @@ internal fun SubscriptionChannelMenu(
         if (onAddNote != null) {
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.note_add)) },
-                leadingIcon = { Icon(Icons.Outlined.StickyNote2, contentDescription = null) },
+                leadingIcon = { Icon(Icons.Filled.StickyNote2, contentDescription = null) },
                 onClick = {
                     onDismiss()
                     onAddNote()

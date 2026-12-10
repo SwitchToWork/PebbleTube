@@ -7,10 +7,10 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.AddAPhoto
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.PersonAdd
+import androidx.compose.material.icons.filled.AddAPhoto
+import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.PersonAdd
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.ui.platform.LocalContext
@@ -68,7 +68,7 @@ internal fun SettingsListScope.debugProfiles(
                 FlowNavRow(
                     title = stringResource(R.string.diagnostics_profile_add),
                     onClick = onAdd,
-                    leadingIcon = Icons.Outlined.PersonAdd,
+                    leadingIcon = Icons.Filled.PersonAdd,
                     showChevron = false,
                     shape = shape,
                 )

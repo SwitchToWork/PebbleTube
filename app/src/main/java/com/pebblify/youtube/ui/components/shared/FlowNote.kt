@@ -10,9 +10,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.EditNote
-import androidx.compose.material.icons.outlined.MoreTime
-import androidx.compose.material.icons.outlined.StickyNote2
+import androidx.compose.material.icons.filled.EditNote
+import androidx.compose.material.icons.filled.MoreTime
+import androidx.compose.material.icons.filled.StickyNote2
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.Button
@@ -90,7 +90,7 @@ fun FlowNoteCard(
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
-                    imageVector = Icons.Outlined.StickyNote2,
+                    imageVector = Icons.Filled.StickyNote2,
                     contentDescription = null,
                     modifier = Modifier.size(16.dp),
                 )
@@ -105,7 +105,7 @@ fun FlowNoteCard(
                 )
                 IconButton(onClick = onEdit) {
                     Icon(
-                        imageVector = Icons.Outlined.EditNote,
+                        imageVector = Icons.Filled.EditNote,
                         contentDescription = stringResource(R.string.note_edit),
                         modifier = Modifier.size(20.dp),
                     )
@@ -174,7 +174,7 @@ fun FlowNoteEditorDialog(
         onDismissRequest = onDismiss,
         icon = {
             Icon(
-                imageVector = Icons.Outlined.StickyNote2,
+                imageVector = Icons.Filled.StickyNote2,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.primary,
             )
@@ -192,7 +192,7 @@ fun FlowNoteEditorDialog(
                         label = { Text(stringResource(R.string.note_insert_time, formatDurationMillis(insertPositionMs))) },
                         leadingIcon = {
                             Icon(
-                                imageVector = Icons.Outlined.MoreTime,
+                                imageVector = Icons.Filled.MoreTime,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(AssistChipDefaults.IconSize),

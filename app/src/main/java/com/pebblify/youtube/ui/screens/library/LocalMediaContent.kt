@@ -23,9 +23,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Shuffle
-import androidx.compose.material.icons.outlined.MusicNote
-import androidx.compose.material.icons.outlined.SearchOff
-import androidx.compose.material.icons.outlined.VideoLibrary
+import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material.icons.filled.SearchOff
+import androidx.compose.material.icons.filled.VideoLibrary
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
@@ -161,7 +161,7 @@ internal fun LocalMediaContent(
                                         R.string.local_media_empty_title,
                                         stringResource(if (isVideos) R.string.tab_videos else R.string.tab_music),
                                     ),
-                                icon = Icons.Outlined.SearchOff,
+                                icon = Icons.Filled.SearchOff,
                                 modifier = Modifier.padding(top = 48.dp),
                             )
                         }

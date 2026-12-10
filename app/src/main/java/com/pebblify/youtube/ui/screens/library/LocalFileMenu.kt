@@ -8,13 +8,13 @@ import android.media.MediaFormat
 import android.net.Uri
 import android.text.format.Formatter
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.PlaylistPlay
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.FolderOff
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.MusicNote
-import androidx.compose.material.icons.outlined.QueuePlayNext
-import androidx.compose.material.icons.outlined.Share
+import androidx.compose.material.icons.automirrored.filled.PlaylistPlay
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.FolderOff
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material.icons.filled.QueuePlayNext
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -127,7 +127,7 @@ internal fun LocalFileMenu(
                 listOfNotNull(
                     actionRow("details", PebblifyIcons.Info, stringResource(R.string.details_metadata)) { page = LocalMenuPage.Details },
                     item.folderName.takeIf { it.isNotBlank() }?.let { folder ->
-                        actionRow("hide_folder", Icons.Outlined.FolderOff, stringResource(R.string.local_menu_hide_folder), folder) {
+                        actionRow("hide_folder", Icons.Filled.FolderOff, stringResource(R.string.local_menu_hide_folder), folder) {
                             sheet.hideThen { actions.onHideFolder(item) }
                         }
                     },

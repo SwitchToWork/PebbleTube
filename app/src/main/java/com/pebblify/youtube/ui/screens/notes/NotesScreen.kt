@@ -18,9 +18,9 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Checklist
 import androidx.compose.material.icons.filled.SelectAll
 import androidx.compose.material.icons.filled.SwapVert
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Share
-import androidx.compose.material.icons.outlined.StickyNote2
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.StickyNote2
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -242,7 +242,7 @@ internal fun NotesScreen(
                             if (note == null) {
                                 FlowEmptyState(
                                     title = stringResource(R.string.notes_pick_title),
-                                    icon = Icons.Outlined.StickyNote2,
+                                    icon = Icons.Filled.StickyNote2,
                                     modifier = paneModifier.fillMaxSize(),
                                 )
                             } else {

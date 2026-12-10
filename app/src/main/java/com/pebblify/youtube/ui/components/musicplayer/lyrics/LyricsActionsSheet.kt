@@ -14,25 +14,25 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Abc
-import androidx.compose.material.icons.outlined.Animation
-import androidx.compose.material.icons.outlined.AutoAwesome
-import androidx.compose.material.icons.outlined.BlurOn
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.Flare
-import androidx.compose.material.icons.outlined.FontDownload
-import androidx.compose.material.icons.outlined.FormatAlignCenter
-import androidx.compose.material.icons.outlined.FormatAlignLeft
-import androidx.compose.material.icons.outlined.FormatAlignRight
-import androidx.compose.material.icons.outlined.LightMode
-import androidx.compose.material.icons.outlined.Refresh
-import androidx.compose.material.icons.outlined.SaveAlt
-import androidx.compose.material.icons.outlined.Share
-import androidx.compose.material.icons.outlined.Timer
-import androidx.compose.material.icons.outlined.Translate
-import androidx.compose.material.icons.outlined.TravelExplore
-import androidx.compose.material.icons.outlined.Wallpaper
+import androidx.compose.material.icons.filled.Abc
+import androidx.compose.material.icons.filled.Animation
+import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.BlurOn
+import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Flare
+import androidx.compose.material.icons.filled.FontDownload
+import androidx.compose.material.icons.filled.FormatAlignCenter
+import androidx.compose.material.icons.filled.FormatAlignLeft
+import androidx.compose.material.icons.filled.FormatAlignRight
+import androidx.compose.material.icons.filled.LightMode
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.SaveAlt
+import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.Timer
+import androidx.compose.material.icons.filled.Translate
+import androidx.compose.material.icons.filled.TravelExplore
+import androidx.compose.material.icons.filled.Wallpaper
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -156,7 +156,7 @@ internal fun LyricsActionsSheet(
                         add(
                             lyricsRow(
                                 "source",
-                                Icons.Outlined.TravelExplore,
+                                Icons.Filled.TravelExplore,
                                 stringResource(R.string.lyrics_choose_source),
                                 onClick = run(onChooseSource),
                             ),
@@ -165,7 +165,7 @@ internal fun LyricsActionsSheet(
                     if (hasLyrics) {
                         add(lyricsRow("edit", PebblifyIcons.Edit, stringResource(R.string.lyrics_edit), onClick = run(onEdit)))
                         add(lyricsRow("copy", PebblifyIcons.ContentCopy, stringResource(R.string.lyrics_copy), onClick = run(onCopy)))
-                        add(lyricsRow("save", Icons.Outlined.SaveAlt, stringResource(R.string.lyrics_save_file), onClick = run(onSaveFile)))
+                        add(lyricsRow("save", Icons.Filled.SaveAlt, stringResource(R.string.lyrics_save_file), onClick = run(onSaveFile)))
                         add(lyricsRow("share", PebblifyIcons.Share, stringResource(R.string.lyrics_share), onClick = run(onShare)))
                     }
                 },
@@ -181,7 +181,7 @@ internal fun LyricsActionsSheet(
         ) {
             LyricsAlignToggleButton(
                 checked = alignPref == LYRICS_ALIGN_LEFT,
-                icon = Icons.Outlined.FormatAlignLeft,
+                icon = Icons.Filled.FormatAlignLeft,
                 contentDescription = stringResource(R.string.lyrics_align_left),
                 uncheckedShape =
                     RoundedCornerShape(
@@ -194,14 +194,14 @@ internal fun LyricsActionsSheet(
             )
             LyricsAlignToggleButton(
                 checked = alignPref == LYRICS_ALIGN_CENTER,
-                icon = Icons.Outlined.FormatAlignCenter,
+                icon = Icons.Filled.FormatAlignCenter,
                 contentDescription = stringResource(R.string.lyrics_align_center),
                 uncheckedShape = RoundedCornerShape(8.dp),
                 onClick = { onAlignChange(LYRICS_ALIGN_CENTER) },
             )
             LyricsAlignToggleButton(
                 checked = alignPref == LYRICS_ALIGN_RIGHT,
-                icon = Icons.Outlined.FormatAlignRight,
+                icon = Icons.Filled.FormatAlignRight,
                 contentDescription = stringResource(R.string.lyrics_align_right),
                 uncheckedShape =
                     RoundedCornerShape(
@@ -220,7 +220,7 @@ internal fun LyricsActionsSheet(
                 listOf(
                     lyricsSwitchRow(
                         key = "translation",
-                        icon = Icons.Outlined.Translate,
+                        icon = Icons.Filled.Translate,
                         title = stringResource(R.string.lyrics_show_translation),
                         supporting =
                             stringResource(
@@ -254,7 +254,7 @@ internal fun LyricsActionsSheet(
                         ).takeIf { LyricsRomanizer.isAvailable },
                         lyricsSwitchRow(
                             key = "romanization_only",
-                            icon = Icons.Outlined.FontDownload,
+                            icon = Icons.Filled.FontDownload,
                             title = stringResource(R.string.lyrics_romanization_only),
                             supporting = stringResource(R.string.lyrics_romanization_only_summary),
                             checked = display.romanizationOnly,
@@ -264,7 +264,7 @@ internal fun LyricsActionsSheet(
                     ) +
                     lyricsSwitchRow(
                         key = "keep_screen_on",
-                        icon = Icons.Outlined.LightMode,
+                        icon = Icons.Filled.LightMode,
                         title = stringResource(R.string.lyrics_keep_screen_on),
                         supporting = stringResource(R.string.lyrics_keep_screen_on_summary),
                         checked = display.keepScreenOn,
@@ -287,14 +287,14 @@ internal fun LyricsActionsSheet(
                     ) +
                     lyricsRow(
                         key = "glow",
-                        icon = Icons.Outlined.Flare,
+                        icon = Icons.Filled.Flare,
                         title = stringResource(R.string.lyrics_glow),
                         supporting = stringResource(lyricsGlowLabel(display.glow)),
                         onClick = { showGlowChoice = true },
                     ) +
                     lyricsRow(
                         key = "background",
-                        icon = Icons.Outlined.Wallpaper,
+                        icon = Icons.Filled.Wallpaper,
                         title = stringResource(R.string.lyrics_background),
                         supporting = stringResource(lyricsBackgroundLabel(display.background)),
                         onClick = { showBackgroundChoice = true },

@@ -3,7 +3,7 @@ package com.pebblify.youtube.ui.screens.settings.taste
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.PersonSearch
+import androidx.compose.material.icons.filled.PersonSearch
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -55,7 +55,7 @@ internal fun FavouriteArtistsScreen(
 
             candidates.isEmpty() && state.searching -> {
                 item("artists.none") {
-                    FlowEmptyState(title = stringResource(R.string.favourite_artists_none), icon = Icons.Outlined.PersonSearch)
+                    FlowEmptyState(title = stringResource(R.string.favourite_artists_none), icon = Icons.Filled.PersonSearch)
                 }
             }
 

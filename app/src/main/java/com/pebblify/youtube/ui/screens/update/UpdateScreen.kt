@@ -21,16 +21,16 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.OpenInNew
-import androidx.compose.material.icons.outlined.CalendarToday
-import androidx.compose.material.icons.outlined.DoNotDisturbOn
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.ErrorOutline
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.NotificationsOff
-import androidx.compose.material.icons.outlined.Shield
-import androidx.compose.material.icons.outlined.SyncAlt
-import androidx.compose.material.icons.outlined.Verified
+import androidx.compose.material.icons.automirrored.filled.OpenInNew
+import androidx.compose.material.icons.filled.CalendarToday
+import androidx.compose.material.icons.filled.DoNotDisturbOn
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.ErrorOutline
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.NotificationsOff
+import androidx.compose.material.icons.filled.Shield
+import androidx.compose.material.icons.filled.SyncAlt
+import androidx.compose.material.icons.filled.Verified
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -142,7 +142,7 @@ fun UpdateScreen(
                 }
 
                 release == null -> {
-                    FlowEmptyState(title = stringResource(R.string.flow_is_up_to_date), icon = Icons.Outlined.Verified)
+                    FlowEmptyState(title = stringResource(R.string.flow_is_up_to_date), icon = Icons.Filled.Verified)
                 }
 
                 else -> {
@@ -179,7 +179,7 @@ private fun ReleaseHeader(release: AppRelease) {
         )
         FlowRow(horizontalArrangement = Arrangement.spacedBy(FactSpacing), verticalArrangement = Arrangement.spacedBy(FactSpacing)) {
             ReleaseFact(
-                Icons.Outlined.SyncAlt,
+                Icons.Filled.SyncAlt,
                 stringResource(
                     R.string.update_version_change,
                     AppVersions.installedLabel(BuildConfig.VERSION_NAME, BuildConfig.NIGHTLY_RUN),
@@ -245,7 +245,7 @@ private fun UpdateMenu(
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.update_skip_version)) },
-                leadingIcon = { Icon(Icons.Outlined.NotificationsOff, contentDescription = null) },
+                leadingIcon = { Icon(Icons.Filled.NotificationsOff, contentDescription = null) },
                 onClick = {
                     open = false
                     onSkip()
@@ -253,7 +253,7 @@ private fun UpdateMenu(
             )
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.update_dont_open_at_launch)) },
-                leadingIcon = { Icon(Icons.Outlined.DoNotDisturbOn, contentDescription = null) },
+                leadingIcon = { Icon(Icons.Filled.DoNotDisturbOn, contentDescription = null) },
                 onClick = {
                     open = false
                     onStopOpeningAtLaunch()
@@ -261,7 +261,7 @@ private fun UpdateMenu(
             )
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.update_open_github)) },
-                leadingIcon = { Icon(Icons.AutoMirrored.Outlined.OpenInNew, contentDescription = null) },
+                leadingIcon = { Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null) },
                 onClick = {
                     open = false
                     onOpenGitHub()

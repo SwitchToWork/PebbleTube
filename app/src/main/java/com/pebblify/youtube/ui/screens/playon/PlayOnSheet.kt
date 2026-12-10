@@ -8,8 +8,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Devices
-import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.filled.Devices
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -59,7 +59,7 @@ fun PlayOnButton(
         modifier = if (buttonSize != null) modifier.size(buttonSize) else modifier,
     ) {
         Icon(
-            imageVector = Icons.Outlined.Devices,
+            imageVector = Icons.Filled.Devices,
             contentDescription =
                 elsewhere?.let { stringResource(R.string.play_on_playing_on, it.name) } ?: stringResource(R.string.play_on_button),
             tint = if (elsewhere != null) MaterialTheme.colorScheme.primary else tint,
@@ -96,7 +96,7 @@ fun PlayOnHost(onManageDevices: (() -> Unit)? = null) {
         val name = viewModel.nameOf(asking.did)
         AlertDialog(
             onDismissRequest = { viewModel.answer(asking, ConsentAnswer.DECLINE) },
-            icon = { Icon(Icons.Outlined.Devices, contentDescription = null) },
+            icon = { Icon(Icons.Filled.Devices, contentDescription = null) },
             title = { Text(stringResource(R.string.play_on_consent_title, name)) },
             text = { Text(stringResource(R.string.play_on_consent_body, name)) },
             confirmButton = {

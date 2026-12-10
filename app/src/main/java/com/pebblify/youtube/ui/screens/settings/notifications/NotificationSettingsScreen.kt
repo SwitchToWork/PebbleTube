@@ -5,18 +5,18 @@ import com.pebblify.youtube.ui.pebble.PebblifyIcons
 import android.content.Intent
 import android.provider.Settings
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.OpenInNew
-import androidx.compose.material.icons.outlined.BatteryAlert
-import androidx.compose.material.icons.outlined.Bedtime
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.Inbox
-import androidx.compose.material.icons.outlined.NewReleases
-import androidx.compose.material.icons.outlined.Notifications
-import androidx.compose.material.icons.outlined.NotificationsActive
-import androidx.compose.material.icons.outlined.Schedule
-import androidx.compose.material.icons.outlined.Slideshow
-import androidx.compose.material.icons.outlined.Subscriptions
-import androidx.compose.material.icons.outlined.Update
+import androidx.compose.material.icons.automirrored.filled.OpenInNew
+import androidx.compose.material.icons.filled.BatteryAlert
+import androidx.compose.material.icons.filled.Bedtime
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.Inbox
+import androidx.compose.material.icons.filled.NewReleases
+import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.NotificationsActive
+import androidx.compose.material.icons.filled.Schedule
+import androidx.compose.material.icons.filled.Slideshow
+import androidx.compose.material.icons.filled.Subscriptions
+import androidx.compose.material.icons.filled.Update
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -110,7 +110,7 @@ internal fun NotificationSettingsScreen(
                 enabled = enabled,
                 icon = PebblifyIcons.Podcast,
             )
-            choice(NotificationsIndex.inbox, onClick = { showInboxDialog = true }, icon = Icons.Outlined.Inbox) {
+            choice(NotificationsIndex.inbox, onClick = { showInboxDialog = true }, icon = Icons.Filled.Inbox) {
                 val source by viewModel.inboxSource.collectAsStateWithLifecycle()
                 inboxSourceLabel(source)
             }
@@ -119,7 +119,7 @@ internal fun NotificationSettingsScreen(
                 viewModel.shorts,
                 viewModel::setShorts,
                 enabled = enabled && newVideosOn,
-                icon = Icons.Outlined.Slideshow,
+                icon = Icons.Filled.Slideshow,
             )
             switch(
                 NotificationsIndex.downloads,
@@ -141,13 +141,13 @@ internal fun NotificationSettingsScreen(
                     viewModel.updates,
                     viewModel::setUpdates,
                     enabled = enabled,
-                    icon = Icons.Outlined.Update,
+                    icon = Icons.Filled.Update,
                 )
                 switch(
                     NotificationsIndex.updatePageOnLaunch,
                     viewModel.updatePageOnLaunch,
                     viewModel::setUpdatePageOnLaunch,
-                    icon = Icons.Outlined.NewReleases,
+                    icon = Icons.Filled.NewReleases,
                 )
             }
             switch(
@@ -161,7 +161,7 @@ internal fun NotificationSettingsScreen(
         group(key = "notifications.system", header = R.string.settings_section_more) {
             nav(
                 NotificationsIndex.system,
-                icon = Icons.AutoMirrored.Outlined.OpenInNew,
+                icon = Icons.AutoMirrored.Filled.OpenInNew,
                 showChevron = false,
                 onClick = {
                     context.startActivity(

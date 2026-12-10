@@ -1376,8 +1376,8 @@
     <string name="theme_desc_cream_paper">Warm paper tones for cosy daytime reading.</string>
     <string name="theme_name_classic_dark">Flow Default</string>
     <string name="theme_desc_classic_dark">The original Flow palette with the YouTube red accent.</string>
-    <string name="theme_name_true_black">True Black</string>
-    <string name="theme_desc_true_black">Pure OLED</string>
+    <string name="theme_name_true_black">Pebble Pitch</string>
+    <string name="theme_desc_true_black">The house palette on true black: the page is the panel, cards lift one step.</string>
     <string name="theme_name_monochrome">Monochrome</string>
     <string name="theme_desc_monochrome">A neutral, distraction-free palette with maximum clarity.</string>
     <string name="theme_name_custom">Custom</string>

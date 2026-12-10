@@ -9,8 +9,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.UploadFile
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.UploadFile
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
@@ -92,7 +92,7 @@ internal fun FontScreen(
                 nav(
                     FontIndex.customFile,
                     value = fileSummary,
-                    icon = Icons.Outlined.UploadFile,
+                    icon = Icons.Filled.UploadFile,
                     showChevron = false,
                     onClick = { picker.launch(arrayOf(ANY_FILE)) },
                 )

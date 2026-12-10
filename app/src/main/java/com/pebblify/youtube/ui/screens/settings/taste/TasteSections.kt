@@ -5,15 +5,15 @@ import com.pebblify.youtube.ui.pebble.PebblifyIcons
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ClearAll
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.Insights
-import androidx.compose.material.icons.outlined.LibraryMusic
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.PersonSearch
-import androidx.compose.material.icons.outlined.RestartAlt
-import androidx.compose.material.icons.outlined.Upload
-import androidx.compose.material.icons.outlined.VisibilityOff
+import androidx.compose.material.icons.filled.ClearAll
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.Insights
+import androidx.compose.material.icons.filled.LibraryMusic
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.PersonSearch
+import androidx.compose.material.icons.filled.RestartAlt
+import androidx.compose.material.icons.filled.Upload
+import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -75,7 +75,7 @@ internal fun SettingsListScope.tasteContent(
     remembered(state.remembered, actions)
     state.music?.let(::music)
     group(key = "taste.more") {
-        nav(TasteIndex.recap, onClick = actions.onOpenRecap, icon = Icons.Outlined.Insights)
+        nav(TasteIndex.recap, onClick = actions.onOpenRecap, icon = Icons.Filled.Insights)
         nav(TasteIndex.hidden, onClick = actions.onOpenHidden, value = hiddenLabel, icon = PebblifyIcons.Hidden)
         nav(
             DestinationIndex.entry(SettingsDestination.FAVOURITE_ARTISTS),
@@ -85,7 +85,7 @@ internal fun SettingsListScope.tasteContent(
         nav(
             DestinationIndex.entry(SettingsDestination.DISCOVER_CHANNELS),
             onClick = actions.onOpenDiscoverChannels,
-            icon = Icons.Outlined.PersonSearch,
+            icon = Icons.Filled.PersonSearch,
         )
     }
     state.engine?.let { engineDetails(it, noQueriesLabel, startersLabel) }
@@ -306,12 +306,12 @@ private fun musicStageProgress(maturity: String): Float =
 
 private fun SettingsListScope.data(actions: TasteActions) {
     group(key = "taste.data", header = R.string.taste_data_header) {
-        actions.onExportVideo?.let { nav(TasteIndex.exportVideo, onClick = it, showChevron = false, icon = Icons.Outlined.Upload) }
+        actions.onExportVideo?.let { nav(TasteIndex.exportVideo, onClick = it, showChevron = false, icon = Icons.Filled.Upload) }
         actions.onImportVideo?.let { nav(TasteIndex.importVideo, onClick = it, showChevron = false, icon = PebblifyIcons.Download) }
-        nav(TasteIndex.resetVideo, onClick = actions.onResetVideo, showChevron = false, icon = Icons.Outlined.RestartAlt)
-        actions.onExportMusic?.let { nav(TasteIndex.exportMusic, onClick = it, showChevron = false, icon = Icons.Outlined.Upload) }
+        nav(TasteIndex.resetVideo, onClick = actions.onResetVideo, showChevron = false, icon = Icons.Filled.RestartAlt)
+        actions.onExportMusic?.let { nav(TasteIndex.exportMusic, onClick = it, showChevron = false, icon = Icons.Filled.Upload) }
         actions.onImportMusic?.let { nav(TasteIndex.importMusic, onClick = it, showChevron = false, icon = PebblifyIcons.Download) }
-        nav(TasteIndex.resetMusic, onClick = actions.onResetMusic, showChevron = false, icon = Icons.Outlined.RestartAlt)
+        nav(TasteIndex.resetMusic, onClick = actions.onResetMusic, showChevron = false, icon = Icons.Filled.RestartAlt)
     }
 }
 

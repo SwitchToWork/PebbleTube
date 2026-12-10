@@ -14,12 +14,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Undo
-import androidx.compose.material.icons.outlined.Compare
-import androidx.compose.material.icons.outlined.ContentPaste
-import androidx.compose.material.icons.outlined.IosShare
-import androidx.compose.material.icons.outlined.LibraryMusic
-import androidx.compose.material.icons.outlined.RestartAlt
-import androidx.compose.material.icons.outlined.UploadFile
+import androidx.compose.material.icons.filled.Compare
+import androidx.compose.material.icons.filled.ContentPaste
+import androidx.compose.material.icons.filled.IosShare
+import androidx.compose.material.icons.filled.LibraryMusic
+import androidx.compose.material.icons.filled.RestartAlt
+import androidx.compose.material.icons.filled.UploadFile
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -146,18 +146,18 @@ fun EqualizerScreen(
                                     FlowTopBarMenuItem(
                                         stringResource(R.string.eq_import_file),
                                         { openFile.launch(IMPORT_TYPES) },
-                                        icon = Icons.Outlined.UploadFile,
+                                        icon = Icons.Filled.UploadFile,
                                     ),
                                     FlowTopBarMenuItem(
                                         stringResource(R.string.eq_paste_text),
                                         { dialog = EqDialog.Paste },
                                         icon = PebblifyIcons.ContentPaste,
                                     ),
-                                    FlowTopBarMenuItem(exportTitle, { share(null) }, icon = Icons.Outlined.IosShare),
+                                    FlowTopBarMenuItem(exportTitle, { share(null) }, icon = Icons.Filled.IosShare),
                                     FlowTopBarMenuItem(
                                         stringResource(R.string.reset),
                                         viewModel::resetCurve,
-                                        icon = Icons.Outlined.RestartAlt,
+                                        icon = Icons.Filled.RestartAlt,
                                     ),
                                 ),
                         )

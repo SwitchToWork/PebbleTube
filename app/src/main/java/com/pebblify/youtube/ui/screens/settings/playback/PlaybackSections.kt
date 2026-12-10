@@ -3,7 +3,7 @@ package com.pebblify.youtube.ui.screens.settings.playback
 import com.pebblify.youtube.ui.pebble.PebblifyIcons
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.BatteryAlert
+import androidx.compose.material.icons.filled.BatteryAlert
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.res.pluralStringResource

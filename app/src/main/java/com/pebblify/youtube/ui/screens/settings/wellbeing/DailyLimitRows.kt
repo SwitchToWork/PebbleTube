@@ -3,9 +3,9 @@ package com.pebblify.youtube.ui.screens.settings.wellbeing
 import com.pebblify.youtube.ui.pebble.PebblifyIcons
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.HourglassBottom
-import androidx.compose.material.icons.outlined.MusicNote
-import androidx.compose.material.icons.outlined.Timelapse
+import androidx.compose.material.icons.filled.HourglassBottom
+import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material.icons.filled.Timelapse
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -32,9 +32,9 @@ internal fun SettingsListScope.dailyLimitGroup(
     onChange: (DailyLimitSettings) -> Unit,
 ) {
     group(key = "wellbeing.daily_limit", footer = R.string.daily_limit_footer) {
-        switch(WellbeingIndex.dailyLimit, settings.enabled, onEnabledChange, icon = Icons.Outlined.HourglassBottom)
+        switch(WellbeingIndex.dailyLimit, settings.enabled, onEnabledChange, icon = Icons.Filled.HourglassBottom)
         if (settings.enabled) {
-            choice(WellbeingIndex.dailyLimitTime, onClick = onPickMinutes, icon = Icons.Outlined.Timelapse) {
+            choice(WellbeingIndex.dailyLimitTime, onClick = onPickMinutes, icon = Icons.Filled.Timelapse) {
                 spentTimeLabel(settings.minutes * MILLIS_PER_MINUTE)
             }
             switch(

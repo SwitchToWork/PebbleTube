@@ -10,13 +10,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.CalendarMonth
-import androidx.compose.material.icons.outlined.Language
-import androidx.compose.material.icons.outlined.Link
-import androidx.compose.material.icons.outlined.Person
-import androidx.compose.material.icons.outlined.Public
-import androidx.compose.material.icons.outlined.TrendingUp
-import androidx.compose.material.icons.outlined.VideoLibrary
+import androidx.compose.material.icons.filled.CalendarMonth
+import androidx.compose.material.icons.filled.Language
+import androidx.compose.material.icons.filled.Link
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Public
+import androidx.compose.material.icons.filled.TrendingUp
+import androidx.compose.material.icons.filled.VideoLibrary
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -49,7 +49,7 @@ internal fun ChannelAboutSection(header: ChannelHeader) {
                 header.handle?.let { PebblifyIcons.Person to it },
                 header.subscriberCountText?.let { PebblifyIcons.Person to it },
                 header.videoCountText?.let { PebblifyIcons.Library to it },
-                header.viewCountText?.let { Icons.Outlined.TrendingUp to it },
+                header.viewCountText?.let { Icons.Filled.TrendingUp to it },
                 header.countryText?.let { PebblifyIcons.Globe to it },
                 header.joinedDateText?.let { PebblifyIcons.CalendarMonth to it },
             )

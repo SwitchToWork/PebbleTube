@@ -18,8 +18,8 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.OpenInNew
-import androidx.compose.material.icons.outlined.LibraryMusic
+import androidx.compose.material.icons.automirrored.filled.OpenInNew
+import androidx.compose.material.icons.filled.LibraryMusic
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Equalizer
 import androidx.compose.material.icons.rounded.GraphicEq
@@ -414,7 +414,7 @@ private class EqSections(
                         title = stringResource(R.string.eq_system),
                         supportingText = stringResource(R.string.eq_system_desc),
                         onClick = open,
-                        leadingIcon = Icons.AutoMirrored.Outlined.OpenInNew,
+                        leadingIcon = Icons.AutoMirrored.Filled.OpenInNew,
                         showChevron = false,
                         shape = flowRowGroupShape(0, 1),
                     )

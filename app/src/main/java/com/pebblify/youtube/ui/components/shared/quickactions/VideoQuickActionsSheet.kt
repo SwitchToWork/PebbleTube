@@ -5,25 +5,24 @@ import com.pebblify.youtube.ui.pebble.PebblifyIcons
 import android.content.ClipData
 import android.os.Build
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.PlaylistAdd
+import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
 import androidx.compose.material.icons.filled.DownloadDone
 import androidx.compose.material.icons.filled.WatchLater
-import androidx.compose.material.icons.outlined.Block
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.Flag
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.PlayArrow
-import androidx.compose.material.icons.outlined.PlaylistRemove
-import androidx.compose.material.icons.outlined.QueuePlayNext
-import androidx.compose.material.icons.outlined.Share
-import androidx.compose.material.icons.outlined.ThumbDown
-import androidx.compose.material.icons.outlined.ThumbUp
-import androidx.compose.material.icons.outlined.VerticalAlignBottom
-import androidx.compose.material.icons.outlined.VerticalAlignTop
-import androidx.compose.material.icons.outlined.Visibility
-import androidx.compose.material.icons.outlined.VisibilityOff
-import androidx.compose.material.icons.outlined.WatchLater
+import androidx.compose.material.icons.filled.Block
+import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.Flag
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.PlaylistRemove
+import androidx.compose.material.icons.filled.QueuePlayNext
+import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.ThumbDown
+import androidx.compose.material.icons.filled.ThumbUp
+import androidx.compose.material.icons.filled.VerticalAlignBottom
+import androidx.compose.material.icons.filled.VerticalAlignTop
+import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -175,7 +174,7 @@ fun VideoQuickActionsBottomSheet(
                 val moveRows =
                     listOfNotNull(
                         onMoveToTop?.let { move ->
-                            actionRow("move_to_top", Icons.Outlined.VerticalAlignTop, stringResource(R.string.playlist_move_to_top)) {
+                            actionRow("move_to_top", Icons.Filled.VerticalAlignTop, stringResource(R.string.playlist_move_to_top)) {
                                 move()
                                 close()
                             }
@@ -183,7 +182,7 @@ fun VideoQuickActionsBottomSheet(
                         onMoveToBottom?.let { move ->
                             actionRow(
                                 "move_to_bottom",
-                                Icons.Outlined.VerticalAlignBottom,
+                                Icons.Filled.VerticalAlignBottom,
                                 stringResource(R.string.playlist_move_to_bottom),
                             ) {
                                 move()
@@ -287,7 +286,7 @@ private fun feedRows(
     val isWatched = isWatchedProgress(rememberWatchProgress(video.id))
     val reportAi by viewModel.aiReportEnabled.collectAsStateWithLifecycle()
     return listOfNotNull(
-        actionRow("interested", Icons.Outlined.ThumbUp, stringResource(R.string.i_like_this)) {
+        actionRow("interested", Icons.Filled.ThumbUp, stringResource(R.string.i_like_this)) {
             haptics.performHapticFeedback(HapticFeedbackType.Confirm)
             viewModel.markAsInteresting(video)
             onDismiss()
@@ -333,7 +332,7 @@ private fun feedRows(
             QuickActionRow("report_ai") { shape ->
                 FlowNavRow(
                     title = stringResource(R.string.ai_report_action),
-                    leadingIcon = Icons.Outlined.Flag,
+                    leadingIcon = Icons.Filled.Flag,
                     onClick = onReportAi,
                     shape = shape,
                 )

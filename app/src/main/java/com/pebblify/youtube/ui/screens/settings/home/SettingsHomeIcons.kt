@@ -3,33 +3,33 @@ package com.pebblify.youtube.ui.screens.settings.home
 import com.pebblify.youtube.ui.pebble.PebblifyIcons
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ManageSearch
-import androidx.compose.material.icons.outlined.BugReport
-import androidx.compose.material.icons.outlined.CloudSync
-import androidx.compose.material.icons.outlined.CloudUpload
-import androidx.compose.material.icons.outlined.Devices
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.Extension
-import androidx.compose.material.icons.outlined.FilterAlt
-import androidx.compose.material.icons.outlined.HighQuality
-import androidx.compose.material.icons.outlined.History
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.Language
-import androidx.compose.material.icons.outlined.Lock
-import androidx.compose.material.icons.outlined.NotificationsNone
-import androidx.compose.material.icons.outlined.Palette
-import androidx.compose.material.icons.outlined.PlayCircle
-import androidx.compose.material.icons.outlined.Psychology
-import androidx.compose.material.icons.outlined.Public
-import androidx.compose.material.icons.outlined.SelfImprovement
-import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.outlined.Timer
-import androidx.compose.material.icons.outlined.Update
-import androidx.compose.material.icons.outlined.ViewAgenda
-import androidx.compose.material.icons.outlined.VisibilityOff
-import androidx.compose.material.icons.outlined.VolunteerActivism
-import androidx.compose.material.icons.outlined.Widgets
-import androidx.compose.material.icons.outlined.WorkHistory
+import androidx.compose.material.icons.automirrored.filled.ManageSearch
+import androidx.compose.material.icons.filled.BugReport
+import androidx.compose.material.icons.filled.CloudSync
+import androidx.compose.material.icons.filled.CloudUpload
+import androidx.compose.material.icons.filled.Devices
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.Extension
+import androidx.compose.material.icons.filled.FilterAlt
+import androidx.compose.material.icons.filled.HighQuality
+import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Language
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.NotificationsNone
+import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.PlayCircle
+import androidx.compose.material.icons.filled.Psychology
+import androidx.compose.material.icons.filled.Public
+import androidx.compose.material.icons.filled.SelfImprovement
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Timer
+import androidx.compose.material.icons.filled.Update
+import androidx.compose.material.icons.filled.ViewAgenda
+import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material.icons.filled.VolunteerActivism
+import androidx.compose.material.icons.filled.Widgets
+import androidx.compose.material.icons.filled.WorkHistory
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.pebblify.youtube.ui.components.settings.SettingsDestination
 
@@ -37,23 +37,23 @@ import com.pebblify.youtube.ui.components.settings.SettingsDestination
 internal fun destinationIcon(destination: SettingsDestination): ImageVector =
     when (destination.root) {
         SettingsDestination.HOME -> PebblifyIcons.Settings
-        SettingsDestination.TASTE -> Icons.Outlined.Psychology
+        SettingsDestination.TASTE -> Icons.Filled.Psychology
         SettingsDestination.APPEARANCE -> PebblifyIcons.Palette
         SettingsDestination.LANGUAGE_REGION -> PebblifyIcons.Globe
         SettingsDestination.PLAYBACK -> PebblifyIcons.PlayCircle
         SettingsDestination.QUALITY -> PebblifyIcons.HighQuality
-        SettingsDestination.CONTENT -> Icons.Outlined.ViewAgenda
-        SettingsDestination.TOPICS -> Icons.Outlined.FilterAlt
-        SettingsDestination.INTEGRATIONS -> Icons.Outlined.Extension
+        SettingsDestination.CONTENT -> Icons.Filled.ViewAgenda
+        SettingsDestination.TOPICS -> Icons.Filled.FilterAlt
+        SettingsDestination.INTEGRATIONS -> Icons.Filled.Extension
         SettingsDestination.BACKUP -> PebblifyIcons.CloudSync
-        SettingsDestination.SYNC -> Icons.Outlined.Devices
+        SettingsDestination.SYNC -> Icons.Filled.Devices
         SettingsDestination.HISTORY -> PebblifyIcons.RefreshClockwise
         SettingsDestination.DOWNLOADS -> PebblifyIcons.Download
-        SettingsDestination.NOTIFICATIONS -> Icons.Outlined.NotificationsNone
+        SettingsDestination.NOTIFICATIONS -> Icons.Filled.NotificationsNone
         SettingsDestination.NETWORK -> PebblifyIcons.Globe
-        SettingsDestination.WELLBEING -> Icons.Outlined.SelfImprovement
+        SettingsDestination.WELLBEING -> Icons.Filled.SelfImprovement
         SettingsDestination.SECURITY -> PebblifyIcons.Lock
-        SettingsDestination.WIDGETS -> Icons.Outlined.Widgets
+        SettingsDestination.WIDGETS -> Icons.Filled.Widgets
         SettingsDestination.ABOUT -> PebblifyIcons.Info
         SettingsDestination.DIAGNOSTICS -> PebblifyIcons.BugReport
         else -> PebblifyIcons.Settings
@@ -62,9 +62,9 @@ internal fun destinationIcon(destination: SettingsDestination): ImageVector =
 internal object HomeRowIcons {
     val DeepFlow: ImageVector = PebblifyIcons.Hidden
     val DeepFlowDuration: ImageVector = PebblifyIcons.Clock
-    val DeepFlowHistory: ImageVector = Icons.Outlined.WorkHistory
+    val DeepFlowHistory: ImageVector = Icons.Filled.WorkHistory
     val DeepFlowScrobble: ImageVector = PebblifyIcons.CloudUpload
-    val DeepFlowOnSearch: ImageVector = Icons.AutoMirrored.Outlined.ManageSearch
-    val Updates: ImageVector = Icons.Outlined.Update
-    val Support: ImageVector = Icons.Outlined.VolunteerActivism
+    val DeepFlowOnSearch: ImageVector = Icons.AutoMirrored.Filled.ManageSearch
+    val Updates: ImageVector = Icons.Filled.Update
+    val Support: ImageVector = Icons.Filled.VolunteerActivism
 }

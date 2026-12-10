@@ -3,23 +3,23 @@ package com.pebblify.youtube.ui.components.music.sheet
 import com.pebblify.youtube.ui.pebble.PebblifyIcons
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.PlaylistAdd
-import androidx.compose.material.icons.automirrored.outlined.PlaylistPlay
+import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
+import androidx.compose.material.icons.automirrored.filled.PlaylistPlay
 import androidx.compose.material.icons.filled.DownloadDone
 import androidx.compose.material.icons.filled.MusicNote
-import androidx.compose.material.icons.outlined.Album
-import androidx.compose.material.icons.outlined.Bedtime
-import androidx.compose.material.icons.outlined.Block
-import androidx.compose.material.icons.outlined.Cast
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.GraphicEq
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.JoinInner
-import androidx.compose.material.icons.outlined.QueuePlayNext
-import androidx.compose.material.icons.outlined.Radio
-import androidx.compose.material.icons.outlined.Share
-import androidx.compose.material.icons.outlined.SmartDisplay
-import androidx.compose.material.icons.outlined.ThumbDown
+import androidx.compose.material.icons.filled.Album
+import androidx.compose.material.icons.filled.Bedtime
+import androidx.compose.material.icons.filled.Block
+import androidx.compose.material.icons.filled.Cast
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.GraphicEq
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.JoinInner
+import androidx.compose.material.icons.filled.QueuePlayNext
+import androidx.compose.material.icons.filled.Radio
+import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.SmartDisplay
+import androidx.compose.material.icons.filled.ThumbDown
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
@@ -311,14 +311,14 @@ private fun playbackRows(
         player.crossfadePause?.let { row ->
             add(
                 if (row.paused) {
-                    actionRow("crossfade_pause", Icons.Outlined.JoinInner, stringResource(R.string.crossfade_resume)) {
+                    actionRow("crossfade_pause", Icons.Filled.JoinInner, stringResource(R.string.crossfade_resume)) {
                         row.onToggle()
                         onDismiss()
                     }
                 } else {
                     actionRow(
                         "crossfade_pause",
-                        Icons.Outlined.JoinInner,
+                        Icons.Filled.JoinInner,
                         stringResource(R.string.crossfade_pause),
                         stringResource(R.string.crossfade_pause_desc),
                     ) {

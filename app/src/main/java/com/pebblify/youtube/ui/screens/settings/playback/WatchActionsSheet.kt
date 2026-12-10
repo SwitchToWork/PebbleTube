@@ -15,17 +15,17 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.LabelOff
-import androidx.compose.material.icons.outlined.BookmarkBorder
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.Flag
-import androidx.compose.material.icons.outlined.Headphones
-import androidx.compose.material.icons.outlined.Link
-import androidx.compose.material.icons.outlined.Share
-import androidx.compose.material.icons.outlined.StickyNote2
-import androidx.compose.material.icons.outlined.ThumbUp
-import androidx.compose.material.icons.outlined.Timer
-import androidx.compose.material.icons.outlined.Visibility
+import androidx.compose.material.icons.automirrored.filled.LabelOff
+import androidx.compose.material.icons.filled.BookmarkBorder
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.Flag
+import androidx.compose.material.icons.filled.Headphones
+import androidx.compose.material.icons.filled.Link
+import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.StickyNote2
+import androidx.compose.material.icons.filled.ThumbUp
+import androidx.compose.material.icons.filled.Timer
+import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalMinimumInteractiveComponentSize
@@ -127,7 +127,7 @@ internal fun WatchActionsSheet(
             supportingText = stringResource(R.string.settings_icon_only_actions_summary),
             checked = iconOnly,
             onCheckedChange = viewModel::setIconOnlyActions,
-            leadingIcon = Icons.AutoMirrored.Outlined.LabelOff,
+            leadingIcon = Icons.AutoMirrored.Filled.LabelOff,
         )
         ReorderableColumn(
             list = actions,
@@ -230,14 +230,14 @@ internal val WatchAction.label: Int
 private val WatchAction.icon: ImageVector
     get() =
         when (this) {
-            WatchAction.LIKE_DISLIKE -> Icons.Outlined.ThumbUp
+            WatchAction.LIKE_DISLIKE -> Icons.Filled.ThumbUp
             WatchAction.SAVE -> PebblifyIcons.Bookmark
             WatchAction.DOWNLOAD -> PebblifyIcons.Download
-            WatchAction.NOTE -> Icons.Outlined.StickyNote2
+            WatchAction.NOTE -> Icons.Filled.StickyNote2
             WatchAction.BACKGROUND -> PebblifyIcons.Headphones
             WatchAction.SHARE -> PebblifyIcons.Share
             WatchAction.COPY_LINK -> PebblifyIcons.Link
             WatchAction.COPY_AT_TIME -> PebblifyIcons.Clock
-            WatchAction.REPORT_AI -> Icons.Outlined.Flag
+            WatchAction.REPORT_AI -> Icons.Filled.Flag
             WatchAction.WATCHED -> PebblifyIcons.Eye
         }

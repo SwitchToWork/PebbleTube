@@ -16,14 +16,14 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ViewList
+import androidx.compose.material.icons.automirrored.filled.ViewList
 import androidx.compose.material.icons.filled.Checklist
 import androidx.compose.material.icons.filled.SelectAll
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.GridView
-import androidx.compose.material.icons.outlined.QueuePlayNext
-import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.outlined.Share
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.GridView
+import androidx.compose.material.icons.filled.QueuePlayNext
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -379,7 +379,7 @@ private fun LocalMediaTopBar(
             if (showGridToggle) {
                 IconButton(onClick = onToggleGrid) {
                     Icon(
-                        imageVector = if (asGrid) Icons.AutoMirrored.Outlined.ViewList else PebblifyIcons.Grid,
+                        imageVector = if (asGrid) Icons.AutoMirrored.Filled.ViewList else PebblifyIcons.Grid,
                         contentDescription = stringResource(if (asGrid) R.string.local_list_view else R.string.local_grid_view),
                     )
                 }

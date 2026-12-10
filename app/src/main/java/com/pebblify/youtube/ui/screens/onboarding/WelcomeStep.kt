@@ -20,9 +20,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.MusicNote
-import androidx.compose.material.icons.outlined.SlowMotionVideo
-import androidx.compose.material.icons.outlined.SmartDisplay
+import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material.icons.filled.SlowMotionVideo
+import androidx.compose.material.icons.filled.SmartDisplay
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialShapes
@@ -61,7 +61,7 @@ private val Satellites =
     listOf(
         Satellite(MaterialShapes.Cookie6Sided, PebblifyIcons.MusicNote, 64.dp, DpOffset((-112).dp, (-96).dp)),
         Satellite(MaterialShapes.Clover4Leaf, PebblifyIcons.Tv, 56.dp, DpOffset(116.dp, (-104).dp)),
-        Satellite(MaterialShapes.Circle, Icons.Outlined.SlowMotionVideo, 60.dp, DpOffset(118.dp, 96.dp)),
+        Satellite(MaterialShapes.Circle, Icons.Filled.SlowMotionVideo, 60.dp, DpOffset(118.dp, 96.dp)),
     )
 
 @Composable

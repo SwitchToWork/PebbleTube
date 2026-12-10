@@ -8,8 +8,8 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.VideoLibrary
-import androidx.compose.material.icons.outlined.FileOpen
-import androidx.compose.material.icons.outlined.SaveAs
+import androidx.compose.material.icons.filled.FileOpen
+import androidx.compose.material.icons.filled.SaveAs
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FloatingActionButtonMenu
 import androidx.compose.material3.FloatingActionButtonMenuItem
@@ -93,7 +93,7 @@ internal fun PlaylistCreationFabMenu(
                 expanded = false
                 onImport()
             },
-            icon = { Icon(Icons.Outlined.FileOpen, contentDescription = null) },
+            icon = { Icon(Icons.Filled.FileOpen, contentDescription = null) },
             text = { Text(stringResource(R.string.import_playlist_action)) },
         )
         FloatingActionButtonMenuItem(
@@ -101,7 +101,7 @@ internal fun PlaylistCreationFabMenu(
                 expanded = false
                 onExportAll()
             },
-            icon = { Icon(Icons.Outlined.SaveAs, contentDescription = null) },
+            icon = { Icon(Icons.Filled.SaveAs, contentDescription = null) },
             text = { Text(stringResource(R.string.playlist_export_all_action)) },
         )
     }

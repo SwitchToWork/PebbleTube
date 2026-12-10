@@ -3,11 +3,11 @@ package com.pebblify.youtube.ui.screens.settings.integrations
 import com.pebblify.youtube.ui.pebble.PebblifyIcons
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.AccountCircle
-import androidx.compose.material.icons.outlined.Refresh
-import androidx.compose.material.icons.outlined.Security
-import androidx.compose.material.icons.outlined.Tune
-import androidx.compose.material.icons.outlined.WarningAmber
+import androidx.compose.material.icons.filled.AccountCircle
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Security
+import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material.icons.filled.WarningAmber
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItemDefaults
@@ -79,13 +79,13 @@ internal fun SettingsListScope.discordSection(
         key = "integrations.discord.privacy",
         title = { stringResource(R.string.discord_presence_privacy_title) },
         text = { stringResource(R.string.discord_presence_privacy_body) },
-        icon = Icons.Outlined.Security,
+        icon = Icons.Filled.Security,
     )
     notice(
         key = "integrations.discord.risk",
         title = { stringResource(R.string.discord_presence_privacy_section) },
         text = { stringResource(R.string.discord_presence_gateway_warning) },
-        icon = Icons.Outlined.WarningAmber,
+        icon = Icons.Filled.WarningAmber,
         isWarning = true,
     )
 }

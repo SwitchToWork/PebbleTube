@@ -3,7 +3,7 @@ package com.pebblify.youtube.ui.screens.settings.home
 import android.content.res.Resources
 import android.os.Build
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.SearchOff
+import androidx.compose.material.icons.filled.SearchOff
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalConfiguration
@@ -70,7 +70,7 @@ internal fun SettingsListScope.searchResults(
         item("search#empty") {
             FlowEmptyState(
                 title = stringResource(R.string.settings_search_no_results, query),
-                icon = Icons.Outlined.SearchOff,
+                icon = Icons.Filled.SearchOff,
             )
         }
         return

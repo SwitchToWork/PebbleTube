@@ -7,11 +7,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.AddLink
-import androidx.compose.material.icons.outlined.Dns
-import androidx.compose.material.icons.outlined.Key
-import androidx.compose.material.icons.outlined.QrCode2
-import androidx.compose.material.icons.outlined.QrCodeScanner
+import androidx.compose.material.icons.filled.AddLink
+import androidx.compose.material.icons.filled.Dns
+import androidx.compose.material.icons.filled.Key
+import androidx.compose.material.icons.filled.QrCode2
+import androidx.compose.material.icons.filled.QrCodeScanner
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -55,14 +55,14 @@ internal fun LinkedStart(
     val create = FlowPairAction(PebblifyIcons.AddLink, stringResource(R.string.linked_create_title), onCreate)
     val join =
         SyncOption(
-            Icons.Outlined.QrCodeScanner,
+            Icons.Filled.QrCodeScanner,
             stringResource(R.string.linked_join_title),
             stringResource(R.string.linked_join_body),
             onJoin,
         )
     val showCode =
         SyncOption(
-            Icons.Outlined.QrCode2,
+            Icons.Filled.QrCode2,
             stringResource(R.string.linked_show_code_title),
             stringResource(R.string.linked_show_code_body),
             onShowCode,

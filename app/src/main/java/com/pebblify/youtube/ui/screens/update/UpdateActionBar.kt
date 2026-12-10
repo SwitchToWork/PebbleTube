@@ -12,11 +12,11 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.OpenInNew
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.InstallMobile
-import androidx.compose.material.icons.outlined.Refresh
-import androidx.compose.material.icons.outlined.VerifiedUser
+import androidx.compose.material.icons.automirrored.filled.OpenInNew
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.InstallMobile
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.VerifiedUser
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Text
@@ -100,15 +100,15 @@ private fun UpdateStage.action(): StageAction =
         }
 
         UpdateStage.Verifying -> {
-            StageAction(R.string.update_action_verifying, Icons.Outlined.VerifiedUser, enabled = false)
+            StageAction(R.string.update_action_verifying, Icons.Filled.VerifiedUser, enabled = false)
         }
 
         UpdateStage.NeedsPermission -> {
-            StageAction(R.string.update_action_allow, Icons.AutoMirrored.Outlined.OpenInNew)
+            StageAction(R.string.update_action_allow, Icons.AutoMirrored.Filled.OpenInNew)
         }
 
         UpdateStage.Ready -> {
-            StageAction(R.string.update_action_install, Icons.Outlined.InstallMobile)
+            StageAction(R.string.update_action_install, Icons.Filled.InstallMobile)
         }
 
         is UpdateStage.Installing -> {

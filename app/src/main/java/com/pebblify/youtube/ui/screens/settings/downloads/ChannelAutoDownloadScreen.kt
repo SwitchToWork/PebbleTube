@@ -6,12 +6,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.BatteryAlert
-import androidx.compose.material.icons.outlined.DownloadForOffline
-import androidx.compose.material.icons.outlined.HighQuality
-import androidx.compose.material.icons.outlined.Schedule
-import androidx.compose.material.icons.outlined.Slideshow
-import androidx.compose.material.icons.outlined.Wifi
+import androidx.compose.material.icons.filled.BatteryAlert
+import androidx.compose.material.icons.filled.DownloadForOffline
+import androidx.compose.material.icons.filled.HighQuality
+import androidx.compose.material.icons.filled.Schedule
+import androidx.compose.material.icons.filled.Slideshow
+import androidx.compose.material.icons.filled.Wifi
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -77,7 +77,7 @@ internal fun ChannelAutoDownloadScreen(
                     viewModel.setEnabled(on)
                     if (on && !backgroundAllowed) BackgroundWorkPolicy.requestUnrestrictedBackgroundWork(context)
                 },
-                icon = Icons.Outlined.DownloadForOffline,
+                icon = Icons.Filled.DownloadForOffline,
             )
             if (enabled && !backgroundAllowed) {
                 row("channel_auto_download.restricted") { shape ->
@@ -102,7 +102,7 @@ internal fun ChannelAutoDownloadScreen(
                 viewModel.shorts,
                 viewModel::setShorts,
                 enabled = enabled,
-                icon = Icons.Outlined.Slideshow,
+                icon = Icons.Filled.Slideshow,
             )
             switch(
                 ChannelAutoDownloadIndex.wifiOnly,

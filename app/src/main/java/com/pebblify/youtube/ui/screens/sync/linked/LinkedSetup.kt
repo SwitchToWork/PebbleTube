@@ -7,16 +7,16 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.AddLink
-import androidx.compose.material.icons.outlined.Cloud
-import androidx.compose.material.icons.outlined.DeleteForever
-import androidx.compose.material.icons.outlined.Devices
-import androidx.compose.material.icons.outlined.Dns
-import androidx.compose.material.icons.outlined.ErrorOutline
-import androidx.compose.material.icons.outlined.Key
-import androidx.compose.material.icons.outlined.QrCode2
-import androidx.compose.material.icons.outlined.QrCodeScanner
-import androidx.compose.material.icons.outlined.Wifi
+import androidx.compose.material.icons.filled.AddLink
+import androidx.compose.material.icons.filled.Cloud
+import androidx.compose.material.icons.filled.DeleteForever
+import androidx.compose.material.icons.filled.Devices
+import androidx.compose.material.icons.filled.Dns
+import androidx.compose.material.icons.filled.ErrorOutline
+import androidx.compose.material.icons.filled.Key
+import androidx.compose.material.icons.filled.QrCode2
+import androidx.compose.material.icons.filled.QrCodeScanner
+import androidx.compose.material.icons.filled.Wifi
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
@@ -294,13 +294,13 @@ private fun ServerHasGroup(
     SyncOptions(
         listOf(
             SyncOption(
-                Icons.Outlined.QrCodeScanner,
+                Icons.Filled.QrCodeScanner,
                 stringResource(R.string.linked_has_group_join),
                 stringResource(R.string.linked_has_group_join_body),
                 onJoin,
             ),
             SyncOption(
-                Icons.Outlined.DeleteForever,
+                Icons.Filled.DeleteForever,
                 stringResource(R.string.linked_reset_server),
                 stringResource(R.string.linked_reset_server_body),
             ) {

@@ -12,8 +12,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.DownloadForOffline
-import androidx.compose.material.icons.outlined.StickyNote2
+import androidx.compose.material.icons.filled.DownloadForOffline
+import androidx.compose.material.icons.filled.StickyNote2
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
@@ -293,7 +293,7 @@ fun FlowSubscribeButton(
             if (downloadsNewUploads != null) {
                 DropdownMenuItem(
                     text = { Text(stringResource(R.string.subscribe_menu_download_new_uploads)) },
-                    leadingIcon = { Icon(Icons.Outlined.DownloadForOffline, contentDescription = null) },
+                    leadingIcon = { Icon(Icons.Filled.DownloadForOffline, contentDescription = null) },
                     trailingIcon = { if (downloadsNewUploads) Icon(PebblifyIcons.Check, contentDescription = null) },
                     modifier = Modifier.semantics { toggleableState = ToggleableState(downloadsNewUploads) },
                     onClick = {
@@ -307,7 +307,7 @@ fun FlowSubscribeButton(
             if (onAddNote != null) {
                 DropdownMenuItem(
                     text = { Text(stringResource(R.string.note_add)) },
-                    leadingIcon = { Icon(Icons.Outlined.StickyNote2, contentDescription = null) },
+                    leadingIcon = { Icon(Icons.Filled.StickyNote2, contentDescription = null) },
                     onClick = {
                         onAddNote()
                         menuExpanded = false

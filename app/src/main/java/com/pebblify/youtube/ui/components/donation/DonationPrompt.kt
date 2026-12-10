@@ -11,7 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.VolunteerActivism
+import androidx.compose.material.icons.filled.VolunteerActivism
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -103,7 +103,7 @@ private fun Heart() {
         modifier = Modifier.size(HeartSize),
     ) {
         Box(contentAlignment = Alignment.Center) {
-            Icon(Icons.Outlined.VolunteerActivism, contentDescription = null, modifier = Modifier.size(HeartIconSize))
+            Icon(Icons.Filled.VolunteerActivism, contentDescription = null, modifier = Modifier.size(HeartIconSize))
         }
     }
 }

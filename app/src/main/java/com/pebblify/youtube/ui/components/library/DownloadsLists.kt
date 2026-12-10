@@ -15,8 +15,8 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.DeleteSweep
-import androidx.compose.material.icons.outlined.SearchOff
+import androidx.compose.material.icons.filled.DeleteSweep
+import androidx.compose.material.icons.filled.SearchOff
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -239,7 +239,7 @@ private fun LazyGridScope.activeSection(
     fullWidth("section_active") {
         DownloadsSectionHeader(stringResource(R.string.downloads_section_in_progress), incomplete.size, inset) {
             IconButton(onClick = actions.onCancelAll) {
-                Icon(Icons.Outlined.DeleteSweep, contentDescription = stringResource(R.string.remove_incomplete_downloads))
+                Icon(Icons.Filled.DeleteSweep, contentDescription = stringResource(R.string.remove_incomplete_downloads))
             }
         }
     }
@@ -289,7 +289,7 @@ private fun DownloadsSectionHeader(
 private fun NoResults(query: String) {
     FlowEmptyState(
         title = stringResource(R.string.downloads_no_results, query.trim()),
-        icon = Icons.Outlined.SearchOff,
+        icon = Icons.Filled.SearchOff,
         modifier = Modifier.padding(top = 48.dp),
     )
 }

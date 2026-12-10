@@ -10,7 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.AddCircleOutline
+import androidx.compose.material.icons.filled.AddCircleOutline
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -98,7 +98,7 @@ internal fun MusicAddSongsSheet(
                                 trailingContent = {
                                     IconButton(onClick = { onAdd(track) }, enabled = !added) {
                                         Icon(
-                                            imageVector = if (added) PebblifyIcons.CheckCircle else Icons.Outlined.AddCircleOutline,
+                                            imageVector = if (added) PebblifyIcons.CheckCircle else Icons.Filled.AddCircleOutline,
                                             contentDescription = stringResource(if (added) R.string.ui_added else R.string.add_to_playlist),
                                             tint = tint,
                                         )

@@ -12,14 +12,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Description
-import androidx.compose.material.icons.outlined.Extension
-import androidx.compose.material.icons.outlined.Gavel
-import androidx.compose.material.icons.outlined.History
-import androidx.compose.material.icons.outlined.Person
-import androidx.compose.material.icons.outlined.Public
-import androidx.compose.material.icons.outlined.SettingsRemote
-import androidx.compose.material.icons.outlined.Smartphone
+import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.filled.Extension
+import androidx.compose.material.icons.filled.Gavel
+import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Public
+import androidx.compose.material.icons.filled.SettingsRemote
+import androidx.compose.material.icons.filled.Smartphone
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItemDefaults
@@ -91,7 +91,7 @@ internal fun AboutScreen(
             nav(AboutIndex.changelog, icon = PebblifyIcons.RefreshClockwise, showChevron = false, onClick = { dialog = AboutDialog.CHANGELOG })
             nav(
                 DestinationIndex.entry(SettingsDestination.REMOTE_GUIDE),
-                icon = Icons.Outlined.SettingsRemote,
+                icon = Icons.Filled.SettingsRemote,
                 onClick = { onNavigate(SettingsTarget(SettingsDestination.REMOTE_GUIDE)) },
             )
         }
@@ -101,15 +101,15 @@ internal fun AboutScreen(
             nav(AboutIndex.reddit, icon = IconReddit, showChevron = false, onClick = { open(REDDIT_URL) })
         }
         group(key = "about.legal", header = R.string.section_legal) {
-            nav(AboutIndex.license, icon = Icons.Outlined.Description, showChevron = false, onClick = { open(LICENSE_URL) })
-            nav(AboutIndex.newPipe, icon = Icons.Outlined.Extension, showChevron = false, onClick = { open(NEWPIPE_URL) })
-            nav(AboutIndex.notices, icon = Icons.Outlined.Gavel, showChevron = false, onClick = { dialog = AboutDialog.NOTICES })
+            nav(AboutIndex.license, icon = Icons.Filled.Description, showChevron = false, onClick = { open(LICENSE_URL) })
+            nav(AboutIndex.newPipe, icon = Icons.Filled.Extension, showChevron = false, onClick = { open(NEWPIPE_URL) })
+            nav(AboutIndex.notices, icon = Icons.Filled.Gavel, showChevron = false, onClick = { dialog = AboutDialog.NOTICES })
         }
         group(key = "about.device", header = R.string.section_device) {
             nav(
                 AboutIndex.deviceInfo,
                 value = "${Build.MANUFACTURER} ${Build.MODEL}",
-                icon = Icons.Outlined.Smartphone,
+                icon = Icons.Filled.Smartphone,
                 showChevron = false,
                 onClick = { dialog = AboutDialog.DEVICE },
             )

@@ -9,11 +9,11 @@ import android.text.format.DateFormat
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Alarm
-import androidx.compose.material.icons.outlined.Bedtime
-import androidx.compose.material.icons.outlined.FreeBreakfast
-import androidx.compose.material.icons.outlined.Timer
-import androidx.compose.material.icons.outlined.WbSunny
+import androidx.compose.material.icons.filled.Alarm
+import androidx.compose.material.icons.filled.Bedtime
+import androidx.compose.material.icons.filled.FreeBreakfast
+import androidx.compose.material.icons.filled.Timer
+import androidx.compose.material.icons.filled.WbSunny
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -158,13 +158,13 @@ internal fun WellbeingScreen(
                 choice(WellbeingIndex.bedtimeStart, onClick = { dialog = WellbeingDialog.BEDTIME_START }, icon = PebblifyIcons.Alarm) {
                     bedtimeStart.format(timeFormatter)
                 }
-                choice(WellbeingIndex.bedtimeEnd, onClick = { dialog = WellbeingDialog.BEDTIME_END }, icon = Icons.Outlined.WbSunny) {
+                choice(WellbeingIndex.bedtimeEnd, onClick = { dialog = WellbeingDialog.BEDTIME_END }, icon = Icons.Filled.WbSunny) {
                     bedtimeEnd.format(timeFormatter)
                 }
             }
         }
         group(key = "wellbeing.break") {
-            switch(WellbeingIndex.breaks, breakEnabled, { toggle(Reminder.BREAK, it) }, icon = Icons.Outlined.FreeBreakfast)
+            switch(WellbeingIndex.breaks, breakEnabled, { toggle(Reminder.BREAK, it) }, icon = Icons.Filled.FreeBreakfast)
             if (breakEnabled) {
                 choice(WellbeingIndex.breakFrequency, onClick = { dialog = WellbeingDialog.BREAK_FREQUENCY }, icon = PebblifyIcons.Clock) {
                     pluralStringResource(R.plurals.every_min_template, breakMinutes, breakMinutes)

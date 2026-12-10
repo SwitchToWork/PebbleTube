@@ -9,18 +9,18 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Android
-import androidx.compose.material.icons.outlined.BugReport
-import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.DeleteForever
-import androidx.compose.material.icons.outlined.FiberManualRecord
-import androidx.compose.material.icons.outlined.FileDownload
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.PhoneAndroid
-import androidx.compose.material.icons.outlined.Restore
-import androidx.compose.material.icons.outlined.Share
-import androidx.compose.material.icons.outlined.Warning
+import androidx.compose.material.icons.filled.Android
+import androidx.compose.material.icons.filled.BugReport
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.filled.DeleteForever
+import androidx.compose.material.icons.filled.FiberManualRecord
+import androidx.compose.material.icons.filled.FileDownload
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.PhoneAndroid
+import androidx.compose.material.icons.filled.Restore
+import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -107,7 +107,7 @@ internal fun DiagnosticsScreen(
     val tabs =
         listOf(
             FlowToggleOption(DiagnosticsTab.SESSION, stringResource(R.string.diagnostics_tab_session), PebblifyIcons.BugReport),
-            FlowToggleOption(DiagnosticsTab.CRASHES, stringResource(R.string.diagnostics_tab_crashes), Icons.Outlined.Warning),
+            FlowToggleOption(DiagnosticsTab.CRASHES, stringResource(R.string.diagnostics_tab_crashes), Icons.Filled.Warning),
         )
 
     SettingsPage(
@@ -117,7 +117,7 @@ internal fun DiagnosticsScreen(
         snackbarHostState = snackbarHostState,
     ) {
         group(key = "diagnostics.device", header = R.string.settings_section_this_device) {
-            info(DiagnosticsIndex.model, "${device.manufacturer} ${device.model}", Icons.Outlined.PhoneAndroid)
+            info(DiagnosticsIndex.model, "${device.manufacturer} ${device.model}", Icons.Filled.PhoneAndroid)
             info(DiagnosticsIndex.android, androidValue, PebblifyIcons.Android)
             info(DiagnosticsIndex.appVersion, versionValue, PebblifyIcons.Info)
         }
@@ -140,7 +140,7 @@ internal fun DiagnosticsScreen(
             })
             nav(
                 DiagnosticsIndex.resetSession,
-                icon = Icons.Outlined.Restore,
+                icon = Icons.Filled.Restore,
                 showChevron = false,
                 onClick = { dialog = DiagnosticsDialog.RESET_SESSION },
             )
@@ -150,12 +150,12 @@ internal fun DiagnosticsScreen(
                 DiagnosticsIndex.recordSnapshots,
                 state = viewModel.recordingSnapshots,
                 onCheckedChange = viewModel::setRecordingSnapshots,
-                icon = Icons.Outlined.FiberManualRecord,
+                icon = Icons.Filled.FiberManualRecord,
             )
             if (canPickFile) {
                 nav(
                     DiagnosticsIndex.exportSnapshot,
-                    icon = Icons.Outlined.FileDownload,
+                    icon = Icons.Filled.FileDownload,
                     showChevron = false,
                     enabled = snapshotCount > 0,
                     value = noSnapshotText.takeIf { snapshotCount == 0 },
@@ -187,7 +187,7 @@ internal fun DiagnosticsScreen(
                     group(key = "diagnostics.crash_actions") {
                         nav(
                             DiagnosticsIndex.clearCrashes,
-                            icon = Icons.Outlined.DeleteForever,
+                            icon = Icons.Filled.DeleteForever,
                             showChevron = false,
                             onClick = { dialog = DiagnosticsDialog.CLEAR_CRASHES },
                         )

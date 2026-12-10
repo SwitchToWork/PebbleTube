@@ -19,21 +19,21 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.Notes
-import androidx.compose.material.icons.outlined.BorderOuter
-import androidx.compose.material.icons.outlined.ContentCopy
-import androidx.compose.material.icons.outlined.CropDin
-import androidx.compose.material.icons.outlined.CropFree
-import androidx.compose.material.icons.outlined.CropPortrait
-import androidx.compose.material.icons.outlined.FilterFrames
-import androidx.compose.material.icons.outlined.FormatAlignCenter
-import androidx.compose.material.icons.outlined.FormatAlignLeft
-import androidx.compose.material.icons.outlined.FormatAlignRight
-import androidx.compose.material.icons.outlined.FormatQuote
-import androidx.compose.material.icons.outlined.Interests
-import androidx.compose.material.icons.outlined.Opacity
-import androidx.compose.material.icons.outlined.SaveAlt
-import androidx.compose.material.icons.outlined.Share
+import androidx.compose.material.icons.automirrored.filled.Notes
+import androidx.compose.material.icons.filled.BorderOuter
+import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.filled.CropDin
+import androidx.compose.material.icons.filled.CropFree
+import androidx.compose.material.icons.filled.CropPortrait
+import androidx.compose.material.icons.filled.FilterFrames
+import androidx.compose.material.icons.filled.FormatAlignCenter
+import androidx.compose.material.icons.filled.FormatAlignLeft
+import androidx.compose.material.icons.filled.FormatAlignRight
+import androidx.compose.material.icons.filled.FormatQuote
+import androidx.compose.material.icons.filled.Interests
+import androidx.compose.material.icons.filled.Opacity
+import androidx.compose.material.icons.filled.SaveAlt
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -175,10 +175,10 @@ internal fun ColumnScope.LyricsShareStyler(
                 FlowToggleOption(
                     LyricsCardLayout.CLASSIC,
                     stringResource(R.string.lyrics_share_layout_classic),
-                    Icons.AutoMirrored.Outlined.Notes,
+                    Icons.AutoMirrored.Filled.Notes,
                 ),
-                FlowToggleOption(LyricsCardLayout.POSTER, stringResource(R.string.lyrics_share_layout_poster), Icons.Outlined.FormatQuote),
-                FlowToggleOption(LyricsCardLayout.SHAPE, stringResource(R.string.lyrics_share_layout_shape), Icons.Outlined.Interests),
+                FlowToggleOption(LyricsCardLayout.POSTER, stringResource(R.string.lyrics_share_layout_poster), Icons.Filled.FormatQuote),
+                FlowToggleOption(LyricsCardLayout.SHAPE, stringResource(R.string.lyrics_share_layout_shape), Icons.Filled.Interests),
             ),
         selected = layout,
         onSelected = onLayoutChange,
@@ -188,7 +188,7 @@ internal fun ColumnScope.LyricsShareStyler(
         options =
             listOf(
                 FlowToggleOption(LyricsCardAspect.FIT, stringResource(R.string.lyrics_share_size_fit), PebblifyIcons.CropFree),
-                FlowToggleOption(LyricsCardAspect.SQUARE, stringResource(R.string.lyrics_share_size_square), Icons.Outlined.CropDin),
+                FlowToggleOption(LyricsCardAspect.SQUARE, stringResource(R.string.lyrics_share_size_square), Icons.Filled.CropDin),
                 FlowToggleOption(LyricsCardAspect.STORY, stringResource(R.string.lyrics_share_size_story), PebblifyIcons.CropPortrait),
             ),
         selected = aspect,
@@ -202,9 +202,9 @@ internal fun ColumnScope.LyricsShareStyler(
                 FlowToggleOption(
                     LyricsCardFrame.BACKDROP,
                     stringResource(R.string.lyrics_share_frame_backdrop),
-                    Icons.Outlined.FilterFrames,
+                    Icons.Filled.FilterFrames,
                 ),
-                FlowToggleOption(LyricsCardFrame.TRANSPARENT, stringResource(R.string.lyrics_share_frame_clear), Icons.Outlined.Opacity),
+                FlowToggleOption(LyricsCardFrame.TRANSPARENT, stringResource(R.string.lyrics_share_frame_clear), Icons.Filled.Opacity),
             ),
         selected = frame,
         onSelected = onFrameChange,
@@ -213,9 +213,9 @@ internal fun ColumnScope.LyricsShareStyler(
     FlowConnectedToggleGroup(
         options =
             listOf(
-                FlowToggleOption(TextAlign.Left, stringResource(R.string.lyrics_share_align_left), Icons.Outlined.FormatAlignLeft),
-                FlowToggleOption(TextAlign.Center, stringResource(R.string.lyrics_share_align_center), Icons.Outlined.FormatAlignCenter),
-                FlowToggleOption(TextAlign.Right, stringResource(R.string.lyrics_share_align_right), Icons.Outlined.FormatAlignRight),
+                FlowToggleOption(TextAlign.Left, stringResource(R.string.lyrics_share_align_left), Icons.Filled.FormatAlignLeft),
+                FlowToggleOption(TextAlign.Center, stringResource(R.string.lyrics_share_align_center), Icons.Filled.FormatAlignCenter),
+                FlowToggleOption(TextAlign.Right, stringResource(R.string.lyrics_share_align_right), Icons.Filled.FormatAlignRight),
             ),
         selected = align,
         onSelected = onAlignChange,
@@ -230,7 +230,7 @@ internal fun ColumnScope.LyricsShareStyler(
                 }
             },
         secondary =
-            FlowPairAction(Icons.Outlined.SaveAlt, stringResource(R.string.lyrics_share_save_image)) {
+            FlowPairAction(Icons.Filled.SaveAlt, stringResource(R.string.lyrics_share_save_image)) {
                 scope.launch {
                     val image = runCatching { layer.toImageBitmap() }.getOrNull()
                     if (image == null) {

@@ -10,8 +10,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
-import androidx.compose.material.icons.outlined.Insights
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.Insights
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -53,7 +53,7 @@ fun RecapEntryCard(
             Row(horizontalArrangement = Arrangement.spacedBy(CardSpacing), verticalAlignment = Alignment.CenterVertically) {
                 Surface(modifier = Modifier.size(BadgeSize), shape = flowActionShape(), color = MaterialTheme.colorScheme.primary) {
                     Box(contentAlignment = Alignment.Center) {
-                        Icon(Icons.Outlined.Insights, contentDescription = null, modifier = Modifier.size(BadgeIcon))
+                        Icon(Icons.Filled.Insights, contentDescription = null, modifier = Modifier.size(BadgeIcon))
                     }
                 }
                 Column(Modifier.weight(1f)) {

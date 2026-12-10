@@ -12,7 +12,7 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.HourglassBottom
+import androidx.compose.material.icons.filled.HourglassBottom
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -107,7 +107,7 @@ internal fun TimesUpScreen(
                     modifier = Modifier.size(IconContainerSize),
                 ) {
                     Box(contentAlignment = Alignment.Center) {
-                        Icon(Icons.Outlined.HourglassBottom, contentDescription = null, modifier = Modifier.size(IconSize))
+                        Icon(Icons.Filled.HourglassBottom, contentDescription = null, modifier = Modifier.size(IconSize))
                     }
                 }
                 Text(

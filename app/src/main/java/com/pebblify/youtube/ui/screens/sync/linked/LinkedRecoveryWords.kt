@@ -9,8 +9,8 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Key
-import androidx.compose.material.icons.outlined.Spellcheck
+import androidx.compose.material.icons.filled.Key
+import androidx.compose.material.icons.filled.Spellcheck
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -95,7 +95,7 @@ internal fun LinkedRecoveryWords(
     var answers by remember { mutableStateOf(List(CHECKED_WORDS) { "" }) }
     val matches = positions.zip(answers).all { (i, answer) -> answer.trim().equals(list[i], ignoreCase = true) }
     val typed = answers.all { it.isNotBlank() }
-    SyncStepHeader(icon = Icons.Outlined.Spellcheck, title = stringResource(R.string.linked_check_title))
+    SyncStepHeader(icon = Icons.Filled.Spellcheck, title = stringResource(R.string.linked_check_title))
     positions.forEachIndexed { slot, i ->
         OutlinedTextField(
             value = answers[slot],

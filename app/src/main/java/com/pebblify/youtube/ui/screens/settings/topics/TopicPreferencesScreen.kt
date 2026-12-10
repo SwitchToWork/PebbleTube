@@ -4,10 +4,10 @@ import com.pebblify.youtube.ui.pebble.PebblifyIcons
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Block
-import androidx.compose.material.icons.outlined.Favorite
-import androidx.compose.material.icons.outlined.Security
-import androidx.compose.material.icons.outlined.TipsAndUpdates
+import androidx.compose.material.icons.filled.Block
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.Security
+import androidx.compose.material.icons.filled.TipsAndUpdates
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -78,7 +78,7 @@ internal fun TopicPreferencesScreen(
         },
     ) {
         if (selectedTab == SettingsTabs.TOPICS_BLOCKED) {
-            notice("topics.blocked.notice", text = { stringResource(R.string.hidden_content_desc) }, icon = Icons.Outlined.Security)
+            notice("topics.blocked.notice", text = { stringResource(R.string.hidden_content_desc) }, icon = Icons.Filled.Security)
             item(TopicsIndex.block.key) {
                 TopicInput(
                     label = stringResource(R.string.block_topic_title),
@@ -109,7 +109,7 @@ internal fun TopicPreferencesScreen(
                 }
             }
         } else {
-            notice("topics.interests.notice", text = { stringResource(R.string.your_interests_desc) }, icon = Icons.Outlined.TipsAndUpdates)
+            notice("topics.interests.notice", text = { stringResource(R.string.your_interests_desc) }, icon = Icons.Filled.TipsAndUpdates)
             NeuroTopicCatalog.TOPIC_CATEGORIES.forEach { category ->
                 item("topics.category.${category.name}") {
                     FlowPillSection(

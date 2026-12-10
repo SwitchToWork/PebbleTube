@@ -200,11 +200,11 @@ fun FlowTheme(
     val pebblePal =
         remember(colorScheme, themeMode, themeVariant) {
             val isPebblePalette =
-                themeMode == ThemeMode.SAGE || themeMode == ThemeMode.SYSTEM
+                themeMode == ThemeMode.SAGE || themeMode == ThemeMode.SYSTEM || themeMode == ThemeMode.OLED
             if (isPebblePalette) {
                 PebblePalette.sage(
-                    dark = colorScheme.background.luminance() < 0.5f,
-                    pitchBlack = themeVariant == ThemeVariant.AMOLED,
+                    dark = themeMode == ThemeMode.OLED || colorScheme.background.luminance() < 0.5f,
+                    pitchBlack = themeMode == ThemeMode.OLED || themeVariant == ThemeVariant.AMOLED,
                 )
             } else {
                 PebblePalette.fromScheme(colorScheme)
@@ -256,6 +256,11 @@ fun resolveFlowColorScheme(
         // Pebble is the app's own palette, so it is stated in Pebble's roles rather than passed
         // through a nine-colour seed and re-derived: the page has to be exactly the page, and a
         // card exactly the card, or the flat slabs the design is built on stop reading as slabs.
+        //
+        // True black is the same palette with the page at #000: on an OLED panel a black pixel is
+        // off, so the page is the panel and the card is the smallest lift that still reads as a slab.
+        effectiveThemeMode == ThemeMode.OLED -> pebbleColorScheme(dark = true, pitchBlack = true)
+
         effectiveThemeMode == ThemeMode.SAGE -> {
             pebbleColorScheme(
                 dark = effectiveVariant != ThemeVariant.LIGHT,

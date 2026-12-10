@@ -5,8 +5,8 @@ import com.pebblify.youtube.ui.pebble.PebblifyIcons
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Checklist
 import androidx.compose.material.icons.filled.SelectAll
-import androidx.compose.material.icons.outlined.CheckBox
-import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.filled.CheckBox
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable

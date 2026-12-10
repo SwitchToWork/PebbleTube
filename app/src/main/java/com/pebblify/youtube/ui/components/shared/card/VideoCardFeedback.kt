@@ -16,9 +16,8 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Visibility
-import androidx.compose.material.icons.outlined.ThumbDown
-import androidx.compose.material.icons.outlined.ThumbUp
-import androidx.compose.material.icons.outlined.Visibility
+import androidx.compose.material.icons.filled.ThumbDown
+import androidx.compose.material.icons.filled.ThumbUp
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.ButtonShapes
@@ -78,7 +77,7 @@ internal fun VideoCardFeedback(
         ) {
             if (showRating) {
                 FeedbackButton(
-                    icon = Icons.Outlined.ThumbUp.takeIf { layout.showIcons },
+                    icon = Icons.Filled.ThumbUp.takeIf { layout.showIcons },
                     label = likeLabel,
                     weight = layout.weights[0],
                     shapes = connectedShapes(index = 0, count = count).asButtonShapes(),

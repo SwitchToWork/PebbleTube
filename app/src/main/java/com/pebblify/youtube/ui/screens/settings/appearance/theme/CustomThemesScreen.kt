@@ -9,11 +9,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.FileOpen
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Palette
-import androidx.compose.material.icons.outlined.SaveAlt
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.FileOpen
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.SaveAlt
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -121,7 +121,7 @@ internal fun CustomThemesScreen(
         actions = {
             if (list.isNotEmpty() && canPickFile) {
                 IconButton(onClick = { exportThemes(list) }) {
-                    Icon(Icons.Outlined.SaveAlt, contentDescription = stringResource(R.string.settings_custom_theme_export_all))
+                    Icon(Icons.Filled.SaveAlt, contentDescription = stringResource(R.string.settings_custom_theme_export_all))
                 }
             }
         },
@@ -137,7 +137,7 @@ internal fun CustomThemesScreen(
             if (canPickFile) {
                 nav(
                     CustomThemeIndex.import,
-                    icon = Icons.Outlined.FileOpen,
+                    icon = Icons.Filled.FileOpen,
                     showChevron = false,
                     enabled = list.size < CustomTheme.MAX_COUNT,
                     onClick = { importer.launch(ImportMimeTypes) },

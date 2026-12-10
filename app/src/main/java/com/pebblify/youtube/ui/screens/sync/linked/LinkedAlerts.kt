@@ -4,9 +4,9 @@ import com.pebblify.youtube.ui.pebble.PebblifyIcons
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ErrorOutline
-import androidx.compose.material.icons.outlined.PersonAdd
-import androidx.compose.material.icons.outlined.Warning
+import androidx.compose.material.icons.filled.ErrorOutline
+import androidx.compose.material.icons.filled.PersonAdd
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
@@ -50,7 +50,7 @@ internal fun LinkedAlerts(
     if (state.recoveryDue) {
         SettingsNotice(
             text = stringResource(R.string.linked_recovery_due_body),
-            icon = Icons.Outlined.Warning,
+            icon = Icons.Filled.Warning,
             title = stringResource(R.string.linked_recovery_due_title),
             isWarning = true,
         ) {
@@ -59,12 +59,12 @@ internal fun LinkedAlerts(
     }
     RecoveryNotice(state, onAnswerRecoveryNotice, onRemoveAfterNotice)
     if (!state.recoverySaved) {
-        SettingsNotice(text = stringResource(R.string.linked_recovery_unsaved), icon = Icons.Outlined.Warning)
+        SettingsNotice(text = stringResource(R.string.linked_recovery_unsaved), icon = Icons.Filled.Warning)
     }
     state.requests.forEach { request ->
         SettingsNotice(
             text = stringResource(R.string.linked_join_request_hint),
-            icon = Icons.Outlined.PersonAdd,
+            icon = Icons.Filled.PersonAdd,
             title = stringResource(R.string.linked_join_request, request.name),
         ) {
             NoticeButton(stringResource(R.string.linked_decline), !state.busy) { onDecline(request.id) }
@@ -146,7 +146,7 @@ private fun RecoveryNotice(
     var removing by rememberSaveable { mutableStateOf(false) }
     SettingsNotice(
         text = stringResource(R.string.linked_recovery_notice_body, name, synced(state.recoveryNoticeAt ?: 0)),
-        icon = Icons.Outlined.Warning,
+        icon = Icons.Filled.Warning,
         title = stringResource(R.string.linked_recovery_notice_title),
         isWarning = true,
     ) {

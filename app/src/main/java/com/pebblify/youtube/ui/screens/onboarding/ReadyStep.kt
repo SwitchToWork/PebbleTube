@@ -8,10 +8,10 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Interests
-import androidx.compose.material.icons.outlined.LibraryMusic
-import androidx.compose.material.icons.outlined.MoveToInbox
-import androidx.compose.material.icons.outlined.Subscriptions
+import androidx.compose.material.icons.filled.Interests
+import androidx.compose.material.icons.filled.LibraryMusic
+import androidx.compose.material.icons.filled.MoveToInbox
+import androidx.compose.material.icons.filled.Subscriptions
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SuggestionChip
@@ -80,7 +80,7 @@ internal fun ReadyStep(
         FlowRow(horizontalArrangement = Arrangement.spacedBy(ChipSpacing)) {
             SummaryChip(
                 text = pluralStringResource(R.plurals.onboarding_ready_interests, state.topics.size, state.topics.size),
-                icon = Icons.Outlined.Interests,
+                icon = Icons.Filled.Interests,
             ) { onEdit(OnboardingStep.INTERESTS) }
             SummaryChip(
                 text = pluralStringResource(R.plurals.onboarding_ready_channels, state.subscribed.size, state.subscribed.size),
@@ -95,7 +95,7 @@ internal fun ReadyStep(
             if (state.importedSources.isNotEmpty()) {
                 SummaryChip(
                     text = pluralStringResource(R.plurals.onboarding_ready_imports, state.importedSources.size, state.importedSources.size),
-                    icon = Icons.Outlined.MoveToInbox,
+                    icon = Icons.Filled.MoveToInbox,
                 ) { onEdit(OnboardingStep.IMPORT) }
             }
         }

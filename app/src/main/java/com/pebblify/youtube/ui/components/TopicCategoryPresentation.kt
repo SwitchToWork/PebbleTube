@@ -4,32 +4,32 @@ import com.pebblify.youtube.ui.pebble.PebblifyIcons
 
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.Article
-import androidx.compose.material.icons.outlined.Brush
-import androidx.compose.material.icons.outlined.Category
-import androidx.compose.material.icons.outlined.FitnessCenter
-import androidx.compose.material.icons.outlined.Movie
-import androidx.compose.material.icons.outlined.MusicNote
-import androidx.compose.material.icons.outlined.Restaurant
-import androidx.compose.material.icons.outlined.School
-import androidx.compose.material.icons.outlined.Science
-import androidx.compose.material.icons.outlined.SportsEsports
-import androidx.compose.material.icons.outlined.Terminal
+import androidx.compose.material.icons.automirrored.filled.Article
+import androidx.compose.material.icons.filled.Brush
+import androidx.compose.material.icons.filled.Category
+import androidx.compose.material.icons.filled.FitnessCenter
+import androidx.compose.material.icons.filled.Movie
+import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material.icons.filled.Restaurant
+import androidx.compose.material.icons.filled.School
+import androidx.compose.material.icons.filled.Science
+import androidx.compose.material.icons.filled.SportsEsports
+import androidx.compose.material.icons.filled.Terminal
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.pebblify.youtube.R
 import com.pebblify.youtube.data.recommendation.NeuroTopicCatalog
 
 fun topicCategoryIcon(iconKey: String): ImageVector =
     when (iconKey) {
-        NeuroTopicCatalog.ICON_GAMING -> Icons.Outlined.SportsEsports
+        NeuroTopicCatalog.ICON_GAMING -> Icons.Filled.SportsEsports
         NeuroTopicCatalog.ICON_MUSIC -> PebblifyIcons.MusicNote
-        NeuroTopicCatalog.ICON_TECHNOLOGY -> Icons.Outlined.Terminal
-        NeuroTopicCatalog.ICON_ENTERTAINMENT -> Icons.Outlined.Movie
-        NeuroTopicCatalog.ICON_EDUCATION -> Icons.Outlined.School
-        NeuroTopicCatalog.ICON_HEALTH -> Icons.Outlined.FitnessCenter
-        NeuroTopicCatalog.ICON_LIFESTYLE -> Icons.Outlined.Restaurant
+        NeuroTopicCatalog.ICON_TECHNOLOGY -> Icons.Filled.Terminal
+        NeuroTopicCatalog.ICON_ENTERTAINMENT -> Icons.Filled.Movie
+        NeuroTopicCatalog.ICON_EDUCATION -> Icons.Filled.School
+        NeuroTopicCatalog.ICON_HEALTH -> Icons.Filled.FitnessCenter
+        NeuroTopicCatalog.ICON_LIFESTYLE -> Icons.Filled.Restaurant
         NeuroTopicCatalog.ICON_CREATIVE -> PebblifyIcons.Brush
-        NeuroTopicCatalog.ICON_SCIENCE -> Icons.Outlined.Science
+        NeuroTopicCatalog.ICON_SCIENCE -> Icons.Filled.Science
         NeuroTopicCatalog.ICON_NEWS -> PebblifyIcons.Article
         else -> PebblifyIcons.Category
     }

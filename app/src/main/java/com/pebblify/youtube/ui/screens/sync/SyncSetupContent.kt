@@ -14,14 +14,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.CameraAlt
-import androidx.compose.material.icons.outlined.ContentPaste
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.Link
-import androidx.compose.material.icons.outlined.QrCode2
-import androidx.compose.material.icons.outlined.QrCodeScanner
-import androidx.compose.material.icons.outlined.Shield
-import androidx.compose.material.icons.outlined.Upload
+import androidx.compose.material.icons.filled.CameraAlt
+import androidx.compose.material.icons.filled.ContentPaste
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.Link
+import androidx.compose.material.icons.filled.QrCode2
+import androidx.compose.material.icons.filled.QrCodeScanner
+import androidx.compose.material.icons.filled.Shield
+import androidx.compose.material.icons.filled.Upload
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -69,7 +69,7 @@ internal fun SyncChooserContent(
     SyncOptions(
         listOf(
             SyncOption(
-                icon = Icons.Outlined.Upload,
+                icon = Icons.Filled.Upload,
                 title = stringResource(R.string.sync_send_to_device),
                 body = stringResource(R.string.sync_send_option_body),
                 onClick = onSend,
@@ -148,8 +148,8 @@ internal fun SyncTransportContent(
 ) {
     SyncOptions(
         listOf(
-            SyncOption(icon = Icons.Outlined.QrCode2, title = showQrLabel, body = showQrHint, onClick = onShowQr),
-            SyncOption(icon = Icons.Outlined.QrCodeScanner, title = scanLabel, body = scanHint, onClick = onScan),
+            SyncOption(icon = Icons.Filled.QrCode2, title = showQrLabel, body = showQrHint, onClick = onShowQr),
+            SyncOption(icon = Icons.Filled.QrCodeScanner, title = scanLabel, body = scanHint, onClick = onScan),
             SyncOption(
                 icon = PebblifyIcons.Link,
                 title = stringResource(R.string.sync_enter_connection_data),
@@ -230,7 +230,7 @@ internal fun SyncScanContent(
 
     if (hasPermission) {
         SyncStepHeader(
-            icon = Icons.Outlined.QrCodeScanner,
+            icon = Icons.Filled.QrCodeScanner,
             title = prompt,
             body = stringResource(R.string.sync_scanning_hint),
         )
@@ -244,7 +244,7 @@ internal fun SyncScanContent(
         )
     } else {
         SyncStepHeader(
-            icon = Icons.Outlined.CameraAlt,
+            icon = Icons.Filled.CameraAlt,
             title = stringResource(R.string.sync_grant_camera),
             body = stringResource(R.string.sync_camera_permission_rationale),
         )

@@ -14,11 +14,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Description
-import androidx.compose.material.icons.outlined.Image
-import androidx.compose.material.icons.outlined.Movie
-import androidx.compose.material.icons.outlined.MusicNote
-import androidx.compose.material.icons.outlined.Storage
+import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.filled.Image
+import androidx.compose.material.icons.filled.Movie
+import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material.icons.filled.Storage
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItemDefaults
@@ -295,10 +295,10 @@ private fun MediaCacheType.sizeTitle(): Int =
 
 private fun MediaCacheType.icon(): ImageVector =
     when (this) {
-        MediaCacheType.VIDEOS -> Icons.Outlined.Movie
+        MediaCacheType.VIDEOS -> Icons.Filled.Movie
         MediaCacheType.SONGS -> PebblifyIcons.MusicNote
         MediaCacheType.ARTWORK -> PebblifyIcons.Image
-        MediaCacheType.OTHER -> Icons.Outlined.Description
+        MediaCacheType.OTHER -> Icons.Filled.Description
     }
 
 @Composable

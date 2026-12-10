@@ -12,9 +12,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.QueueMusic
-import androidx.compose.material.icons.outlined.FavoriteBorder
-import androidx.compose.material.icons.outlined.SearchOff
+import androidx.compose.material.icons.automirrored.filled.QueueMusic
+import androidx.compose.material.icons.filled.FavoriteBorder
+import androidx.compose.material.icons.filled.SearchOff
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.RemoveCircleOutline
 import androidx.compose.material3.Checkbox
@@ -103,7 +103,7 @@ internal fun MusicCollectionList(
             item(key = "collection-no-results", contentType = "empty") {
                 FlowEmptyState(
                     title = stringResource(R.string.music_collection_no_matches, mode.searchQuery.trim()),
-                    icon = Icons.Outlined.SearchOff,
+                    icon = Icons.Filled.SearchOff,
                 )
             }
         } else if (tracks.isEmpty() && !footer.isLoadingMore) {

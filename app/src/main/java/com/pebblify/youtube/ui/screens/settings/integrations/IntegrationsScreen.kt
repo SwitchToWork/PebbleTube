@@ -3,9 +3,9 @@ package com.pebblify.youtube.ui.screens.settings.integrations
 import com.pebblify.youtube.ui.pebble.PebblifyIcons
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.AutoFixHigh
-import androidx.compose.material.icons.outlined.GraphicEq
-import androidx.compose.material.icons.outlined.ThumbDownOffAlt
+import androidx.compose.material.icons.filled.AutoFixHigh
+import androidx.compose.material.icons.filled.GraphicEq
+import androidx.compose.material.icons.filled.ThumbDownOffAlt
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -128,7 +128,7 @@ internal fun IntegrationsScreen(
             onOpenHidden = { dialog = IntegrationsDialog.AI_HIDDEN },
         )
         group(key = "integrations.dislikes.group", header = R.string.player_settings_rytd_title) {
-            switch(IntegrationsIndex.dislikes, viewModel.dislikes, viewModel::setDislikes, icon = Icons.Outlined.ThumbDownOffAlt)
+            switch(IntegrationsIndex.dislikes, viewModel.dislikes, viewModel::setDislikes, icon = Icons.Filled.ThumbDownOffAlt)
         }
         if (BuildConfig.UPDATER_ENABLED) {
             discordSection(

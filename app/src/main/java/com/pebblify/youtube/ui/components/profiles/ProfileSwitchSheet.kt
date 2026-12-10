@@ -16,9 +16,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.material.icons.outlined.ManageAccounts
-import androidx.compose.material.icons.outlined.PersonAdd
-import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.filled.ManageAccounts
+import androidx.compose.material.icons.filled.PersonAdd
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -150,7 +150,7 @@ internal fun ProfileSwitchSheet(
                             },
                             enabled = !atLimit,
                             showChevron = false,
-                            leadingIcon = Icons.Outlined.PersonAdd,
+                            leadingIcon = Icons.Filled.PersonAdd,
                             shape = shape,
                         )
                     },
@@ -161,7 +161,7 @@ internal fun ProfileSwitchSheet(
                                 sheet.close()
                                 onManage()
                             },
-                            leadingIcon = Icons.Outlined.ManageAccounts,
+                            leadingIcon = Icons.Filled.ManageAccounts,
                             shape = shape,
                         )
                     },

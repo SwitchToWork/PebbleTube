@@ -5,20 +5,20 @@ import com.pebblify.youtube.ui.pebble.PebblifyIcons
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Animation
-import androidx.compose.material.icons.outlined.CallToAction
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.Explore
-import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.MusicNote
-import androidx.compose.material.icons.outlined.PermMedia
-import androidx.compose.material.icons.outlined.PictureInPictureAlt
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.SearchOff
-import androidx.compose.material.icons.outlined.Slideshow
-import androidx.compose.material.icons.outlined.Swipe
-import androidx.compose.material.icons.outlined.UnfoldLess
-import androidx.compose.material.icons.outlined.WebAsset
+import androidx.compose.material.icons.filled.Animation
+import androidx.compose.material.icons.filled.CallToAction
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.Explore
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material.icons.filled.PermMedia
+import androidx.compose.material.icons.filled.PictureInPictureAlt
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.SearchOff
+import androidx.compose.material.icons.filled.Slideshow
+import androidx.compose.material.icons.filled.Swipe
+import androidx.compose.material.icons.filled.UnfoldLess
+import androidx.compose.material.icons.filled.WebAsset
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -105,10 +105,10 @@ internal fun NavigationBarScreen(
                         miniBeside,
                         viewModel::setNavMiniBeside,
                         enabled = hideOnScroll,
-                        icon = Icons.Outlined.PictureInPictureAlt,
+                        icon = Icons.Filled.PictureInPictureAlt,
                     )
                 }
-                switch(NavigationBarIndex.scrub, scrub, viewModel::setNavScrub, icon = Icons.Outlined.Swipe)
+                switch(NavigationBarIndex.scrub, scrub, viewModel::setNavScrub, icon = Icons.Filled.Swipe)
                 switch(NavigationBarIndex.iconPop, iconPop, viewModel::setNavIconPop, icon = PebblifyIcons.Animation)
             }
         }
@@ -120,23 +120,23 @@ internal fun NavigationBarScreen(
                 onCheckedChange = viewModel::setShortsTab,
                 enabled = shortsContent,
                 summary = if (shortsContent) null else shortsHiddenSummary,
-                icon = Icons.Outlined.Slideshow,
+                icon = Icons.Filled.Slideshow,
             )
             switch(NavigationBarIndex.music, visibility.music, viewModel::setMusicTab, icon = PebblifyIcons.MusicNote)
             switch(NavigationBarIndex.search, visibility.search, viewModel::setSearchTab, icon = PebblifyIcons.Search)
             if (visibility.search) {
-                switch(NavigationBarIndex.hideTopSearch, hideTopSearch, viewModel::setHideTopSearchWithTab, icon = Icons.Outlined.SearchOff)
+                switch(NavigationBarIndex.hideTopSearch, hideTopSearch, viewModel::setHideTopSearchWithTab, icon = Icons.Filled.SearchOff)
             }
             switch(NavigationBarIndex.explore, visibility.categories, viewModel::setExploreTab, icon = PebblifyIcons.Explore)
             switch(NavigationBarIndex.downloads, visibility.downloads, viewModel::setDownloadsTab, icon = PebblifyIcons.Download)
             switch(NavigationBarIndex.localMedia, visibility.localMedia, viewModel::setLocalMediaTab, icon = PebblifyIcons.Image)
-            switch(NavigationBarIndex.hideOnScroll, hideOnScroll, viewModel::setHideNavOnScroll, icon = Icons.Outlined.UnfoldLess)
+            switch(NavigationBarIndex.hideOnScroll, hideOnScroll, viewModel::setHideNavOnScroll, icon = Icons.Filled.UnfoldLess)
             switch(NavigationBarIndex.showOnSearch, searchShowsBar, viewModel::setSearchShowsNavBar, icon = PebblifyIcons.CallToAction)
             switch(
                 NavigationBarIndex.showOnOtherPages,
                 innerPagesShowBar,
                 viewModel::setInnerPagesShowNavBar,
-                icon = Icons.Outlined.WebAsset,
+                icon = Icons.Filled.WebAsset,
             )
         }
         group(
