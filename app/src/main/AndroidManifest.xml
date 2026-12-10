@@ -621,44 +621,6 @@
             </intent-filter>
         </activity-alias>
 
-        <!-- The icon set the app shipped with before PebbleTube's own. Kept because a listener may
-             have picked one, and an alias that disappears leaves them with no launcher entry. -->
-        <activity-alias
-            android:name=".IconFlowRed"
-            android:enabled="true"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher"
-            android:roundIcon="@mipmap/ic_launcher_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-        <activity-alias
-            android:name=".IconFlowLight"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_flow_light"
-            android:roundIcon="@mipmap/ic_launcher_flow_light_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-        <activity-alias
-            android:name=".IconFlowPlay"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_flow_play"
-            android:roundIcon="@mipmap/ic_launcher_flow_play_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
         <activity-alias
             android:name=".IconAmoled"
             android:enabled="false"
@@ -689,42 +651,6 @@
             android:exported="true"
             android:icon="@mipmap/ic_launcher_ghost"
             android:roundIcon="@mipmap/ic_launcher_ghost_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-        <activity-alias
-            android:name=".IconDynamic"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_dynamic"
-            android:roundIcon="@mipmap/ic_launcher_dynamic_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-        <activity-alias
-            android:name=".IconMaterialSky"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_material_sky"
-            android:roundIcon="@mipmap/ic_launcher_material_sky_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-        <activity-alias
-            android:name=".IconMaterialMint"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_material_mint"
-            android:roundIcon="@mipmap/ic_launcher_material_mint_round"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
