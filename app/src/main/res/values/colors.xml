@@ -33,5 +33,6 @@
     <color name="icon_bg_pt_white">#FFFFFF</color>
     <color name="icon_bg_pt_sage">#4C6B2F</color>
     <color name="icon_bg_pt_ink">#12140F</color>
+    <color name="icon_bg_flow_red">#0F0F0F</color>
 </resources>
 
