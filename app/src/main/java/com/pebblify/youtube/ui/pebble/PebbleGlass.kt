@@ -15,6 +15,7 @@ import com.pebblify.youtube.ui.components.backdrop.backdrops.LayerBackdrop
 import com.pebblify.youtube.ui.components.backdrop.backdrops.layerBackdrop
 import com.pebblify.youtube.ui.components.backdrop.backdrops.rememberLayerBackdrop
 import com.pebblify.youtube.ui.components.backdrop.drawBackdrop
+import com.pebblify.youtube.ui.components.backdrop.isRenderEffectSupported
 import com.pebblify.youtube.ui.components.backdrop.effects.blur
 
 /**
@@ -64,16 +65,33 @@ fun Modifier.pebbleGlass(
     shape: Shape,
     tint: Color,
     border: Color,
-    blurRadius: Dp = 22.dp,
+    blurRadius: Dp = 16.dp,
     borderWidth: Dp = 1.dp,
+    /**
+     * Resolution the backdrop is captured at before it is blurred.
+     *
+     * A blur throws the detail away anyway, so capturing at full resolution is work spent on
+     * pixels nobody sees. Half resolution is indistinguishable under a 16dp blur and costs a
+     * quarter of the memory traffic, which is the difference between a bar that keeps 60fps over
+     * a scrolling feed and one that does not.
+     */
+    captureScale: Float = 0.5f,
+    /**
+     * Reuse the last capture instead of re-recording. Held true for the length of a screen
+     * transition: the content underneath is moving, so a slightly stale blur cannot be seen,
+     * while re-recording a whole screen mid-slide is exactly the work that drops frames.
+     */
+    frozen: () -> Boolean = { false },
 ): Modifier {
-    if (backdrop == null) {
+    // No render effect means no blur: draw the flat slab rather than paying to record a layer
+    // nothing will read.
+    if (backdrop == null || !isRenderEffectSupported()) {
         return this
             .clip(shape)
             .background(tint)
             .border(borderWidth, border, shape)
     }
-    val radiusPx = with(LocalDensity.current) { blurRadius.toPx() }
+    val radiusPx = with(LocalDensity.current) { blurRadius.toPx() * captureScale }
     return this
         .drawBackdrop(
             backdrop = backdrop,
@@ -84,6 +102,8 @@ fun Modifier.pebbleGlass(
             // The frost goes on top of the blur and under the content, which is the order a sheet
             // of frosted glass is built in: blur, then the glass, then what is printed on it.
             onDrawSurface = { drawRect(tint) },
+            backdropScale = captureScale,
+            frozen = frozen,
         )
         .border(borderWidth, border, shape)
 }

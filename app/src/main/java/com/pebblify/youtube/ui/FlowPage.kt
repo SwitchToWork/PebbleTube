@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.graphics.Brush
 import com.pebblify.youtube.ui.pebble.pebble
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.navigation.NamedNavArgument
@@ -31,11 +32,10 @@ internal fun NavGraphBuilder.page(
         // page colour by the first card. It is the whole reason a card can be a flat slab with no
         // shadow and still read as sitting on something.
         val pal = pebble
-        Box(
-            Modifier
-                .fillMaxSize()
-                .background(Brush.verticalGradient(listOf(pal.bgTop, pal.bg))),
-        ) {
+        // Remembered: a page's wash does not change while the page is on screen, and rebuilding the
+        // brush on every recomposition of the route wrapper is work the frame does not have.
+        val wash = remember(pal.bgTop, pal.bg) { Brush.verticalGradient(listOf(pal.bgTop, pal.bg)) }
+        Box(Modifier.fillMaxSize().background(wash)) {
             CompositionLocalProvider(LocalPageAnimationScope provides scope) { scope.content(entry) }
         }
     }

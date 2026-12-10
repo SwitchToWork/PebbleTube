@@ -58,6 +58,7 @@ import com.pebblify.youtube.utils.cipher.PipePipeNsigDecoder
 import com.pebblify.youtube.utils.contentYouTubeLocale
 import com.pebblify.youtube.utils.potoken.VisitorIdentityStore
 import com.pebblify.youtube.utils.potoken.WebPoTokenSession
+import com.pebblify.youtube.ui.pebble.PebbleIconWarmup
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -173,6 +174,10 @@ class FlowApplication :
             // Left by the InnerTube HTTP cache of older builds; nothing writes to it any more.
             cacheDir.resolve("innertube_http_cache").deleteRecursively()
         }
+
+        // Parse the chrome's glyphs now, off the frame thread, so the first screen does not pay for
+        // them on the frame it appears on. See PebbleIconWarmup.
+        PebbleIconWarmup.warm(CoroutineScope(SupervisorJob() + Dispatchers.Default))
 
         DiscordPresenceRuntime.initialize(this, okHttpClient)
 

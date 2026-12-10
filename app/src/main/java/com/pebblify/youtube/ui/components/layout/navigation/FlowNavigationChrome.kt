@@ -103,6 +103,7 @@ fun FlowNavigationChrome(
     onRailWidthChanged: (Dp) -> Unit = {},
     ownerTab: FlowTab? = selectedTab,
     glassBackdrop: LayerBackdrop? = null,
+    glassFrozen: () -> Boolean = { false },
     content: @Composable BoxScope.() -> Unit,
 ) {
     val usesRail = flowUsesNavigationRail()
@@ -162,6 +163,7 @@ fun FlowNavigationChrome(
                     look = barLook,
                     onHeightChanged = onBarHeightChanged,
                     glassBackdrop = glassBackdrop,
+                    glassFrozen = glassFrozen,
                 )
             }
         }
@@ -181,6 +183,7 @@ private fun BoxScope.NavigationBarSlot(
     look: NavBarLook,
     onHeightChanged: (Dp) -> Unit,
     glassBackdrop: LayerBackdrop? = null,
+    glassFrozen: () -> Boolean = { false },
 ) {
     val density = LocalDensity.current
     val bottomInsetPx = ShortNavigationBarDefaults.windowInsets.getBottom(density)
@@ -214,6 +217,7 @@ private fun BoxScope.NavigationBarSlot(
                     labels = look.labels,
                     modifier = barModifier,
                     backdrop = glassBackdrop,
+                    glassFrozen = glassFrozen,
                 )
             }
 

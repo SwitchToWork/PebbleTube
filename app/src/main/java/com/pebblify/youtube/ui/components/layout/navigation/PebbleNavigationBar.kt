@@ -60,6 +60,7 @@ import com.pebblify.youtube.ui.pebble.pebble
 internal fun PebbleNavBar(
     modifier: Modifier = Modifier,
     backdrop: com.pebblify.youtube.ui.components.backdrop.backdrops.LayerBackdrop? = null,
+    glassFrozen: () -> Boolean = { false },
     content: @Composable RowScope.() -> Unit,
 ) {
     val pal = pebble
@@ -83,6 +84,7 @@ internal fun PebbleNavBar(
                     shape = shape,
                     tint = glassTint(pal),
                     border = glassRim(pal),
+                    frozen = glassFrozen,
                 )
                 .padding(horizontal = 6.dp),
         verticalAlignment = Alignment.CenterVertically,

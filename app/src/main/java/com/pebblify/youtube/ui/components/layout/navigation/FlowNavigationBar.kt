@@ -33,10 +33,11 @@ internal fun FlowNavigationBar(
     modifier: Modifier = Modifier,
     labels: NavBarLabels = NavBarLabels.ALWAYS,
     backdrop: LayerBackdrop? = null,
+    glassFrozen: () -> Boolean = { false },
 ) {
     val (barTabs, overflowTabs) = splitTabsForOverflow(tabs, MAX_BAR_TABS)
 
-    PebbleNavBar(modifier = modifier, backdrop = backdrop) {
+    PebbleNavBar(modifier = modifier, backdrop = backdrop, glassFrozen = glassFrozen) {
         barTabs.forEach { tab ->
             val selected = tab == selectedTab
             PebbleNavItem(

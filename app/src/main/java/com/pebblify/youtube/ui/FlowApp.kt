@@ -88,6 +88,7 @@ import com.pebblify.youtube.ui.theme.ThemeMode
 import com.pebblify.youtube.ui.theme.ThemeVariant
 import com.pebblify.youtube.ui.utils.rememberPowerSaveMode
 import com.pebblify.youtube.ui.utils.rememberTouchExplorationEnabled
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlin.math.roundToInt
 
@@ -413,8 +414,18 @@ fun FlowApp(
         // today, a sheet or the mini player next — blurs what is actually behind it rather than
         // approximating it with a colour.
         val pebbleBackdrop = rememberPebbleBackdrop()
+        // While a screen slides, the content under the bar is in motion and its blur is re-recorded
+        // every frame for something nobody can read anyway. Holding the last capture for the length
+        // of the transition is what keeps a tab change from dropping frames.
+        var glassFrozen by remember { mutableStateOf(false) }
+        LaunchedEffect(currentEntry) {
+            glassFrozen = true
+            delay(400)
+            glassFrozen = false
+        }
         FlowNavigationChrome(
             glassBackdrop = pebbleBackdrop,
+            glassFrozen = { glassFrozen },
             tabs = navigationTabs,
             selectedTab = highlightedTab(currentTab, navigationTabs),
             ownerTab = ownerTab,
