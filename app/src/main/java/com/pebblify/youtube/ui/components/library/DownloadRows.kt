@@ -254,7 +254,7 @@ internal fun ActiveDownloadRow(
         when {
             stopped -> {
                 MediaRowAction(
-                    icon = Icons.Default.Refresh,
+                    icon = PebblifyIcons.Refresh,
                     contentDescription = stringResource(R.string.retry),
                     onClick = onRetryClick,
                 )
@@ -262,7 +262,7 @@ internal fun ActiveDownloadRow(
 
             !isMerging -> {
                 MediaRowAction(
-                    icon = if (isPaused) Icons.Default.PlayArrow else Icons.Default.Pause,
+                    icon = if (isPaused) PebblifyIcons.Play else PebblifyIcons.Pause,
                     contentDescription = stringResource(if (isPaused) R.string.resume else R.string.pause),
                     onClick = if (isPaused) onResumeClick else onPauseClick,
                 )

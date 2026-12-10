@@ -106,7 +106,7 @@ internal fun PlaylistDetailList(
                             FlowEmptyState(
                                 title = stringResource(R.string.no_videos_saved),
                                 subtitle = stringResource(R.string.no_videos_saved_body),
-                                icon = Icons.Default.WatchLater,
+                                icon = PebblifyIcons.Clock,
                             )
                         }
 

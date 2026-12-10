@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.subscriptions
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -131,7 +133,7 @@ internal fun SubscriptionsManageContent(
                     FlowToggleOption(
                         value = 1,
                         label = stringResource(R.string.subscriptions_music_chip_label),
-                        icon = Icons.Default.MusicNote,
+                        icon = PebblifyIcons.MusicNote,
                     ),
                 ),
             selected = selectedTabIndex,

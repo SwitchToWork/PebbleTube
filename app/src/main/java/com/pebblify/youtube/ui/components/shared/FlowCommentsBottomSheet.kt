@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shared
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -172,7 +174,7 @@ private fun CommentsSheetHeader(
                     onClick = onClose,
                     modifier = Modifier.size(40.dp),
                 ) {
-                    Icon(Icons.Default.Close, contentDescription = stringResource(R.string.close))
+                    Icon(PebblifyIcons.Close, contentDescription = stringResource(R.string.close))
                 }
             }
             CommentSortChips(

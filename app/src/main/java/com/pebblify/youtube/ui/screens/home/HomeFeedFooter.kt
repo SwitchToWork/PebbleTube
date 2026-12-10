@@ -62,7 +62,7 @@ internal fun FlowFeedFooter(
             modifier = Modifier.padding(top = 8.dp),
         ) {
             Icon(
-                imageVector = Icons.Default.Refresh,
+                imageVector = PebblifyIcons.Refresh,
                 contentDescription = null,
                 modifier = Modifier.size(18.dp),
             )
@@ -105,7 +105,7 @@ internal fun HomeLoadMoreFailed(
             }
             FilledTonalButton(onClick = onRetry) {
                 Icon(
-                    imageVector = Icons.Default.Refresh,
+                    imageVector = PebblifyIcons.Refresh,
                     contentDescription = null,
                     modifier = Modifier.size(18.dp),
                 )

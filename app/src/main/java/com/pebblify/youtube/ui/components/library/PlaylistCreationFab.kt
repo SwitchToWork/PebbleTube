@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.library
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -53,7 +55,7 @@ internal fun PlaylistCreationFabMenu(
                 onCheckedChange = { expanded = it },
             ) {
                 val icon by remember {
-                    derivedStateOf { if (checkedProgress > 0.5f) Icons.Default.Close else Icons.Default.Add }
+                    derivedStateOf { if (checkedProgress > 0.5f) PebblifyIcons.Close else PebblifyIcons.Add }
                 }
                 Icon(
                     painter = rememberVectorPainter(icon),
@@ -75,7 +77,7 @@ internal fun PlaylistCreationFabMenu(
                 expanded = false
                 onCreateVideo()
             },
-            icon = { Icon(Icons.Default.VideoLibrary, contentDescription = null) },
+            icon = { Icon(PebblifyIcons.Library, contentDescription = null) },
             text = { Text(stringResource(R.string.video)) },
         )
         FloatingActionButtonMenuItem(
@@ -83,7 +85,7 @@ internal fun PlaylistCreationFabMenu(
                 expanded = false
                 onCreateMusic()
             },
-            icon = { Icon(Icons.Default.MusicNote, contentDescription = null) },
+            icon = { Icon(PebblifyIcons.MusicNote, contentDescription = null) },
             text = { Text(stringResource(R.string.tab_music)) },
         )
         FloatingActionButtonMenuItem(

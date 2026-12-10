@@ -49,7 +49,7 @@ fun SaveSongSheet(
     SaveToCollectionSheet(
         title = stringResource(R.string.title_add_to_playlist),
         entries = entries,
-        placeholderIcon = Icons.Default.MusicNote,
+        placeholderIcon = PebblifyIcons.MusicNote,
         createLabel = stringResource(R.string.create_new_playlist),
         emptyLabel = stringResource(R.string.empty_playlists_dialog),
         onToggle = { entry -> viewModel.toggle(track, entry.id) },
@@ -99,7 +99,7 @@ fun SaveSongsSheet(
     SaveToCollectionSheet(
         title = pluralStringResource(R.plurals.add_songs_to_playlist_title, tracks.size, tracks.size),
         entries = entries,
-        placeholderIcon = Icons.Default.MusicNote,
+        placeholderIcon = PebblifyIcons.MusicNote,
         createLabel = stringResource(R.string.create_new_playlist),
         emptyLabel = stringResource(R.string.empty_playlists_dialog),
         onToggle = { entry -> if (!entry.isSaved) viewModel.addAll(tracks, entry.id) },

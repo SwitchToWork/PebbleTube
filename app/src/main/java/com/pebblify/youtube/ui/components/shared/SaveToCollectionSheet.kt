@@ -183,7 +183,7 @@ private fun CollectionSheetContent(
                             .heightIn(min = buttonHeight),
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Add,
+                        imageVector = PebblifyIcons.Add,
                         contentDescription = null,
                         modifier = Modifier.size(ButtonDefaults.iconSizeFor(buttonHeight)),
                     )

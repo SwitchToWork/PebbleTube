@@ -178,7 +178,7 @@ internal fun NotesScreen(
                             if (!showingDetailAlone && !state.all.isNullOrEmpty()) {
                                 NotesSortButton(selected = state.sort, onSelected = viewModel::setSort)
                                 IconButton(onClick = { selecting = true }) {
-                                    Icon(Icons.Default.Checklist, contentDescription = stringResource(R.string.notes_select))
+                                    Icon(PebblifyIcons.Checklist, contentDescription = stringResource(R.string.notes_select))
                                 }
                             }
                             if (openNote != null && (showingDetailAlone || twoPane)) {
@@ -265,7 +265,7 @@ internal fun NotesScreen(
                     listOf(
                         FlowSelectionAction(PebblifyIcons.Trash, stringResource(R.string.action_delete)) { delete(selectedNotes) },
                         FlowSelectionAction(PebblifyIcons.Share, stringResource(R.string.action_share)) { share(selectedNotes) },
-                        FlowSelectionAction(Icons.Default.SwapVert, stringResource(R.string.notes_reorder)) {
+                        FlowSelectionAction(PebblifyIcons.SwapVert, stringResource(R.string.notes_reorder)) {
                             exitSelection()
                             viewModel.startReordering()
                             reordering = true
@@ -302,7 +302,7 @@ private fun NotesSortButton(
             NotesSort.entries.forEach { sort ->
                 DropdownMenuItem(
                     text = { Text(stringResource(sort.labelRes)) },
-                    trailingIcon = { if (sort == selected) Icon(Icons.Default.Check, contentDescription = null) },
+                    trailingIcon = { if (sort == selected) Icon(PebblifyIcons.Check, contentDescription = null) },
                     onClick = {
                         open = false
                         onSelected(sort)

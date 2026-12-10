@@ -76,7 +76,7 @@ internal fun PlaylistDetailTopBar(
             }
             if (canSelect) {
                 IconButton(onClick = onEnterSelection) {
-                    Icon(imageVector = Icons.Default.Checklist, contentDescription = stringResource(R.string.select_videos))
+                    Icon(imageVector = PebblifyIcons.Checklist, contentDescription = stringResource(R.string.select_videos))
                 }
             }
         },

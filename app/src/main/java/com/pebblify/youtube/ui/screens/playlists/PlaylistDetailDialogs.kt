@@ -64,7 +64,7 @@ internal fun PlaylistDetailDialogs(
                 confirmLabel = stringResource(R.string.action_save),
                 initialName = uiState.playlistName,
                 initialDescription = uiState.description,
-                icon = Icons.Default.Edit,
+                icon = PebblifyIcons.Edit,
                 onDismiss = onDismiss,
                 onConfirm = { name, description ->
                     viewModel.updatePlaylist(name, description)
@@ -119,7 +119,7 @@ internal fun PlaylistDetailDialogs(
             val count = dialog.ids.size
             FlowAlertDialog(
                 onDismissRequest = onDismiss,
-                icon = { Icon(Icons.Default.Delete, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
+                icon = { Icon(PebblifyIcons.Trash, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
                 title = { Text(pluralStringResource(R.plurals.remove_selected_videos_title, count, count)) },
                 text = {
                     Text(

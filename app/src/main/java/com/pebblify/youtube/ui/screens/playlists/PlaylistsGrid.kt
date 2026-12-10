@@ -105,7 +105,7 @@ private fun LazyGridScope.emptyPlaylists(kind: MediaKind) {
         } else {
             FlowEmptyState(
                 title = stringResource(R.string.empty_music_playlists),
-                icon = Icons.Default.MusicNote,
+                icon = PebblifyIcons.MusicNote,
             )
         }
     }

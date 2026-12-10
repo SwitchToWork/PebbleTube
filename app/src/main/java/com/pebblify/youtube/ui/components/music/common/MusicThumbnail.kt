@@ -6,6 +6,8 @@
 
 package com.pebblify.youtube.ui.components.music.common
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -91,7 +93,7 @@ fun MusicThumbnail(
                         .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.7f)),
             ) {
                 Icon(
-                    imageVector = Icons.Default.Check,
+                    imageVector = PebblifyIcons.Check,
                     contentDescription = stringResource(R.string.ui_selected),
                     tint = MaterialTheme.colorScheme.onPrimary,
                     modifier = Modifier.size(size / 2),

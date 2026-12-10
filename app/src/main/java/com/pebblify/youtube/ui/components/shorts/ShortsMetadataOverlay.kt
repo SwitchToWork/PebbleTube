@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shorts
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -205,7 +207,7 @@ private fun ShortsSubscribeIconToggle(
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
-                        imageVector = if (isSubscribed) Icons.Default.Check else Icons.Default.Add,
+                        imageVector = if (isSubscribed) PebblifyIcons.Check else PebblifyIcons.Add,
                         contentDescription = description,
                         modifier = Modifier.size(SubscribeToggleIconSize),
                     )
@@ -229,7 +231,7 @@ private fun ShortsLinkedVideoChip(linkedVideo: ShortLinkedVideo) {
         },
         leadingIcon = {
             Icon(
-                imageVector = Icons.Default.PlayArrow,
+                imageVector = PebblifyIcons.Play,
                 contentDescription = null,
                 modifier = Modifier.size(AssistChipDefaults.IconSize),
             )

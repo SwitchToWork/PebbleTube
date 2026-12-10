@@ -31,8 +31,14 @@ Both are GPL-3.0, and so is this. See [License](License) and [NOTICE](NOTICE).
 - **Pebble is the default palette** (`ThemeMode.SAGE`, shown in the picker as *Pebble*). The rest
   of Flow's catalogue is still there, and a non-Pebble palette still gets a Pebble palette derived
   from it, so Pebble components work under any of them.
+- **The app's own face** — OneGitSans ships as the default family, one variable file carrying every
+  weight the type scale asks for.
+- **The app's own icons** — 969 Material icon call sites replaced with the Pebble set across 330
+  files. The ones that remain are glyphs the set does not draw.
 - **Pill navigation** — the bottom bar is one floating slab with a pill per tab and the accent's
   wash behind the chosen one.
+- **Slabs and pills** — a feed card is one flat card holding its picture and its text; every chip
+  and button that is not a card is a pill.
 - **The page wash** — routes paint a vertical gradient rather than a flat fill, which is what lets
   a card be a flat slab with no shadow and still read as sitting on something.
 - **Frosted glass** — Kyant's backdrop engine is vendored as source (`ui/components/backdrop`,

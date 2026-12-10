@@ -338,7 +338,7 @@ fun MediaDownloadSheetCompact(
                     },
                     enabled = currentThreads < MAX_THREADS,
                 ) {
-                    Icon(Icons.Default.Add, contentDescription = stringResource(R.string.download_threads_increase))
+                    Icon(PebblifyIcons.Add, contentDescription = stringResource(R.string.download_threads_increase))
                 }
             }
         }

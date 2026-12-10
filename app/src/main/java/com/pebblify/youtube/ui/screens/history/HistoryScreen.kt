@@ -144,7 +144,7 @@ fun HistoryScreen(
                         .padding(SearchFieldPadding),
                 leadingIcon = {
                     Icon(
-                        imageVector = Icons.Default.Search,
+                        imageVector = PebblifyIcons.Search,
                         contentDescription = null,
                     )
                 },

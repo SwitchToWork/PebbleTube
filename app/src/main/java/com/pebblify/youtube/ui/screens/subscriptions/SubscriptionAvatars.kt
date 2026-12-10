@@ -120,7 +120,7 @@ internal fun ChannelAvatarItem(
             ChannelGroupBadge(channelId = channel.id)
             if (channel.isMusic) {
                 ChannelTypeBadge(
-                    icon = Icons.Default.MusicNote,
+                    icon = PebblifyIcons.MusicNote,
                     contentDescription = stringResource(R.string.subscriptions_music_badge_cd),
                     modifier =
                         Modifier

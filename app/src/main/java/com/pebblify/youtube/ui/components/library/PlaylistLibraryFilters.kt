@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.library
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -94,7 +96,7 @@ internal fun PlaylistLibraryFilterRow(
                                 if (filter == selectedOwnership) {
                                     {
                                         Icon(
-                                            imageVector = Icons.Default.Check,
+                                            imageVector = PebblifyIcons.Check,
                                             contentDescription = null,
                                             modifier = Modifier.size(MenuIconSize),
                                         )

@@ -6,6 +6,8 @@
 
 package com.pebblify.youtube.ui.components.music.item
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
@@ -242,7 +244,7 @@ fun MusicTrackItem(
         if (showMenu) {
             IconButton(onClick = onMenuClick) {
                 Icon(
-                    imageVector = Icons.Default.MoreVert,
+                    imageVector = PebblifyIcons.More,
                     contentDescription = stringResource(R.string.more_options),
                     tint = if (highlight != null) highlight.onContainer else scheme.onSurfaceVariant,
                 )

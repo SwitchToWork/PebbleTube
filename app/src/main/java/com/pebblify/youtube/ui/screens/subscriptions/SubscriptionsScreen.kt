@@ -175,7 +175,7 @@ fun SubscriptionsScreen(
                                         },
                                         trailingIcon = {
                                             if (uiState.sortMode == mode) {
-                                                Icon(Icons.Default.Check, contentDescription = null)
+                                                Icon(PebblifyIcons.Check, contentDescription = null)
                                             }
                                         },
                                     )
@@ -246,7 +246,7 @@ fun SubscriptionsScreen(
                                     IconButton(onClick = { viewModel.toggleViewMode() }) {
                                         Icon(
                                             imageVector =
-                                                if (uiState.isFullWidthView) Icons.AutoMirrored.Filled.ViewList else Icons.Default.GridView,
+                                                if (uiState.isFullWidthView) Icons.AutoMirrored.Filled.ViewList else PebblifyIcons.Grid,
                                             contentDescription = stringResource(R.string.toggle_view_mode),
                                         )
                                     }

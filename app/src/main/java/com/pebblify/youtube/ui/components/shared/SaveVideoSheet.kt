@@ -77,7 +77,7 @@ fun SaveVideoSheet(
         CollectionEditDialog(
             title = stringResource(R.string.create_new_playlist),
             confirmLabel = stringResource(R.string.create),
-            icon = Icons.Default.PlaylistAdd,
+            icon = PebblifyIcons.PlaylistAdd,
             onDismiss = { showCreateDialog = false },
             onConfirm = { name, description ->
                 viewModel.createAndAdd(video, name, description)

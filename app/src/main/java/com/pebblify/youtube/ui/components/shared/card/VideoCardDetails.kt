@@ -167,7 +167,7 @@ internal fun VideoCardSideActions(
     Column(modifier = modifier.offset(y = -alignTo)) {
         IconButton(onClick = { state.sheets.showQuickActions = true }) {
             Icon(
-                imageVector = Icons.Default.MoreVert,
+                imageVector = PebblifyIcons.More,
                 contentDescription = stringResource(R.string.more_options),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )

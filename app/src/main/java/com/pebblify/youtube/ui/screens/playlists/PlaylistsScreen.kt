@@ -284,7 +284,7 @@ fun PlaylistsScreen(
                     if (isVideo) R.string.create_new_playlist else R.string.new_playlist_button,
                 ),
             confirmLabel = stringResource(R.string.create),
-            icon = if (isVideo) Icons.Default.VideoLibrary else Icons.Default.MusicNote,
+            icon = if (isVideo) PebblifyIcons.Library else PebblifyIcons.MusicNote,
             onDismiss = { creationTarget = null },
             onConfirm = { name, description ->
                 if (isVideo) {

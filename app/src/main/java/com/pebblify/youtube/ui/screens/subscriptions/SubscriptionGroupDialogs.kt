@@ -113,7 +113,7 @@ internal fun SubscriptionGroupsManagerDialog(
         },
         confirmButton = {
             TextButton(onClick = onCreateNew) {
-                Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(ActionGlyphSize))
+                Icon(PebblifyIcons.Add, contentDescription = null, modifier = Modifier.size(ActionGlyphSize))
                 Spacer(modifier = Modifier.width(RowVerticalPadding))
                 Text(stringResource(R.string.new_group))
             }
@@ -252,14 +252,14 @@ private fun SubscriptionGroupsReorderList(
                             }
                             IconButton(onClick = { onEdit(group) }, modifier = Modifier.size(ActionIconSize)) {
                                 Icon(
-                                    imageVector = Icons.Default.Edit,
+                                    imageVector = PebblifyIcons.Edit,
                                     contentDescription = null,
                                     modifier = Modifier.size(ActionGlyphSize),
                                 )
                             }
                             IconButton(onClick = { onDelete(group) }, modifier = Modifier.size(ActionIconSize)) {
                                 Icon(
-                                    imageVector = Icons.Default.Delete,
+                                    imageVector = PebblifyIcons.Trash,
                                     contentDescription = null,
                                     modifier = Modifier.size(ActionGlyphSize),
                                     tint = MaterialTheme.colorScheme.error,
@@ -331,7 +331,7 @@ internal fun SubscriptionCreateEditGroupDialog(
                     modifier = Modifier.fillMaxWidth(),
                     leadingIcon = {
                         Icon(
-                            imageVector = Icons.Default.Search,
+                            imageVector = PebblifyIcons.Search,
                             contentDescription = null,
                         )
                     },

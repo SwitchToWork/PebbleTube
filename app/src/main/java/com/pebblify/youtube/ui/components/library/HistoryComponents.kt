@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.library
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -327,7 +329,7 @@ internal fun HistoryEntryRow(
         thumbnailWidth = thumbnailWidth,
     ) {
         MediaRowAction(
-            icon = Icons.Default.Close,
+            icon = PebblifyIcons.Close,
             contentDescription = removeLabel,
             onClick = { onRemove(entry) },
         )
@@ -363,7 +365,7 @@ internal fun ShortsHistoryRow(
                 trailingContent = {
                     IconButton(onClick = { entriesById[video.id]?.let(onRemove) }) {
                         Icon(
-                            imageVector = Icons.Default.Close,
+                            imageVector = PebblifyIcons.Close,
                             contentDescription = removeLabel,
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         )

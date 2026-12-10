@@ -133,7 +133,7 @@ fun FlowTopBarOverflow(
     Box(modifier = modifier) {
         IconButton(onClick = { expanded = true }) {
             Icon(
-                imageVector = Icons.Default.MoreVert,
+                imageVector = PebblifyIcons.More,
                 contentDescription = contentDescription,
             )
         }

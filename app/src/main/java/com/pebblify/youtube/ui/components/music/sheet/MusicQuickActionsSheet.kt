@@ -126,7 +126,7 @@ fun MusicQuickActionsSheet(
                     ArtworkThumbnail(
                         thumbnailUrl = track.listThumbnailUrl,
                         size = QuickActionsDefaults.SquareArtworkSize,
-                        placeholder = Icons.Default.MusicNote,
+                        placeholder = PebblifyIcons.MusicNote,
                     )
                 }
                 val isDeviceFile = LocalMediaIds.isLocal(track.videoId)

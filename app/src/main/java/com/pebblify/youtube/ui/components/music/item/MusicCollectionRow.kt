@@ -6,6 +6,8 @@
 
 package com.pebblify.youtube.ui.components.music.item
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Column
@@ -121,7 +123,7 @@ fun MusicCollectionRow(
         if (onMenuClick != null) {
             IconButton(onClick = onMenuClick) {
                 Icon(
-                    imageVector = Icons.Default.MoreVert,
+                    imageVector = PebblifyIcons.More,
                     contentDescription = stringResource(R.string.more_options),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

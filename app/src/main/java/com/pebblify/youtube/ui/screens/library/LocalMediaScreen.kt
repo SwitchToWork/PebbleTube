@@ -387,7 +387,7 @@ private fun LocalMediaTopBar(
             if (canSelect) {
                 IconButton(
                     onClick = onSelect,
-                ) { Icon(Icons.Default.Checklist, contentDescription = stringResource(R.string.select_videos)) }
+                ) { Icon(PebblifyIcons.Checklist, contentDescription = stringResource(R.string.select_videos)) }
             }
             IconButton(onClick = onOpenSettings) {
                 Icon(PebblifyIcons.Settings, contentDescription = stringResource(R.string.settings_local_media_title))

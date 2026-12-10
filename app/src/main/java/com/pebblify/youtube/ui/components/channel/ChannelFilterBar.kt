@@ -84,7 +84,7 @@ internal fun ChannelFilterBar(
             )
             IconButton(onClick = onSearchToggle) {
                 Icon(
-                    imageVector = Icons.Default.Close,
+                    imageVector = PebblifyIcons.Close,
                     contentDescription = stringResource(R.string.channel_search_close),
                     modifier = Modifier.size(22.dp),
                 )
@@ -152,7 +152,7 @@ internal fun ChannelFilterBar(
         if (!showListControls) return@Row
         IconButton(onClick = onSearchToggle) {
             Icon(
-                imageVector = Icons.Default.Search,
+                imageVector = PebblifyIcons.Search,
                 contentDescription = stringResource(R.string.channel_search_open),
                 modifier = Modifier.size(22.dp),
             )

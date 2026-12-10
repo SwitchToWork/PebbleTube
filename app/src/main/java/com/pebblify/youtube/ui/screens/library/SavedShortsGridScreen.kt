@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.library
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.PaddingValues
@@ -55,7 +57,7 @@ fun SavedShortsGridScreen(
             FlowEmptyState(
                 modifier = Modifier.padding(padding),
                 title = stringResource(R.string.empty_saved_shorts),
-                icon = Icons.Default.PlayArrow,
+                icon = PebblifyIcons.Play,
             )
         } else {
             BoxWithConstraints(modifier = Modifier.padding(padding)) {

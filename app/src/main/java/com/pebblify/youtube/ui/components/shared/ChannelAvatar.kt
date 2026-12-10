@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shared
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -43,7 +45,7 @@ fun ChannelAvatarImage(
 ) {
     var currentModel by remember(url) {
         val highQualityUrl = ThumbnailUrlResolver.resolveChannelAvatar(url)
-        val initial = highQualityUrl.takeIf { it.isNotEmpty() } ?: Icons.Default.AccountCircle
+        val initial = highQualityUrl.takeIf { it.isNotEmpty() } ?: PebblifyIcons.AccountCircle
         if (initial is ImageVector) {
             Log.d(AVATAR_TAG, "null/empty url for '$contentDescription', using icon")
         } else {
@@ -88,11 +90,11 @@ fun ChannelAvatarImage(
                             currentModel = lowRes
                         } else {
                             Log.e(AVATAR_TAG, "Failed '$src' ($errMsg), no size param to replace → icon")
-                            currentModel = Icons.Default.AccountCircle
+                            currentModel = PebblifyIcons.AccountCircle
                         }
                     } else {
                         Log.e(AVATAR_TAG, "Retry also failed for '$model' ($errMsg) → icon")
-                        currentModel = Icons.Default.AccountCircle
+                        currentModel = PebblifyIcons.AccountCircle
                     }
                 },
             )

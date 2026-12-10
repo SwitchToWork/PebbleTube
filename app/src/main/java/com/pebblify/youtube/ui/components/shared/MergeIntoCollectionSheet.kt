@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shared
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -149,7 +151,7 @@ fun MergeIntoCollectionSheet(
                                 .heightIn(min = buttonHeight),
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Add,
+                            imageVector = PebblifyIcons.Add,
                             contentDescription = null,
                             modifier = Modifier.size(ButtonDefaults.iconSizeFor(buttonHeight)),
                         )

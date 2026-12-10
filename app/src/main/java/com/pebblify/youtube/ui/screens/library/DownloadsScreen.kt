@@ -217,7 +217,7 @@ fun DownloadsScreen(
                         }
                     } else if (shownIds.isNotEmpty()) {
                         IconButton(onClick = { selectionMode = true }) {
-                            Icon(Icons.Default.Checklist, contentDescription = stringResource(R.string.select_videos))
+                            Icon(PebblifyIcons.Checklist, contentDescription = stringResource(R.string.select_videos))
                         }
                     }
                 },

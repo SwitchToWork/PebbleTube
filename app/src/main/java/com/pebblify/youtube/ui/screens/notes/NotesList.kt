@@ -83,7 +83,7 @@ internal fun NotesListPane(
                 Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 8.dp),
-            leadingIcon = { Icon(imageVector = Icons.Default.Search, contentDescription = null) },
+            leadingIcon = { Icon(imageVector = PebblifyIcons.Search, contentDescription = null) },
             releaseFocusWithKeyboard = true,
         )
         FlowConnectedToggleGroup(
@@ -115,7 +115,7 @@ internal fun NotesListPane(
                 FlowEmptyState(
                     title = stringResource(R.string.notes_no_match_title),
                     subtitle = stringResource(R.string.notes_no_match_body),
-                    icon = Icons.Default.Search,
+                    icon = PebblifyIcons.Search,
                 )
             }
 

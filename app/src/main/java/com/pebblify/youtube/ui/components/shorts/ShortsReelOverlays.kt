@@ -120,7 +120,7 @@ internal fun ShortsAutoScrollBadge(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(
-                    imageVector = Icons.Default.Timer,
+                    imageVector = PebblifyIcons.AutoTimer,
                     contentDescription = null,
                     tint = PlayerScrimContent,
                     modifier = Modifier.size(16.dp),

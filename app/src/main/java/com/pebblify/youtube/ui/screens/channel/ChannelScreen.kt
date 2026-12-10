@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.channel
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.content.Intent
 import android.util.Log
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -192,7 +194,7 @@ fun ChannelScreen(
                     if (showLayoutToggle) {
                         IconButton(onClick = { coroutineScope.launch { preferences.setChannelIsGridView(!isGridView) } }) {
                             Icon(
-                                imageVector = if (isGridView) Icons.Default.ViewList else Icons.Default.GridView,
+                                imageVector = if (isGridView) Icons.Default.ViewList else PebblifyIcons.Grid,
                                 contentDescription =
                                     if (isGridView) {
                                         stringResource(R.string.ui_list_view)
@@ -214,7 +216,7 @@ fun ChannelScreen(
                         context.startActivity(Intent.createChooser(shareIntent, null))
                     }) {
                         Icon(
-                            imageVector = Icons.Default.Share,
+                            imageVector = PebblifyIcons.Share,
                             contentDescription = stringResource(R.string.share),
                         )
                     }

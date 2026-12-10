@@ -213,7 +213,7 @@ private fun PlaylistCardMenu(
     Box {
         IconButton(onClick = { showMenu = true }) {
             Icon(
-                imageVector = Icons.Default.MoreVert,
+                imageVector = PebblifyIcons.More,
                 contentDescription = stringResource(R.string.more_options),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -238,7 +238,7 @@ private fun PlaylistCardMenu(
                 },
                 leadingIcon = {
                     Icon(
-                        imageVector = Icons.Default.Delete,
+                        imageVector = PebblifyIcons.Trash,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.error,
                     )

@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.subscriptions
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -112,7 +114,7 @@ internal fun SubscriptionsFeedHeader(
                 modifier = Modifier.size(GroupEditButtonSize),
             ) {
                 Icon(
-                    imageVector = Icons.Default.Edit,
+                    imageVector = PebblifyIcons.Edit,
                     contentDescription = stringResource(R.string.manage_groups),
                     modifier = Modifier.size(GroupEditGlyphSize),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,

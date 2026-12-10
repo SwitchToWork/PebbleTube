@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.library
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
@@ -77,7 +79,7 @@ internal fun PlaylistActionsMenu(
                     onDismiss()
                     onDownload()
                 },
-                leadingIcon = { Icon(Icons.Default.Download, contentDescription = null) },
+                leadingIcon = { Icon(PebblifyIcons.Download, contentDescription = null) },
             )
         }
         if (onRename != null) {
@@ -87,7 +89,7 @@ internal fun PlaylistActionsMenu(
                     onDismiss()
                     onRename()
                 },
-                leadingIcon = { Icon(Icons.Default.Edit, contentDescription = null) },
+                leadingIcon = { Icon(PebblifyIcons.Edit, contentDescription = null) },
             )
         }
         DropdownMenuItem(
@@ -96,7 +98,7 @@ internal fun PlaylistActionsMenu(
                 onDismiss()
                 onDelete()
             },
-            leadingIcon = { Icon(Icons.Default.Delete, contentDescription = null) },
+            leadingIcon = { Icon(PebblifyIcons.Trash, contentDescription = null) },
         )
     }
 }

@@ -6,6 +6,8 @@
 
 package com.pebblify.youtube.ui.components.music.item
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.combinedClickable
@@ -166,7 +168,7 @@ fun BoxScope.MusicCardOverflowButton(onClick: () -> Unit) {
         modifier = Modifier.align(Alignment.TopEnd),
     ) {
         Icon(
-            imageVector = Icons.Default.MoreVert,
+            imageVector = PebblifyIcons.More,
             contentDescription = stringResource(R.string.more_options),
             tint = MaterialTheme.colorScheme.onSurface,
         )
