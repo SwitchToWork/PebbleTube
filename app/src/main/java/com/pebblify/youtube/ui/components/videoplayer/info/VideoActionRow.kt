@@ -44,6 +44,7 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
+import com.pebblify.youtube.ui.pebble.pebble
 import com.pebblify.youtube.utils.formatViewCount
 
 private val ActionSpacing = 8.dp
@@ -310,9 +311,11 @@ private fun ActionButton(
         },
         shapes = ButtonDefaults.shapes(),
         colors =
+            // Pebble's resting pill: the page's own chip colour with ink on it. Only a checked
+            // toggle takes the accent's wash, so the row is quiet until you have said something.
             ButtonDefaults.filledTonalButtonColors(
-                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                contentColor = MaterialTheme.colorScheme.onSurface,
+                containerColor = pebble.chip,
+                contentColor = pebble.ink,
             ),
         contentPadding = ActionContentPadding,
     ) {
@@ -330,10 +333,10 @@ private fun ActionButton(
 @Composable
 private fun actionToggleColors() =
     ToggleButtonDefaults.colors(
-        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-        contentColor = MaterialTheme.colorScheme.onSurface,
-        checkedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
-        checkedContentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+        containerColor = pebble.chip,
+        contentColor = pebble.ink,
+        checkedContainerColor = pebble.soft,
+        checkedContentColor = pebble.accentDeep,
     )
 
 @Composable

@@ -48,44 +48,9 @@ fun FlowPillChip(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    FilterChip(
-        selected = selected,
-        onClick = onClick,
-        modifier = modifier,
-        label = {
-            Text(
-                text = label,
-                style = MaterialTheme.typography.labelLarge,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        },
-        leadingIcon =
-            if (selected) {
-                {
-                    Icon(
-                        imageVector = PebblifyIcons.Check,
-                        contentDescription = null,
-                        modifier = Modifier.size(FilterChipDefaults.IconSize),
-                    )
-                }
-            } else {
-                null
-            },
-        shape = CircleShape,
-        colors =
-            FilterChipDefaults.filterChipColors(
-                selectedContainerColor = MaterialTheme.colorScheme.primary,
-                selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
-                selectedLeadingIconColor = MaterialTheme.colorScheme.onPrimary,
-            ),
-        border =
-            FilterChipDefaults.filterChipBorder(
-                enabled = true,
-                selected = selected,
-                borderColor = MaterialTheme.colorScheme.outlineVariant,
-            ),
-    )
+    // The same pill as every other chip in the app. Pebble marks a choice with a fill, never with a
+    // tick and never with an outline, so a cloud of these reads as one material in two states.
+    PebbleChip(label = label, selected = selected, onClick = onClick, modifier = modifier)
 }
 
 /**

@@ -80,7 +80,7 @@ fun FlowDropdownFilterChip(
 
 /** The chip itself: one pill, two states, and a trailing glyph for the variants that need one. */
 @Composable
-private fun PebbleChip(
+internal fun PebbleChip(
     label: String,
     selected: Boolean,
     onClick: () -> Unit,
