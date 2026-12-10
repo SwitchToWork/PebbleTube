@@ -6,6 +6,8 @@
 
 package com.pebblify.youtube.ui.components.music.detail
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.fadeIn
@@ -80,7 +82,7 @@ fun MusicHeroTopBar(
         navigationIcon = {
             IconButton(onClick = onBack, colors = iconColors, modifier = Modifier.dpadDownTo(contentFocus)) {
                 Icon(
-                    imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                    imageVector = PebblifyIcons.ArrowBack,
                     contentDescription = stringResource(R.string.btn_back),
                 )
             }

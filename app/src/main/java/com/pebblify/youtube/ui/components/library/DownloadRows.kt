@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.library
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.text.format.Formatter
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -143,7 +145,7 @@ internal fun VideoDownloadItem(
             onDismiss = { showMenu = false },
             onRemoveFromCollection = onDeleteClick,
             removeFromCollectionLabel = stringResource(R.string.delete),
-            removeFromCollectionIcon = Icons.Outlined.Delete,
+            removeFromCollectionIcon = PebblifyIcons.Trash,
         )
     }
 }
@@ -176,7 +178,7 @@ internal fun MusicDownloadRow(
                 null
             },
     ) {
-        ArtworkThumbnail(thumbnailUrl = downloadedTrack.track.thumbnailUrl, placeholder = Icons.Outlined.MusicNote)
+        ArtworkThumbnail(thumbnailUrl = downloadedTrack.track.thumbnailUrl, placeholder = PebblifyIcons.MusicNote)
     }
 }
 
@@ -267,7 +269,7 @@ internal fun ActiveDownloadRow(
             }
         }
         MediaRowAction(
-            icon = Icons.Outlined.Close,
+            icon = PebblifyIcons.Close,
             contentDescription = stringResource(R.string.cd_delete_download, download.download.title),
             onClick = onCancelClick,
         )

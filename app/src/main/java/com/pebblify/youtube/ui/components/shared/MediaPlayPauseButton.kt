@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shared
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -63,7 +65,7 @@ fun MediaPlayPauseButton(
             )
         } else {
             Icon(
-                imageVector = if (isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                imageVector = if (isPlaying) PebblifyIcons.Pause else PebblifyIcons.Play,
                 contentDescription = stringResource(if (isPlaying) R.string.pause else R.string.play),
             )
         }

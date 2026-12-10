@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.onboarding
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -58,7 +60,7 @@ internal fun ArtistsStep(
                 modifier = Modifier.fillMaxWidth(),
                 onSearch = { focusManager.clearFocus() },
                 onClear = { picker.onQueryChange("") },
-                leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
+                leadingIcon = { Icon(PebblifyIcons.Search, contentDescription = null) },
             )
         }
         artistSection("picked", R.string.favourite_artists_picked, state.picked, pickedIds, picker::setFavourite)

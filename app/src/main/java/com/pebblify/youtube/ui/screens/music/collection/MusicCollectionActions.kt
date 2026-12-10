@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.music.collection
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.PlaylistAdd
 import androidx.compose.material.icons.rounded.Add
@@ -43,22 +45,22 @@ internal fun collectionMenu(
             )
         }
         if (state.isOwn || state.kind == MusicCollectionKind.SAVED) {
-            add(CollectionMenuItem(stringResource(R.string.playlist_move_to_videos), Icons.Rounded.VideoLibrary, onClick = onMoveToVideos))
+            add(CollectionMenuItem(stringResource(R.string.playlist_move_to_videos), PebblifyIcons.Library, onClick = onMoveToVideos))
         }
         if (state.isOwn) {
-            add(CollectionMenuItem(stringResource(R.string.ui_add_songs), Icons.Rounded.Add, onClick = onAddSongs))
-            add(CollectionMenuItem(stringResource(R.string.edit_playlist_action), Icons.Rounded.Edit, onClick = onEdit))
+            add(CollectionMenuItem(stringResource(R.string.ui_add_songs), PebblifyIcons.Add, onClick = onAddSongs))
+            add(CollectionMenuItem(stringResource(R.string.edit_playlist_action), PebblifyIcons.Edit, onClick = onEdit))
             add(
                 CollectionMenuItem(
                     stringResource(R.string.delete_playlist_action),
-                    Icons.Rounded.Delete,
+                    PebblifyIcons.Trash,
                     destructive = true,
                     onClick = onDelete,
                 ),
             )
         } else {
             val label = stringResource(R.string.add_all_to_playlist)
-            add(CollectionMenuItem(label, Icons.AutoMirrored.Rounded.PlaylistAdd, onClick = onAddAll))
+            add(CollectionMenuItem(label, PebblifyIcons.PlaylistAdd, onClick = onAddAll))
         }
     }
 
@@ -91,10 +93,10 @@ internal fun selectionActions(
     onRemove: () -> Unit,
 ): List<FlowSelectionAction> =
     buildList {
-        add(FlowSelectionAction(Icons.Rounded.QueuePlayNext, stringResource(R.string.play_next), onClick = onPlayNext))
-        add(FlowSelectionAction(Icons.Rounded.AddToQueue, stringResource(R.string.add_to_queue), onClick = onAddToQueue))
-        add(FlowSelectionAction(Icons.AutoMirrored.Rounded.PlaylistAdd, stringResource(R.string.add_to_playlist), onClick = onAddTo))
-        add(FlowSelectionAction(Icons.Rounded.Download, stringResource(R.string.download), onClick = onDownload))
+        add(FlowSelectionAction(PebblifyIcons.Queue, stringResource(R.string.play_next), onClick = onPlayNext))
+        add(FlowSelectionAction(PebblifyIcons.AddToQueue, stringResource(R.string.add_to_queue), onClick = onAddToQueue))
+        add(FlowSelectionAction(PebblifyIcons.PlaylistAdd, stringResource(R.string.add_to_playlist), onClick = onAddTo))
+        add(FlowSelectionAction(PebblifyIcons.Download, stringResource(R.string.download), onClick = onDownload))
         when (state.kind) {
             MusicCollectionKind.OWN -> {
                 add(

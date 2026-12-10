@@ -2,6 +2,8 @@
 
 package com.pebblify.youtube.ui.screens.recognition
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -177,7 +179,7 @@ internal fun RecognitionShapes(
         contentAlignment = Alignment.Center,
     ) {
         Icon(
-            imageVector = Icons.Rounded.Mic,
+            imageVector = PebblifyIcons.Mic,
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onPrimary,
             modifier = Modifier.size(MicIconSize),

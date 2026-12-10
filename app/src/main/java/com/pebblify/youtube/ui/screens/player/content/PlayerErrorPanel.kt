@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.player.content
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.content.Context
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
@@ -89,7 +91,7 @@ internal fun PlayerErrorPanel(
                         contentPadding = ButtonPadding,
                         modifier = Modifier.weight(1f),
                     ) {
-                        PanelButtonContent(Icons.Rounded.Refresh, stringResource(R.string.retry), FontWeight.SemiBold)
+                        PanelButtonContent(PebblifyIcons.Refresh, stringResource(R.string.retry), FontWeight.SemiBold)
                     }
                 } else {
                     OutlinedButton(
@@ -98,7 +100,7 @@ internal fun PlayerErrorPanel(
                         contentPadding = ButtonPadding,
                         modifier = Modifier.weight(1f),
                     ) {
-                        PanelButtonContent(Icons.Rounded.Refresh, stringResource(R.string.retry))
+                        PanelButtonContent(PebblifyIcons.Refresh, stringResource(R.string.retry))
                     }
                 }
                 OutlinedButton(
@@ -115,7 +117,7 @@ internal fun PlayerErrorPanel(
                     contentPadding = ButtonPadding,
                     modifier = Modifier.weight(1f),
                 ) {
-                    PanelButtonContent(Icons.Rounded.ContentCopy, stringResource(R.string.copy_logs))
+                    PanelButtonContent(PebblifyIcons.ContentCopy, stringResource(R.string.copy_logs))
                 }
             }
             // Row 2: Open in YouTube (full width)

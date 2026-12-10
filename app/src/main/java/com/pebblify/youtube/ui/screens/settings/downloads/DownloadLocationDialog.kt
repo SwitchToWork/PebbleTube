@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.downloads
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -83,7 +85,7 @@ internal fun DownloadLocationDialog(
                     FlowNavRow(
                         title = stringResource(R.string.location_custom_saf_label),
                         supportingText = stringResource(R.string.location_custom_saf_desc),
-                        leadingIcon = Icons.Outlined.CreateNewFolder,
+                        leadingIcon = PebblifyIcons.CreateNewFolder,
                         showChevron = false,
                         onClick = browse,
                     )
@@ -91,7 +93,7 @@ internal fun DownloadLocationDialog(
                 FlowNavRow(
                     title = stringResource(R.string.location_custom_manual_label),
                     supportingText = stringResource(R.string.location_custom_manual_desc),
-                    leadingIcon = Icons.Outlined.Edit,
+                    leadingIcon = PebblifyIcons.Edit,
                     showChevron = false,
                     onClick = { typing = true },
                 )

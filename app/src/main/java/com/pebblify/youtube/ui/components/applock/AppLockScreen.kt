@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.applock
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.app.Activity
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
@@ -84,7 +86,7 @@ internal fun AppLockScreen(
                     contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
                 ) {
                     Box(contentAlignment = Alignment.Center) {
-                        Icon(Icons.Outlined.Lock, contentDescription = null, modifier = Modifier.size(BadgeIconSize))
+                        Icon(PebblifyIcons.Lock, contentDescription = null, modifier = Modifier.size(BadgeIconSize))
                     }
                 }
                 Text(

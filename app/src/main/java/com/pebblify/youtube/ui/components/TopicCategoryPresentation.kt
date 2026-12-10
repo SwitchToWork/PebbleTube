@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Article
@@ -20,16 +22,16 @@ import com.pebblify.youtube.data.recommendation.NeuroTopicCatalog
 fun topicCategoryIcon(iconKey: String): ImageVector =
     when (iconKey) {
         NeuroTopicCatalog.ICON_GAMING -> Icons.Outlined.SportsEsports
-        NeuroTopicCatalog.ICON_MUSIC -> Icons.Outlined.MusicNote
+        NeuroTopicCatalog.ICON_MUSIC -> PebblifyIcons.MusicNote
         NeuroTopicCatalog.ICON_TECHNOLOGY -> Icons.Outlined.Terminal
         NeuroTopicCatalog.ICON_ENTERTAINMENT -> Icons.Outlined.Movie
         NeuroTopicCatalog.ICON_EDUCATION -> Icons.Outlined.School
         NeuroTopicCatalog.ICON_HEALTH -> Icons.Outlined.FitnessCenter
         NeuroTopicCatalog.ICON_LIFESTYLE -> Icons.Outlined.Restaurant
-        NeuroTopicCatalog.ICON_CREATIVE -> Icons.Outlined.Brush
+        NeuroTopicCatalog.ICON_CREATIVE -> PebblifyIcons.Brush
         NeuroTopicCatalog.ICON_SCIENCE -> Icons.Outlined.Science
-        NeuroTopicCatalog.ICON_NEWS -> Icons.AutoMirrored.Outlined.Article
-        else -> Icons.Outlined.Category
+        NeuroTopicCatalog.ICON_NEWS -> PebblifyIcons.Article
+        else -> PebblifyIcons.Category
     }
 
 /** The localized name of a catalogue category; the catalogue itself only carries English keys. */

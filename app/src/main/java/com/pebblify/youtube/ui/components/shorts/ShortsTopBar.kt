@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shorts
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -49,7 +51,7 @@ internal fun ShortsTopBar(
         if (showBackButton) {
             PlayerPillIconButton(
                 onClick = onBack,
-                icon = Icons.AutoMirrored.Rounded.ArrowBack,
+                icon = PebblifyIcons.ArrowBack,
                 contentDescription = stringResource(R.string.btn_back),
                 buttonSize = BackButtonSize,
                 iconSize = BackIconSize,

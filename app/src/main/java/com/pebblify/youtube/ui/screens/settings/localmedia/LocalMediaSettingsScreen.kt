@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.localmedia
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.FolderOff
 import androidx.compose.material.icons.outlined.MicOff
@@ -44,8 +46,8 @@ internal fun LocalMediaSettingsScreen(
         highlight = highlight,
     ) {
         group(key = "local_media.rules", header = R.string.settings_local_media_title) {
-            switch(LocalMediaIndex.hideAppAudio, settings.hideAppAudio, viewModel::setHideAppAudio, icon = Icons.Outlined.MicOff)
-            choice(LocalMediaIndex.minAudio, onClick = { pickingMinimum = true }, icon = Icons.Outlined.Timer) {
+            switch(LocalMediaIndex.hideAppAudio, settings.hideAppAudio, viewModel::setHideAppAudio, icon = PebblifyIcons.MicOff)
+            choice(LocalMediaIndex.minAudio, onClick = { pickingMinimum = true }, icon = PebblifyIcons.Clock) {
                 minimumLabel(settings.minAudioSeconds)
             }
         }

@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.appearance.theme
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -105,7 +107,7 @@ internal fun ThemeCard(
                     if (selected) {
                         Spacer(Modifier.width(TitleCheckSpacing))
                         Icon(
-                            imageVector = Icons.Filled.Check,
+                            imageVector = PebblifyIcons.Check,
                             contentDescription = null,
                             modifier = Modifier.size(CheckSize),
                         )

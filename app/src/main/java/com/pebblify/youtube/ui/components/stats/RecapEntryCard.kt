@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.stats
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -65,7 +67,7 @@ fun RecapEntryCard(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                if (!ready) Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = null)
+                if (!ready) Icon(PebblifyIcons.ChevronRight, contentDescription = null)
             }
             if (ready) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(CardSpacing / 2, Alignment.End)) {

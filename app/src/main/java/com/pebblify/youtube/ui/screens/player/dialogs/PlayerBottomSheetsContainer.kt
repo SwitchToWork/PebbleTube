@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.player.dialogs
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.SmartDisplay
 import androidx.compose.material3.Icon
@@ -211,7 +213,7 @@ private fun ShortsSuggestionDialog(
 ) {
     FlowAlertDialog(
         onDismissRequest = onDismiss,
-        icon = { Icon(Icons.Outlined.SmartDisplay, null) },
+        icon = { Icon(PebblifyIcons.Tv, null) },
         title = {
             Text(
                 text = stringResource(R.string.play_mode_suggestion_title),

@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shared
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -76,7 +78,7 @@ private fun CreatorHeart(
 ) {
     if (avatarUrl.isNullOrBlank()) {
         Icon(
-            imageVector = Icons.Filled.Favorite,
+            imageVector = PebblifyIcons.Heart,
             contentDescription = description,
             tint = MaterialTheme.extendedColors.creatorHeart,
             modifier = Modifier.size(14.dp),
@@ -90,7 +92,7 @@ private fun CreatorHeart(
             modifier = Modifier.size(CreatorHeartAvatarSize).clip(CircleShape),
         )
         Icon(
-            imageVector = Icons.Filled.Favorite,
+            imageVector = PebblifyIcons.Heart,
             contentDescription = null,
             tint = MaterialTheme.extendedColors.creatorHeart,
             modifier =

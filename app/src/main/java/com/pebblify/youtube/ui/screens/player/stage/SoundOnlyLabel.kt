@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.player.stage
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -36,7 +38,7 @@ internal fun SoundOnlyLabel(modifier: Modifier = Modifier) {
             horizontalArrangement = Arrangement.spacedBy(LabelSpacing),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(Icons.Rounded.Headphones, contentDescription = null, modifier = Modifier.size(LabelIconSize))
+            Icon(PebblifyIcons.Headphones, contentDescription = null, modifier = Modifier.size(LabelIconSize))
             Text(stringResource(R.string.player_sound_only), style = MaterialTheme.typography.labelLarge)
         }
     }

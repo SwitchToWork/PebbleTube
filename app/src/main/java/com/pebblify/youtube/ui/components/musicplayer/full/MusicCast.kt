@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.musicplayer.full
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Cast
 import androidx.compose.material3.Icon
@@ -21,7 +23,7 @@ internal fun MusicCastButton(viewModel: MusicCastViewModel = hiltViewModel()) {
     val name = device?.friendlyName ?: return
     IconButton(onClick = viewModel::openPicker) {
         Icon(
-            imageVector = Icons.Rounded.Cast,
+            imageVector = PebblifyIcons.Cast,
             contentDescription = stringResource(R.string.play_on_playing_on, name),
             tint = MaterialTheme.colorScheme.primary,
         )

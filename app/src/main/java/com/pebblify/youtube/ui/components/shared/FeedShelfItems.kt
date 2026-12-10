@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shared
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -213,7 +215,7 @@ internal fun ShelfHeader(
         )
         if (hasMore) {
             Icon(
-                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                imageVector = PebblifyIcons.ChevronRight,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -233,7 +235,7 @@ internal fun ShelfExpander(
     ) {
         IconButton(onClick = onClick, shapes = IconButtonDefaults.shapes()) {
             Icon(
-                imageVector = if (isExpanded) Icons.Rounded.KeyboardArrowUp else Icons.Rounded.KeyboardArrowDown,
+                imageVector = if (isExpanded) PebblifyIcons.ArrowDropUp else PebblifyIcons.ArrowDropDown,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )

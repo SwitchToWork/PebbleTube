@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.library
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -142,7 +144,7 @@ fun LibraryScreen(
                     FlowEmptyState(
                         title = stringResource(R.string.library_empty_title),
                         subtitle = stringResource(R.string.library_empty_body),
-                        icon = Icons.Outlined.VideoLibrary,
+                        icon = PebblifyIcons.Library,
                     )
                 }
             } else if (shelfPreviewsEnabled) {

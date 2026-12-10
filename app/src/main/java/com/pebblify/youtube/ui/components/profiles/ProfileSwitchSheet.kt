@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.profiles
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.expandVertically
@@ -178,7 +180,7 @@ internal fun ProfileSwitchSheet(
                                     sheet.close()
                                     onOpenSettings()
                                 },
-                                leadingIcon = Icons.Outlined.Settings,
+                                leadingIcon = PebblifyIcons.Settings,
                                 shape = shape,
                             )
                         },
@@ -230,7 +232,7 @@ private fun ProfileDropdown(
                     } else {
                         {
                             Icon(
-                                imageVector = if (expanded) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore,
+                                imageVector = if (expanded) PebblifyIcons.ArrowDropUp else PebblifyIcons.ArrowDropDown,
                                 contentDescription =
                                     stringResource(
                                         if (expanded) R.string.profiles_hide_others else R.string.profiles_show_others,

@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.player.stage
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.background
@@ -157,7 +159,7 @@ internal fun BoxScope.FullscreenMoreVideos(
             )
             IconButton(onClick = ::close) {
                 Icon(
-                    imageVector = Icons.Rounded.Close,
+                    imageVector = PebblifyIcons.Close,
                     contentDescription = stringResource(R.string.close_more_videos),
                     tint = PlayerScrimContent,
                 )

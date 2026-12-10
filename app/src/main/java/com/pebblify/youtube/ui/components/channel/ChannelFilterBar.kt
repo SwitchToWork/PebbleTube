@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.channel
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -191,7 +193,7 @@ private fun ChannelFilterDropdown(
                         if (index == activeIndex) {
                             {
                                 Icon(
-                                    imageVector = Icons.Rounded.Check,
+                                    imageVector = PebblifyIcons.Check,
                                     contentDescription = null,
                                     modifier = Modifier.size(18.dp),
                                 )

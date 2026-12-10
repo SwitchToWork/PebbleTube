@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.quality
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.DataUsage
@@ -69,9 +71,9 @@ internal fun QualitySettingsScreen(
 
     val tabs =
         listOf(
-            FlowToggleOption(SettingsTabs.QUALITY_VIDEO, stringResource(R.string.settings_quality_tab_video), Icons.Outlined.SmartDisplay),
+            FlowToggleOption(SettingsTabs.QUALITY_VIDEO, stringResource(R.string.settings_quality_tab_video), PebblifyIcons.Tv),
             FlowToggleOption(SettingsTabs.QUALITY_SHORTS, stringResource(R.string.settings_quality_tab_shorts), Icons.Outlined.Slideshow),
-            FlowToggleOption(SettingsTabs.QUALITY_MUSIC, stringResource(R.string.settings_quality_tab_music), Icons.Outlined.MusicNote),
+            FlowToggleOption(SettingsTabs.QUALITY_MUSIC, stringResource(R.string.settings_quality_tab_music), PebblifyIcons.MusicNote),
         )
     val videoWifiLabel = stringResource(videoQualityLabel(videoWifi))
     val videoMobileLabel = stringResource(videoQualityLabel(videoMobile))

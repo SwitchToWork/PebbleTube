@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.playback
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -208,7 +210,7 @@ private fun SeekZoneDiagram(
             )
             ZoneCell(
                 weight = 1f - 2f * sideFraction,
-                icons = listOf(Icons.Rounded.PlayArrow, Icons.Rounded.Pause),
+                icons = listOf(PebblifyIcons.Play, PebblifyIcons.Pause),
                 label = stringResource(R.string.player_settings_seek_zone_play_pause),
                 container = colors.primaryContainer,
                 content = colors.onPrimaryContainer,

@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.history
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ManageSearch
 import androidx.compose.material.icons.automirrored.outlined.TrendingUp
@@ -76,7 +78,7 @@ internal fun HistorySettingsScreen(
             )
         }
         group(key = "history.search", header = R.string.search_history_title) {
-            switch(HistoryIndex.save, historyEnabled, viewModel::setHistoryEnabled, icon = Icons.Outlined.History)
+            switch(HistoryIndex.save, historyEnabled, viewModel::setHistoryEnabled, icon = PebblifyIcons.RefreshClockwise)
             switch(
                 HistoryIndex.suggestions,
                 viewModel.suggestionsEnabled,
@@ -87,7 +89,7 @@ internal fun HistorySettingsScreen(
                 HistoryIndex.maxSize,
                 onClick = { dialog = HistoryDialog.MAX_SIZE },
                 enabled = historyEnabled,
-                icon = Icons.Outlined.Storage,
+                icon = PebblifyIcons.Storage,
             ) {
                 pluralStringResource(R.plurals.currently_searches_template, maxSize, maxSize)
             }
@@ -98,10 +100,10 @@ internal fun HistorySettingsScreen(
                 autoDelete,
                 viewModel::setAutoDelete,
                 summary = autoDeleteSummary,
-                icon = Icons.Outlined.AutoDelete,
+                icon = PebblifyIcons.AutoDelete,
             )
             if (autoDelete) {
-                choice(HistoryIndex.retention, onClick = { dialog = HistoryDialog.RETENTION }, icon = Icons.Outlined.Schedule) {
+                choice(HistoryIndex.retention, onClick = { dialog = HistoryDialog.RETENTION }, icon = PebblifyIcons.Clock) {
                     pluralStringResource(R.plurals.delete_older_than_template, retentionDays, retentionDays)
                 }
             }

@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.videoplayer.sheet
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -143,7 +145,7 @@ fun LiveChatList(
                         contentColor = MaterialTheme.colorScheme.primary,
                     ) {
                         Icon(
-                            Icons.Filled.KeyboardArrowDown,
+                            PebblifyIcons.ArrowDropDown,
                             contentDescription = stringResource(R.string.live_chat_jump_to_latest),
                         )
                     }
@@ -345,7 +347,7 @@ private fun AuthorLine(message: LiveChatMessage) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         if (message.isModerator) {
             Icon(
-                Icons.Filled.Shield,
+                PebblifyIcons.Shield,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(13.dp),
@@ -360,7 +362,7 @@ private fun AuthorLine(message: LiveChatMessage) {
         if (message.isVerified) {
             Spacer(Modifier.width(3.dp))
             Icon(
-                Icons.Filled.CheckCircle,
+                PebblifyIcons.CheckCircle,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(12.dp),
@@ -406,7 +408,7 @@ fun LiveChatPreview(
                 Spacer(Modifier.width(10.dp))
             }
             Icon(
-                Icons.Outlined.ChatBubbleOutline,
+                PebblifyIcons.Comment,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -418,7 +420,7 @@ fun LiveChatPreview(
             )
             Spacer(Modifier.weight(1f))
             Icon(
-                Icons.Filled.KeyboardArrowRight,
+                PebblifyIcons.ChevronRight,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )

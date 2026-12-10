@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.musicplayer.queue
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateDpAsState
@@ -241,7 +243,7 @@ internal fun QueueTrackRow(
                             contentAlignment = Alignment.Center,
                         ) {
                             Icon(
-                                imageVector = Icons.Rounded.Check,
+                                imageVector = PebblifyIcons.Check,
                                 contentDescription = stringResource(R.string.queue_row_selected),
                                 tint = MaterialTheme.colorScheme.onPrimary,
                             )
@@ -295,7 +297,7 @@ internal fun QueueTrackRow(
                 }
                 if (isDownloaded) {
                     Icon(
-                        imageVector = Icons.Outlined.CheckCircle,
+                        imageVector = PebblifyIcons.CheckCircle,
                         contentDescription = stringResource(R.string.downloaded),
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(16.dp),

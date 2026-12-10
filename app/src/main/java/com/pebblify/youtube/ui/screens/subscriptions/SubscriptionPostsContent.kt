@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.subscriptions
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -102,7 +104,7 @@ internal fun SubscriptionPostsContent(
                             refreshState is LoadState.NotLoading && appendState.endOfPaginationReached -> {
                                 FlowEmptyState(
                                     title = stringResource(R.string.subscription_posts_empty),
-                                    icon = Icons.Outlined.ChatBubbleOutline,
+                                    icon = PebblifyIcons.Comment,
                                     modifier = stateModifier,
                                 )
                             }

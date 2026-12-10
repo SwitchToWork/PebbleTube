@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shared
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Computer
 import androidx.compose.material.icons.outlined.PhoneAndroid
@@ -16,8 +18,8 @@ fun deviceKindIcon(
     platform: String? = null,
 ): ImageVector =
     when (kind ?: if (platform == "android") "phone" else "desktop") {
-        "tv" -> Icons.Outlined.Tv
+        "tv" -> PebblifyIcons.Tv
         "tablet" -> Icons.Outlined.TabletAndroid
-        "desktop" -> Icons.Outlined.Computer
+        "desktop" -> PebblifyIcons.Computer
         else -> Icons.Outlined.PhoneAndroid
     }

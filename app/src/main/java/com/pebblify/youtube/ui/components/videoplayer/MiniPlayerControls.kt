@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.videoplayer
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -121,7 +123,7 @@ internal fun BoxScope.MiniPlayerControlsLayer(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.Close,
+                    imageVector = PebblifyIcons.Close,
                     contentDescription = null,
                     tint = PlayerScrimContent,
                     modifier = Modifier.size(32.dp),
@@ -185,9 +187,9 @@ internal fun MiniPlayerControls(
                     Icon(
                         imageVector =
                             when {
-                                playerState.hasEnded -> Icons.Rounded.Replay
-                                playerState.playWhenReady -> Icons.Rounded.Pause
-                                else -> Icons.Rounded.PlayArrow
+                                playerState.hasEnded -> PebblifyIcons.Replay
+                                playerState.playWhenReady -> PebblifyIcons.Pause
+                                else -> PebblifyIcons.Play
                             },
                         contentDescription =
                             when {
@@ -219,7 +221,7 @@ internal fun MiniPlayerControls(
                 backgroundColor = PlayerScrimMiniTopButton,
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.Close,
+                    imageVector = PebblifyIcons.Close,
                     contentDescription = stringResource(R.string.close),
                     tint = PlayerScrimContent,
                     modifier = Modifier.size(if (isWideWindow) 34.dp else 30.dp),
@@ -239,7 +241,7 @@ internal fun MiniPlayerControls(
             ) {
                 if (showNextPrevControls) {
                     MiniPlayerIconButton(
-                        imageVector = Icons.Rounded.SkipPrevious,
+                        imageVector = PebblifyIcons.Previous,
                         contentDescription = stringResource(R.string.previous),
                         touchSize = finalTouchSize,
                         backgroundSize = finalBgSize,
@@ -272,7 +274,7 @@ internal fun MiniPlayerControls(
 
                 if (showNextPrevControls) {
                     MiniPlayerIconButton(
-                        imageVector = Icons.Rounded.SkipNext,
+                        imageVector = PebblifyIcons.Next,
                         contentDescription = stringResource(R.string.next),
                         touchSize = finalTouchSize,
                         backgroundSize = finalBgSize,

@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.notifications
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
@@ -133,7 +135,7 @@ fun NotificationScreen(
                 onBack = onBackClick,
                 actions = {
                     IconButton(onClick = onOpenSettings) {
-                        Icon(Icons.Outlined.Settings, contentDescription = stringResource(R.string.notifications_open_settings))
+                        Icon(PebblifyIcons.Settings, contentDescription = stringResource(R.string.notifications_open_settings))
                     }
                     if (notifications.isNotEmpty()) {
                         IconButton(onClick = { confirmClear = true }) {
@@ -213,7 +215,7 @@ fun NotificationScreen(
             onDismiss = { menu = null },
             onRemoveFromCollection = { remove(listOf(open.notification)) },
             removeFromCollectionLabel = stringResource(R.string.delete),
-            removeFromCollectionIcon = Icons.Outlined.Delete,
+            removeFromCollectionIcon = PebblifyIcons.Trash,
         )
     }
 
@@ -242,7 +244,7 @@ private fun EmptyInbox(
         modifier = modifier,
         action = {
             FilledTonalButton(onClick = onOpenSettings, shapes = ButtonDefaults.shapes()) {
-                Icon(Icons.Outlined.Tune, contentDescription = null, modifier = Modifier.padding(end = ButtonDefaults.IconSpacing))
+                Icon(PebblifyIcons.Sliders, contentDescription = null, modifier = Modifier.padding(end = ButtonDefaults.IconSpacing))
                 Text(stringResource(R.string.notifications_open_settings))
             }
         },

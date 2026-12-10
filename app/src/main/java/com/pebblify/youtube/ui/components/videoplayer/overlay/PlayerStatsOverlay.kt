@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.videoplayer.overlay
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -75,7 +77,7 @@ internal fun PlayerStatsOverlay(
                 onClick = onClose,
                 colors = IconButtonDefaults.iconButtonColors(contentColor = PlayerScrimContent),
             ) {
-                Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.close))
+                Icon(PebblifyIcons.Close, contentDescription = stringResource(R.string.close))
             }
             TextButton(
                 onClick = { onCopy(rows.joinToString("\n")) },

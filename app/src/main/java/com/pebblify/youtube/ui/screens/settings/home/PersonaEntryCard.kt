@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.home
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -74,7 +76,7 @@ internal fun PersonaEntryCard(
                     overflow = TextOverflow.Ellipsis,
                 )
             }
-            Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = null)
+            Icon(PebblifyIcons.ChevronRight, contentDescription = null)
         }
     }
 }

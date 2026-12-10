@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.integrations
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.text.format.DateUtils
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
@@ -45,12 +47,12 @@ internal fun SettingsListScope.aiListSection(
     group(key = "integrations.ai_list.group", header = R.string.ai_list_title, footer = R.string.ai_list_footer) {
         switch(IntegrationsIndex.aiListBlock, viewModel.aiListBlock, viewModel::setAiListBlock, iconRes = R.drawable.ic_ai_content)
         switch(IntegrationsIndex.aiListWarn, viewModel.aiListWarn, viewModel::setAiListWarn)
-        switch(IntegrationsIndex.aiMusicBlock, viewModel.aiMusic, viewModel::setAiMusic, icon = Icons.Outlined.MusicOff)
+        switch(IntegrationsIndex.aiMusicBlock, viewModel.aiMusic, viewModel::setAiMusic, icon = PebblifyIcons.MusicOff)
         if (statusText != null) info(key = "integrations.ai_list.status", title = statusTitle, value = statusText)
         if (hiddenText != null) {
-            choice(IntegrationsIndex.aiHidden, onClick = onOpenHidden, icon = Icons.Outlined.VisibilityOff) { hiddenText }
+            choice(IntegrationsIndex.aiHidden, onClick = onOpenHidden, icon = PebblifyIcons.Hidden) { hiddenText }
         }
-        nav(IntegrationsIndex.aiListServer, onClick = onEditServer, value = sourceLabel, icon = Icons.Outlined.Dns)
+        nav(IntegrationsIndex.aiListServer, onClick = onEditServer, value = sourceLabel, icon = PebblifyIcons.Dns)
         nav(IntegrationsIndex.aiListSource, onClick = { onOpenSource(AISLIST_HOMEPAGE) }, icon = Icons.AutoMirrored.Outlined.OpenInNew)
         if (musicOn) {
             nav(

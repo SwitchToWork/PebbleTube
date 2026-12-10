@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.layout.topbar
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.offset
@@ -53,7 +55,7 @@ internal fun FlowGlobalActionsRow(crowded: Boolean) {
     if (account != TopBarAccount.PROFILE_WITH_SETTINGS) {
         IconButton(onClick = actions.onOpenSettings) {
             Icon(
-                imageVector = Icons.Outlined.Settings,
+                imageVector = PebblifyIcons.Settings,
                 contentDescription = stringResource(R.string.settings),
             )
         }
@@ -71,7 +73,7 @@ private fun FlowNotificationsAction(
     IconButton(onClick = onClick) {
         Box(contentAlignment = Alignment.TopEnd) {
             Icon(
-                imageVector = Icons.Outlined.Notifications,
+                imageVector = PebblifyIcons.CircleNotifications,
                 contentDescription = stringResource(R.string.notifications),
             )
             if (unreadCount > 0) {

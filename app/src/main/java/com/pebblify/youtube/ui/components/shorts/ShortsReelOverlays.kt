@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shorts
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -168,7 +170,7 @@ internal fun ShortsPauseIndicator(
                 label = "shorts_play_pause",
             ) { playing ->
                 Icon(
-                    imageVector = if (playing) Icons.Rounded.PlayArrow else Icons.Rounded.Pause,
+                    imageVector = if (playing) PebblifyIcons.Play else PebblifyIcons.Pause,
                     contentDescription = stringResource(if (playing) R.string.cd_play else R.string.cd_pause),
                     tint = PlayerScrimContent,
                     modifier = Modifier.size(ShortsOverlayDefaults.PauseIndicatorIconSize),

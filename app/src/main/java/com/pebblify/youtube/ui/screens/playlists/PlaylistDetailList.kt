@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.playlists
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -112,7 +114,7 @@ internal fun PlaylistDetailList(
                             FlowEmptyState(
                                 title = stringResource(R.string.playlist_empty_title),
                                 subtitle = stringResource(R.string.playlist_empty_desc),
-                                icon = Icons.AutoMirrored.Filled.PlaylistPlay,
+                                icon = PebblifyIcons.Playlist,
                             )
                         }
                     }

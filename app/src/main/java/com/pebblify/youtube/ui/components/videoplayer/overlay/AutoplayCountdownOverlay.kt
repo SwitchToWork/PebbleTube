@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.videoplayer.overlay
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.fadeIn
@@ -227,17 +229,17 @@ private fun CountdownActions(
     ) {
         if (compact) {
             IconButton(onClick = onCancel) {
-                Icon(Icons.Rounded.Close, contentDescription = cancelLabel)
+                Icon(PebblifyIcons.Close, contentDescription = cancelLabel)
             }
             OutlinedIconButton(onClick = onRestart) {
-                Icon(Icons.Rounded.Replay, contentDescription = restartLabel)
+                Icon(PebblifyIcons.Replay, contentDescription = restartLabel)
             }
             FilledIconButton(onClick = onPlayNow) {
-                Icon(Icons.Rounded.SkipNext, contentDescription = playNowLabel)
+                Icon(PebblifyIcons.Next, contentDescription = playNowLabel)
             }
         } else {
             TextButton(onClick = onCancel) {
-                Icon(Icons.Rounded.Close, contentDescription = null, modifier = Modifier.size(18.dp))
+                Icon(PebblifyIcons.Close, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(4.dp))
                 Text(cancelLabel, maxLines = 1)
             }
@@ -245,13 +247,13 @@ private fun CountdownActions(
             Spacer(Modifier.weight(1f))
 
             OutlinedButton(onClick = onRestart) {
-                Icon(Icons.Rounded.Replay, contentDescription = null, modifier = Modifier.size(18.dp))
+                Icon(PebblifyIcons.Replay, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(4.dp))
                 Text(restartLabel, maxLines = 1)
             }
 
             Button(onClick = onPlayNow) {
-                Icon(Icons.Rounded.SkipNext, contentDescription = null, modifier = Modifier.size(18.dp))
+                Icon(PebblifyIcons.Next, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(4.dp))
                 Text(playNowLabel, maxLines = 1)
             }

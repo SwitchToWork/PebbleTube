@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.library
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -186,7 +188,7 @@ private fun PlaylistArtwork(
             AsyncImage(model = artworkUrl, contentDescription = null, modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
         } else {
             Icon(
-                imageVector = Icons.AutoMirrored.Filled.PlaylistPlay,
+                imageVector = PebblifyIcons.Playlist,
                 contentDescription = null,
                 modifier = Modifier.size(PlaceholderIconSize),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = ARTWORK_PLACEHOLDER_ALPHA),
@@ -246,7 +248,7 @@ private fun PlaylistListProgress(
     }
     if (state.newSinceDownload > 0) {
         FilledTonalButton(onClick = actions.onDownloadNew) {
-            Icon(Icons.Outlined.Download, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+            Icon(PebblifyIcons.Download, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
             Spacer(Modifier.size(ButtonDefaults.IconSpacing))
             Text(pluralStringResource(R.plurals.playlist_download_new, state.newSinceDownload, state.newSinceDownload))
         }
@@ -265,7 +267,7 @@ private fun PlaylistNote(text: String) {
                 .padding(horizontal = NoteHorizontalPadding, vertical = NoteVerticalPadding),
     ) {
         Icon(
-            imageVector = Icons.Outlined.VisibilityOff,
+            imageVector = PebblifyIcons.Hidden,
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.size(NoteIconSize),
@@ -281,8 +283,8 @@ private fun PlaylistNote(text: String) {
 @Composable
 private fun PlaylistPrimaryActions(actions: PlaylistHeaderActions) {
     FlowActionButtonPair(
-        primary = FlowPairAction(Icons.Filled.PlayArrow, stringResource(R.string.play_all), actions.onPlayAll),
-        secondary = FlowPairAction(Icons.Filled.Shuffle, stringResource(R.string.shuffle), actions.onShuffle),
+        primary = FlowPairAction(PebblifyIcons.Play, stringResource(R.string.play_all), actions.onPlayAll),
+        secondary = FlowPairAction(PebblifyIcons.Shuffle, stringResource(R.string.shuffle), actions.onShuffle),
     )
 }
 
@@ -298,7 +300,7 @@ private fun PlaylistSecondaryActions(
                 CircularProgressIndicator(progress = { progress }, modifier = Modifier.size(DownloadProgressSize))
             } else {
                 Icon(
-                    imageVector = if (state.isDownloaded) Icons.Outlined.DownloadDone else Icons.Outlined.Download,
+                    imageVector = if (state.isDownloaded) PebblifyIcons.Download else PebblifyIcons.Download,
                     contentDescription = stringResource(if (state.isDownloaded) R.string.downloaded else R.string.download_all),
                 )
             }
@@ -306,7 +308,7 @@ private fun PlaylistSecondaryActions(
         if (state.canSave) {
             IconToggleButton(checked = state.isSaved, onCheckedChange = { actions.onSaveToggle() }) {
                 Icon(
-                    imageVector = if (state.isSaved) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
+                    imageVector = if (state.isSaved) PebblifyIcons.Bookmark else PebblifyIcons.Bookmark,
                     contentDescription =
                         stringResource(if (state.isSaved) R.string.ui_remove_from_library else R.string.ui_save_to_library),
                 )
@@ -314,11 +316,11 @@ private fun PlaylistSecondaryActions(
         }
         if (state.canAddAll) {
             IconButton(onClick = actions.onAddAll) {
-                Icon(Icons.AutoMirrored.Outlined.PlaylistAdd, contentDescription = stringResource(R.string.add_all_to_playlist))
+                Icon(PebblifyIcons.PlaylistAdd, contentDescription = stringResource(R.string.add_all_to_playlist))
             }
         }
         IconButton(onClick = actions.onShare) {
-            Icon(Icons.Outlined.Share, contentDescription = stringResource(R.string.share))
+            Icon(PebblifyIcons.Share, contentDescription = stringResource(R.string.share))
         }
         if (state.canEdit || state.canExport || state.isInMusicLibrary != null) PlaylistOverflowMenu(state, actions)
     }
@@ -332,7 +334,7 @@ private fun PlaylistOverflowMenu(
     var open by remember { mutableStateOf(false) }
     Box {
         IconButton(onClick = { open = true }) {
-            Icon(Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more_options))
+            Icon(PebblifyIcons.More, contentDescription = stringResource(R.string.more_options))
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             if (state.canExport) {
@@ -349,7 +351,7 @@ private fun PlaylistOverflowMenu(
                 DropdownMenuItem(
                     text = { Text(stringResource(if (inMusic) R.string.playlist_move_to_videos else R.string.playlist_move_to_music)) },
                     leadingIcon = {
-                        Icon(if (inMusic) Icons.Outlined.VideoLibrary else Icons.Outlined.LibraryMusic, contentDescription = null)
+                        Icon(if (inMusic) PebblifyIcons.Library else PebblifyIcons.Library, contentDescription = null)
                     },
                     onClick = {
                         open = false
@@ -360,7 +362,7 @@ private fun PlaylistOverflowMenu(
             if (!state.canEdit) return@DropdownMenu
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.edit_playlist_action)) },
-                leadingIcon = { Icon(Icons.Outlined.Edit, contentDescription = null) },
+                leadingIcon = { Icon(PebblifyIcons.Edit, contentDescription = null) },
                 onClick = {
                     open = false
                     actions.onEdit()
@@ -368,7 +370,7 @@ private fun PlaylistOverflowMenu(
             )
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.delete_playlist_action), color = MaterialTheme.colorScheme.error) },
-                leadingIcon = { Icon(Icons.Outlined.Delete, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
+                leadingIcon = { Icon(PebblifyIcons.Trash, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
                 onClick = {
                     open = false
                     actions.onDelete()

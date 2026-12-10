@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.categories
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -113,14 +115,14 @@ fun CategoriesScreen(
                 actions = {
                     IconButton(onClick = { showRegionDialog = true }) {
                         Icon(
-                            imageVector = Icons.Outlined.Language,
+                            imageVector = PebblifyIcons.Globe,
                             contentDescription =
                                 stringResource(R.string.categories_region_picker_desc, trendingRegion),
                         )
                     }
                     IconButton(onClick = viewModel::toggleViewMode) {
                         Icon(
-                            imageVector = if (uiState.isListView) Icons.Outlined.GridView else Icons.Outlined.List,
+                            imageVector = if (uiState.isListView) PebblifyIcons.Grid else PebblifyIcons.List,
                             contentDescription =
                                 if (uiState.isListView) {
                                     stringResource(R.string.categories_switch_to_grid)

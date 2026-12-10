@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.musicplayer.full
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -206,7 +208,7 @@ internal fun PlayerActionRow(
                 ),
         ) {
             Icon(
-                imageVector = Icons.Outlined.MoreVert,
+                imageVector = PebblifyIcons.More,
                 contentDescription = stringResource(R.string.more_options),
                 modifier = Modifier.size(22.dp),
             )

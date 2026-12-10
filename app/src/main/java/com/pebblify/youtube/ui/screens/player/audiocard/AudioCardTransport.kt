@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.player.audiocard
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -75,7 +77,7 @@ internal fun AudioCardTransport(
                     onClick = { actions.commit(MiniBarSwipeAction.PREVIOUS)?.perform?.invoke() },
                     enabled = actions.isAvailable(MiniBarSwipeAction.PREVIOUS),
                 ) {
-                    Icon(Icons.Rounded.SkipPrevious, contentDescription = stringResource(R.string.previous))
+                    Icon(PebblifyIcons.Previous, contentDescription = stringResource(R.string.previous))
                 }
                 MediaPlayPauseButton(
                     isPlaying = isPlaying,
@@ -86,7 +88,7 @@ internal fun AudioCardTransport(
                     onClick = { actions.commit(MiniBarSwipeAction.NEXT)?.perform?.invoke() },
                     enabled = actions.isAvailable(MiniBarSwipeAction.NEXT),
                 ) {
-                    Icon(Icons.Rounded.SkipNext, contentDescription = stringResource(R.string.next))
+                    Icon(PebblifyIcons.Next, contentDescription = stringResource(R.string.next))
                 }
                 Text(
                     text = formatDurationMillis(current.durationMs),

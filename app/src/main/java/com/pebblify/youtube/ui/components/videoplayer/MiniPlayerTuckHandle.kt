@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.videoplayer
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.os.SystemClock
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
@@ -128,7 +130,7 @@ private fun BoxScope.MiniPlayerTuckHandle(
     ) {
         Box(contentAlignment = Alignment.Center) {
             Icon(
-                imageVector = if (onLeft) Icons.Rounded.ChevronRight else Icons.Rounded.ChevronLeft,
+                imageVector = if (onLeft) PebblifyIcons.ChevronRight else PebblifyIcons.ChevronLeft,
                 contentDescription = stringResource(R.string.mini_player_show),
             )
         }

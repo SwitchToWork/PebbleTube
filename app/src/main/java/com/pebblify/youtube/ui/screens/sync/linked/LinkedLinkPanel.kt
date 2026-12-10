@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.sync.linked
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -75,7 +77,7 @@ internal fun LinkedLinkPanel(
 
         LinkPhase.Done -> {
             SyncStepHeader(
-                icon = Icons.Outlined.CheckCircle,
+                icon = PebblifyIcons.CheckCircle,
                 title = stringResource(R.string.linked_done_title),
                 body = stringResource(R.string.linked_done_body),
                 containerColor = MaterialTheme.colorScheme.primaryContainer,

@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.sync
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -73,7 +75,7 @@ internal fun SyncChooserContent(
                 onClick = onSend,
             ),
             SyncOption(
-                icon = Icons.Outlined.Download,
+                icon = PebblifyIcons.Download,
                 title = stringResource(R.string.sync_receive_from_device),
                 body = stringResource(R.string.sync_receive_option_body),
                 onClick = onReceive,
@@ -124,7 +126,7 @@ internal fun SyncSelectContent(
     }
 
     SyncInfoRow(
-        icon = Icons.Outlined.Shield,
+        icon = PebblifyIcons.Shield,
         text = stringResource(R.string.sync_safety_backup_note),
     )
     SyncActionRow(
@@ -149,7 +151,7 @@ internal fun SyncTransportContent(
             SyncOption(icon = Icons.Outlined.QrCode2, title = showQrLabel, body = showQrHint, onClick = onShowQr),
             SyncOption(icon = Icons.Outlined.QrCodeScanner, title = scanLabel, body = scanHint, onClick = onScan),
             SyncOption(
-                icon = Icons.Outlined.Link,
+                icon = PebblifyIcons.Link,
                 title = stringResource(R.string.sync_enter_connection_data),
                 body = stringResource(R.string.sync_enter_connection_data_hint),
                 onClick = onManual,
@@ -167,7 +169,7 @@ internal fun SyncManualEntryContent(onSubmit: (String) -> Unit) {
     val trimmedData = connectionData.trim()
 
     SyncStepHeader(
-        icon = Icons.Outlined.Link,
+        icon = PebblifyIcons.Link,
         body = stringResource(R.string.sync_enter_connection_data_hint),
     )
     OutlinedTextField(
@@ -188,7 +190,7 @@ internal fun SyncManualEntryContent(onSubmit: (String) -> Unit) {
                 },
             ) {
                 Icon(
-                    Icons.Outlined.ContentPaste,
+                    PebblifyIcons.ContentPaste,
                     contentDescription = stringResource(R.string.sync_paste_connection_data),
                 )
             }
@@ -196,7 +198,7 @@ internal fun SyncManualEntryContent(onSubmit: (String) -> Unit) {
         maxLines = 4,
     )
     SyncInfoRow(
-        icon = Icons.Outlined.Shield,
+        icon = PebblifyIcons.Shield,
         text = stringResource(R.string.sync_connection_data_security_note),
     )
     SyncActionRow(

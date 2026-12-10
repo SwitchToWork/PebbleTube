@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.music.sheet
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material3.Icon
@@ -108,7 +110,7 @@ private fun artistRow(
                     ringColor = ringColor,
                 )
             },
-            trailingContent = { Icon(imageVector = Icons.Outlined.ChevronRight, contentDescription = null) },
+            trailingContent = { Icon(imageVector = PebblifyIcons.ChevronRight, contentDescription = null) },
         )
     }
 }

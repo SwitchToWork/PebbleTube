@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.videoplayer.controls
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -156,7 +158,7 @@ internal fun PlayerBottomBar(
                 if (showCommentsButton) {
                     PlayerPillIconButton(
                         onClick = actions.onCommentsClick,
-                        icon = Icons.Outlined.ChatBubbleOutline,
+                        icon = PebblifyIcons.Comment,
                         contentDescription = stringResource(R.string.comments),
                         buttonSize = metrics.pillHeight,
                         iconSize = metrics.expandIconSize,
@@ -199,7 +201,7 @@ internal fun PlayerBottomBar(
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                             Icon(
-                                imageVector = Icons.Rounded.ChevronRight,
+                                imageVector = PebblifyIcons.ChevronRight,
                                 contentDescription = null,
                                 tint = PlayerScrimContentSecondary,
                                 modifier = Modifier.size(14.dp),
@@ -231,7 +233,7 @@ internal fun PlayerBottomBar(
 
                 PlayerPillIconButton(
                     onClick = actions.onFullscreenClick,
-                    icon = if (isFullscreen) Icons.Rounded.CloseFullscreen else Icons.Rounded.OpenInFull,
+                    icon = if (isFullscreen) PebblifyIcons.CloseFullscreen else Icons.Rounded.OpenInFull,
                     contentDescription = stringResource(R.string.fullscreen),
                     buttonSize = metrics.pillHeight,
                     iconSize = metrics.expandIconSize,

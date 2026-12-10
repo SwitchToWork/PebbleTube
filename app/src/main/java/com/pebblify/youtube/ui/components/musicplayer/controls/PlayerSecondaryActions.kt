@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.musicplayer.controls
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -181,7 +183,7 @@ fun PlayerMainActionButtons(
             SplitCapsuleButton(
                 active = isDownloaded,
                 shape = if (showLike) CapsuleLeadingShape else CapsuleSingleShape,
-                icon = if (isDownloaded) Icons.Rounded.OfflinePin else Icons.Outlined.Download,
+                icon = if (isDownloaded) Icons.Rounded.OfflinePin else PebblifyIcons.Download,
                 contentDescription = stringResource(R.string.download),
                 onClick = onDownloadClick,
                 plain = plain,
@@ -191,7 +193,7 @@ fun PlayerMainActionButtons(
             SplitCapsuleButton(
                 active = isLiked,
                 shape = if (showDownload) CapsuleTrailingShape else CapsuleSingleShape,
-                icon = if (isLiked) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
+                icon = if (isLiked) PebblifyIcons.Heart else PebblifyIcons.Heart,
                 contentDescription = stringResource(R.string.like),
                 onClick = onLikeClick,
                 onLongClick = {

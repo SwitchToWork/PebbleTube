@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.recap
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -69,7 +71,7 @@ internal fun OverviewCard(
         }
         onPlayStory?.let { play ->
             Button(onClick = play) {
-                Icon(Icons.Outlined.AutoStories, contentDescription = null)
+                Icon(PebblifyIcons.AutoStories, contentDescription = null)
                 Text(stringResource(R.string.recap_play_story), modifier = Modifier.padding(start = ButtonIconGap))
             }
         }

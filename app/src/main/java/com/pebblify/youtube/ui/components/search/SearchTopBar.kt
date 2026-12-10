@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.search
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -54,7 +56,7 @@ fun SearchTopBar(
     ) {
         IconButton(onClick = onBack) {
             Icon(
-                imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                imageVector = PebblifyIcons.ArrowBack,
                 contentDescription = stringResource(R.string.btn_back),
             )
         }
@@ -72,7 +74,7 @@ fun SearchTopBar(
         if (onVoiceSearch != null) {
             IconButton(onClick = onVoiceSearch) {
                 Icon(
-                    imageVector = Icons.Rounded.Mic,
+                    imageVector = PebblifyIcons.Mic,
                     contentDescription = stringResource(R.string.voice_search_cd),
                 )
             }
@@ -95,14 +97,14 @@ fun SearchTopBarActions(
     ) {
         IconButton(onClick = onOpenFilters) {
             Icon(
-                imageVector = Icons.Rounded.Tune,
+                imageVector = PebblifyIcons.Sliders,
                 contentDescription = stringResource(R.string.search_filters_title),
             )
         }
     }
     IconButton(onClick = onToggleGridMode) {
         Icon(
-            imageVector = if (isGridMode) Icons.Rounded.ViewList else Icons.Rounded.GridView,
+            imageVector = if (isGridMode) Icons.Rounded.ViewList else PebblifyIcons.Grid,
             contentDescription = stringResource(R.string.search_toggle_view_mode),
         )
     }

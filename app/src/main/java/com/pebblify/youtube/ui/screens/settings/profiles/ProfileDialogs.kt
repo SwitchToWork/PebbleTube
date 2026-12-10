@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.profiles
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Delete
@@ -44,7 +46,7 @@ internal fun DeleteProfileDialog(
 ) {
     FlowAlertDialog(
         onDismissRequest = onDismiss,
-        icon = { Icon(Icons.Outlined.Delete, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
+        icon = { Icon(PebblifyIcons.Trash, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
         title = { Text(stringResource(R.string.profiles_delete_title, name)) },
         text = { Text(stringResource(R.string.profiles_delete_body)) },
         confirmButton = {

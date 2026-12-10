@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.sync.linked
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -50,7 +52,7 @@ internal fun LinkedStart(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
-    val create = FlowPairAction(Icons.Outlined.AddLink, stringResource(R.string.linked_create_title), onCreate)
+    val create = FlowPairAction(PebblifyIcons.AddLink, stringResource(R.string.linked_create_title), onCreate)
     val join =
         SyncOption(
             Icons.Outlined.QrCodeScanner,
@@ -72,14 +74,14 @@ internal fun LinkedStart(
             listOfNotNull(
                 if (hostOnly) join else null,
                 SyncOption(
-                    Icons.Outlined.Dns,
+                    PebblifyIcons.Dns,
                     stringResource(R.string.linked_join_admin_title),
                     stringResource(R.string.linked_join_admin_body),
                     onJoinWithAdmin,
                 ),
                 if (hostOnly) null else showCode,
                 SyncOption(
-                    Icons.Outlined.Key,
+                    PebblifyIcons.Key,
                     stringResource(R.string.linked_restore_title),
                     stringResource(R.string.linked_restore_body),
                     onRestore,

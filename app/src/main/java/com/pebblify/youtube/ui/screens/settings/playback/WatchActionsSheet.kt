@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.playback
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -118,7 +120,7 @@ internal fun WatchActionsSheet(
             supportingText = stringResource(R.string.settings_combine_share_summary),
             checked = combineShare,
             onCheckedChange = viewModel::setCombineShare,
-            leadingIcon = Icons.Outlined.Share,
+            leadingIcon = PebblifyIcons.Share,
         )
         FlowSwitchRow(
             title = stringResource(R.string.settings_icon_only_actions_title),
@@ -229,13 +231,13 @@ private val WatchAction.icon: ImageVector
     get() =
         when (this) {
             WatchAction.LIKE_DISLIKE -> Icons.Outlined.ThumbUp
-            WatchAction.SAVE -> Icons.Outlined.BookmarkBorder
-            WatchAction.DOWNLOAD -> Icons.Outlined.Download
+            WatchAction.SAVE -> PebblifyIcons.Bookmark
+            WatchAction.DOWNLOAD -> PebblifyIcons.Download
             WatchAction.NOTE -> Icons.Outlined.StickyNote2
-            WatchAction.BACKGROUND -> Icons.Outlined.Headphones
-            WatchAction.SHARE -> Icons.Outlined.Share
-            WatchAction.COPY_LINK -> Icons.Outlined.Link
-            WatchAction.COPY_AT_TIME -> Icons.Outlined.Timer
+            WatchAction.BACKGROUND -> PebblifyIcons.Headphones
+            WatchAction.SHARE -> PebblifyIcons.Share
+            WatchAction.COPY_LINK -> PebblifyIcons.Link
+            WatchAction.COPY_AT_TIME -> PebblifyIcons.Clock
             WatchAction.REPORT_AI -> Icons.Outlined.Flag
-            WatchAction.WATCHED -> Icons.Outlined.Visibility
+            WatchAction.WATCHED -> PebblifyIcons.Eye
         }

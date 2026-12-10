@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.appearance.theme
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -127,7 +129,7 @@ internal fun CustomThemesScreen(
         group(key = "custom_themes.actions") {
             nav(
                 CustomThemeIndex.create,
-                icon = Icons.Outlined.Add,
+                icon = PebblifyIcons.Add,
                 showChevron = false,
                 enabled = list.size < CustomTheme.MAX_COUNT,
                 onClick = { action = CustomThemeAction.Create },
@@ -148,7 +150,7 @@ internal fun CustomThemesScreen(
                     FlowEmptyState(
                         title = stringResource(R.string.settings_custom_theme_empty),
                         subtitle = stringResource(R.string.settings_custom_theme_empty_body),
-                        icon = Icons.Outlined.Palette,
+                        icon = PebblifyIcons.Palette,
                     )
                 }
             }
@@ -287,7 +289,7 @@ private fun CustomThemeRow(
         trailingContent = {
             Box {
                 IconButton(onClick = { menuOpen = true }) {
-                    Icon(Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.settings_custom_theme_more))
+                    Icon(PebblifyIcons.More, contentDescription = stringResource(R.string.settings_custom_theme_more))
                 }
                 DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                     listOfNotNull(

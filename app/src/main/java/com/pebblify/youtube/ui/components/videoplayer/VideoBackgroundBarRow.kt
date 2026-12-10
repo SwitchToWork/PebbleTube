@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.videoplayer
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -145,7 +147,7 @@ private fun BarSkipButton(
         modifier = modifier,
     ) {
         Icon(
-            imageVector = if (action == MiniBarSwipeAction.NEXT) Icons.Rounded.SkipNext else Icons.Rounded.SkipPrevious,
+            imageVector = if (action == MiniBarSwipeAction.NEXT) PebblifyIcons.Next else PebblifyIcons.Previous,
             contentDescription = stringResource(if (action == MiniBarSwipeAction.NEXT) R.string.next else R.string.previous),
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
         )

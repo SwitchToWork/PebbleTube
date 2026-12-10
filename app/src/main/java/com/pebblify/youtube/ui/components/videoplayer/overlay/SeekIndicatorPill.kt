@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.videoplayer.overlay
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.core.Animatable
@@ -98,9 +100,9 @@ private fun SeekChevrons(
             Icon(
                 imageVector =
                     if (forward) {
-                        Icons.AutoMirrored.Rounded.KeyboardArrowRight
+                        PebblifyIcons.ChevronRight
                     } else {
-                        Icons.AutoMirrored.Rounded.KeyboardArrowLeft
+                        PebblifyIcons.ChevronLeft
                     },
                 contentDescription = null,
                 tint = PlayerScrimContent,

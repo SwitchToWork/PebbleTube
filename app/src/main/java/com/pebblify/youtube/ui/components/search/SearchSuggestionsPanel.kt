@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.search
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -78,7 +80,7 @@ fun SearchSuggestionsPanel(
                     supportingText = deepFlowStatus(deepFlow) ?: stringResource(R.string.deep_flow_mode_subtitle),
                     checked = deepFlow.active,
                     onCheckedChange = onDeepFlowChange,
-                    leadingIcon = Icons.Outlined.VisibilityOff,
+                    leadingIcon = PebblifyIcons.Hidden,
                     shape = MaterialTheme.shapes.large,
                     modifier = Modifier.padding(horizontal = DeepFlowHorizontalPadding, vertical = DeepFlowVerticalPadding),
                 )
@@ -98,12 +100,12 @@ fun SearchSuggestionsPanel(
         items(remoteRows, key = { "suggestion:${it.text}" }) { suggestion ->
             FlowSuggestionRow(
                 text = suggestion.text,
-                leadingIcon = Icons.Rounded.Search,
+                leadingIcon = PebblifyIcons.Search,
                 onClick = { onSubmit(suggestion.text) },
                 query = query,
                 leadingImageUrl = suggestion.entity?.thumbnailUrl?.takeIf { showImages },
                 supportingText = suggestion.entity?.description,
-                trailingIcon = Icons.Rounded.NorthWest,
+                trailingIcon = PebblifyIcons.NorthWest,
                 trailingContentDescription = stringResource(R.string.resize_fill),
                 onTrailingClick = { onFill(suggestion.text) },
             )
@@ -130,11 +132,11 @@ fun LazyListScope.searchHistoryItems(
     items(shown, key = { "history:${it.id}" }) { item ->
         FlowSuggestionRow(
             text = item.query,
-            leadingIcon = if (item.type == SearchType.VOICE) Icons.Rounded.Mic else Icons.Rounded.History,
+            leadingIcon = if (item.type == SearchType.VOICE) PebblifyIcons.Mic else PebblifyIcons.RefreshClockwise,
             onClick = { onSelect(item) },
             query = query,
             supportingText = item.filters?.let { searchFilterSummary(it) },
-            trailingIcon = Icons.Rounded.Close,
+            trailingIcon = PebblifyIcons.Close,
             trailingContentDescription = stringResource(R.string.remove),
             onTrailingClick = { onDeleteHistoryItem(item) },
         )

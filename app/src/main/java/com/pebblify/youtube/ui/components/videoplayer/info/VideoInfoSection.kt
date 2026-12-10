@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.videoplayer.info
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -356,7 +358,7 @@ private fun VideoSuperTitle(line: RichText) {
 @Composable
 private fun ChannelBadgeIcon(badge: ChannelBadge) {
     Icon(
-        imageVector = if (badge == ChannelBadge.ARTIST) Icons.Rounded.MusicNote else Icons.Rounded.CheckCircle,
+        imageVector = if (badge == ChannelBadge.ARTIST) PebblifyIcons.MusicNote else PebblifyIcons.CheckCircle,
         contentDescription = stringResource(if (badge == ChannelBadge.ARTIST) R.string.channel_badge_artist else R.string.verified),
         tint = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier =

@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.music.section
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -203,7 +205,7 @@ private fun SpeedDialShuffleTile(
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                imageVector = Icons.Rounded.Shuffle,
+                imageVector = PebblifyIcons.Shuffle,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onTertiaryContainer,
                 modifier = Modifier.size(28.dp),

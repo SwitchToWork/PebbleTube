@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.music.sheet
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.content.Intent
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
@@ -66,23 +68,23 @@ fun MusicCollectionQuickActionsSheet(
             ArtworkThumbnail(
                 thumbnailUrl = item.thumbnailUrl,
                 size = QuickActionsDefaults.SquareArtworkSize,
-                placeholder = Icons.Outlined.Album,
+                placeholder = PebblifyIcons.Album,
             )
         }
         QuickActionsPrimaryGroup(
             listOf(
                 QuickPrimaryAction(
-                    icon = Icons.Filled.PlayArrow,
+                    icon = PebblifyIcons.Play,
                     label = stringResource(R.string.play),
                     onClick = { play(CollectionPlayMode.Play) },
                 ),
                 QuickPrimaryAction(
-                    icon = Icons.Outlined.Shuffle,
+                    icon = PebblifyIcons.Shuffle,
                     label = stringResource(R.string.shuffle),
                     onClick = { play(CollectionPlayMode.Shuffle) },
                 ),
                 QuickPrimaryAction(
-                    icon = Icons.Outlined.Radio,
+                    icon = PebblifyIcons.Radio,
                     label = stringResource(R.string.start_radio),
                     onClick = { play(CollectionPlayMode.Radio) },
                 ),
@@ -96,14 +98,14 @@ fun MusicCollectionQuickActionsSheet(
                     QuickActionRow("library") { shape ->
                         FlowNavRow(
                             title = if (isSaved) savedLabel else stringResource(R.string.add_to_library),
-                            leadingIcon = if (isSaved) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
+                            leadingIcon = if (isSaved) PebblifyIcons.Bookmark else PebblifyIcons.Bookmark,
                             onClick = { viewModel.toggleSaved(item, announce) },
                             showChevron = false,
                             stateDescription = if (isSaved) savedLabel else null,
                             shape = shape,
                         )
                     },
-                    actionRow("share", Icons.Outlined.Share, stringResource(R.string.share)) {
+                    actionRow("share", PebblifyIcons.Share, stringResource(R.string.share)) {
                         shareLink(context, item.shareUrl, item.title, shareLinkOnly)
                         sheet.close()
                     },

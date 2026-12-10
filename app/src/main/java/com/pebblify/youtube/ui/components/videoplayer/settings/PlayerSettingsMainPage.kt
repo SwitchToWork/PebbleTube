@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.videoplayer.settings
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled._360
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
@@ -92,7 +94,7 @@ internal fun PlayerSettingsMainPage(
     FlowSectionHeader(stringResource(R.string.video))
     FlowRowGroup {
         FlowNavRow(
-            leadingIcon = Icons.Filled.HighQuality,
+            leadingIcon = PebblifyIcons.HighQuality,
             title = stringResource(R.string.quality),
             trailingText =
                 when {
@@ -116,21 +118,21 @@ internal fun PlayerSettingsMainPage(
     FlowSectionHeader(stringResource(R.string.playback_header))
     FlowRowGroup {
         FlowNavRow(
-            leadingIcon = Icons.Filled.Speed,
+            leadingIcon = PebblifyIcons.Speed,
             title = stringResource(R.string.playback_speed),
             trailingText = playbackSpeedLabel(playerState.playbackSpeed),
             shape = flowRowGroupShape(0, playbackRows),
             onClick = { onNavigateToPage(PlayerSettingsPage.Speed) },
         )
         FlowSwitchRow(
-            leadingIcon = Icons.Rounded.Repeat,
+            leadingIcon = PebblifyIcons.Repeat,
             title = stringResource(R.string.loop_video),
             checked = playerState.isLooping,
             shape = flowRowGroupShape(1, playbackRows),
             onCheckedChange = onLoopToggle,
         )
         FlowSwitchRow(
-            leadingIcon = Icons.Filled.SkipNext,
+            leadingIcon = PebblifyIcons.Next,
             title = stringResource(R.string.autoplay_next),
             checked = autoplayEnabled,
             enabled = !playerState.isLooping,
@@ -165,7 +167,7 @@ internal fun PlayerSettingsMainPage(
     FlowSectionHeader(stringResource(R.string.audio_settings_title))
     FlowRowGroup {
         FlowNavRow(
-            leadingIcon = Icons.Filled.AudioFile,
+            leadingIcon = PebblifyIcons.AudioFile,
             title = stringResource(R.string.audio_track),
             trailingText =
                 audioTrackDisplayLabel(
@@ -188,7 +190,7 @@ internal fun PlayerSettingsMainPage(
             onClick = { onNavigateToPage(PlayerSettingsPage.Subtitles) },
         )
         FlowNavRow(
-            leadingIcon = Icons.Filled.Tune,
+            leadingIcon = PebblifyIcons.Sliders,
             title = stringResource(R.string.subtitle_style),
             shape = flowRowGroupShape(1, CAPTION_ROWS),
             onClick = onShowSubtitleStyle,
@@ -198,7 +200,7 @@ internal fun PlayerSettingsMainPage(
     FlowSectionHeader(stringResource(R.string.player_settings_overlay_controls))
     FlowRowGroup {
         FlowNavRow(
-            leadingIcon = Icons.Filled.Cast,
+            leadingIcon = PebblifyIcons.Cast,
             title = stringResource(R.string.cast_to_tv),
             shape = flowRowGroupShape(0, OVERLAY_ROWS),
             onClick = onCastClick,
@@ -210,7 +212,7 @@ internal fun PlayerSettingsMainPage(
             onClick = onPipClick,
         )
         FlowNavRow(
-            leadingIcon = Icons.Filled.Bedtime,
+            leadingIcon = PebblifyIcons.Bedtime,
             title = stringResource(R.string.sleep_timer),
             shape = flowRowGroupShape(2, OVERLAY_ROWS),
             onClick = onSleepTimerClick,
@@ -220,28 +222,28 @@ internal fun PlayerSettingsMainPage(
     FlowSectionHeader(stringResource(R.string.audio_effects))
     FlowRowGroup {
         FlowNavRow(
-            leadingIcon = Icons.Filled.Equalizer,
+            leadingIcon = PebblifyIcons.Equalizer,
             title = stringResource(R.string.equalizer),
             trailingText = equalizerSummary(),
             shape = flowRowGroupShape(0, EFFECT_ROWS),
             onClick = { onNavigateToPage(PlayerSettingsPage.Equalizer) },
         )
         FlowSwitchRow(
-            leadingIcon = Icons.Rounded.GraphicEq,
+            leadingIcon = PebblifyIcons.Equalizer,
             title = stringResource(R.string.player_settings_skip_silence),
             checked = playerState.isSkipSilenceEnabled,
             shape = flowRowGroupShape(1, EFFECT_ROWS),
             onCheckedChange = onSkipSilenceToggle,
         )
         FlowSwitchRow(
-            leadingIcon = Icons.AutoMirrored.Rounded.VolumeUp,
+            leadingIcon = PebblifyIcons.VolumeHigh,
             title = stringResource(R.string.player_settings_normalize_volume),
             checked = playerState.isVolumeNormalizationEnabled,
             shape = flowRowGroupShape(2, EFFECT_ROWS),
             onCheckedChange = onVolumeNormalizationToggle,
         )
         FlowSwitchRow(
-            leadingIcon = Icons.Rounded.Compress,
+            leadingIcon = PebblifyIcons.Compress,
             title = stringResource(R.string.player_settings_stable_volume),
             supportingText =
                 stringResource(R.string.player_settings_stable_volume_unavailable).takeUnless { playerState.isStableVolumeAvailable },
@@ -298,7 +300,7 @@ internal fun PlayerSettingsMainPage(
         }
         if (sphericalDragSpeed != null) {
             FlowNavRow(
-                leadingIcon = Icons.Filled.Speed,
+                leadingIcon = PebblifyIcons.Speed,
                 title = stringResource(R.string.player_settings_spherical_drag_speed),
                 trailingText = playbackSpeedLabel(sphericalDragSpeed),
                 shape = flowRowGroupShape(glowRows + sphericalRows, displayRows),

@@ -1,5 +1,9 @@
 package com.pebblify.youtube.ui.screens.home
 
+import com.pebblify.youtube.ui.pebble.PebbleType
+
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -162,11 +166,9 @@ fun HomeScreen(
                         Text(
                             stringResource(R.string.app_name_uppercase),
                             modifier = logoClicks,
-                            style =
-                                MaterialTheme.typography.titleLarge.copy(
-                                    fontWeight = FontWeight.ExtraBold,
-                                    letterSpacing = 1.sp,
-                                ),
+                            // Pebble sets a page's name heavy and tight; letterspacing a wordmark out
+                            // is the one thing the type scale never does.
+                            style = PebbleType.title,
                         )
                     },
                     leading =
@@ -174,7 +176,7 @@ fun HomeScreen(
                             {
                                 FlowHeaderLogoIcon(
                                     isDeepFlowActive = deepFlowActive,
-                                    modifier = Modifier.size(32.dp).then(logoClicks),
+                                    modifier = Modifier.size(34.dp).then(logoClicks),
                                 )
                             }
                         } else {
@@ -184,7 +186,7 @@ fun HomeScreen(
                         if (showSearchAction) {
                             IconButton(onClick = onSearchClick) {
                                 Icon(
-                                    Icons.Outlined.Search,
+                                    PebblifyIcons.Search,
                                     contentDescription = stringResource(R.string.search),
                                 )
                             }

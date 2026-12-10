@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shared
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
 import androidx.compose.foundation.indication
@@ -179,7 +181,7 @@ fun FlowSearchField(
                     modifier = Modifier.size(ClearButtonSize),
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.Close,
+                        imageVector = PebblifyIcons.Close,
                         contentDescription = stringResource(R.string.clear),
                     )
                 }

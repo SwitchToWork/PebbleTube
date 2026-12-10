@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.search
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -178,7 +180,7 @@ internal fun ColumnScope.SearchResultsBody(
             pagingItems.itemCount == 0 -> {
                 FlowEmptyState(
                     title = stringResource(filters.emptyResultsRes()),
-                    icon = Icons.Rounded.Search,
+                    icon = PebblifyIcons.Search,
                 )
             }
 

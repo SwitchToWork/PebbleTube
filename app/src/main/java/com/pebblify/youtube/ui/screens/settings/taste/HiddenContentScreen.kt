@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.taste
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.VisibilityOff
@@ -44,7 +46,7 @@ internal fun HiddenContentScreen(
                 FlowEmptyState(
                     title = stringResource(R.string.taste_hidden_empty_title),
                     subtitle = stringResource(R.string.taste_hidden_empty_body),
-                    icon = Icons.Outlined.VisibilityOff,
+                    icon = PebblifyIcons.Hidden,
                 )
             }
             return@SettingsPage

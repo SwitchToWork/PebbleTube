@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.diagnostics
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -54,7 +56,7 @@ internal fun SettingsListScope.debugProfiles(
                         } else {
                             {
                                 IconButton(onClick = { onDelete(profile) }) {
-                                    Icon(Icons.Outlined.Delete, contentDescription = stringResource(R.string.diagnostics_profile_delete))
+                                    Icon(PebblifyIcons.Trash, contentDescription = stringResource(R.string.diagnostics_profile_delete))
                                 }
                             }
                         },
@@ -76,7 +78,7 @@ internal fun SettingsListScope.debugProfiles(
                 FlowNavRow(
                     title = stringResource(R.string.diagnostics_profile_photo),
                     onClick = { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
-                    leadingIcon = Icons.Outlined.AddAPhoto,
+                    leadingIcon = PebblifyIcons.AddAPhoto,
                     showChevron = false,
                     shape = shape,
                 )
@@ -86,7 +88,7 @@ internal fun SettingsListScope.debugProfiles(
                     title = stringResource(R.string.diagnostics_profile_add_copy),
                     supportingText = stringResource(R.string.diagnostics_profile_add_copy_summary),
                     onClick = onAddCopy,
-                    leadingIcon = Icons.Outlined.ContentCopy,
+                    leadingIcon = PebblifyIcons.ContentCopy,
                     showChevron = false,
                     shape = shape,
                 )

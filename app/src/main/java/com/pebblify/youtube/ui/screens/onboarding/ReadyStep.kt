@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.onboarding
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
@@ -82,12 +84,12 @@ internal fun ReadyStep(
             ) { onEdit(OnboardingStep.INTERESTS) }
             SummaryChip(
                 text = pluralStringResource(R.plurals.onboarding_ready_channels, state.subscribed.size, state.subscribed.size),
-                icon = Icons.Outlined.Subscriptions,
+                icon = PebblifyIcons.Podcast,
             ) { onEdit(OnboardingStep.CHANNELS) }
             if (artistCount > 0) {
                 SummaryChip(
                     text = pluralStringResource(R.plurals.onboarding_ready_artists, artistCount, artistCount),
-                    icon = Icons.Outlined.LibraryMusic,
+                    icon = PebblifyIcons.Library,
                 ) { onEdit(OnboardingStep.ARTISTS) }
             }
             if (state.importedSources.isNotEmpty()) {

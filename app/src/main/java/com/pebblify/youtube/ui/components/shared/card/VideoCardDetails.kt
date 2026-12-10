@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shared.card
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -75,7 +77,7 @@ internal fun MembersOnlyLabel(video: Video) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            imageVector = Icons.Filled.Star,
+            imageVector = PebblifyIcons.Star,
             contentDescription = null,
             modifier = Modifier.size(12.dp),
             tint = MaterialTheme.extendedColors.success,
@@ -177,7 +179,7 @@ internal fun VideoCardSideActions(
                 onCheckedChange = { if (!isWatched) onWatched(state.video) },
             ) {
                 Icon(
-                    imageVector = if (isWatched) Icons.Filled.Visibility else Icons.Outlined.Visibility,
+                    imageVector = if (isWatched) PebblifyIcons.Eye else PebblifyIcons.Eye,
                     contentDescription = stringResource(R.string.mark_as_watched),
                     tint = if (isWatched) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                 )

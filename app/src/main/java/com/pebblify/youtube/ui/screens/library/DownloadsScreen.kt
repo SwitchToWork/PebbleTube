@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.library
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.app.Activity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -320,7 +322,7 @@ fun DownloadsScreen(
                 summary = pluralStringResource(R.plurals.selected_count_template, selectedIds.size, selectedIds.size),
                 actions =
                     listOf(
-                        FlowSelectionAction(Icons.Outlined.Delete, stringResource(R.string.action_delete)) {
+                        FlowSelectionAction(PebblifyIcons.Trash, stringResource(R.string.action_delete)) {
                             delete(PendingDeletion(selectedIds, title = null))
                         },
                     ),

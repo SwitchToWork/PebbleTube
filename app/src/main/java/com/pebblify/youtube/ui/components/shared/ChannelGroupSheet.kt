@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shared
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.runtime.Composable
@@ -32,7 +34,7 @@ fun ChannelGroupSheet(
     SaveToCollectionSheet(
         title = stringResource(R.string.channel_groups_sheet_title),
         entries = entries,
-        placeholderIcon = Icons.Rounded.Folder,
+        placeholderIcon = PebblifyIcons.Folder,
         createLabel = stringResource(R.string.new_group),
         emptyLabel = stringResource(R.string.channel_groups_empty),
         onToggle = { entry -> onToggle(entry.id, !entry.isSaved) },

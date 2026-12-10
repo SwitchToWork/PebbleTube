@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.recap.story
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -123,7 +125,7 @@ internal fun StoryShareCard(
                         contentColor = ground,
                         modifier = Modifier.size(BadgeSize),
                     ) {
-                        Box(contentAlignment = Alignment.Center) { Icon(Icons.Outlined.AutoAwesome, null, Modifier.size(BadgeIcon)) }
+                        Box(contentAlignment = Alignment.Center) { Icon(PebblifyIcons.AutoAwesome, null, Modifier.size(BadgeIcon)) }
                     }
                     Text(
                         stringResource(insight.labels().first),

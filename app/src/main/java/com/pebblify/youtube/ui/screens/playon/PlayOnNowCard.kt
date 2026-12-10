@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.playon
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -159,7 +161,7 @@ private fun VolumeBar(
             modifier = Modifier.weight(1f).semantics { contentDescription = description },
         )
         Icon(
-            Icons.AutoMirrored.Rounded.VolumeUp,
+            PebblifyIcons.VolumeHigh,
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.size(20.dp),

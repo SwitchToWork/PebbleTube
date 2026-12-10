@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.music.sheet
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
 import androidx.compose.material.icons.filled.MusicNote
@@ -59,7 +61,7 @@ fun SaveSongSheet(
         CollectionEditDialog(
             title = stringResource(R.string.title_create_playlist),
             confirmLabel = stringResource(R.string.action_create),
-            icon = Icons.AutoMirrored.Filled.PlaylistAdd,
+            icon = PebblifyIcons.PlaylistAdd,
             onDismiss = { showCreateDialog = false },
             onConfirm = { name, description ->
                 viewModel.createAndAdd(track, name, description)
@@ -109,7 +111,7 @@ fun SaveSongsSheet(
         CollectionEditDialog(
             title = stringResource(R.string.title_create_playlist),
             confirmLabel = stringResource(R.string.action_create),
-            icon = Icons.AutoMirrored.Filled.PlaylistAdd,
+            icon = PebblifyIcons.PlaylistAdd,
             onDismiss = { showCreateDialog = false },
             onConfirm = { name, description ->
                 viewModel.createAndAddAll(tracks, name, description)

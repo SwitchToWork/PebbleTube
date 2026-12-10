@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.scrobbling
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.CloudUpload
@@ -81,7 +83,7 @@ internal fun ScrobblingScreen(
                 if (service in settings.accounts) {
                     nav(
                         ScrobblingIndex.import(service),
-                        icon = Icons.Outlined.Download,
+                        icon = PebblifyIcons.Download,
                         enabled = importing == null,
                         showChevron = false,
                         onClick = { viewModel.importTaste(service) },
@@ -101,7 +103,7 @@ internal fun ScrobblingScreen(
                                 settings.ownKeys.apiKey
                                     .takeIf { it.isNotBlank() }
                                     ?.masked(),
-                            icon = Icons.Outlined.Key,
+                            icon = PebblifyIcons.Key,
                             onClick = { open(ScrobbleDialogKind.OWN_KEY, service) },
                         )
                     }
@@ -117,7 +119,7 @@ internal fun ScrobblingScreen(
             }
             nav(
                 ScrobblingIndex.addWebhook,
-                icon = Icons.Outlined.Add,
+                icon = PebblifyIcons.Add,
                 showChevron = false,
                 onClick = {
                     dialogWebhookId = null
@@ -134,7 +136,7 @@ internal fun ScrobblingScreen(
                 nav(
                     ScrobblingIndex.sendNow,
                     value = waitingLabel,
-                    icon = Icons.Outlined.CloudUpload,
+                    icon = PebblifyIcons.CloudUpload,
                     showChevron = false,
                     onClick = viewModel::sendNow,
                 )
@@ -207,7 +209,7 @@ private fun SettingsGroupScope.account(
             title = stringResource(ScrobblingIndex.account(service).title),
             supportingText = value,
             enabled = account != null || ready,
-            leadingIcon = Icons.Outlined.Person,
+            leadingIcon = PebblifyIcons.Person,
             showChevron = false,
             shape = shape,
             onClick = { onOpen(if (account != null) ScrobbleDialogKind.SIGN_OUT else ScrobbleDialogKind.SIGN_IN) },

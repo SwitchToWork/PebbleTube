@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shared
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.size
@@ -35,7 +37,7 @@ fun FlowQuickSearchChips(
                 label = { Text(search) },
                 icon = {
                     Icon(
-                        Icons.Outlined.Search,
+                        PebblifyIcons.Search,
                         contentDescription = null,
                         modifier = Modifier.size(SuggestionChipDefaults.IconSize),
                     )

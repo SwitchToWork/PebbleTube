@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.layout.navigation
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Download
@@ -64,53 +66,19 @@ enum class FlowTab(
 
 @Composable
 fun FlowTab.icon(selected: Boolean): ImageVector =
+    // Pebble's set is one weight, but a few glyphs are drawn twice: the fill marks the chosen tab and
+    // the outline marks the rest, so the bar reads at a glance without a second colour.
     when (this) {
-        FlowTab.Home -> if (selected) Icons.Filled.Home else Icons.Outlined.Home
+        FlowTab.Home -> if (selected) PebblifyIcons.HomeFilled else PebblifyIcons.Home
         FlowTab.Shorts -> ImageVector.vectorResource(if (selected) R.drawable.ic_shorts_filled else R.drawable.ic_shorts)
-        FlowTab.Music -> if (selected) Icons.Filled.MusicNote else Icons.Outlined.MusicNote
-        FlowTab.Subscriptions -> if (selected) Icons.Filled.Subscriptions else Icons.Outlined.Subscriptions
-        FlowTab.Library -> if (selected) Icons.Filled.VideoLibrary else Icons.Outlined.VideoLibrary
-        FlowTab.Search -> if (selected) Icons.Filled.Search else Icons.Outlined.Search
-        FlowTab.Explore -> if (selected) Icons.Filled.Explore else Icons.Outlined.Explore
-        FlowTab.Downloads -> if (selected) Icons.Filled.Download else Icons.Outlined.Download
-        FlowTab.LocalMedia -> if (selected) Icons.Filled.PermMedia else Icons.Outlined.PermMedia
+        FlowTab.Music -> PebblifyIcons.MusicNote
+        FlowTab.Subscriptions -> PebblifyIcons.Podcast
+        FlowTab.Library -> if (selected) PebblifyIcons.LibraryFilled else PebblifyIcons.Library
+        FlowTab.Search -> if (selected) PebblifyIcons.SearchFilled else PebblifyIcons.Search
+        FlowTab.Explore -> PebblifyIcons.Explore
+        FlowTab.Downloads -> PebblifyIcons.Download
+        FlowTab.LocalMedia -> PebblifyIcons.Image
     }
-
-data class NavigationVisibility(
-    val home: Boolean = true,
-    val shorts: Boolean = true,
-    val music: Boolean = true,
-    val search: Boolean = false,
-    val categories: Boolean = false,
-    val downloads: Boolean = false,
-    val localMedia: Boolean = false,
-)
-
-/**
- * The tabs to show, in the user's order. Subscriptions and Library cannot be hidden: every root
- * destination carries Notifications and Settings in its top bar, so one must always exist.
- */
-fun visibleFlowTabs(
-    order: List<Int>,
-    visibility: NavigationVisibility,
-): List<FlowTab> {
-    val enabled =
-        buildSet {
-            if (visibility.home) add(FlowTab.Home)
-            if (visibility.shorts) add(FlowTab.Shorts)
-            if (visibility.music) add(FlowTab.Music)
-            add(FlowTab.Subscriptions)
-            add(FlowTab.Library)
-            if (visibility.search) add(FlowTab.Search)
-            if (visibility.categories) add(FlowTab.Explore)
-            if (visibility.downloads) add(FlowTab.Downloads)
-            if (visibility.localMedia) add(FlowTab.LocalMedia)
-        }
-    return (order + DEFAULT_NAV_TAB_ORDER)
-        .distinct()
-        .mapNotNull(FlowTab::fromId)
-        .filter(enabled::contains)
-}
 
 /** Whether top bars keep their search button; a Search tab behind "More" still counts as a tab. */
 fun topBarSearchVisible(

@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.sync.linked
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -48,7 +50,7 @@ internal fun LinkedRecoveryWords(
     var checking by rememberSaveable { mutableStateOf(false) }
     if (!checking) {
         SyncStepHeader(
-            icon = Icons.Outlined.Key,
+            icon = PebblifyIcons.Key,
             title = stringResource(R.string.linked_words_title),
             body = stringResource(R.string.linked_words_body),
         )

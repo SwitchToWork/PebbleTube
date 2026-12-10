@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.videoplayer
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -78,7 +80,7 @@ internal fun UpcomingVideoOverlay(
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.Schedule,
+                    imageVector = PebblifyIcons.Clock,
                     contentDescription = null,
                     tint = PlayerScrimContent,
                     modifier = Modifier.size(18.dp),
@@ -123,7 +125,7 @@ internal fun UpcomingVideoOverlay(
                     contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
                 ) {
                     Icon(
-                        imageVector = if (isReminderSet) Icons.Rounded.NotificationsActive else Icons.Rounded.Notifications,
+                        imageVector = if (isReminderSet) PebblifyIcons.CircleNotifications else PebblifyIcons.CircleNotifications,
                         contentDescription = null,
                         modifier = Modifier.size(ButtonDefaults.IconSize),
                     )

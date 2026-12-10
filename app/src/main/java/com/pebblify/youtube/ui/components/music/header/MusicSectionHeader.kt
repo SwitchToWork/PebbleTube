@@ -6,6 +6,8 @@
 
 package com.pebblify.youtube.ui.components.music.header
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -158,7 +160,7 @@ private fun SectionAction(action: MusicSectionAction) {
                 shapes = IconButtonDefaults.shapes(),
             ) {
                 Icon(
-                    imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
+                    imageVector = PebblifyIcons.ArrowForward,
                     contentDescription = stringResource(R.string.action_view_all),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -171,7 +173,7 @@ private fun SectionAction(action: MusicSectionAction) {
                 shapes = IconButtonDefaults.shapes(),
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.Refresh,
+                    imageVector = PebblifyIcons.Refresh,
                     contentDescription = stringResource(R.string.action_refresh),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -180,7 +182,7 @@ private fun SectionAction(action: MusicSectionAction) {
 
         is MusicSectionAction.Navigate -> {
             Icon(
-                imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
+                imageVector = PebblifyIcons.ArrowForward,
                 contentDescription = stringResource(R.string.ui_navigate),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -197,7 +199,7 @@ private fun SectionAction(action: MusicSectionAction) {
                     CircularProgressIndicator(progress = { progress }, modifier = Modifier.size(DownloadProgressSize))
                 } else {
                     Icon(
-                        imageVector = if (action.isDownloaded) Icons.Rounded.DownloadDone else Icons.Rounded.Download,
+                        imageVector = if (action.isDownloaded) PebblifyIcons.Download else PebblifyIcons.Download,
                         contentDescription = stringResource(if (action.isDownloaded) R.string.downloaded else R.string.download_all),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -218,7 +220,7 @@ private fun PlayAllButton(onClick: () -> Unit) {
         modifier = Modifier.heightIn(min = height),
     ) {
         Icon(
-            imageVector = Icons.Rounded.PlayArrow,
+            imageVector = PebblifyIcons.Play,
             contentDescription = null,
             modifier = Modifier.size(ButtonDefaults.iconSizeFor(height)),
         )

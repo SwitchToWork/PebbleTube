@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.library
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -147,7 +149,7 @@ internal fun LocalMediaContent(
                                         stringResource(if (isVideos) R.string.tab_videos else R.string.tab_music),
                                     ),
                                 subtitle = stringResource(R.string.local_media_empty_body),
-                                icon = if (isVideos) Icons.Outlined.VideoLibrary else Icons.Outlined.MusicNote,
+                                icon = if (isVideos) PebblifyIcons.Library else PebblifyIcons.MusicNote,
                                 modifier = Modifier.padding(top = 48.dp),
                             )
                         }
@@ -267,10 +269,10 @@ private fun PlayAllRow(
             modifier = Modifier.weight(1f),
         )
         FilledTonalIconButton(onClick = { actions.onPlay(items, items.indices.random(), true) }) {
-            Icon(Icons.Filled.Shuffle, contentDescription = stringResource(R.string.shuffle))
+            Icon(PebblifyIcons.Shuffle, contentDescription = stringResource(R.string.shuffle))
         }
         FilledTonalIconButton(onClick = { actions.onPlay(items, 0, false) }) {
-            Icon(Icons.Filled.PlayArrow, contentDescription = stringResource(R.string.play_all))
+            Icon(PebblifyIcons.Play, contentDescription = stringResource(R.string.play_all))
         }
     }
 }

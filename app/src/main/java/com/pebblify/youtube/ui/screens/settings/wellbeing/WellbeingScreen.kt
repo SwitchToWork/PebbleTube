@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.wellbeing
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Build
@@ -150,10 +152,10 @@ internal fun WellbeingScreen(
                 bedtimeEnabled,
                 { toggle(Reminder.BEDTIME, it) },
                 summary = bedtimeSummary,
-                icon = Icons.Outlined.Bedtime,
+                icon = PebblifyIcons.Bedtime,
             )
             if (bedtimeEnabled) {
-                choice(WellbeingIndex.bedtimeStart, onClick = { dialog = WellbeingDialog.BEDTIME_START }, icon = Icons.Outlined.Alarm) {
+                choice(WellbeingIndex.bedtimeStart, onClick = { dialog = WellbeingDialog.BEDTIME_START }, icon = PebblifyIcons.Alarm) {
                     bedtimeStart.format(timeFormatter)
                 }
                 choice(WellbeingIndex.bedtimeEnd, onClick = { dialog = WellbeingDialog.BEDTIME_END }, icon = Icons.Outlined.WbSunny) {
@@ -164,7 +166,7 @@ internal fun WellbeingScreen(
         group(key = "wellbeing.break") {
             switch(WellbeingIndex.breaks, breakEnabled, { toggle(Reminder.BREAK, it) }, icon = Icons.Outlined.FreeBreakfast)
             if (breakEnabled) {
-                choice(WellbeingIndex.breakFrequency, onClick = { dialog = WellbeingDialog.BREAK_FREQUENCY }, icon = Icons.Outlined.Timer) {
+                choice(WellbeingIndex.breakFrequency, onClick = { dialog = WellbeingDialog.BREAK_FREQUENCY }, icon = PebblifyIcons.Clock) {
                     pluralStringResource(R.plurals.every_min_template, breakMinutes, breakMinutes)
                 }
             }

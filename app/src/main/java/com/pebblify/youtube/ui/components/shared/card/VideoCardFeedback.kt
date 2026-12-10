@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shared.card
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
@@ -86,7 +88,7 @@ internal fun VideoCardFeedback(
                     },
                 )
                 FeedbackButton(
-                    icon = Icons.Outlined.ThumbDown.takeIf { layout.showIcons },
+                    icon = PebblifyIcons.ThumbDown.takeIf { layout.showIcons },
                     label = notInterestedLabel,
                     weight = layout.weights[1],
                     shapes = connectedShapes(index = 1, count = count).asButtonShapes(),
@@ -203,7 +205,7 @@ private fun WatchedToggle(
         modifier = Modifier.heightIn(min = FeedbackHeight).widthIn(min = WatchedToggleWidth),
     ) {
         Icon(
-            imageVector = if (watched) Icons.Filled.Visibility else Icons.Outlined.Visibility,
+            imageVector = if (watched) PebblifyIcons.Eye else PebblifyIcons.Eye,
             contentDescription = stringResource(R.string.mark_as_watched),
             modifier = Modifier.size(ButtonDefaults.ExtraSmallIconSize),
         )

@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.tv.components
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -91,7 +93,7 @@ internal fun TvSidePanelSurface(
                     )
                     onClose?.let {
                         TvIconButton(
-                            icon = Icons.Outlined.Close,
+                            icon = PebblifyIcons.Close,
                             contentDescription = stringResource(R.string.close),
                             onClick = it,
                         )

@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.equalizer
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -64,7 +66,7 @@ internal fun EqQuickPanel(
             supportingText = presetSummary(state),
             checked = state.enabled,
             onCheckedChange = viewModel::setEnabled,
-            leadingIcon = Icons.Rounded.GraphicEq,
+            leadingIcon = PebblifyIcons.Equalizer,
             shape = flowRowGroupShape(0, ROWS),
         )
         PanelRow(shape = flowRowGroupShape(1, ROWS), onClick = onEdit) {
@@ -108,7 +110,7 @@ internal fun EqQuickPanel(
         FlowNavRow(
             title = stringResource(R.string.eq_edit),
             onClick = onEdit,
-            leadingIcon = Icons.Rounded.Tune,
+            leadingIcon = PebblifyIcons.Sliders,
             shape = flowRowGroupShape(4, ROWS),
         )
     }

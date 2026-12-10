@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.backup
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
@@ -34,7 +36,7 @@ internal fun SettingsListScope.exportPage(onExport: (ExportKind) -> Unit) {
     group(key = "backup.export.full", header = R.string.settings_backup_full) {
         nav(BackupIndex.exportEntry(ExportKind.MASTER), onClick = {
             onExport(ExportKind.MASTER)
-        }, icon = Icons.Outlined.CloudUpload, showChevron = false)
+        }, icon = PebblifyIcons.CloudUpload, showChevron = false)
     }
     group(key = "backup.export.individual", header = R.string.settings_backup_individual) {
         ExportKind.entries.filter { it != ExportKind.MASTER }.forEach { kind ->
@@ -90,10 +92,10 @@ internal fun SettingsListScope.autoBackupPage(
         }
     }
     group(key = "backup.auto.folder.group", header = R.string.auto_backup_folder_section) {
-        nav(BackupIndex.folder, value = state.folderName ?: state.noFolderLabel, icon = Icons.Outlined.Folder, onClick = onPickFolder)
+        nav(BackupIndex.folder, value = state.folderName ?: state.noFolderLabel, icon = PebblifyIcons.Folder, onClick = onPickFolder)
     }
     group(key = "backup.auto.status", header = R.string.auto_backup_status_section) {
-        info(BackupIndex.lastRun, value = state.lastRun, icon = Icons.Outlined.History)
+        info(BackupIndex.lastRun, value = state.lastRun, icon = PebblifyIcons.RefreshClockwise)
     }
     item(BackupIndex.backUpNow.key) {
         FilledTonalButton(
@@ -101,7 +103,7 @@ internal fun SettingsListScope.autoBackupPage(
             enabled = state.folderName != null && !state.running,
             modifier = Modifier.fillMaxWidth(),
         ) {
-            Icon(Icons.Outlined.CloudUpload, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+            Icon(PebblifyIcons.CloudUpload, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
             Spacer(Modifier.width(ButtonDefaults.IconSpacing))
             Text(
                 text =
@@ -113,5 +115,5 @@ internal fun SettingsListScope.autoBackupPage(
             )
         }
     }
-    notice("backup.auto.notice", text = { stringResource(R.string.settings_backup_one_copy) }, icon = Icons.Outlined.Info)
+    notice("backup.auto.notice", text = { stringResource(R.string.settings_backup_one_copy) }, icon = PebblifyIcons.Info)
 }

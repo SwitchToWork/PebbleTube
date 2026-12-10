@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.home
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.os.SystemClock
 import androidx.activity.compose.ReportDrawnWhen
 import androidx.compose.foundation.layout.Box
@@ -282,7 +284,7 @@ internal fun HomeFeedBody(
                         viewModel.refreshFeed()
                     },
                     label = stringResource(R.string.home_back_online_refresh),
-                    icon = Icons.Rounded.Refresh,
+                    icon = PebblifyIcons.Refresh,
                     modifier =
                         Modifier.align(Alignment.TopCenter).offset {
                             val top = topPadding.toPx() + headerOffsetPx()

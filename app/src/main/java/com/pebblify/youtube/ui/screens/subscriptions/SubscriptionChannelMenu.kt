@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.subscriptions
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AccountCircle
 import androidx.compose.material.icons.outlined.PushPin
@@ -40,7 +42,7 @@ internal fun SubscriptionChannelMenu(
         if (onOpenChannel != null) {
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.subscriptions_open_channel)) },
-                leadingIcon = { Icon(Icons.Outlined.AccountCircle, contentDescription = null) },
+                leadingIcon = { Icon(PebblifyIcons.AccountCircle, contentDescription = null) },
                 onClick = {
                     onDismiss()
                     onOpenChannel()
@@ -63,7 +65,7 @@ internal fun SubscriptionChannelMenu(
         if (onManageGroups != null) {
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.channel_add_to_group)) },
-                leadingIcon = { Icon(Icons.Rounded.Folder, contentDescription = null) },
+                leadingIcon = { Icon(PebblifyIcons.Folder, contentDescription = null) },
                 onClick = {
                     onDismiss()
                     onManageGroups()

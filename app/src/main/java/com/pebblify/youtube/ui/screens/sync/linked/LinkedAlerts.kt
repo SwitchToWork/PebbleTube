@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.sync.linked
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ErrorOutline
@@ -41,7 +43,7 @@ internal fun LinkedAlerts(
     onDecline: (id: String) -> Unit,
 ) {
     state.error?.let { error ->
-        SettingsNotice(text = error.message(), icon = Icons.Outlined.ErrorOutline, isWarning = true)
+        SettingsNotice(text = error.message(), icon = PebblifyIcons.Alert, isWarning = true)
     }
     if (state.error == LinkedError.LOGIN_REFUSED) LoginAgain(state.busy, onUpdateLogin)
     LoginChangeWaiting(state, onFinishLoginChange, onCancelLoginChange)

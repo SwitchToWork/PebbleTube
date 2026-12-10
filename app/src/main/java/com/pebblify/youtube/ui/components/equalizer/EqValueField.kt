@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.equalizer
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -135,6 +137,6 @@ private fun RepeatingStepButton(
         enabled = enabled,
         interactionSource = interactions,
     ) {
-        Icon(if (increase) Icons.Filled.Add else Icons.Filled.Remove, contentDescription = contentDescription)
+        Icon(if (increase) PebblifyIcons.Add else Icons.Filled.Remove, contentDescription = contentDescription)
     }
 }

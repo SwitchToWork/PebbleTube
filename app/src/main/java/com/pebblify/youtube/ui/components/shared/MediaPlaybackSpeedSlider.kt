@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shared
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -212,7 +214,7 @@ internal fun MediaPlaybackSpeedSlider(
                 },
             ) {
                 Icon(
-                    imageVector = Icons.Filled.Add,
+                    imageVector = PebblifyIcons.Add,
                     contentDescription = stringResource(R.string.speed_slider_increase),
                 )
             }

@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.videoplayer.sheet
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
@@ -228,7 +230,7 @@ private fun NowPlayingMark(modifier: Modifier = Modifier) {
         contentAlignment = Alignment.Center,
     ) {
         Icon(
-            imageVector = Icons.Rounded.GraphicEq,
+            imageVector = PebblifyIcons.Equalizer,
             contentDescription = stringResource(R.string.now_playing),
             tint = MaterialTheme.colorScheme.onPrimary,
             modifier = Modifier.size(NowPlayingIconSize),
@@ -247,7 +249,7 @@ private fun RemoveBackground() {
         contentAlignment = Alignment.CenterEnd,
     ) {
         Icon(
-            imageVector = Icons.Outlined.Delete,
+            imageVector = PebblifyIcons.Trash,
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onErrorContainer,
         )

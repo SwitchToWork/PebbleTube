@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.equalizer
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -80,7 +82,7 @@ internal fun EqualizerPresetsPage(
                     FlowNavRow(
                         title = stringResource(R.string.eq_paste_text),
                         onClick = onPaste,
-                        leadingIcon = Icons.Outlined.ContentPaste,
+                        leadingIcon = PebblifyIcons.ContentPaste,
                         showChevron = false,
                         shape = flowRowGroupShape(1, 2),
                     )
@@ -151,14 +153,14 @@ private fun UserPresetRow(
             var open by remember { mutableStateOf(false) }
             Box {
                 IconButton(onClick = { open = true }) {
-                    Icon(Icons.Filled.MoreVert, contentDescription = stringResource(R.string.more_options))
+                    Icon(PebblifyIcons.More, contentDescription = stringResource(R.string.more_options))
                 }
                 DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
                     MenuItem(R.string.eq_rename, Icons.Outlined.DriveFileRenameOutline) {
                         open = false
                         onRename()
                     }
-                    MenuItem(R.string.eq_duplicate, Icons.Outlined.ContentCopy) {
+                    MenuItem(R.string.eq_duplicate, PebblifyIcons.ContentCopy) {
                         open = false
                         onDuplicate()
                     }
@@ -166,7 +168,7 @@ private fun UserPresetRow(
                         open = false
                         onExport()
                     }
-                    MenuItem(R.string.delete, Icons.Outlined.Delete) {
+                    MenuItem(R.string.delete, PebblifyIcons.Trash) {
                         open = false
                         onDelete()
                     }

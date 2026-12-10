@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shared.quickactions
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.content.ClipData
 import android.os.Build
 import androidx.compose.material.icons.Icons
@@ -76,7 +78,7 @@ fun VideoQuickActionsBottomSheet(
     whyShown: String? = null,
     onRemoveFromCollection: (() -> Unit)? = null,
     removeFromCollectionLabel: String? = null,
-    removeFromCollectionIcon: ImageVector = Icons.Outlined.PlaylistRemove,
+    removeFromCollectionIcon: ImageVector = PebblifyIcons.PlaylistRemove,
     onPlayNow: (() -> Unit)? = null,
     onMoveToTop: (() -> Unit)? = null,
     onMoveToBottom: (() -> Unit)? = null,
@@ -210,17 +212,17 @@ private fun VideoPrimaryActions(
     val isDownloaded = video.id in downloadedIds
     QuickActionsPrimaryGroup(
         listOf(
-            QuickPrimaryAction(icon = Icons.AutoMirrored.Outlined.PlaylistAdd, label = stringResource(R.string.save), onClick = onSave),
+            QuickPrimaryAction(icon = PebblifyIcons.PlaylistAdd, label = stringResource(R.string.save), onClick = onSave),
             QuickPrimaryAction(
-                icon = Icons.Outlined.WatchLater,
-                checkedIcon = Icons.Filled.WatchLater,
+                icon = PebblifyIcons.Clock,
+                checkedIcon = PebblifyIcons.Clock,
                 label = stringResource(R.string.watch_later),
                 checked = video.id in watchLaterIds,
                 onClick = { viewModel.toggleWatchLater(video) },
             ),
             QuickPrimaryAction(
-                icon = Icons.Outlined.Download,
-                checkedIcon = Icons.Filled.DownloadDone,
+                icon = PebblifyIcons.Download,
+                checkedIcon = PebblifyIcons.Download,
                 label = stringResource(if (isDownloaded) R.string.downloaded else R.string.download),
                 checked = isDownloaded,
                 onClick = {
@@ -245,7 +247,7 @@ private fun playbackRows(
         onPlayNow?.let { play ->
             actionRow(
                 "play_now",
-                Icons.Outlined.PlayArrow,
+                PebblifyIcons.Play,
                 stringResource(R.string.shared_link_play_now),
                 stringResource(R.string.shared_link_play_now_desc),
             ) {
@@ -255,7 +257,7 @@ private fun playbackRows(
         },
         actionRow(
             "play_next",
-            Icons.Outlined.QueuePlayNext,
+            PebblifyIcons.Queue,
             stringResource(R.string.play_next_video),
             stringResource(R.string.play_next_video_desc),
         ) {
@@ -264,7 +266,7 @@ private fun playbackRows(
         },
         actionRow(
             "add_to_queue",
-            Icons.AutoMirrored.Outlined.PlaylistAdd,
+            PebblifyIcons.PlaylistAdd,
             stringResource(R.string.add_video_to_queue),
             stringResource(R.string.add_video_to_queue_desc),
         ) {
@@ -290,7 +292,7 @@ private fun feedRows(
             viewModel.markAsInteresting(video)
             onDismiss()
         },
-        actionRow("not_interested", Icons.Outlined.ThumbDown, stringResource(R.string.not_interested)) {
+        actionRow("not_interested", PebblifyIcons.ThumbDown, stringResource(R.string.not_interested)) {
             haptics.performHapticFeedback(HapticFeedbackType.Reject)
             viewModel.markNotInterested(video)
             onDismiss()
@@ -298,7 +300,7 @@ private fun feedRows(
         QuickActionRow("watched") { shape ->
             FlowNavRow(
                 title = stringResource(if (isWatched) R.string.mark_as_unwatched else R.string.mark_as_watched),
-                leadingIcon = if (isWatched) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
+                leadingIcon = if (isWatched) PebblifyIcons.Hidden else PebblifyIcons.Eye,
                 onClick = {
                     haptics.performHapticFeedback(HapticFeedbackType.ToggleOn)
                     if (isWatched) viewModel.markAsUnwatched(video) else viewModel.markAsWatched(video)
@@ -313,7 +315,7 @@ private fun feedRows(
             FlowNavRow(
                 title = stringResource(R.string.dont_show_channel),
                 supportingText = stringResource(R.string.dont_show_channel_desc),
-                leadingIcon = Icons.Outlined.Block,
+                leadingIcon = PebblifyIcons.Block,
                 onClick = {
                     if (onPickChannelToBlock != null) {
                         onPickChannelToBlock()
@@ -354,11 +356,11 @@ private fun moreRows(
     val share = rememberVideoShareAction()
     val title = rememberCardTitle(video)
     return listOf(
-        actionRow("share", Icons.Outlined.Share, stringResource(R.string.share)) {
+        actionRow("share", PebblifyIcons.Share, stringResource(R.string.share)) {
             share(video.id, title, video.isShort)
             onDismiss()
         },
-        actionRow("copy_link", Icons.Outlined.ContentCopy, stringResource(R.string.copy_video_link)) {
+        actionRow("copy_link", PebblifyIcons.ContentCopy, stringResource(R.string.copy_video_link)) {
             scope.launch {
                 clipboard.setClipEntry(ClipEntry(ClipData.newPlainText(title, youtubeWatchUrl(video.id))))
                 if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) viewModel.announce(R.string.link_copied)
@@ -368,7 +370,7 @@ private fun moreRows(
         QuickActionRow("details") { shape ->
             FlowNavRow(
                 title = stringResource(R.string.details_metadata),
-                leadingIcon = Icons.Outlined.Info,
+                leadingIcon = PebblifyIcons.Info,
                 onClick = onOpenDetails,
                 shape = shape,
             )

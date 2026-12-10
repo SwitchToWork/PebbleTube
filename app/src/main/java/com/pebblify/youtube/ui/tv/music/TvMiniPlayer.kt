@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.tv.music
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -61,7 +63,7 @@ fun TvMiniPlayer(
                     modifier = Modifier.weight(1f),
                 )
                 IconButton(onClick = onDismiss, modifier = Modifier.padding(end = 8.dp)) {
-                    Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.close))
+                    Icon(PebblifyIcons.Close, contentDescription = stringResource(R.string.close))
                 }
             }
         }

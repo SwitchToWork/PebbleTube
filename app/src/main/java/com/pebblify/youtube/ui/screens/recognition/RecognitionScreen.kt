@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.recognition
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.Manifest
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -115,7 +117,7 @@ fun RecognitionScreen(
                 onBack = onBackClick,
                 actions = {
                     IconButton(onClick = onHistoryClick) {
-                        Icon(Icons.Rounded.History, stringResource(R.string.recognition_history))
+                        Icon(PebblifyIcons.RefreshClockwise, stringResource(R.string.recognition_history))
                     }
                 },
             )
@@ -176,7 +178,7 @@ fun RecognitionScreen(
 
                     RecognitionScreenState.NoMatch -> {
                         RecognitionMessage(
-                            icon = Icons.Rounded.MusicOff,
+                            icon = PebblifyIcons.MusicOff,
                             title = stringResource(R.string.recognition_no_match_hint),
                             message = null,
                             onTryAgain = ::start,
@@ -185,7 +187,7 @@ fun RecognitionScreen(
 
                     is RecognitionScreenState.Failed -> {
                         RecognitionMessage(
-                            icon = Icons.Rounded.ErrorOutline,
+                            icon = PebblifyIcons.Alert,
                             title = stringResource(R.string.recognition_error),
                             message = state.message,
                             onTryAgain = ::start,
@@ -214,7 +216,7 @@ private fun RecognitionIdle(onStart: () -> Unit) {
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                imageVector = Icons.Rounded.Mic,
+                imageVector = PebblifyIcons.Mic,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onPrimary,
                 modifier = Modifier.size(MicIconSize),
@@ -323,7 +325,7 @@ private fun TryAgainButton(
 ) {
     val content: @Composable RowScope.() -> Unit = {
         Icon(
-            imageVector = Icons.Rounded.Refresh,
+            imageVector = PebblifyIcons.Refresh,
             contentDescription = null,
             modifier = Modifier.size(ButtonDefaults.IconSize),
         )

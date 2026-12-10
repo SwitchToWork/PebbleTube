@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.library
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Checklist
 import androidx.compose.material.icons.filled.SelectAll
@@ -63,14 +65,14 @@ internal fun PlaylistDetailTopBar(
             if (inSelectionMode) {
                 IconButton(onClick = onSelectAll) {
                     Icon(
-                        imageVector = if (allSelected) Icons.Outlined.CheckBox else Icons.Default.SelectAll,
+                        imageVector = if (allSelected) PebblifyIcons.CheckBox else Icons.Default.SelectAll,
                         contentDescription = stringResource(if (allSelected) R.string.deselect_all else R.string.select_all),
                     )
                 }
                 return@FlowTopBar
             }
             IconButton(onClick = search.onOpen) {
-                Icon(imageVector = Icons.Outlined.Search, contentDescription = stringResource(R.string.search_in_playlist))
+                Icon(imageVector = PebblifyIcons.Search, contentDescription = stringResource(R.string.search_in_playlist))
             }
             if (canSelect) {
                 IconButton(onClick = onEnterSelection) {

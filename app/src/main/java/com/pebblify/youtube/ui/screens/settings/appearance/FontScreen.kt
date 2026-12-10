@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.appearance
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -96,7 +98,7 @@ internal fun FontScreen(
                 )
             }
         }
-        notice("font.note", text = { stringResource(R.string.font_system_only_note) }, icon = Icons.Outlined.Info)
+        notice("font.note", text = { stringResource(R.string.font_system_only_note) }, icon = PebblifyIcons.Info)
     }
 }
 

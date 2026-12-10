@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.player.content
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -136,13 +138,13 @@ private fun PlaylistThumbnail(
         thumbnailUrl = card.playlist.thumbnailUrl,
         width = width,
         shape = shape,
-        placeholder = Icons.AutoMirrored.Filled.PlaylistPlay,
+        placeholder = PebblifyIcons.Playlist,
         modifier = modifier,
     ) {
         if (badge != null) {
             MediaTextBadge(
                 text = badge,
-                leadingIcon = Icons.AutoMirrored.Filled.PlaylistPlay,
+                leadingIcon = PebblifyIcons.Playlist,
                 modifier =
                     Modifier
                         .align(Alignment.BottomEnd)

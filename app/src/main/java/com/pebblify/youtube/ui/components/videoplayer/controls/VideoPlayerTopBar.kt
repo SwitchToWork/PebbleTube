@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.videoplayer.controls
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -132,7 +134,7 @@ internal fun VideoPlayerTopBar(
             ) {
                 PlayerPillIconButton(
                     onClick = actions.onBack,
-                    icon = Icons.Rounded.KeyboardArrowDown,
+                    icon = PebblifyIcons.ArrowDropDown,
                     contentDescription = stringResource(R.string.btn_minimize),
                     buttonSize = actionButtonSize,
                     iconSize = actionIconSize,
@@ -208,7 +210,7 @@ internal fun VideoPlayerTopBar(
                         iconSize = actionIconSize,
                         icon =
                             when (resizeMode) {
-                                0 -> Icons.Rounded.AspectRatio
+                                0 -> PebblifyIcons.AspectRatio
                                 1 -> Icons.Rounded.Fullscreen
                                 else -> Icons.Rounded.ZoomIn
                             },
@@ -221,7 +223,7 @@ internal fun VideoPlayerTopBar(
                         onClick = actions.onQueueClick,
                         buttonSize = actionButtonSize,
                         iconSize = actionIconSize,
-                        icon = Icons.AutoMirrored.Rounded.QueueMusic,
+                        icon = PebblifyIcons.Queue,
                         contentDescription = stringResource(R.string.playlist_queue),
                     )
                 }
@@ -249,7 +251,7 @@ internal fun VideoPlayerTopBar(
                         onCheckedChange = actions.onSoundOnlyToggle,
                         buttonSize = actionButtonSize,
                         iconSize = actionIconSize,
-                        icon = if (isSoundOnly) Icons.Rounded.Headphones else Icons.Outlined.Headphones,
+                        icon = if (isSoundOnly) PebblifyIcons.Headphones else PebblifyIcons.Headphones,
                         contentDescription = stringResource(R.string.player_sound_only),
                     )
                 }
@@ -260,7 +262,7 @@ internal fun VideoPlayerTopBar(
                         onCheckedChange = { actions.onCastClick() },
                         buttonSize = actionButtonSize,
                         iconSize = actionIconSize,
-                        icon = if (isCasting) Icons.Rounded.Cast else Icons.Outlined.Cast,
+                        icon = if (isCasting) PebblifyIcons.Cast else PebblifyIcons.Cast,
                         contentDescription = stringResource(R.string.cast_to_tv),
                     )
                 }
@@ -273,9 +275,9 @@ internal fun VideoPlayerTopBar(
                         iconSize = actionIconSize,
                         icon =
                             if (isSubtitlesEnabled) {
-                                Icons.Rounded.ClosedCaption
+                                PebblifyIcons.ClosedCaption
                             } else {
-                                Icons.Outlined.ClosedCaption
+                                PebblifyIcons.ClosedCaption
                             },
                         contentDescription = stringResource(R.string.captions),
                         onLongClick = actions.onSubtitleLongClick,
@@ -300,7 +302,7 @@ internal fun VideoPlayerTopBar(
                         onCheckedChange = { actions.onSleepTimerClick() },
                         buttonSize = actionButtonSize,
                         iconSize = actionIconSize,
-                        icon = Icons.Rounded.Bedtime,
+                        icon = PebblifyIcons.Bedtime,
                         contentDescription = stringResource(R.string.sleep_timer),
                     )
                 }
@@ -310,7 +312,7 @@ internal fun VideoPlayerTopBar(
                         onClick = actions.onTouchLockToggle,
                         buttonSize = actionButtonSize,
                         iconSize = actionIconSize,
-                        icon = Icons.Rounded.Lock,
+                        icon = PebblifyIcons.Lock,
                         contentDescription = stringResource(R.string.player_lock_controls),
                     )
                 }
@@ -320,7 +322,7 @@ internal fun VideoPlayerTopBar(
                         onClick = actions.onLiveChatClick,
                         buttonSize = actionButtonSize,
                         iconSize = actionIconSize,
-                        icon = Icons.Outlined.ChatBubbleOutline,
+                        icon = PebblifyIcons.Comment,
                         contentDescription = stringResource(R.string.live_chat),
                     )
                 }
@@ -331,7 +333,7 @@ internal fun VideoPlayerTopBar(
                     onClick = actions.onSettingsClick,
                     buttonSize = actionButtonSize,
                     iconSize = actionIconSize,
-                    icon = Icons.Rounded.Settings,
+                    icon = PebblifyIcons.Settings,
                     contentDescription = stringResource(R.string.settings),
                 )
             }

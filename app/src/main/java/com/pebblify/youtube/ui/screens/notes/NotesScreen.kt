@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.notes
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -261,8 +263,8 @@ internal fun NotesScreen(
                 summary = pluralStringResource(R.plurals.selected_count_template, selectedKeys.size, selectedKeys.size),
                 actions =
                     listOf(
-                        FlowSelectionAction(Icons.Outlined.Delete, stringResource(R.string.action_delete)) { delete(selectedNotes) },
-                        FlowSelectionAction(Icons.Outlined.Share, stringResource(R.string.action_share)) { share(selectedNotes) },
+                        FlowSelectionAction(PebblifyIcons.Trash, stringResource(R.string.action_delete)) { delete(selectedNotes) },
+                        FlowSelectionAction(PebblifyIcons.Share, stringResource(R.string.action_share)) { share(selectedNotes) },
                         FlowSelectionAction(Icons.Default.SwapVert, stringResource(R.string.notes_reorder)) {
                             exitSelection()
                             viewModel.startReordering()
@@ -294,7 +296,7 @@ private fun NotesSortButton(
     var open by remember { mutableStateOf(false) }
     Box {
         IconButton(onClick = { open = true }) {
-            Icon(Icons.AutoMirrored.Filled.Sort, contentDescription = stringResource(R.string.notes_sort))
+            Icon(PebblifyIcons.Sort, contentDescription = stringResource(R.string.notes_sort))
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             NotesSort.entries.forEach { sort ->

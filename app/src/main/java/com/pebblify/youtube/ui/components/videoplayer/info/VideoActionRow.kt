@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.videoplayer.info
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
@@ -108,7 +110,7 @@ internal fun VideoActionRow(
                 WatchAction.SAVE -> {
                     ActionToggle(
                         iconOnly = iconOnly,
-                        icon = if (isSaved) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
+                        icon = if (isSaved) PebblifyIcons.Bookmark else PebblifyIcons.Bookmark,
                         label = if (isSaved) stringResource(R.string.saved) else stringResource(R.string.save),
                         checked = isSaved,
                         onCheckedChange = onSaveClick,
@@ -118,7 +120,7 @@ internal fun VideoActionRow(
                 WatchAction.DOWNLOAD -> {
                     ActionToggle(
                         iconOnly = iconOnly,
-                        icon = if (isDownloaded) Icons.Outlined.CheckCircle else Icons.Outlined.Download,
+                        icon = if (isDownloaded) PebblifyIcons.CheckCircle else PebblifyIcons.Download,
                         label = if (isDownloaded) stringResource(R.string.downloaded) else stringResource(R.string.download),
                         checked = isDownloaded,
                         onCheckedChange = onDownloadClick,
@@ -141,7 +143,7 @@ internal fun VideoActionRow(
                     onWatchedClick?.let {
                         ActionToggle(
                             iconOnly = iconOnly,
-                            icon = if (isWatched) Icons.Filled.Visibility else Icons.Outlined.Visibility,
+                            icon = if (isWatched) PebblifyIcons.Eye else PebblifyIcons.Eye,
                             label = stringResource(if (isWatched) R.string.player_action_watched else R.string.player_action_mark_watched),
                             checked = isWatched,
                             onCheckedChange = it,
@@ -152,7 +154,7 @@ internal fun VideoActionRow(
                 WatchAction.BACKGROUND -> {
                     ActionButton(
                         iconOnly = iconOnly,
-                        icon = Icons.Outlined.Headphones,
+                        icon = PebblifyIcons.Headphones,
                         label = stringResource(R.string.player_action_background),
                         onClick = onBackgroundPlayClick,
                     )
@@ -161,7 +163,7 @@ internal fun VideoActionRow(
                 WatchAction.SHARE -> {
                     ActionButton(
                         iconOnly = iconOnly,
-                        icon = Icons.Outlined.Share,
+                        icon = PebblifyIcons.Share,
                         label = stringResource(R.string.share),
                         onClick = onShareClick,
                     )
@@ -170,7 +172,7 @@ internal fun VideoActionRow(
                 WatchAction.COPY_LINK -> {
                     ActionButton(
                         iconOnly = iconOnly,
-                        icon = Icons.Outlined.Link,
+                        icon = PebblifyIcons.Link,
                         label = stringResource(R.string.player_action_copy_link),
                         haptic = HapticFeedbackType.ContextClick,
                         onClick = onCopyLinkClick,
@@ -180,7 +182,7 @@ internal fun VideoActionRow(
                 WatchAction.COPY_AT_TIME -> {
                     ActionButton(
                         iconOnly = iconOnly,
-                        icon = Icons.Outlined.Timer,
+                        icon = PebblifyIcons.Clock,
                         label = stringResource(R.string.player_action_copy_link_at_time),
                         haptic = HapticFeedbackType.ContextClick,
                         onClick = onCopyLinkAtTimeClick,
@@ -254,7 +256,7 @@ internal fun SegmentedLikeDislikeButton(
             contentPadding = ActionContentPadding,
         ) {
             Icon(
-                imageVector = if (isDisliked) Icons.Filled.ThumbDown else Icons.Outlined.ThumbDown,
+                imageVector = if (isDisliked) PebblifyIcons.ThumbDown else PebblifyIcons.ThumbDown,
                 contentDescription = stringResource(R.string.player_action_dislike),
                 modifier = Modifier.size(ActionIconSize),
             )

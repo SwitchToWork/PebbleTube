@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.videoplayer.info
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
@@ -66,7 +68,7 @@ internal fun CommentsPreview(
                 Spacer(modifier = Modifier.height(8.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
-                        imageVector = Icons.Outlined.CommentsDisabled,
+                        imageVector = PebblifyIcons.CommentsDisabled,
                         contentDescription = null,
                         tint = disabledContent,
                         modifier = Modifier.size(DisabledIconSize),

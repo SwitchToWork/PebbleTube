@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.sync.linked
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material.icons.Icons
@@ -148,7 +150,7 @@ private fun groupGone(
             else -> return false
         }
     SyncStepHeader(
-        icon = Icons.Outlined.ErrorOutline,
+        icon = PebblifyIcons.Alert,
         title = stringResource(title),
         body = stringResource(body),
         containerColor = MaterialTheme.colorScheme.errorContainer,
@@ -182,7 +184,7 @@ internal fun LeaveAnyway(
     onKeep: () -> Unit,
 ) {
     SyncStepHeader(
-        icon = Icons.Outlined.ErrorOutline,
+        icon = PebblifyIcons.Alert,
         title = stringResource(R.string.linked_leave_failed_title),
         body = stringResource(R.string.linked_leave_failed_body, reason.message()),
         containerColor = MaterialTheme.colorScheme.errorContainer,

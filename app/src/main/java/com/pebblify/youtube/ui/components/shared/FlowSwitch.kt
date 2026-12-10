@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shared
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
@@ -28,7 +30,7 @@ fun FlowSwitch(
         enabled = enabled,
         thumbContent = {
             Icon(
-                imageVector = if (checked) Icons.Rounded.Check else Icons.Rounded.Close,
+                imageVector = if (checked) PebblifyIcons.Check else PebblifyIcons.Close,
                 contentDescription = null,
                 modifier = Modifier.size(SwitchDefaults.IconSize),
             )

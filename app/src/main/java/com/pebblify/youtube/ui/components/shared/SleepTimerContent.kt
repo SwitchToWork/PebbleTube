@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shared
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.Arrangement
@@ -136,7 +138,7 @@ private fun ActiveTimerContent(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Icon(
-                    imageVector = Icons.Outlined.Bedtime,
+                    imageVector = PebblifyIcons.Bedtime,
                     contentDescription = null,
                     modifier = Modifier.size(28.dp),
                 )
@@ -338,7 +340,7 @@ private fun InactiveTimerContent(
                     .height(52.dp),
         ) {
             Icon(
-                imageVector = Icons.Outlined.Bedtime,
+                imageVector = PebblifyIcons.Bedtime,
                 contentDescription = null,
                 modifier = Modifier.size(18.dp),
             )

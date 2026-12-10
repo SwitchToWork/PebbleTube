@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.playback
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -87,7 +89,7 @@ internal fun SpeedPresetEditor(
                         label = { Text(stringResource(R.string.playback_speed_multiplier, speed.toString())) },
                         trailingIcon = {
                             Icon(
-                                Icons.Filled.Close,
+                                PebblifyIcons.Close,
                                 contentDescription = removeLabel,
                                 modifier = Modifier.size(InputChipDefaults.IconSize),
                             )
@@ -112,7 +114,7 @@ internal fun SpeedPresetEditor(
                 modifier = Modifier.weight(1f),
             )
             FilledTonalIconButton(onClick = ::add, enabled = input.isNotBlank()) {
-                Icon(Icons.Filled.Add, contentDescription = stringResource(R.string.settings_speed_preset_add))
+                Icon(PebblifyIcons.Add, contentDescription = stringResource(R.string.settings_speed_preset_add))
             }
         }
     }

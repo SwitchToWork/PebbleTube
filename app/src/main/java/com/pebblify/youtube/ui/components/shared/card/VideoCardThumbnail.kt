@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shared.card
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AutoFixHigh
@@ -61,14 +63,14 @@ internal fun VideoCardThumbnail(
         )
         if (state.showReminderBadge) {
             MediaIconBadge(
-                icon = Icons.Rounded.NotificationsActive,
+                icon = PebblifyIcons.CircleNotifications,
                 contentDescription = stringResource(R.string.upcoming_video_reminder_badge),
                 modifier = badgeModifier.align(Alignment.TopStart),
             )
         }
         if (state.deArrowBadgeEnabled && (state.deArrowTitle || deArrowFrameShown)) {
             MediaIconBadge(
-                icon = Icons.Outlined.AutoFixHigh,
+                icon = PebblifyIcons.AutoFixHigh,
                 contentDescription = stringResource(R.string.dearrow_badge),
                 modifier = badgeModifier.align(Alignment.TopEnd),
             )

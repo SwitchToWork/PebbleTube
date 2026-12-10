@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.playon
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.widget.Toast
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -136,7 +138,7 @@ internal fun PlayOnContent(
         actions = {
             if (onManageDevices != null) {
                 IconButton(onClick = onManageDevices) {
-                    Icon(Icons.Outlined.Settings, contentDescription = stringResource(R.string.play_on_manage))
+                    Icon(PebblifyIcons.Settings, contentDescription = stringResource(R.string.play_on_manage))
                 }
             }
         },

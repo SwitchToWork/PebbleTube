@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shorts
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -86,13 +88,13 @@ internal fun ShortsActionRail(
             haptic = null,
         )
         ShortsRailAction(
-            icon = Icons.Outlined.ChatBubbleOutline,
+            icon = PebblifyIcons.Comment,
             label = commentLabel,
             contentDescription = stringResource(R.string.action_comments),
             onClick = onCommentsClick,
         )
         ShortsRailAction(
-            icon = if (isSaved) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
+            icon = if (isSaved) PebblifyIcons.Bookmark else PebblifyIcons.Bookmark,
             label = saveLabel,
             contentDescription = stringResource(R.string.action_save),
             contentColor = if (isSaved) MaterialTheme.colorScheme.primary else PlayerScrimContent,
@@ -100,13 +102,13 @@ internal fun ShortsActionRail(
             haptic = null,
         )
         ShortsRailAction(
-            icon = Icons.Outlined.Share,
+            icon = PebblifyIcons.Share,
             label = shareLabel,
             contentDescription = stringResource(R.string.action_share),
             onClick = onShareClick,
         )
         ShortsRailAction(
-            icon = Icons.Rounded.MoreVert,
+            icon = PebblifyIcons.More,
             label = moreLabel,
             contentDescription = stringResource(R.string.cd_more_options),
             onClick = onMoreClick,

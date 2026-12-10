@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.sync.linked
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -88,7 +90,7 @@ internal fun LinkedDeviceSheet(
                                     title = stringResource(R.string.linked_device_name),
                                     onClick = { sheet.hideThen { mode = SheetMode.RENAME } },
                                     supportingText = device.name,
-                                    leadingIcon = Icons.Outlined.Edit,
+                                    leadingIcon = PebblifyIcons.Edit,
                                     shape = shape,
                                 )
                             },
@@ -116,7 +118,7 @@ internal fun LinkedDeviceSheet(
                                     FlowNavRow(
                                         title = stringResource(R.string.linked_remove_from_group),
                                         onClick = { sheet.hideThen { mode = SheetMode.REMOVE } },
-                                        leadingIcon = Icons.Outlined.Delete,
+                                        leadingIcon = PebblifyIcons.Trash,
                                         showChevron = false,
                                         destructive = true,
                                         shape = shape,

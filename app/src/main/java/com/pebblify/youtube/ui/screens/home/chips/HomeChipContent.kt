@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.home.chips
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -84,7 +86,7 @@ internal fun HomeChipContent(
             FlowEmptyState(
                 title = stringResource(R.string.home_chip_empty_title),
                 subtitle = stringResource(R.string.home_chip_empty_body),
-                icon = Icons.Outlined.VideoLibrary,
+                icon = PebblifyIcons.Library,
                 modifier = belowHeader.fillMaxSize(),
             )
         }

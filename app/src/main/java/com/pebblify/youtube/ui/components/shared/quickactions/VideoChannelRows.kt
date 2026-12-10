@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shared.quickactions
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material3.Icon
@@ -74,7 +76,7 @@ internal fun channelRow(
             },
             trailingContent =
                 if (isCollaboration) {
-                    { Icon(imageVector = Icons.Outlined.ChevronRight, contentDescription = null) }
+                    { Icon(imageVector = PebblifyIcons.ChevronRight, contentDescription = null) }
                 } else {
                     {
                         val toggle = { viewModel.toggleSubscription(video.channelId, video.channelName, video.channelThumbnailUrl) }

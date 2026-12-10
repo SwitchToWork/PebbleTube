@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.library
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.PlaylistPlay
@@ -39,17 +41,17 @@ internal enum class LibrarySection(
     val icon: ImageVector
         @Composable get() =
             when (this) {
-                HISTORY -> Icons.Outlined.History
-                PLAYLISTS, VIDEO_PLAYLISTS -> Icons.AutoMirrored.Outlined.PlaylistPlay
-                MUSIC_PLAYLISTS -> Icons.Outlined.LibraryMusic
-                WATCH_LATER -> Icons.Outlined.WatchLater
+                HISTORY -> PebblifyIcons.RefreshClockwise
+                PLAYLISTS, VIDEO_PLAYLISTS -> PebblifyIcons.Playlist
+                MUSIC_PLAYLISTS -> PebblifyIcons.Library
+                WATCH_LATER -> PebblifyIcons.Clock
                 LIKED_VIDEOS -> Icons.Outlined.ThumbUp
-                LIKED_MUSIC -> Icons.Outlined.FavoriteBorder
-                DOWNLOADS -> Icons.Outlined.Download
+                LIKED_MUSIC -> PebblifyIcons.Heart
+                DOWNLOADS -> PebblifyIcons.Download
                 SAVED_SHORTS -> ImageVector.vectorResource(R.drawable.ic_shorts)
-                LOCAL_MEDIA -> Icons.Outlined.PermMedia
+                LOCAL_MEDIA -> PebblifyIcons.Image
                 NOTES -> Icons.Outlined.StickyNote2
-                SETTINGS -> Icons.Outlined.Settings
+                SETTINGS -> PebblifyIcons.Settings
             }
 
     val title: String

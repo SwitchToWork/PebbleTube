@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.videoplayer.settings
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -83,7 +85,7 @@ internal fun PlayerSettingsQualityPage(
             FlowNavRow(
                 title = stringResource(R.string.quality_stream_online),
                 supportingText = stringResource(R.string.quality_stream_online_summary),
-                leadingIcon = Icons.Filled.Cloud,
+                leadingIcon = PebblifyIcons.Cloud,
                 showChevron = false,
                 shape = flowRowGroupShape(0, 1),
                 onClick = onStreamOnline,
@@ -235,7 +237,7 @@ internal fun PlayerSettingsSubtitlesPage(
         }
         FlowNavRow(
             title = stringResource(R.string.subtitle_style),
-            leadingIcon = Icons.Filled.Tune,
+            leadingIcon = PebblifyIcons.Sliders,
             shape = flowRowGroupShape(navRows - 1, navRows),
             onClick = onShowStyleCustomizer,
         )

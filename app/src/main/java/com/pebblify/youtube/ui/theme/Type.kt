@@ -3,12 +3,33 @@ package com.pebblify.youtube.ui.theme
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.ExperimentalTextApi
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import com.pebblify.youtube.R
 
-/** The system font (Roboto on most devices); the app font when the user has not picked another. */
-val FlowFontFamily: FontFamily = FontFamily.Default
+/**
+ * The app's face: OneGitSans, the face Pebble is set in.
+ *
+ * It is a variable font, so one file carries every weight the type scale asks
+ * for — the headings can be as heavy as Pebble wants them without shipping six
+ * cut files. The listener can still choose another face in Settings; this is
+ * what "default" means.
+ */
+@OptIn(ExperimentalTextApi::class)
+val FlowFontFamily: FontFamily =
+    FontFamily(
+        listOf(400, 500, 600, 700, 800).map { weight ->
+            Font(
+                resId = R.font.onegit_sans,
+                weight = FontWeight(weight),
+                variationSettings = FontVariation.Settings(FontVariation.weight(weight)),
+            )
+        },
+    )
 
 /** Material's own scale, for the roles Flow keeps at their Material size. */
 private val MaterialScale = Typography()

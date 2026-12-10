@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.music
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.widget.Toast
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
@@ -167,7 +169,7 @@ internal fun ArtistPage(
                         colors = iconColors,
                     ) {
                         Icon(
-                            imageVector = Icons.Rounded.Link,
+                            imageVector = PebblifyIcons.Link,
                             contentDescription = stringResource(R.string.share_link_cd),
                         )
                     }

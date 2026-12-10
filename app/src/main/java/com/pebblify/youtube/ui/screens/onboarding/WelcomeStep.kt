@@ -2,6 +2,8 @@
 
 package com.pebblify.youtube.ui.screens.onboarding
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -57,8 +59,8 @@ private class Satellite(
 
 private val Satellites =
     listOf(
-        Satellite(MaterialShapes.Cookie6Sided, Icons.Outlined.MusicNote, 64.dp, DpOffset((-112).dp, (-96).dp)),
-        Satellite(MaterialShapes.Clover4Leaf, Icons.Outlined.SmartDisplay, 56.dp, DpOffset(116.dp, (-104).dp)),
+        Satellite(MaterialShapes.Cookie6Sided, PebblifyIcons.MusicNote, 64.dp, DpOffset((-112).dp, (-96).dp)),
+        Satellite(MaterialShapes.Clover4Leaf, PebblifyIcons.Tv, 56.dp, DpOffset(116.dp, (-104).dp)),
         Satellite(MaterialShapes.Circle, Icons.Outlined.SlowMotionVideo, 60.dp, DpOffset(118.dp, 96.dp)),
     )
 

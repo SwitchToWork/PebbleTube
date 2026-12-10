@@ -2,6 +2,8 @@
 
 package com.pebblify.youtube.ui.screens.onboarding
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.aspectRatio
@@ -134,11 +136,11 @@ private fun HeroMark(step: OnboardingStep) {
         when (step) {
             OnboardingStep.WELCOME -> null
             OnboardingStep.INTERESTS -> Icons.Outlined.Interests
-            OnboardingStep.CHANNELS -> Icons.Outlined.Subscriptions
-            OnboardingStep.ARTISTS -> Icons.Outlined.LibraryMusic
-            OnboardingStep.ALERTS -> Icons.Outlined.NotificationsActive
+            OnboardingStep.CHANNELS -> PebblifyIcons.Podcast
+            OnboardingStep.ARTISTS -> PebblifyIcons.Library
+            OnboardingStep.ALERTS -> PebblifyIcons.CircleNotifications
             OnboardingStep.IMPORT -> Icons.Outlined.MoveToInbox
-            OnboardingStep.READY -> Icons.Rounded.Check
+            OnboardingStep.READY -> PebblifyIcons.Check
         }
     if (icon != null) {
         Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.fillMaxWidth(HERO_ICON_SHARE).aspectRatio(1f))

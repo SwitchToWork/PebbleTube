@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shared
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
@@ -26,10 +28,10 @@ fun FlowReorderButtons(
 ) {
     Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
         IconButton(onClick = { onMoveUp?.invoke() }) {
-            Icon(Icons.Rounded.KeyboardArrowUp, contentDescription = stringResource(R.string.move_up))
+            Icon(PebblifyIcons.ArrowDropUp, contentDescription = stringResource(R.string.move_up))
         }
         IconButton(onClick = { onMoveDown?.invoke() }) {
-            Icon(Icons.Rounded.KeyboardArrowDown, contentDescription = stringResource(R.string.move_down))
+            Icon(PebblifyIcons.ArrowDropDown, contentDescription = stringResource(R.string.move_down))
         }
     }
 }

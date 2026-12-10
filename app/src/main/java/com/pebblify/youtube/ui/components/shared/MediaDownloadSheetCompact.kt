@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shared
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.widget.Toast
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -225,7 +227,7 @@ fun MediaDownloadSheetCompact(
                 value = title,
                 onValueChange = { title = it },
                 label = { Text(stringResource(R.string.download_title_label)) },
-                leadingIcon = { Icon(Icons.Outlined.Edit, contentDescription = null) },
+                leadingIcon = { Icon(PebblifyIcons.Edit, contentDescription = null) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -239,12 +241,12 @@ fun MediaDownloadSheetCompact(
                             FlowToggleOption(
                                 value = false,
                                 label = stringResource(R.string.video),
-                                icon = Icons.Outlined.VideoLibrary,
+                                icon = PebblifyIcons.Library,
                             ),
                             FlowToggleOption(
                                 value = true,
                                 label = stringResource(R.string.download_audio),
-                                icon = Icons.Outlined.MusicNote,
+                                icon = PebblifyIcons.MusicNote,
                             ),
                         ),
                     selected = isAudioMode,

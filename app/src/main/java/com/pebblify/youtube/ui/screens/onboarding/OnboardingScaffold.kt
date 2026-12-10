@@ -2,6 +2,8 @@
 
 package com.pebblify.youtube.ui.screens.onboarding
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -138,7 +140,7 @@ internal fun OnboardingBottomBar(
                 stringResource(R.string.onboarding_get_started),
                 onNext,
                 Modifier.weight(1f),
-                trailing = Icons.AutoMirrored.Outlined.ArrowForward,
+                trailing = PebblifyIcons.ArrowForward,
             )
             return@Row
         }
@@ -147,7 +149,7 @@ internal fun OnboardingBottomBar(
             shapes = IconButtonDefaults.shapes(),
             modifier = Modifier.size(IconButtonDefaults.mediumContainerSize()),
         ) {
-            Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.onboarding_btn_back))
+            Icon(PebblifyIcons.ArrowBack, contentDescription = stringResource(R.string.onboarding_btn_back))
         }
         when {
             state.step == OnboardingStep.READY -> {
@@ -155,7 +157,7 @@ internal fun OnboardingBottomBar(
                     stringResource(R.string.onboarding_start_watching),
                     onNext,
                     Modifier.weight(1f),
-                    leading = Icons.Rounded.PlayArrow,
+                    leading = PebblifyIcons.Play,
                 )
             }
 
@@ -173,7 +175,7 @@ internal fun OnboardingBottomBar(
                     stringResource(R.string.onboarding_btn_continue),
                     onNext,
                     Modifier.weight(1f),
-                    trailing = Icons.AutoMirrored.Outlined.ArrowForward,
+                    trailing = PebblifyIcons.ArrowForward,
                 )
             }
         }

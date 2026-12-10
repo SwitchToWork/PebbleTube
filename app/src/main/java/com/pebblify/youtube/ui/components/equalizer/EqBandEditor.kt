@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.equalizer
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -68,7 +70,7 @@ internal fun EqBandEditor(
                 modifier = Modifier.weight(1f).padding(start = 12.dp),
             )
             IconButton(onClick = onRemove) {
-                Icon(Icons.Outlined.Delete, contentDescription = stringResource(R.string.eq_remove_band))
+                Icon(PebblifyIcons.Trash, contentDescription = stringResource(R.string.eq_remove_band))
             }
         }
         if (showGraph) {

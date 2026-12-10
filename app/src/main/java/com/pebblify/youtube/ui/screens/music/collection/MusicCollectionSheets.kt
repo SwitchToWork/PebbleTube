@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.music.collection
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
 import androidx.compose.material.icons.rounded.Edit
@@ -73,7 +75,7 @@ internal fun CollectionSheets(
                             )
                         }
                     },
-                placeholder = Icons.Rounded.MusicNote,
+                placeholder = PebblifyIcons.MusicNote,
                 itemCountLabel = { pluralStringResource(R.plurals.songs_count_template, it, it) },
                 createLabel = stringResource(R.string.create_new_playlist),
                 onSelect = { target -> targets.firstOrNull { it.id == target.id }?.let { viewModel.addTo(it, sheet.songs) } },
@@ -84,7 +86,7 @@ internal fun CollectionSheets(
                 CollectionEditDialog(
                     title = stringResource(R.string.create_new_playlist),
                     confirmLabel = stringResource(R.string.create),
-                    icon = Icons.AutoMirrored.Filled.PlaylistAdd,
+                    icon = PebblifyIcons.PlaylistAdd,
                     onDismiss = { creating = false },
                     onConfirm = { name, description ->
                         viewModel.createAndAdd(name, description, sheet.songs)
@@ -100,7 +102,7 @@ internal fun CollectionSheets(
                 confirmLabel = stringResource(R.string.action_save),
                 initialName = details.title,
                 initialDescription = details.description.orEmpty(),
-                icon = Icons.Rounded.Edit,
+                icon = PebblifyIcons.Edit,
                 onDismiss = onDismiss,
                 onConfirm = { name, description ->
                     viewModel.updateDetails(name, description)

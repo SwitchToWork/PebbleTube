@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.tv.screens
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.app.Activity
 import android.speech.RecognizerIntent
 import androidx.activity.compose.BackHandler
@@ -147,7 +149,7 @@ fun TvSearchScreen(
                 )
                 if (voiceSearchAvailable) {
                     IconButton(onClick = { launchVoiceSearch(context.getString(R.string.search_voice_prompt), voiceLauncher::launch) }) {
-                        Icon(imageVector = Icons.Rounded.Mic, contentDescription = stringResource(R.string.voice_search_cd))
+                        Icon(imageVector = PebblifyIcons.Mic, contentDescription = stringResource(R.string.voice_search_cd))
                     }
                 }
                 FlowConnectedToggleGroup(

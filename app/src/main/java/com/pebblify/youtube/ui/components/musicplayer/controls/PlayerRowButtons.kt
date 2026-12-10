@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.musicplayer.controls
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.annotation.StringRes
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -60,16 +62,16 @@ internal fun PlayerRowButton.icon(
     downloaded: Boolean = false,
 ): ImageVector =
     when (this) {
-        PlayerRowButton.LYRICS -> Icons.Outlined.Lyrics
-        PlayerRowButton.SHUFFLE -> Icons.Rounded.Shuffle
-        PlayerRowButton.REPEAT -> if (repeatMode == RepeatMode.ONE) Icons.Rounded.RepeatOne else Icons.Rounded.Repeat
-        PlayerRowButton.QUEUE -> Icons.AutoMirrored.Outlined.QueueMusic
-        PlayerRowButton.SLEEP_TIMER -> if (sleepTimerActive) Icons.Filled.Bedtime else Icons.Outlined.Bedtime
-        PlayerRowButton.ADD_TO_PLAYLIST -> Icons.AutoMirrored.Outlined.PlaylistAdd
-        PlayerRowButton.AUDIO_EFFECTS -> Icons.Outlined.GraphicEq
-        PlayerRowButton.CAST -> Icons.Outlined.Cast
-        PlayerRowButton.LIKE -> if (liked) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder
-        PlayerRowButton.DOWNLOAD -> if (downloaded) Icons.Rounded.OfflinePin else Icons.Outlined.Download
+        PlayerRowButton.LYRICS -> PebblifyIcons.Lyrics
+        PlayerRowButton.SHUFFLE -> PebblifyIcons.Shuffle
+        PlayerRowButton.REPEAT -> if (repeatMode == RepeatMode.ONE) PebblifyIcons.RepeatOne else PebblifyIcons.Repeat
+        PlayerRowButton.QUEUE -> PebblifyIcons.Queue
+        PlayerRowButton.SLEEP_TIMER -> if (sleepTimerActive) PebblifyIcons.Bedtime else PebblifyIcons.Bedtime
+        PlayerRowButton.ADD_TO_PLAYLIST -> PebblifyIcons.PlaylistAdd
+        PlayerRowButton.AUDIO_EFFECTS -> PebblifyIcons.Equalizer
+        PlayerRowButton.CAST -> PebblifyIcons.Cast
+        PlayerRowButton.LIKE -> if (liked) PebblifyIcons.Heart else PebblifyIcons.Heart
+        PlayerRowButton.DOWNLOAD -> if (downloaded) Icons.Rounded.OfflinePin else PebblifyIcons.Download
     }
 
 @StringRes

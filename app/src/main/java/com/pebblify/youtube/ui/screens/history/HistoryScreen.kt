@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.history
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -184,7 +186,7 @@ fun HistoryScreen(
                             } else {
                                 stringResource(R.string.history_no_results_body)
                             },
-                        icon = Icons.Outlined.History,
+                        icon = PebblifyIcons.RefreshClockwise,
                     )
                 }
 

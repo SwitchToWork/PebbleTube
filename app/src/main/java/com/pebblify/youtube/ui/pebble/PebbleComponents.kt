@@ -5,6 +5,8 @@
 
 package com.pebblify.youtube.ui.pebble
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -146,7 +148,7 @@ fun PebbleTopBar(
     ) {
         if (onBack != null) {
             PebbleRoundButton(
-                icon = Icons.Rounded.ArrowBackIosNew,
+                icon = PebblifyIcons.ArrowBackIosNew,
                 description = "Back",
                 onClick = onBack,
                 iconSize = 16.dp,

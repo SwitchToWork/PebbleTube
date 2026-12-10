@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shared.quickactions
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.content.ClipData
 import android.os.Build
 import android.text.format.Formatter
@@ -132,7 +134,7 @@ fun MediaDetailRows(
                             }
                         },
                         shape = shape,
-                        trailingContent = { Icon(imageVector = Icons.Outlined.ContentCopy, contentDescription = null) },
+                        trailingContent = { Icon(imageVector = PebblifyIcons.ContentCopy, contentDescription = null) },
                     )
                 }
             },

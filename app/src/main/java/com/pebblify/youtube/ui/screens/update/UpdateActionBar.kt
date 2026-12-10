@@ -2,6 +2,8 @@
 
 package com.pebblify.youtube.ui.screens.update
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -89,7 +91,7 @@ private class StageAction(
 private fun UpdateStage.action(): StageAction =
     when (this) {
         UpdateStage.Available -> {
-            StageAction(R.string.update_action_download, Icons.Outlined.Download)
+            StageAction(R.string.update_action_download, PebblifyIcons.Download)
         }
 
         is UpdateStage.Downloading -> {
@@ -114,6 +116,6 @@ private fun UpdateStage.action(): StageAction =
         }
 
         is UpdateStage.Failed -> {
-            StageAction(R.string.action_retry, Icons.Outlined.Refresh)
+            StageAction(R.string.action_retry, PebblifyIcons.Refresh)
         }
     }

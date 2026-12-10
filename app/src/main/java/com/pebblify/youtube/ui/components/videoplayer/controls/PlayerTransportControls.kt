@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.videoplayer.controls
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -110,7 +112,7 @@ internal fun PlayerTransportControls(
                 SkipButton(
                     onClick = actions.onPrevious,
                     enabled = hasPrevious,
-                    icon = Icons.Rounded.SkipPrevious,
+                    icon = PebblifyIcons.Previous,
                     contentDescription = stringResource(R.string.previous_video),
                 )
             }
@@ -119,7 +121,7 @@ internal fun PlayerTransportControls(
                 SkipButton(
                     onClick = { actions.onStepFrame(false) },
                     enabled = true,
-                    icon = Icons.Rounded.KeyboardArrowLeft,
+                    icon = PebblifyIcons.ChevronLeft,
                     contentDescription = stringResource(R.string.previous_frame),
                 )
             }
@@ -165,9 +167,9 @@ internal fun PlayerTransportControls(
                         Icon(
                             imageVector =
                                 when (icon) {
-                                    TransportIcon.Replay -> Icons.Rounded.Replay
-                                    TransportIcon.Pause -> Icons.Rounded.Pause
-                                    else -> Icons.Rounded.PlayArrow
+                                    TransportIcon.Replay -> PebblifyIcons.Replay
+                                    TransportIcon.Pause -> PebblifyIcons.Pause
+                                    else -> PebblifyIcons.Play
                                 },
                             contentDescription =
                                 when (icon) {
@@ -185,7 +187,7 @@ internal fun PlayerTransportControls(
                 SkipButton(
                     onClick = { actions.onStepFrame(true) },
                     enabled = true,
-                    icon = Icons.Rounded.KeyboardArrowRight,
+                    icon = PebblifyIcons.ChevronRight,
                     contentDescription = stringResource(R.string.next_frame),
                 )
             }
@@ -194,7 +196,7 @@ internal fun PlayerTransportControls(
                 SkipButton(
                     onClick = actions.onNext,
                     enabled = hasNext,
-                    icon = Icons.Rounded.SkipNext,
+                    icon = PebblifyIcons.Next,
                     contentDescription = stringResource(R.string.next_video),
                 )
             }

@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.wellbeing
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.HourglassBottom
 import androidx.compose.material.icons.outlined.MusicNote
@@ -39,7 +41,7 @@ internal fun SettingsListScope.dailyLimitGroup(
                 WellbeingIndex.dailyLimitMusic,
                 settings.countMusic,
                 { onChange(settings.copy(countMusic = it)) },
-                icon = Icons.Outlined.MusicNote,
+                icon = PebblifyIcons.MusicNote,
             )
         }
     }

@@ -6,6 +6,8 @@
 
 package com.pebblify.youtube.ui.components.music.card
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.annotation.StringRes
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
@@ -145,14 +147,14 @@ fun TopResultCard(
                 if (onMenuClick != null) {
                     IconButton(onClick = onMenuClick) {
                         Icon(
-                            imageVector = Icons.Rounded.MoreVert,
+                            imageVector = PebblifyIcons.More,
                             contentDescription = stringResource(R.string.more_options),
                             tint = colors.onContainer,
                         )
                     }
                 } else {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                        imageVector = PebblifyIcons.ChevronRight,
                         contentDescription = null,
                         tint = colors.onContainer,
                     )
@@ -187,9 +189,9 @@ private enum class TopResultAction(
     val icon: ImageVector,
     @param:StringRes val label: Int,
 ) {
-    Play(Icons.Rounded.PlayArrow, R.string.play),
-    Shuffle(Icons.Rounded.Shuffle, R.string.shuffle),
-    Radio(Icons.Rounded.Radio, R.string.radio),
+    Play(PebblifyIcons.Play, R.string.play),
+    Shuffle(PebblifyIcons.Shuffle, R.string.shuffle),
+    Radio(PebblifyIcons.Radio, R.string.radio),
 }
 
 private fun YTItem.topResultActions(): Pair<TopResultAction, TopResultAction> =

@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.recognition
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.text.format.DateUtils
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -110,7 +112,7 @@ fun RecognitionHistoryScreen(
                         .padding(horizontal = 16.dp, vertical = 8.dp),
                 leadingIcon = {
                     Icon(
-                        imageVector = Icons.Rounded.Search,
+                        imageVector = PebblifyIcons.Search,
                         contentDescription = null,
                     )
                 },
@@ -119,7 +121,7 @@ fun RecognitionHistoryScreen(
             if (history.isEmpty()) {
                 FlowEmptyState(
                     title = stringResource(R.string.recognition_history_empty),
-                    icon = Icons.Rounded.History,
+                    icon = PebblifyIcons.RefreshClockwise,
                 )
             } else {
                 LazyColumn(
@@ -179,7 +181,7 @@ private fun HistoryRow(
         },
         trailingContent = {
             IconButton(onClick = onDelete) {
-                Icon(Icons.Rounded.Delete, stringResource(R.string.delete))
+                Icon(PebblifyIcons.Trash, stringResource(R.string.delete))
             }
         },
     ) {

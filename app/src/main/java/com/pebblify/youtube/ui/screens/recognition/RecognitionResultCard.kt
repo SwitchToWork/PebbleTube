@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.recognition
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -164,7 +166,7 @@ internal fun RecognitionResultCard(
                         ButtonDefaults.buttonColors(containerColor = colors.onContainer, contentColor = colors.container)
                     if (track != null) {
                         ResultButton(
-                            icon = Icons.Rounded.PlayArrow,
+                            icon = PebblifyIcons.Play,
                             label = stringResource(R.string.play),
                             onClick = { onPlay(track) },
                             colors = primaryColors,
@@ -175,7 +177,7 @@ internal fun RecognitionResultCard(
                                 ),
                         )
                         ResultButton(
-                            icon = Icons.Rounded.Radio,
+                            icon = PebblifyIcons.Radio,
                             label = stringResource(R.string.radio),
                             onClick = { onRadio(track) },
                             colors =
@@ -191,7 +193,7 @@ internal fun RecognitionResultCard(
                         )
                     } else {
                         ResultButton(
-                            icon = Icons.Rounded.Search,
+                            icon = PebblifyIcons.Search,
                             label = stringResource(R.string.search_in_flow),
                             onClick = { onSearch(searchQuery) },
                             colors = primaryColors,
@@ -256,15 +258,15 @@ private fun ResultOverflowMenu(
             onClick = { expanded = true },
             colors = IconButtonDefaults.filledTonalIconButtonColors(containerColor = containerColor, contentColor = contentColor),
         ) {
-            Icon(imageVector = Icons.Rounded.MoreVert, contentDescription = stringResource(R.string.more_options))
+            Icon(imageVector = PebblifyIcons.More, contentDescription = stringResource(R.string.more_options))
         }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             if (track != null) {
-                MenuItem(Icons.AutoMirrored.Rounded.PlaylistAdd, stringResource(R.string.add_to_playlist)) {
+                MenuItem(PebblifyIcons.PlaylistAdd, stringResource(R.string.add_to_playlist)) {
                     expanded = false
                     saving = true
                 }
-                MenuItem(Icons.Rounded.Search, stringResource(R.string.search_in_flow)) {
+                MenuItem(PebblifyIcons.Search, stringResource(R.string.search_in_flow)) {
                     expanded = false
                     onSearch()
                 }
@@ -276,7 +278,7 @@ private fun ResultOverflowMenu(
                 }
             }
             shareUrl?.takeIf { it.isNotBlank() }?.let { url ->
-                MenuItem(Icons.Rounded.Share, stringResource(R.string.share)) {
+                MenuItem(PebblifyIcons.Share, stringResource(R.string.share)) {
                     expanded = false
                     shareLink(context, url, result.title)
                 }

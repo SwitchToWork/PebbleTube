@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.topics
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Block
@@ -61,12 +63,12 @@ internal fun TopicPreferencesScreen(
                         FlowToggleOption(
                             SettingsTabs.TOPICS_INTERESTS,
                             stringResource(R.string.settings_topics_tab_interests),
-                            Icons.Outlined.Favorite,
+                            PebblifyIcons.Heart,
                         ),
                         FlowToggleOption(
                             SettingsTabs.TOPICS_BLOCKED,
                             stringResource(R.string.settings_topics_tab_blocked),
-                            Icons.Outlined.Block,
+                            PebblifyIcons.Block,
                         ),
                     ),
                 selected = selectedTab,

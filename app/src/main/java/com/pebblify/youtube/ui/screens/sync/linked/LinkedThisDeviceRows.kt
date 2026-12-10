@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.sync.linked
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Checklist
 import androidx.compose.material.icons.outlined.Sync
@@ -35,7 +37,7 @@ internal fun LinkedThisDeviceRows(
                     checked = autoSync,
                     onCheckedChange = onAutoSync,
                     supportingText = stringResource(if (autoSync) R.string.linked_auto_sync_on else R.string.linked_auto_sync_off),
-                    leadingIcon = Icons.Outlined.Sync,
+                    leadingIcon = PebblifyIcons.Refresh,
                     enabled = !busy,
                     shape = shape,
                 )
@@ -44,7 +46,7 @@ internal fun LinkedThisDeviceRows(
                     title = stringResource(R.string.linked_sync_choice),
                     onClick = { choosing = true },
                     supportingText = choiceSummary(leftOut),
-                    leadingIcon = Icons.Outlined.Checklist,
+                    leadingIcon = PebblifyIcons.Checklist,
                     enabled = !busy,
                     shape = shape,
                 )

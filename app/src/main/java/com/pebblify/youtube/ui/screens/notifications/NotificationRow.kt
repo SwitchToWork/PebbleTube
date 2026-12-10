@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.notifications
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -107,7 +109,7 @@ internal fun NotificationRow(
         backgroundContent = {
             if (state.dismissDirection == SwipeToDismissBoxValue.StartToEnd) {
                 NotificationSwipeBackground(
-                    icon = Icons.Outlined.WatchLater,
+                    icon = PebblifyIcons.Clock,
                     label = saveLabel,
                     container = MaterialTheme.colorScheme.secondaryContainer,
                     content = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -115,7 +117,7 @@ internal fun NotificationRow(
                 )
             } else {
                 NotificationSwipeBackground(
-                    icon = Icons.Outlined.Delete,
+                    icon = PebblifyIcons.Trash,
                     label = deleteLabel,
                     container = MaterialTheme.colorScheme.errorContainer,
                     content = MaterialTheme.colorScheme.onErrorContainer,
@@ -190,7 +192,7 @@ private fun NotificationContent(
                 videoId = notification.videoId,
                 thumbnailUrl = notification.thumbnailUrl,
                 width = NotificationThumbnailWidth,
-                placeholder = Icons.Outlined.Notifications,
+                placeholder = PebblifyIcons.CircleNotifications,
             )
         },
         supportingContent = {

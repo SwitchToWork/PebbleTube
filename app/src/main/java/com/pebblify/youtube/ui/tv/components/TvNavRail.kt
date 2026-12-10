@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.tv.components
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
@@ -143,7 +145,7 @@ fun TvNavRail(
         val settingsSelected = selectedRoute == TV_SETTINGS_ROUTE
         TvRailItem(
             selected = settingsSelected,
-            icon = if (settingsSelected) Icons.Filled.Settings else Icons.Outlined.Settings,
+            icon = if (settingsSelected) PebblifyIcons.Settings else PebblifyIcons.Settings,
             label = stringResource(R.string.settings),
             expanded = expanded,
             onClick = { onSelect(TV_SETTINGS_ROUTE) },

@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.search
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -179,7 +181,7 @@ private fun <T> FilterRow(
                 color = MaterialTheme.colorScheme.onSurface,
             )
             Icon(
-                imageVector = Icons.Rounded.ArrowDropDown,
+                imageVector = PebblifyIcons.ArrowDropDown,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(DropdownIconSize),

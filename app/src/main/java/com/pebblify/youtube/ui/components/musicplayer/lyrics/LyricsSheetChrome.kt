@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.musicplayer.lyrics
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
@@ -196,7 +198,7 @@ internal fun LyricsBottomBar(
             interactionSource = backInteraction,
         ) {
             Icon(
-                imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                imageVector = PebblifyIcons.ArrowBack,
                 contentDescription = stringResource(R.string.close),
                 modifier = Modifier.size(22.dp),
             )
@@ -231,7 +233,7 @@ internal fun LyricsBottomBar(
             } else {
                 AnimatedContent(targetState = isPlaying, label = "lyricsPlayIcon") { playing ->
                     Icon(
-                        imageVector = if (playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                        imageVector = if (playing) PebblifyIcons.Pause else PebblifyIcons.Play,
                         contentDescription =
                             stringResource(if (playing) R.string.pause else R.string.play),
                         modifier = Modifier.size(30.dp),
@@ -254,7 +256,7 @@ internal fun LyricsBottomBar(
                 ),
         ) {
             Icon(
-                imageVector = Icons.Outlined.MoreVert,
+                imageVector = PebblifyIcons.More,
                 contentDescription = stringResource(R.string.more_options),
                 modifier = Modifier.size(22.dp),
             )
@@ -283,7 +285,7 @@ internal fun LyricsResyncButton(
         ) {
             IconButton(onClick = onClick) {
                 Icon(
-                    imageVector = Icons.Outlined.Sync,
+                    imageVector = PebblifyIcons.Refresh,
                     contentDescription = stringResource(R.string.ui_sync_lyrics),
                 )
             }

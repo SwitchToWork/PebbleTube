@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.diagnostics
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -104,7 +106,7 @@ internal fun DiagnosticsScreen(
         }
     val tabs =
         listOf(
-            FlowToggleOption(DiagnosticsTab.SESSION, stringResource(R.string.diagnostics_tab_session), Icons.Outlined.BugReport),
+            FlowToggleOption(DiagnosticsTab.SESSION, stringResource(R.string.diagnostics_tab_session), PebblifyIcons.BugReport),
             FlowToggleOption(DiagnosticsTab.CRASHES, stringResource(R.string.diagnostics_tab_crashes), Icons.Outlined.Warning),
         )
 
@@ -116,17 +118,17 @@ internal fun DiagnosticsScreen(
     ) {
         group(key = "diagnostics.device", header = R.string.settings_section_this_device) {
             info(DiagnosticsIndex.model, "${device.manufacturer} ${device.model}", Icons.Outlined.PhoneAndroid)
-            info(DiagnosticsIndex.android, androidValue, Icons.Outlined.Android)
-            info(DiagnosticsIndex.appVersion, versionValue, Icons.Outlined.Info)
+            info(DiagnosticsIndex.android, androidValue, PebblifyIcons.Android)
+            info(DiagnosticsIndex.appVersion, versionValue, PebblifyIcons.Info)
         }
         group(key = "diagnostics.report", header = R.string.settings_section_report) {
-            nav(DiagnosticsIndex.copy, icon = Icons.Outlined.ContentCopy, showChevron = false, onClick = {
+            nav(DiagnosticsIndex.copy, icon = PebblifyIcons.ContentCopy, showChevron = false, onClick = {
                 scope.launch {
                     clipboard.copyPlainText(subject, viewModel.report())
                     snackbarHostState.showSnackbar(copiedMessage)
                 }
             })
-            nav(DiagnosticsIndex.share, icon = Icons.Outlined.Share, showChevron = false, onClick = {
+            nav(DiagnosticsIndex.share, icon = PebblifyIcons.Share, showChevron = false, onClick = {
                 scope.launch {
                     val send =
                         Intent(Intent.ACTION_SEND)
@@ -257,7 +259,7 @@ private fun SettingsListScope.logSection(
         LogState.Empty -> {
             item("$key.empty") {
                 Box(Modifier.fillMaxWidth().height(StateHeight)) {
-                    FlowEmptyState(title = stringResource(emptyMessage), icon = Icons.Outlined.CheckCircle)
+                    FlowEmptyState(title = stringResource(emptyMessage), icon = PebblifyIcons.CheckCircle)
                 }
             }
         }

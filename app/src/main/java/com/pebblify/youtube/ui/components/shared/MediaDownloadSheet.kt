@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shared
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.content.Context
 import android.text.format.Formatter
 import android.widget.Toast
@@ -263,7 +265,7 @@ internal fun DownloadReplacesNote(modifier: Modifier = Modifier) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            imageVector = Icons.Outlined.Info,
+            imageVector = PebblifyIcons.Info,
             contentDescription = null,
             modifier = Modifier.size(18.dp),
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -391,7 +393,7 @@ private fun DownloadSheetHeader(
                     modifier = Modifier.padding(start = DownloadSheetPadding, end = 4.dp),
                 ) {
                     Icon(
-                        imageVector = Icons.Outlined.Folder,
+                        imageVector = PebblifyIcons.Folder,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(18.dp),

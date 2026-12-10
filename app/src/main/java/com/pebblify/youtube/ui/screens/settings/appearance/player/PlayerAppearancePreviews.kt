@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.appearance.player
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -287,9 +289,9 @@ internal fun MiniBackgroundPreview(background: MiniBarBackground) {
                         modifier = Modifier.size(MiniPreviewButton).clip(CircleShape).background(MaterialTheme.colorScheme.primary),
                         contentAlignment = Alignment.Center,
                     ) {
-                        Icon(Icons.Rounded.PlayArrow, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimary)
+                        Icon(PebblifyIcons.Play, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimary)
                     }
-                    Icon(Icons.Rounded.SkipNext, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Icon(PebblifyIcons.Next, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }

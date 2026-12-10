@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shared
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -111,7 +113,7 @@ fun FlowSheetHeader(
                     modifier = Modifier.padding(end = 4.dp),
                 ) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        imageVector = PebblifyIcons.ArrowBack,
                         contentDescription = stringResource(R.string.back),
                     )
                 }
@@ -147,7 +149,7 @@ fun FlowSheetHeader(
                     modifier = if (closeButtonSize != null) Modifier.size(closeButtonSize) else Modifier,
                 ) {
                     Icon(
-                        imageVector = Icons.Filled.Close,
+                        imageVector = PebblifyIcons.Close,
                         contentDescription = stringResource(R.string.close),
                     )
                 }

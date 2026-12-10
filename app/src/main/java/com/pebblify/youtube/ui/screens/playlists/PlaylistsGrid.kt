@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.playlists
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.PaddingValues
@@ -98,7 +100,7 @@ private fun LazyGridScope.emptyPlaylists(kind: MediaKind) {
         if (kind == MediaKind.Videos) {
             FlowEmptyState(
                 title = stringResource(R.string.no_playlists_found),
-                icon = Icons.AutoMirrored.Outlined.PlaylistPlay,
+                icon = PebblifyIcons.Playlist,
             )
         } else {
             FlowEmptyState(

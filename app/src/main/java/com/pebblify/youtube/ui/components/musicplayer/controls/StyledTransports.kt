@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.musicplayer.controls
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -72,7 +74,7 @@ internal fun ClassicTransport(
                 Icon(PlayerRowButton.SHUFFLE.icon(), contentDescription = stringResource(R.string.shuffle))
             }
         }
-        TransportCell { SkipButton(Icons.Rounded.SkipPrevious, R.string.previous, ClassicSkipIconSize, onPreviousClick) }
+        TransportCell { SkipButton(PebblifyIcons.Previous, R.string.previous, ClassicSkipIconSize, onPreviousClick) }
         FilledIconToggleButton(
             checked = isPlaying,
             onCheckedChange = {
@@ -96,7 +98,7 @@ internal fun ClassicTransport(
         ) {
             PlayPauseIcon(isPlaying, isBuffering, IconButtonDefaults.largeIconSize)
         }
-        TransportCell { SkipButton(Icons.Rounded.SkipNext, R.string.next, ClassicSkipIconSize, onNextClick) }
+        TransportCell { SkipButton(PebblifyIcons.Next, R.string.next, ClassicSkipIconSize, onNextClick) }
         TransportCell {
             IconToggleButton(
                 checked = repeatMode != RepeatMode.OFF,
@@ -127,7 +129,7 @@ internal fun VintageTransport(
         horizontalArrangement = Arrangement.spacedBy(VintageSpacing, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        SkipButton(Icons.Rounded.SkipPrevious, R.string.previous, VintageIconSize, onPreviousClick, Modifier.size(VintageButtonSize))
+        SkipButton(PebblifyIcons.Previous, R.string.previous, VintageIconSize, onPreviousClick, Modifier.size(VintageButtonSize))
         IconButton(
             onClick = {
                 haptics.performHapticFeedback(HapticFeedbackType.VirtualKey)
@@ -139,7 +141,7 @@ internal fun VintageTransport(
         ) {
             PlayPauseIcon(isPlaying, isBuffering, VintagePlayIconSize)
         }
-        SkipButton(Icons.Rounded.SkipNext, R.string.next, VintageIconSize, onNextClick, Modifier.size(VintageButtonSize))
+        SkipButton(PebblifyIcons.Next, R.string.next, VintageIconSize, onNextClick, Modifier.size(VintageButtonSize))
     }
 }
 
@@ -177,7 +179,7 @@ private fun PlayPauseIcon(
         CircularProgressIndicator(modifier = Modifier.size(28.dp), color = LocalContentColor.current, strokeWidth = 3.dp)
     } else {
         Icon(
-            imageVector = if (isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+            imageVector = if (isPlaying) PebblifyIcons.Pause else PebblifyIcons.Play,
             contentDescription = stringResource(if (isPlaying) R.string.pause else R.string.play),
             modifier = Modifier.size(size),
         )

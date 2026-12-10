@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.topics
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -65,7 +67,7 @@ internal fun RemovableTopicChips(
                 label = { Text(topic) },
                 trailingIcon = {
                     Icon(
-                        imageVector = Icons.Filled.Close,
+                        imageVector = PebblifyIcons.Close,
                         contentDescription = stringResource(removeDescription, topic),
                         modifier = Modifier.size(InputChipDefaults.IconSize),
                     )
@@ -85,7 +87,7 @@ internal fun TopicSuggestionChips(
             SuggestionChip(
                 onClick = { onClick(topic) },
                 label = { Text(topic) },
-                icon = { Icon(Icons.Filled.Add, contentDescription = null, modifier = Modifier.size(InputChipDefaults.IconSize)) },
+                icon = { Icon(PebblifyIcons.Add, contentDescription = null, modifier = Modifier.size(InputChipDefaults.IconSize)) },
             )
         }
     }
@@ -126,7 +128,7 @@ internal fun TopicInput(
             modifier = Modifier.weight(1f),
         )
         FilledTonalIconButton(onClick = ::submit, enabled = text.isNotBlank()) {
-            Icon(Icons.Filled.Add, contentDescription = actionLabel)
+            Icon(PebblifyIcons.Add, contentDescription = actionLabel)
         }
     }
 }

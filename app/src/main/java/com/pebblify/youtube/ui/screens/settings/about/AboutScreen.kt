@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.about
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -86,7 +88,7 @@ internal fun AboutScreen(
             row(AboutIndex.creator.key) { shape -> CreatorRow(shape = shape, onClick = { open(CREATOR_URL) }) }
         }
         group(key = "about.app", header = R.string.section_app) {
-            nav(AboutIndex.changelog, icon = Icons.Outlined.History, showChevron = false, onClick = { dialog = AboutDialog.CHANGELOG })
+            nav(AboutIndex.changelog, icon = PebblifyIcons.RefreshClockwise, showChevron = false, onClick = { dialog = AboutDialog.CHANGELOG })
             nav(
                 DestinationIndex.entry(SettingsDestination.REMOTE_GUIDE),
                 icon = Icons.Outlined.SettingsRemote,
@@ -94,7 +96,7 @@ internal fun AboutScreen(
             )
         }
         group(key = "about.contact", header = R.string.section_contact) {
-            nav(AboutIndex.website, icon = Icons.Outlined.Public, showChevron = false, onClick = { open(WEBSITE_URL) })
+            nav(AboutIndex.website, icon = PebblifyIcons.Globe, showChevron = false, onClick = { open(WEBSITE_URL) })
             nav(AboutIndex.github, iconRes = R.drawable.ic_github, showChevron = false, onClick = { open(GITHUB_URL) })
             nav(AboutIndex.reddit, icon = IconReddit, showChevron = false, onClick = { open(REDDIT_URL) })
         }
@@ -174,7 +176,7 @@ private fun CreatorRow(
                 contentAlignment = Alignment.Center,
             ) {
                 if (!avatarLoaded) {
-                    Icon(Icons.Outlined.Person, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Icon(PebblifyIcons.Person, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 AsyncImage(
                     model = CREATOR_AVATAR_URL,

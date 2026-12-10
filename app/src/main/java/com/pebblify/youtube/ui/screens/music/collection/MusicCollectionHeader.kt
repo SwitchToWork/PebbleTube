@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.music.collection
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -280,7 +282,7 @@ private fun CollectionPrimaryActions(actions: CollectionHeaderActions) {
             contentPadding = ButtonDefaults.contentPaddingFor(height),
             modifier = Modifier.weight(1f).heightIn(min = height),
         ) {
-            ActionLabel(Icons.Rounded.PlayArrow, stringResource(R.string.play), height)
+            ActionLabel(PebblifyIcons.Play, stringResource(R.string.play), height)
         }
         FilledTonalButton(
             onClick = actions.onShuffle,
@@ -288,7 +290,7 @@ private fun CollectionPrimaryActions(actions: CollectionHeaderActions) {
             contentPadding = ButtonDefaults.contentPaddingFor(height),
             modifier = Modifier.weight(1f).heightIn(min = height),
         ) {
-            ActionLabel(Icons.Rounded.Shuffle, stringResource(R.string.shuffle), height)
+            ActionLabel(PebblifyIcons.Shuffle, stringResource(R.string.shuffle), height)
         }
     }
 }
@@ -313,7 +315,7 @@ private fun CollectionSecondaryActions(
         if (state.canSave) {
             IconToggleButton(checked = state.isSaved, onCheckedChange = { actions.onSaveToggle() }) {
                 Icon(
-                    imageVector = if (state.isSaved) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder,
+                    imageVector = if (state.isSaved) PebblifyIcons.Bookmark else PebblifyIcons.Bookmark,
                     contentDescription =
                         stringResource(
                             if (state.isSaved) R.string.ui_remove_from_library else R.string.ui_save_to_library,
@@ -327,14 +329,14 @@ private fun CollectionSecondaryActions(
                 CircularProgressIndicator(progress = { progress }, modifier = Modifier.size(DownloadProgressSize))
             } else {
                 Icon(
-                    imageVector = if (state.isDownloaded) Icons.Rounded.DownloadDone else Icons.Rounded.Download,
+                    imageVector = if (state.isDownloaded) PebblifyIcons.Download else PebblifyIcons.Download,
                     contentDescription = stringResource(if (state.isDownloaded) R.string.downloaded else R.string.download_all),
                 )
             }
         }
         if (state.canShare) {
             IconButton(onClick = actions.onShare) {
-                Icon(Icons.Rounded.Share, contentDescription = stringResource(R.string.share))
+                Icon(PebblifyIcons.Share, contentDescription = stringResource(R.string.share))
             }
         }
         if (actions.menu.isNotEmpty()) CollectionOverflowMenu(actions.menu)
@@ -346,7 +348,7 @@ private fun CollectionOverflowMenu(items: List<CollectionMenuItem>) {
     var open by remember { mutableStateOf(false) }
     Box {
         IconButton(onClick = { open = true }) {
-            Icon(Icons.Rounded.MoreVert, contentDescription = stringResource(R.string.more_options))
+            Icon(PebblifyIcons.More, contentDescription = stringResource(R.string.more_options))
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             items.forEach { item ->

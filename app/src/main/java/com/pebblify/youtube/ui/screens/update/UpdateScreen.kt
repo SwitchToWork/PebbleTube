@@ -2,6 +2,8 @@
 
 package com.pebblify.youtube.ui.screens.update
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.text.format.Formatter
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
@@ -186,12 +188,12 @@ private fun ReleaseHeader(release: AppRelease) {
             )
             release.apk?.sizeBytes?.takeIf { it > 0 }?.let {
                 ReleaseFact(
-                    Icons.Outlined.Download,
+                    PebblifyIcons.Download,
                     Formatter.formatShortFileSize(context, it),
                 )
             }
             release.publishedAt?.let {
-                ReleaseFact(Icons.Outlined.CalendarToday, it.atZone(ZoneId.systemDefault()).toLocalDate().format(dateFormatter))
+                ReleaseFact(PebblifyIcons.CalendarToday, it.atZone(ZoneId.systemDefault()).toLocalDate().format(dateFormatter))
             }
         }
     }
@@ -201,8 +203,8 @@ private fun ReleaseHeader(release: AppRelease) {
 private fun StageNotice(stage: UpdateStage) {
     val (icon, text) =
         when (stage) {
-            UpdateStage.NeedsPermission -> Icons.Outlined.Shield to R.string.update_permission_notice
-            is UpdateStage.Failed -> Icons.Outlined.ErrorOutline to stage.reason.messageRes()
+            UpdateStage.NeedsPermission -> PebblifyIcons.Shield to R.string.update_permission_notice
+            is UpdateStage.Failed -> PebblifyIcons.Alert to stage.reason.messageRes()
             else -> return
         }
     val failed = stage is UpdateStage.Failed
@@ -238,7 +240,7 @@ private fun UpdateMenu(
     var open by remember { mutableStateOf(false) }
     Box {
         IconButton(onClick = { open = true }, enabled = enabled) {
-            Icon(Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.more_options))
+            Icon(PebblifyIcons.More, contentDescription = stringResource(R.string.more_options))
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             DropdownMenuItem(

@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.musicplayer.queue
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.PlaylistPlay
@@ -65,12 +67,12 @@ internal fun QueueRowMenuSheet(
 private val QueueRowMenuAction.icon: ImageVector
     get() =
         when (this) {
-            QueueRowMenuAction.PLAY_NEXT -> Icons.AutoMirrored.Outlined.PlaylistPlay
-            QueueRowMenuAction.ADD_TO_QUEUE, QueueRowMenuAction.MOVE_TO_END -> Icons.AutoMirrored.Outlined.QueueMusic
-            QueueRowMenuAction.MOVE_UP -> Icons.Rounded.KeyboardArrowUp
-            QueueRowMenuAction.MOVE_DOWN -> Icons.Rounded.KeyboardArrowDown
-            QueueRowMenuAction.REMOVE -> Icons.Outlined.PlaylistRemove
-            QueueRowMenuAction.SELECT -> Icons.Rounded.Checklist
+            QueueRowMenuAction.PLAY_NEXT -> PebblifyIcons.Playlist
+            QueueRowMenuAction.ADD_TO_QUEUE, QueueRowMenuAction.MOVE_TO_END -> PebblifyIcons.Queue
+            QueueRowMenuAction.MOVE_UP -> PebblifyIcons.ArrowDropUp
+            QueueRowMenuAction.MOVE_DOWN -> PebblifyIcons.ArrowDropDown
+            QueueRowMenuAction.REMOVE -> PebblifyIcons.PlaylistRemove
+            QueueRowMenuAction.SELECT -> PebblifyIcons.Checklist
         }
 
 private val QueueRowMenuAction.labelRes: Int

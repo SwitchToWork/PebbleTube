@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.taste
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.material.icons.Icons
@@ -46,7 +48,7 @@ internal fun DiscoverChannelsScreen(
                 onQueryChange = viewModel::onQueryChange,
                 placeholder = stringResource(R.string.onboarding_channels_search_placeholder),
                 onClear = { viewModel.onQueryChange("") },
-                leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
+                leadingIcon = { Icon(PebblifyIcons.Search, contentDescription = null) },
                 releaseFocusWithKeyboard = true,
                 modifier = Modifier.fillMaxWidth(),
             )

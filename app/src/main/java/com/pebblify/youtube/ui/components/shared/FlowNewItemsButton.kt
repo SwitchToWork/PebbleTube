@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shared
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -48,7 +50,7 @@ fun FlowNewItemsButton(
     label: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    icon: ImageVector = Icons.Rounded.ArrowUpward,
+    icon: ImageVector = PebblifyIcons.ArrowUpward,
 ) {
     var dismissed by remember(visible) { mutableStateOf(false) }
     val positionalThreshold = SwipeToDismissBoxDefaults.positionalThreshold

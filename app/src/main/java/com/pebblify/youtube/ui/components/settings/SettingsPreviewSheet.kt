@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.settings
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -78,7 +80,7 @@ fun <T> SettingsPreviewSheet(
                             modifier = Modifier.weight(1f),
                         )
                         if (isSelected) {
-                            Icon(Icons.Filled.Check, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                            Icon(PebblifyIcons.Check, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                         }
                     }
                     preview(option)

@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.library
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.app.Activity
 import android.net.Uri
 import androidx.activity.compose.BackHandler
@@ -331,14 +333,14 @@ fun LocalMediaScreen(
                 summary = pluralStringResource(R.plurals.selected_count_template, selectedIds.size, selectedIds.size),
                 actions =
                     listOf(
-                        FlowSelectionAction(Icons.Outlined.QueuePlayNext, stringResource(R.string.add_to_queue)) {
+                        FlowSelectionAction(PebblifyIcons.Queue, stringResource(R.string.add_to_queue)) {
                             state.items.filter { it.mediaId in selectedIds }.forEach(fileActions.onAddToQueue)
                             exitSelection()
                         },
-                        FlowSelectionAction(Icons.Outlined.Share, stringResource(R.string.share)) {
+                        FlowSelectionAction(PebblifyIcons.Share, stringResource(R.string.share)) {
                             shareFiles(state.items.filter { it.mediaId in selectedIds })
                         },
-                        FlowSelectionAction(Icons.Outlined.Delete, stringResource(R.string.action_delete)) {
+                        FlowSelectionAction(PebblifyIcons.Trash, stringResource(R.string.action_delete)) {
                             deleteFiles(state.items.filter { it.mediaId in selectedIds })
                         },
                     ),
@@ -377,7 +379,7 @@ private fun LocalMediaTopBar(
             if (showGridToggle) {
                 IconButton(onClick = onToggleGrid) {
                     Icon(
-                        imageVector = if (asGrid) Icons.AutoMirrored.Outlined.ViewList else Icons.Outlined.GridView,
+                        imageVector = if (asGrid) Icons.AutoMirrored.Outlined.ViewList else PebblifyIcons.Grid,
                         contentDescription = stringResource(if (asGrid) R.string.local_list_view else R.string.local_grid_view),
                     )
                 }
@@ -388,7 +390,7 @@ private fun LocalMediaTopBar(
                 ) { Icon(Icons.Default.Checklist, contentDescription = stringResource(R.string.select_videos)) }
             }
             IconButton(onClick = onOpenSettings) {
-                Icon(Icons.Outlined.Settings, contentDescription = stringResource(R.string.settings_local_media_title))
+                Icon(PebblifyIcons.Settings, contentDescription = stringResource(R.string.settings_local_media_title))
             }
         },
     )

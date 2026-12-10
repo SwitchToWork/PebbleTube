@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.tv.screens
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -67,7 +69,7 @@ fun TvLibraryScreen(
                     FlowEmptyState(
                         title = stringResource(R.string.library_empty_title),
                         subtitle = stringResource(R.string.library_empty_body),
-                        icon = Icons.Outlined.VideoLibrary,
+                        icon = PebblifyIcons.Library,
                     )
                 }
                 return@LazyColumn

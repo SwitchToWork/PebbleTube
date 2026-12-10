@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.musicplayer.queue
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.PlaylistPlay
 import androidx.compose.material.icons.automirrored.outlined.QueueMusic
@@ -42,9 +44,9 @@ internal val QueueSwipeAction.rowSwipe: QueueRowSwipe
 internal val QueueRowSwipe.icon: ImageVector
     get() =
         when (this) {
-            QueueRowSwipe.PLAY_NEXT -> Icons.AutoMirrored.Outlined.PlaylistPlay
-            QueueRowSwipe.ADD_TO_QUEUE, QueueRowSwipe.MOVE_TO_END -> Icons.AutoMirrored.Outlined.QueueMusic
-            QueueRowSwipe.REMOVE -> Icons.Outlined.PlaylistRemove
+            QueueRowSwipe.PLAY_NEXT -> PebblifyIcons.Playlist
+            QueueRowSwipe.ADD_TO_QUEUE, QueueRowSwipe.MOVE_TO_END -> PebblifyIcons.Queue
+            QueueRowSwipe.REMOVE -> PebblifyIcons.PlaylistRemove
         }
 
 internal val QueueRowSwipe.labelRes: Int

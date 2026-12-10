@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.playlists
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.material.icons.Icons
@@ -49,14 +51,14 @@ internal fun PlaylistCompactRow(
         trailing = trailing,
         thumbnail = {
             if (isMusic) {
-                ArtworkThumbnail(thumbnailUrl = thumbnailUrl, placeholder = Icons.Rounded.MusicNote)
+                ArtworkThumbnail(thumbnailUrl = thumbnailUrl, placeholder = PebblifyIcons.MusicNote)
             } else {
                 // A playlist id is not a video id; the cover's own URL names the video it shows.
                 MediaThumbnail(
                     videoId = "",
                     thumbnailUrl = thumbnailUrl,
                     width = CompactVideoWidth,
-                    placeholder = Icons.AutoMirrored.Outlined.PlaylistPlay,
+                    placeholder = PebblifyIcons.Playlist,
                 )
             }
         },
@@ -72,7 +74,7 @@ internal fun PlaylistRowMenuButton(
     var expanded by remember { mutableStateOf(false) }
     Box {
         MediaRowAction(
-            icon = Icons.Rounded.MoreVert,
+            icon = PebblifyIcons.More,
             contentDescription = stringResource(R.string.more_options),
             onClick = { expanded = true },
         )

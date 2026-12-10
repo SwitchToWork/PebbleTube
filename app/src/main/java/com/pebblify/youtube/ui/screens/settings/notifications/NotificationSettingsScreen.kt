@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.notifications
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.content.Intent
 import android.provider.Settings
 import androidx.compose.material.icons.Icons
@@ -77,14 +79,14 @@ internal fun NotificationSettingsScreen(
                     viewModel.setEnabled(on)
                     if (on && !backgroundAllowed) BackgroundWorkPolicy.requestUnrestrictedBackgroundWork(context)
                 },
-                icon = Icons.Outlined.NotificationsActive,
+                icon = PebblifyIcons.CircleNotifications,
             )
             if (enabled && !backgroundAllowed) {
                 row("notifications.restricted") { shape ->
                     FlowNavRow(
                         title = restrictedTitle,
                         supportingText = restrictedBody,
-                        leadingIcon = Icons.Outlined.BatteryAlert,
+                        leadingIcon = PebblifyIcons.BatteryAlert,
                         showChevron = false,
                         shape = shape,
                         onClick = { BackgroundWorkPolicy.requestUnrestrictedBackgroundWork(context) },
@@ -96,7 +98,7 @@ internal fun NotificationSettingsScreen(
                 value = intervalSummary,
                 enabled = enabled && newVideosOn,
                 showChevron = false,
-                icon = Icons.Outlined.Schedule,
+                icon = PebblifyIcons.Clock,
                 onClick = { showIntervalDialog = true },
             )
         }
@@ -106,7 +108,7 @@ internal fun NotificationSettingsScreen(
                 viewModel.newVideos,
                 viewModel::setNewVideos,
                 enabled = enabled,
-                icon = Icons.Outlined.Subscriptions,
+                icon = PebblifyIcons.Podcast,
             )
             choice(NotificationsIndex.inbox, onClick = { showInboxDialog = true }, icon = Icons.Outlined.Inbox) {
                 val source by viewModel.inboxSource.collectAsStateWithLifecycle()
@@ -124,14 +126,14 @@ internal fun NotificationSettingsScreen(
                 viewModel.downloads,
                 viewModel::setDownloads,
                 enabled = enabled,
-                icon = Icons.Outlined.Download,
+                icon = PebblifyIcons.Download,
             )
             switch(
                 NotificationsIndex.reminders,
                 viewModel.reminders,
                 viewModel::setReminders,
                 enabled = enabled,
-                icon = Icons.Outlined.Bedtime,
+                icon = PebblifyIcons.Bedtime,
             )
             if (BuildConfig.UPDATER_ENABLED) {
                 switch(
@@ -153,7 +155,7 @@ internal fun NotificationSettingsScreen(
                 viewModel.general,
                 viewModel::setGeneral,
                 enabled = enabled,
-                icon = Icons.Outlined.Notifications,
+                icon = PebblifyIcons.CircleNotifications,
             )
         }
         group(key = "notifications.system", header = R.string.settings_section_more) {

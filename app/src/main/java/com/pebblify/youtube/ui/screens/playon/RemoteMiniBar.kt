@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.playon
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -162,7 +164,7 @@ private fun RowScope.DrivenContent(
     val transportTint = MaterialTheme.colorScheme.onSurfaceVariant
     SessionLines(remote, lookUpArt = true)
     IconButton(onClick = { playOn.controlElsewhere("previous") }) {
-        Icon(Icons.Rounded.SkipPrevious, contentDescription = stringResource(R.string.previous), tint = transportTint)
+        Icon(PebblifyIcons.Previous, contentDescription = stringResource(R.string.previous), tint = transportTint)
     }
     MediaPlayPauseButton(
         isPlaying = playing,
@@ -170,7 +172,7 @@ private fun RowScope.DrivenContent(
         onClick = { playOn.controlElsewhere(if (playing) "pause" else "play") },
     )
     IconButton(onClick = { playOn.controlElsewhere("next") }) {
-        Icon(Icons.Rounded.SkipNext, contentDescription = stringResource(R.string.next), tint = transportTint)
+        Icon(PebblifyIcons.Next, contentDescription = stringResource(R.string.next), tint = transportTint)
     }
 }
 
@@ -192,6 +194,6 @@ private fun RowScope.OfferedContent(
         Text(stringResource(R.string.play_on_play_here), maxLines = 1)
     }
     IconButton(onClick = { playOn.closeHint(remote) }) {
-        Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.close), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        Icon(PebblifyIcons.Close, contentDescription = stringResource(R.string.close), tint = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }

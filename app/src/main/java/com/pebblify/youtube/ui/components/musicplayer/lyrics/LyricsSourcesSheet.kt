@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.musicplayer.lyrics
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -200,7 +202,7 @@ private fun LyricsCandidateRow(
             }
             if (isCurrent) {
                 Icon(
-                    imageVector = Icons.Rounded.CheckCircle,
+                    imageVector = PebblifyIcons.CheckCircle,
                     contentDescription = stringResource(R.string.lyrics_current_source, candidate.providerName),
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(22.dp),

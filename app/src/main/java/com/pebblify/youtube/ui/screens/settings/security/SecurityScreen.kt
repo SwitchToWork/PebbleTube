@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.security
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.os.Build
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Lock
@@ -77,10 +79,10 @@ internal fun SecurityScreen(
                 },
                 enabled = deviceSecure || enabled,
                 summary = lockSummary,
-                icon = Icons.Outlined.Lock,
+                icon = PebblifyIcons.Lock,
             )
             if (enabled) {
-                choice(SecurityIndex.lockAfter, onClick = { choosingDelay = true }, icon = Icons.Outlined.Timer) {
+                choice(SecurityIndex.lockAfter, onClick = { choosingDelay = true }, icon = PebblifyIcons.Clock) {
                     delayLabel(delayMinutes)
                 }
                 switch(
@@ -88,7 +90,7 @@ internal fun SecurityScreen(
                     checked = settings?.hideInRecents == true,
                     onCheckedChange = viewModel::setHideInRecents,
                     summary = recentsSummary,
-                    icon = Icons.Outlined.VisibilityOff,
+                    icon = PebblifyIcons.Hidden,
                 )
             }
         }

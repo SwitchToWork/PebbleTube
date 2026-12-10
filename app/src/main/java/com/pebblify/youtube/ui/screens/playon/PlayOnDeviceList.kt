@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.playon
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.text.format.DateUtils
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -79,12 +81,12 @@ internal fun DeviceList(
                                 title = stringResource(R.string.play_on_not_available),
                                 onClick = { showOffline = !showOffline },
                                 supportingText = if (showOffline) null else rows.offline.joinToString { it.name },
-                                leadingContent = { DeviceTile(Icons.Outlined.CloudOff, active = false) },
+                                leadingContent = { DeviceTile(PebblifyIcons.CloudOff, active = false) },
                                 showChevron = false,
                                 shape = shape,
                                 trailingContent = {
                                     Icon(
-                                        if (showOffline) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
+                                        if (showOffline) PebblifyIcons.ArrowDropUp else PebblifyIcons.ArrowDropDown,
                                         contentDescription = null,
                                     )
                                 },
@@ -122,7 +124,7 @@ private fun DeviceRow(
                 }
 
                 active -> {
-                    { Icon(Icons.Filled.CheckCircle, contentDescription = null, tint = MaterialTheme.colorScheme.primary) }
+                    { Icon(PebblifyIcons.CheckCircle, contentDescription = null, tint = MaterialTheme.colorScheme.primary) }
                 }
 
                 else -> {

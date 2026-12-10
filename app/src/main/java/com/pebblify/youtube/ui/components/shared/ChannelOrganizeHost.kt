@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shared
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.runtime.Composable
@@ -111,7 +113,7 @@ private fun ChannelOrganizeHost(organizer: ChannelOrganizeViewModel) {
                     organizer.createGroup(name)
                     organizer.dismiss()
                 },
-                icon = Icons.Rounded.Folder,
+                icon = PebblifyIcons.Folder,
                 showDescription = false,
             )
         }

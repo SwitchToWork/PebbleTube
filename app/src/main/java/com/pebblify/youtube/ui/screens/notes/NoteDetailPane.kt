@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.notes
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -126,12 +128,12 @@ private fun NoteSubjectHeader(
         val edit = FlowPairAction(Icons.Outlined.EditNote, stringResource(R.string.note_edit), onEdit)
         when {
             isVideo -> {
-                FlowActionButtonPair(FlowPairAction(Icons.Rounded.PlayArrow, stringResource(R.string.resume)) { onPlay(null) }, edit)
+                FlowActionButtonPair(FlowPairAction(PebblifyIcons.Play, stringResource(R.string.resume)) { onPlay(null) }, edit)
             }
 
             channelId != null -> {
                 FlowActionButtonPair(
-                    FlowPairAction(Icons.Rounded.AccountCircle, stringResource(R.string.note_open_channel)) { onOpenChannel(channelId) },
+                    FlowPairAction(PebblifyIcons.AccountCircle, stringResource(R.string.note_open_channel)) { onOpenChannel(channelId) },
                     edit,
                 )
             }
@@ -234,12 +236,12 @@ internal fun NoteMenuButton(
     val channelId = if (note.kind == NoteKind.Video) note.subject?.channelId?.takeIf { it.isNotBlank() } else null
     Box {
         IconButton(onClick = { open = true }) {
-            Icon(Icons.Rounded.MoreVert, contentDescription = stringResource(R.string.more_options))
+            Icon(PebblifyIcons.More, contentDescription = stringResource(R.string.more_options))
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.note_copy_text)) },
-                leadingIcon = { Icon(Icons.Outlined.ContentCopy, contentDescription = null) },
+                leadingIcon = { Icon(PebblifyIcons.ContentCopy, contentDescription = null) },
                 onClick = {
                     open = false
                     onCopy()
@@ -248,7 +250,7 @@ internal fun NoteMenuButton(
             if (channelId != null) {
                 DropdownMenuItem(
                     text = { Text(stringResource(R.string.go_to_channel)) },
-                    leadingIcon = { Icon(Icons.Rounded.AccountCircle, contentDescription = null) },
+                    leadingIcon = { Icon(PebblifyIcons.AccountCircle, contentDescription = null) },
                     onClick = {
                         open = false
                         onOpenChannel(channelId)
@@ -257,7 +259,7 @@ internal fun NoteMenuButton(
             }
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.delete)) },
-                leadingIcon = { Icon(Icons.Outlined.Delete, contentDescription = null) },
+                leadingIcon = { Icon(PebblifyIcons.Trash, contentDescription = null) },
                 onClick = {
                     open = false
                     onDelete()
@@ -286,7 +288,7 @@ private fun ColumnScope.NoteBody(
                     leadingContent = { MomentTime(time) },
                     trailingContent = {
                         Icon(
-                            imageVector = Icons.Rounded.PlayCircle,
+                            imageVector = PebblifyIcons.PlayCircle,
                             contentDescription = stringResource(R.string.note_play_from, time),
                         )
                     },

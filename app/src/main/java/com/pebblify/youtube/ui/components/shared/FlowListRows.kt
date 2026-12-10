@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shared
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -82,7 +84,7 @@ fun FlowSelectionRow(
         leadingContent = rowLeadingContent(leadingIcon, null),
         trailingContent =
             if (selected) {
-                { Icon(imageVector = Icons.Filled.Check, contentDescription = null) }
+                { Icon(imageVector = PebblifyIcons.Check, contentDescription = null) }
             } else {
                 null
             },
@@ -136,7 +138,7 @@ fun FlowNavRow(
                     if (showChevron) {
                         if (!trailingText.isNullOrBlank()) Spacer(Modifier.width(NavRowTrailingSpacing))
                         Icon(
-                            imageVector = Icons.Filled.ChevronRight,
+                            imageVector = PebblifyIcons.ChevronRight,
                             contentDescription = null,
                             modifier = Modifier.size(NavRowTrailingIconSize),
                         )

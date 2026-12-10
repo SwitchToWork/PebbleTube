@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.discord
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Badge
@@ -39,10 +41,10 @@ private enum class DiscordTextField(
     val icon: ImageVector,
     @StringRes val defaultText: Int,
 ) {
-    NAME(DiscordPresenceIndex.name, Icons.Outlined.Badge, R.string.app_name),
+    NAME(DiscordPresenceIndex.name, PebblifyIcons.Badge, R.string.app_name),
     DETAILS(DiscordPresenceIndex.details, Icons.Outlined.Title, R.string.discord_template_default_title),
-    STATE(DiscordPresenceIndex.state, Icons.Outlined.Person, R.string.discord_template_default_creator),
-    IMAGE_TEXT(DiscordPresenceIndex.imageText, Icons.Outlined.Image, R.string.discord_template_default_title),
+    STATE(DiscordPresenceIndex.state, PebblifyIcons.Person, R.string.discord_template_default_creator),
+    IMAGE_TEXT(DiscordPresenceIndex.imageText, PebblifyIcons.Image, R.string.discord_template_default_title),
     ;
 
     fun valueIn(custom: DiscordCustomization): String =
@@ -94,7 +96,7 @@ internal fun DiscordCustomizeScreen(
         highlight = highlight,
     ) {
         group(key = "discord_presence.type.group") {
-            choice(DiscordPresenceIndex.activityType, onClick = { typeDialog = true }, icon = Icons.Outlined.Category) {
+            choice(DiscordPresenceIndex.activityType, onClick = { typeDialog = true }, icon = PebblifyIcons.Category) {
                 stringResource(activityLabel(custom.activityType))
             }
         }
@@ -184,7 +186,7 @@ private fun SettingsGroupScope.buttonRows(
                 supportingText = setting.url.ifBlank { notSet },
                 onClick = onEdit,
                 showChevron = false,
-                leadingIcon = Icons.Outlined.Link,
+                leadingIcon = PebblifyIcons.Link,
                 shape = shape,
             )
         }

@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shared
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -238,7 +240,7 @@ fun MediaPlaybackControls(
     ) {
         ElasticControlButton(
             weight = previousWeight,
-            icon = Icons.Rounded.SkipPrevious,
+            icon = PebblifyIcons.Previous,
             contentDescription = stringResource(R.string.previous),
             onClick = {
                 lastClicked = PlaybackButtonType.PREVIOUS
@@ -259,7 +261,7 @@ fun MediaPlaybackControls(
 
         ElasticControlButton(
             weight = playPauseWeight,
-            icon = if (playPauseVisualState) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+            icon = if (playPauseVisualState) PebblifyIcons.Pause else PebblifyIcons.Play,
             contentDescription =
                 if (playPauseVisualState) stringResource(R.string.pause) else stringResource(R.string.play),
             onClick = {
@@ -279,7 +281,7 @@ fun MediaPlaybackControls(
 
         ElasticControlButton(
             weight = nextWeight,
-            icon = Icons.Rounded.SkipNext,
+            icon = PebblifyIcons.Next,
             contentDescription = stringResource(R.string.next),
             onClick = {
                 lastClicked = PlaybackButtonType.NEXT

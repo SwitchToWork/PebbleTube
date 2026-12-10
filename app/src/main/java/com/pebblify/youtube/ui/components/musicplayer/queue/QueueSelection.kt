@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.musicplayer.queue
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -142,7 +144,7 @@ internal fun QueueSelectionBar(
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         IconButton(onClick = onClose) {
-            Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.close))
+            Icon(PebblifyIcons.Close, contentDescription = stringResource(R.string.close))
         }
         Text(
             text = pluralStringResource(R.plurals.selected_count_template, count, count),
@@ -152,7 +154,7 @@ internal fun QueueSelectionBar(
         )
         IconButton(onClick = onToggleAll) {
             Icon(
-                imageVector = if (allPicked) Icons.Rounded.CheckBox else Icons.Rounded.SelectAll,
+                imageVector = if (allPicked) PebblifyIcons.CheckBox else Icons.Rounded.SelectAll,
                 contentDescription = stringResource(if (allPicked) R.string.deselect_all else R.string.select_all),
             )
         }
@@ -168,8 +170,8 @@ internal fun queueSelectionActions(
     onRemove: () -> Unit,
 ): List<FlowSelectionAction> =
     listOf(
-        FlowSelectionAction(Icons.Rounded.QueuePlayNext, stringResource(R.string.play_next), onClick = onPlayNext),
-        FlowSelectionAction(Icons.AutoMirrored.Rounded.PlaylistAdd, stringResource(R.string.add_to_playlist), onClick = onAddToPlaylist),
-        FlowSelectionAction(Icons.Rounded.Download, stringResource(R.string.download), onClick = onDownload),
+        FlowSelectionAction(PebblifyIcons.Queue, stringResource(R.string.play_next), onClick = onPlayNext),
+        FlowSelectionAction(PebblifyIcons.PlaylistAdd, stringResource(R.string.add_to_playlist), onClick = onAddToPlaylist),
+        FlowSelectionAction(PebblifyIcons.Download, stringResource(R.string.download), onClick = onDownload),
         FlowSelectionAction(Icons.Rounded.RemoveCircleOutline, stringResource(R.string.remove_from_queue), onClick = onRemove),
     )

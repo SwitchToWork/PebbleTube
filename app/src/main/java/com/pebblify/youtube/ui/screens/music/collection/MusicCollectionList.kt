@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.music.collection
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -201,7 +203,7 @@ private fun removeButton(
             {
                 IconButton(onClick = { onRemove(track) }) {
                     Icon(
-                        Icons.Rounded.Favorite,
+                        PebblifyIcons.Heart,
                         contentDescription = stringResource(R.string.unlike),
                         tint = MaterialTheme.colorScheme.primary,
                     )
@@ -221,7 +223,7 @@ private fun CollectionEmptyState(kind: MusicCollectionKind?) {
             FlowEmptyState(
                 title = stringResource(R.string.liked_music_empty_title),
                 subtitle = stringResource(R.string.liked_music_empty_body),
-                icon = Icons.Outlined.FavoriteBorder,
+                icon = PebblifyIcons.Heart,
             )
         }
 
@@ -229,7 +231,7 @@ private fun CollectionEmptyState(kind: MusicCollectionKind?) {
             FlowEmptyState(
                 title = stringResource(R.string.music_playlist_empty_title),
                 subtitle = stringResource(R.string.music_playlist_empty_body),
-                icon = Icons.AutoMirrored.Outlined.QueueMusic,
+                icon = PebblifyIcons.Queue,
             )
         }
     }

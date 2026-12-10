@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shared
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.fadeIn
@@ -84,13 +86,13 @@ fun BrightnessOverlay(
             )
         val iconVector =
             if (isAuto) {
-                Icons.Rounded.BrightnessAuto
+                PebblifyIcons.BrightnessAuto
             } else if (level > 0.7f) {
-                Icons.Rounded.BrightnessHigh
+                PebblifyIcons.BrightnessHigh
             } else if (level > 0.3f) {
-                Icons.Rounded.BrightnessMedium
+                PebblifyIcons.BrightnessMedium
             } else {
-                Icons.Rounded.BrightnessLow
+                PebblifyIcons.BrightnessLow
             }
 
         GestureLevelHudContent(
@@ -127,7 +129,7 @@ fun VolumeOverlay(
             )
         val iconVector =
             if (level > 0.6f) {
-                Icons.AutoMirrored.Rounded.VolumeUp
+                PebblifyIcons.VolumeHigh
             } else if (level > 0.1f) {
                 Icons.AutoMirrored.Rounded.VolumeDown
             } else {
@@ -171,7 +173,7 @@ fun SpeedSwipeOverlay(
             )
         GestureLevelHudContent(
             style = style,
-            icon = Icons.Rounded.Speed,
+            icon = PebblifyIcons.Speed,
             valueLabel = formatMultiplierLabel(value, maxValue = MAX_SLIDER_PLAYBACK_SPEED),
             progress = { animatedProgress.value },
             indicatorColor = MaterialTheme.colorScheme.primary,
@@ -272,7 +274,7 @@ fun GestureLevelHudPreview(
         ) {
             GestureLevelHudContent(
                 style = style,
-                icon = Icons.AutoMirrored.Rounded.VolumeUp,
+                icon = PebblifyIcons.VolumeHigh,
                 valueLabel = stringResource(R.string.player_gesture_level_percent, PREVIEW_LEVEL_PERCENT),
                 progress = { PREVIEW_LEVEL },
                 indicatorColor = MaterialTheme.colorScheme.primary,

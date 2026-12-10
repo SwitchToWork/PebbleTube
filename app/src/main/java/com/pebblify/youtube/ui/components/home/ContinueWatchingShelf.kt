@@ -2,6 +2,8 @@
 
 package com.pebblify.youtube.ui.components.home
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
@@ -82,7 +84,7 @@ fun ContinueWatchingShelf(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
-                imageVector = Icons.Filled.PlayCircle,
+                imageVector = PebblifyIcons.PlayCircle,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(24.dp),
@@ -96,7 +98,7 @@ fun ContinueWatchingShelf(
             if (onSeeAllClick != null) {
                 Spacer(modifier = Modifier.weight(1f))
                 Icon(
-                    imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                    imageVector = PebblifyIcons.ChevronRight,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(24.dp),
@@ -159,7 +161,7 @@ private fun ContinueWatchingCard(
         trailingContent = {
             IconButton(onClick = onRemove, modifier = Modifier.skipDpadFocus()) {
                 Icon(
-                    imageVector = Icons.Filled.Close,
+                    imageVector = PebblifyIcons.Close,
                     contentDescription = removeLabel,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(16.dp),

@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.backup
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -181,7 +183,7 @@ internal fun BackupScreen(
                             FlowToggleOption(
                                 SettingsTabs.BACKUP_AUTO,
                                 stringResource(R.string.settings_backup_tab_auto),
-                                Icons.Outlined.Schedule,
+                                PebblifyIcons.Clock,
                             ),
                         ),
                     selected = selectedTab,
@@ -202,7 +204,7 @@ internal fun BackupScreen(
     ) {
         when {
             !canPickFile -> {
-                notice("backup.no_picker", text = { stringResource(R.string.backup_no_file_picker) }, icon = Icons.Outlined.Info)
+                notice("backup.no_picker", text = { stringResource(R.string.backup_no_file_picker) }, icon = PebblifyIcons.Info)
             }
 
             selectedTab == SettingsTabs.BACKUP_IMPORT -> {

@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.integrations
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -227,7 +229,7 @@ internal fun SegmentColourDialog(
                             ) {
                                 if (selected) {
                                     Icon(
-                                        Icons.Filled.Check,
+                                        PebblifyIcons.Check,
                                         contentDescription = stringResource(R.string.settings_segment_colour, label),
                                         tint = if (preset.luminance() > LIGHT_SWATCH_LUMINANCE) Color.Black else Color.White,
                                     )
@@ -247,7 +249,7 @@ internal fun SegmentColourDialog(
                                     .border(PresetBorder, MaterialTheme.colorScheme.outlineVariant, CircleShape),
                         )
                     } else {
-                        Icon(Icons.Filled.Palette, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+                        Icon(PebblifyIcons.Palette, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
                     }
                     Spacer(Modifier.size(ButtonDefaults.IconSpacing))
                     Text(

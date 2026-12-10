@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shared
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import com.pebblify.youtube.ui.pebble.pebbleGlassSurfaceColor
 
 import androidx.compose.foundation.layout.Column
@@ -142,7 +144,7 @@ internal fun DownloadSheetButton(
                 .padding(start = DownloadSheetPadding, end = DownloadSheetPadding, top = DownloadSheetPadding)
                 .height(ButtonDefaults.MediumContainerHeight),
     ) {
-        Icon(imageVector = Icons.Outlined.Download, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+        Icon(imageVector = PebblifyIcons.Download, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
         Spacer(Modifier.width(ButtonDefaults.IconSpacing))
         Text(text = label, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }

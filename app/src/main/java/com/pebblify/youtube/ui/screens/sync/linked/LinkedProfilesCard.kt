@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.sync.linked
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -54,7 +56,7 @@ internal fun LinkedProfilesCard(
         if (linkedCount == 0) {
             SettingsNotice(
                 text = stringResource(R.string.linked_profiles_none),
-                icon = Icons.Outlined.Info,
+                icon = PebblifyIcons.Info,
                 modifier = Modifier.padding(bottom = 8.dp),
             )
         }

@@ -6,6 +6,8 @@
 
 package com.pebblify.youtube.ui.components.music.detail
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -166,7 +168,7 @@ internal fun ArtistLatestRelease(
                 modifier = Modifier.size(IconButtonDefaults.mediumContainerSize()),
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.PlayArrow,
+                    imageVector = PebblifyIcons.Play,
                     contentDescription = stringResource(R.string.play),
                     modifier = Modifier.size(IconButtonDefaults.mediumIconSize),
                 )

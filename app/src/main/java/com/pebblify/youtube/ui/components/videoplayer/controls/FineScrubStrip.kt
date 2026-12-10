@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.videoplayer.controls
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -252,7 +254,7 @@ private fun FineScrubStrip(
                 )
                 IconButton(onClick = onClose, modifier = Modifier.align(Alignment.CenterEnd)) {
                     Icon(
-                        imageVector = Icons.Rounded.Close,
+                        imageVector = PebblifyIcons.Close,
                         contentDescription = stringResource(R.string.close),
                         tint = PlayerScrimContent,
                     )

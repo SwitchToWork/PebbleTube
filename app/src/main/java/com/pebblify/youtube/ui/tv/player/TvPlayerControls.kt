@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.tv.player
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -371,17 +373,17 @@ private fun TvPlayerUtilities(
         buildList {
             if (subtitlesAvailable) {
                 add(
-                    TvPlayerUtility(Icons.Outlined.ClosedCaption, R.string.filter_subtitles, actions.onCaptions, subtitlesOn),
+                    TvPlayerUtility(PebblifyIcons.ClosedCaption, R.string.filter_subtitles, actions.onCaptions, subtitlesOn),
                 )
             }
-            add(TvPlayerUtility(Icons.AutoMirrored.Outlined.PlaylistAdd, R.string.save, actions.onSave))
+            add(TvPlayerUtility(PebblifyIcons.PlaylistAdd, R.string.save, actions.onSave))
             if (isLive) {
-                add(TvPlayerUtility(Icons.Outlined.Forum, R.string.live_chat, actions.onLiveChat))
+                add(TvPlayerUtility(PebblifyIcons.Forum, R.string.live_chat, actions.onLiveChat))
             } else {
-                add(TvPlayerUtility(Icons.AutoMirrored.Outlined.Comment, R.string.comments, actions.onComments))
+                add(TvPlayerUtility(PebblifyIcons.Comment, R.string.comments, actions.onComments))
             }
-            add(TvPlayerUtility(Icons.Outlined.Info, R.string.description, actions.onInfo))
-            add(TvPlayerUtility(Icons.Outlined.Settings, R.string.player_settings, actions.onSettings))
+            add(TvPlayerUtility(PebblifyIcons.Info, R.string.description, actions.onInfo))
+            add(TvPlayerUtility(PebblifyIcons.Settings, R.string.player_settings, actions.onSettings))
         }
     Row(horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)) {
         utilities.forEachIndexed { index, utility ->

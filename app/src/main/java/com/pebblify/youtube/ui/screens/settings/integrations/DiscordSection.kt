@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.integrations
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AccountCircle
 import androidx.compose.material.icons.outlined.Refresh
@@ -59,13 +61,13 @@ internal fun SettingsListScope.discordSection(
         row(IntegrationsIndex.discordAccount.key) { shape ->
             DiscordAccountRow(state = state, shape = shape, onConnect = onConnect, onUnlink = onUnlink)
         }
-        nav(DestinationIndex.entry(SettingsDestination.DISCORD_PRESENCE), onClick = onCustomize, icon = Icons.Outlined.Tune)
+        nav(DestinationIndex.entry(SettingsDestination.DISCORD_PRESENCE), onClick = onCustomize, icon = PebblifyIcons.Sliders)
         if (state.summary == DiscordSettingsSummary.ERROR && state.isAvailable) {
             row("integrations.discord.retry") { shape ->
                 FlowNavRow(
                     title = stringResource(R.string.discord_presence_retry),
                     supportingText = state.errorMessage,
-                    leadingIcon = Icons.Outlined.Refresh,
+                    leadingIcon = PebblifyIcons.Refresh,
                     showChevron = false,
                     onClick = onRetry,
                     shape = shape,
@@ -103,7 +105,7 @@ private fun DiscordAccountRow(
         verticalAlignment = Alignment.CenterVertically,
         shapes = ListItemDefaults.shapes(shape = shape),
         colors = ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
-        leadingContent = { Icon(Icons.Outlined.AccountCircle, contentDescription = null) },
+        leadingContent = { Icon(PebblifyIcons.AccountCircle, contentDescription = null) },
         supportingContent = { Text(discordStatusText(state)) },
         trailingContent = {
             when {

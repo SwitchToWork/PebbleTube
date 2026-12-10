@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shared
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
@@ -58,7 +60,7 @@ fun MediaChannelSubscribeRow(
                     .background(colors.surfaceContainerHighest)
             if (thumbnailUrl.isNullOrBlank()) {
                 Box(avatar, contentAlignment = Alignment.Center) {
-                    Icon(Icons.Outlined.Person, contentDescription = null, tint = colors.onSurfaceVariant)
+                    Icon(PebblifyIcons.Person, contentDescription = null, tint = colors.onSurfaceVariant)
                 }
             } else {
                 AsyncImage(

@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.equalizer
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -181,7 +183,7 @@ private class EqSections(
                         title = stringResource(R.string.equalizer),
                         checked = state.enabled,
                         onCheckedChange = viewModel::setEnabled,
-                        leadingIcon = Icons.Rounded.GraphicEq,
+                        leadingIcon = PebblifyIcons.Equalizer,
                         shape = flowRowGroupShape(0, 2),
                     )
                     val edited = state.isEdited
@@ -189,7 +191,7 @@ private class EqSections(
                         title = activePresetName(state),
                         supportingText = stringResource(if (edited) R.string.eq_edited else R.string.eq_presets),
                         onClick = onOpenPresets,
-                        leadingIcon = Icons.Outlined.LibraryMusic,
+                        leadingIcon = PebblifyIcons.Library,
                         shape = flowRowGroupShape(1, 2),
                         trailingContent =
                             if (edited) {
@@ -249,8 +251,8 @@ private class EqSections(
                 FlowConnectedToggleGroup(
                     options =
                         listOf(
-                            FlowToggleOption(EqMode.PARAMETRIC, stringResource(R.string.eq_mode_parametric), Icons.Rounded.Tune),
-                            FlowToggleOption(EqMode.GRAPHIC, stringResource(R.string.eq_mode_graphic), Icons.Rounded.Equalizer),
+                            FlowToggleOption(EqMode.PARAMETRIC, stringResource(R.string.eq_mode_parametric), PebblifyIcons.Sliders),
+                            FlowToggleOption(EqMode.GRAPHIC, stringResource(R.string.eq_mode_graphic), PebblifyIcons.Equalizer),
                         ),
                     selected = state.mode,
                     onSelected = viewModel::setMode,
@@ -290,7 +292,7 @@ private class EqSections(
                 FlowNavRow(
                     title = stringResource(R.string.eq_add_band),
                     onClick = { viewModel.addBand()?.let(onSelectBand) },
-                    leadingIcon = Icons.Rounded.Add,
+                    leadingIcon = PebblifyIcons.Add,
                     showChevron = false,
                     enabled = bandList.size < EqLimits.MAX_BANDS,
                     shape = flowRowGroupShape(bandList.size, bandList.size + 1),

@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -322,7 +324,7 @@ private fun StackedPlaylistArtwork(
                 PlaylistArtworkImage(url = artworkUrl, modifier = Modifier.fillMaxSize(), onLoaded = { coverLoaded = true })
             } else {
                 Icon(
-                    imageVector = Icons.AutoMirrored.Outlined.PlaylistPlay,
+                    imageVector = PebblifyIcons.Playlist,
                     contentDescription = null,
                     modifier =
                         Modifier
@@ -339,7 +341,7 @@ private fun StackedPlaylistArtwork(
                         Modifier
                             .align(Alignment.BottomEnd)
                             .padding(8.dp),
-                    leadingIcon = Icons.AutoMirrored.Filled.PlaylistPlay,
+                    leadingIcon = PebblifyIcons.Playlist,
                 )
             }
         }

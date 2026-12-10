@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.onboarding
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -165,7 +167,7 @@ private fun SourceTile(
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
-                            Icons.Rounded.Check,
+                            PebblifyIcons.Check,
                             contentDescription = stringResource(R.string.onboarding_import_done),
                             modifier = Modifier.size(DoneIconSize),
                         )
@@ -187,7 +189,7 @@ private fun SourceGlyph(source: ImportSource) {
                 val tint = if (source == ImportSource.METROLIST) MaterialTheme.colorScheme.onSurface else Color.Unspecified
                 Icon(painterResource(iconRes), contentDescription = null, tint = tint, modifier = Modifier.size(GlyphIconSize))
             } else {
-                val fallback = if (source == ImportSource.SPOTIFY) Icons.Outlined.LibraryMusic else Icons.Outlined.History
+                val fallback = if (source == ImportSource.SPOTIFY) PebblifyIcons.Library else PebblifyIcons.RefreshClockwise
                 Icon(fallback, contentDescription = null, modifier = Modifier.size(GlyphIconSize))
             }
         }

@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.subscriptions
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
@@ -173,7 +175,7 @@ internal fun AllSubscriptionsAvatarItem(
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                imageVector = PebblifyIcons.ArrowForward,
                 contentDescription = stringResource(R.string.view_all_button_label),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )

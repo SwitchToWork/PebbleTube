@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.sync
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.PlaylistPlay
 import androidx.compose.material.icons.outlined.Folder
@@ -62,13 +64,13 @@ internal fun collectionDescription(key: String): String? =
 
 internal fun collectionIcon(key: String): ImageVector =
     when (key) {
-        SyncCollection.PLAYLISTS -> Icons.AutoMirrored.Outlined.PlaylistPlay
-        SyncCollection.WATCH_HISTORY -> Icons.Outlined.History
+        SyncCollection.PLAYLISTS -> PebblifyIcons.Playlist
+        SyncCollection.WATCH_HISTORY -> PebblifyIcons.RefreshClockwise
         SyncCollection.LIKES -> Icons.Outlined.ThumbUp
-        SyncCollection.SUBSCRIBED_CHANNELS -> Icons.Outlined.Subscriptions
-        SyncCollection.SUBSCRIPTIONS -> Icons.Outlined.Folder
-        SyncCollection.SETTINGS -> Icons.Outlined.Tune
-        SyncCollection.MUSIC_BRAIN -> Icons.Outlined.LibraryMusic
+        SyncCollection.SUBSCRIBED_CHANNELS -> PebblifyIcons.Podcast
+        SyncCollection.SUBSCRIPTIONS -> PebblifyIcons.Folder
+        SyncCollection.SETTINGS -> PebblifyIcons.Sliders
+        SyncCollection.MUSIC_BRAIN -> PebblifyIcons.Library
         SyncCollection.NOTES -> Icons.Outlined.StickyNote2
         else -> Icons.Outlined.Psychology
     }

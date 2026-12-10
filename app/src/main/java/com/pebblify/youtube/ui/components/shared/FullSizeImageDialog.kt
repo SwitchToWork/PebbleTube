@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shared
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.gestures.animateZoomBy
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.rememberTransformableState
@@ -98,7 +100,7 @@ fun FullSizeImageDialog(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     FilledTonalIconButton(onClick = onDismiss) {
-                        Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.close))
+                        Icon(PebblifyIcons.Close, contentDescription = stringResource(R.string.close))
                     }
                     if (imageUrls.size > 1) {
                         Text(

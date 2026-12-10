@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.playlists
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
 import androidx.compose.material.icons.automirrored.filled.PlaylistPlay
@@ -92,7 +94,7 @@ internal fun PlaylistDetailDialogs(
                             CollectionTarget(id = it.id, name = it.name, thumbnailUrl = it.thumbnailUrl, itemCount = it.videoCount)
                         }
                     },
-                placeholder = Icons.AutoMirrored.Filled.PlaylistPlay,
+                placeholder = PebblifyIcons.Playlist,
                 itemCountLabel = { pluralStringResource(R.plurals.videos_count_template, it, it) },
                 createLabel = stringResource(R.string.create_new_playlist),
                 onSelect = { viewModel.mergeIntoPlaylist(it.id) },
@@ -103,7 +105,7 @@ internal fun PlaylistDetailDialogs(
                 CollectionEditDialog(
                     title = stringResource(R.string.create_new_playlist),
                     confirmLabel = stringResource(R.string.create),
-                    icon = Icons.AutoMirrored.Filled.PlaylistAdd,
+                    icon = PebblifyIcons.PlaylistAdd,
                     onDismiss = { creating = false },
                     onConfirm = { name, description ->
                         viewModel.createAndMerge(name, description)

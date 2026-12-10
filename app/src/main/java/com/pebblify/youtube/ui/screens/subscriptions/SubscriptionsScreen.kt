@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.subscriptions
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -150,7 +152,7 @@ fun SubscriptionsScreen(
                         Box {
                             IconButton(onClick = { showSortMenu = true }) {
                                 Icon(
-                                    imageVector = Icons.AutoMirrored.Filled.Sort,
+                                    imageVector = PebblifyIcons.Sort,
                                     contentDescription = stringResource(R.string.subscriptions_sort_label),
                                 )
                             }
@@ -251,7 +253,7 @@ fun SubscriptionsScreen(
                                     if (!searchOpensGlobal || showGlobalSearchAction) {
                                         IconButton(onClick = { if (searchOpensGlobal) onOpenSearch() else openManage(false) }) {
                                             Icon(
-                                                imageVector = Icons.Outlined.Search,
+                                                imageVector = PebblifyIcons.Search,
                                                 contentDescription =
                                                     stringResource(
                                                         if (searchOpensGlobal) R.string.search else R.string.search_subscriptions,

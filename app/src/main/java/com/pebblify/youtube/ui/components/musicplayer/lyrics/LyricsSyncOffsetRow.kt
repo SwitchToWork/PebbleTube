@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.musicplayer.lyrics
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
@@ -150,7 +152,7 @@ internal fun LyricsSyncOffsetRow(
                         exit = fadeOut() + scaleOut(),
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.Refresh,
+                            imageVector = PebblifyIcons.Refresh,
                             contentDescription = stringResource(R.string.lyrics_sync_reset),
                             modifier = Modifier.size(14.dp),
                             tint = chipContent,
@@ -168,7 +170,7 @@ internal fun LyricsSyncOffsetRow(
             modifier = Modifier.size(40.dp),
         ) {
             Icon(
-                imageVector = Icons.Rounded.Close,
+                imageVector = PebblifyIcons.Close,
                 contentDescription = stringResource(R.string.close),
                 modifier = Modifier.size(18.dp),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,

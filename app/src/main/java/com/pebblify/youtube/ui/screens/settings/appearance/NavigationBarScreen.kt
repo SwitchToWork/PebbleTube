@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.appearance
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
@@ -107,11 +109,11 @@ internal fun NavigationBarScreen(
                     )
                 }
                 switch(NavigationBarIndex.scrub, scrub, viewModel::setNavScrub, icon = Icons.Outlined.Swipe)
-                switch(NavigationBarIndex.iconPop, iconPop, viewModel::setNavIconPop, icon = Icons.Outlined.Animation)
+                switch(NavigationBarIndex.iconPop, iconPop, viewModel::setNavIconPop, icon = PebblifyIcons.Animation)
             }
         }
         group(key = "navigation_bar.tabs", header = R.string.settings_section_tabs) {
-            switch(NavigationBarIndex.home, visibility.home, viewModel::setHomeTab, icon = Icons.Outlined.Home)
+            switch(NavigationBarIndex.home, visibility.home, viewModel::setHomeTab, icon = PebblifyIcons.Home)
             switch(
                 NavigationBarIndex.shorts,
                 checked = visibility.shorts && shortsContent,
@@ -120,16 +122,16 @@ internal fun NavigationBarScreen(
                 summary = if (shortsContent) null else shortsHiddenSummary,
                 icon = Icons.Outlined.Slideshow,
             )
-            switch(NavigationBarIndex.music, visibility.music, viewModel::setMusicTab, icon = Icons.Outlined.MusicNote)
-            switch(NavigationBarIndex.search, visibility.search, viewModel::setSearchTab, icon = Icons.Outlined.Search)
+            switch(NavigationBarIndex.music, visibility.music, viewModel::setMusicTab, icon = PebblifyIcons.MusicNote)
+            switch(NavigationBarIndex.search, visibility.search, viewModel::setSearchTab, icon = PebblifyIcons.Search)
             if (visibility.search) {
                 switch(NavigationBarIndex.hideTopSearch, hideTopSearch, viewModel::setHideTopSearchWithTab, icon = Icons.Outlined.SearchOff)
             }
-            switch(NavigationBarIndex.explore, visibility.categories, viewModel::setExploreTab, icon = Icons.Outlined.Explore)
-            switch(NavigationBarIndex.downloads, visibility.downloads, viewModel::setDownloadsTab, icon = Icons.Outlined.Download)
-            switch(NavigationBarIndex.localMedia, visibility.localMedia, viewModel::setLocalMediaTab, icon = Icons.Outlined.PermMedia)
+            switch(NavigationBarIndex.explore, visibility.categories, viewModel::setExploreTab, icon = PebblifyIcons.Explore)
+            switch(NavigationBarIndex.downloads, visibility.downloads, viewModel::setDownloadsTab, icon = PebblifyIcons.Download)
+            switch(NavigationBarIndex.localMedia, visibility.localMedia, viewModel::setLocalMediaTab, icon = PebblifyIcons.Image)
             switch(NavigationBarIndex.hideOnScroll, hideOnScroll, viewModel::setHideNavOnScroll, icon = Icons.Outlined.UnfoldLess)
-            switch(NavigationBarIndex.showOnSearch, searchShowsBar, viewModel::setSearchShowsNavBar, icon = Icons.Outlined.CallToAction)
+            switch(NavigationBarIndex.showOnSearch, searchShowsBar, viewModel::setSearchShowsNavBar, icon = PebblifyIcons.CallToAction)
             switch(
                 NavigationBarIndex.showOnOtherPages,
                 innerPagesShowBar,

@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.appearance.theme
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.heightIn
@@ -100,7 +102,7 @@ internal fun ThemeScreen(
                 nav(
                     ThemeIndex.darkModeTheme,
                     value = darkSlotName,
-                    icon = Icons.Outlined.DarkMode,
+                    icon = PebblifyIcons.DarkMode,
                     onClick = { slotDialog = SystemSlot.DARK },
                 )
                 toggleGroup(ThemeIndex.darkModeStyle, darkStyleOptions, settings.systemDarkVariant, viewModel::setSystemDarkVariant)
@@ -115,7 +117,7 @@ internal fun ThemeScreen(
         group(key = "theme.manage") {
             nav(
                 DestinationIndex.entry(SettingsDestination.CUSTOM_THEME),
-                icon = Icons.Outlined.Palette,
+                icon = PebblifyIcons.Palette,
                 onClick = { onNavigate(SettingsTarget(SettingsDestination.CUSTOM_THEME)) },
             )
         }

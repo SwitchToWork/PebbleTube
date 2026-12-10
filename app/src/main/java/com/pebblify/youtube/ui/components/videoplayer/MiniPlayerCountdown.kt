@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.videoplayer
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -103,7 +105,7 @@ internal fun MiniPlayerCountdown(
                 backgroundColor = PlayerScrimMiniTopButton,
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.Close,
+                    imageVector = PebblifyIcons.Close,
                     contentDescription = stringResource(R.string.autoplay_countdown_cancel),
                     tint = PlayerScrimContent,
                     modifier = Modifier.size(if (isWideWindow) 34.dp else 30.dp),
@@ -127,7 +129,7 @@ internal fun MiniPlayerCountdown(
             )
             IconButton(onClick = onPlayNext, modifier = Modifier.fillMaxSize()) {
                 Icon(
-                    imageVector = Icons.Rounded.SkipNext,
+                    imageVector = PebblifyIcons.Next,
                     contentDescription = stringResource(R.string.autoplay_countdown_play_now),
                     tint = PlayerScrimContent,
                     modifier = Modifier.size(ringSize * 0.55f),

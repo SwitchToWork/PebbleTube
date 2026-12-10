@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.lockscreen
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.Orientation
@@ -219,7 +221,7 @@ private fun LockScreenActionGroup() {
             checked = liked,
             checkedContainerColor = MaterialTheme.colorScheme.tertiaryContainer,
             checkedContentColor = MaterialTheme.colorScheme.onTertiaryContainer,
-            icon = if (liked) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
+            icon = if (liked) PebblifyIcons.Heart else PebblifyIcons.Heart,
             contentDescription = stringResource(if (liked) R.string.unlike else R.string.like),
             uncheckedShape = PlayerSegmentLeadingShape,
             onClick = EnhancedMusicPlayerManager::emitToggleLikeEvent,
@@ -228,7 +230,7 @@ private fun LockScreenActionGroup() {
             checked = shuffle,
             checkedContainerColor = MaterialTheme.colorScheme.primaryContainer,
             checkedContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-            icon = Icons.Rounded.Shuffle,
+            icon = PebblifyIcons.Shuffle,
             contentDescription = stringResource(R.string.shuffle),
             uncheckedShape = PlayerSegmentInnerShape,
             onClick = EnhancedMusicPlayerManager::toggleShuffle,
@@ -237,7 +239,7 @@ private fun LockScreenActionGroup() {
             checked = repeat != RepeatMode.OFF,
             checkedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
             checkedContentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-            icon = if (repeat == RepeatMode.ONE) Icons.Rounded.RepeatOne else Icons.Rounded.Repeat,
+            icon = if (repeat == RepeatMode.ONE) PebblifyIcons.RepeatOne else PebblifyIcons.Repeat,
             contentDescription = stringResource(R.string.repeat),
             uncheckedShape = PlayerSegmentTrailingShape,
             onClick = EnhancedMusicPlayerManager::toggleRepeat,
@@ -258,7 +260,7 @@ private fun UnlockHint(
                 .padding(horizontal = 16.dp, vertical = 8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Icon(Icons.Rounded.KeyboardArrowUp, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        Icon(PebblifyIcons.ArrowDropUp, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(
             text = stringResource(R.string.lock_screen_player_unlock),
             style = MaterialTheme.typography.labelLarge,

@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.notifications
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material.icons.Icons
@@ -78,7 +80,7 @@ internal fun NotificationChannelRow(
         onDismiss = settle,
         backgroundContent = {
             NotificationSwipeBackground(
-                icon = Icons.Outlined.Delete,
+                icon = PebblifyIcons.Trash,
                 label = deleteLabel,
                 container = colors.errorContainer,
                 content = colors.onErrorContainer,
@@ -102,7 +104,7 @@ internal fun NotificationChannelRow(
                     videoId = newest.videoId,
                     thumbnailUrl = newest.thumbnailUrl,
                     width = NotificationThumbnailWidth,
-                    placeholder = Icons.Outlined.Notifications,
+                    placeholder = PebblifyIcons.CircleNotifications,
                 )
             },
             supportingContent = {
@@ -116,7 +118,7 @@ internal fun NotificationChannelRow(
                 }
             },
             trailingContent = {
-                Icon(imageVector = if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, contentDescription = null)
+                Icon(imageVector = if (expanded) PebblifyIcons.ArrowDropUp else PebblifyIcons.ArrowDropDown, contentDescription = null)
             },
         ) {
             Text(

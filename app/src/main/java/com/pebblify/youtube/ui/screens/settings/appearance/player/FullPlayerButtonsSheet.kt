@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.appearance.player
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -105,7 +107,7 @@ private fun RowPreview(
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                imageVector = Icons.Outlined.MoreVert,
+                imageVector = PebblifyIcons.More,
                 contentDescription = stringResource(R.string.more_options),
                 tint = MaterialTheme.colorScheme.onSecondaryContainer,
                 modifier = Modifier.size(PreviewIconSize),

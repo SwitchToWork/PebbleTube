@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shared
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.app.Application
 import android.content.Context
 import androidx.compose.material.icons.Icons
@@ -137,7 +139,7 @@ class FlowRowsTest {
                 title = string(R.string.playback_speed),
                 onClick = { clicked = true },
                 modifier = Modifier.testTag(ROW_TAG),
-                leadingIcon = Icons.Filled.Speed,
+                leadingIcon = PebblifyIcons.Speed,
                 trailingText = string(R.string.normal),
             )
         }
@@ -158,7 +160,7 @@ class FlowRowsTest {
                 title = string(R.string.cast_to_tv),
                 onClick = {},
                 modifier = Modifier.testTag(ROW_TAG),
-                leadingIcon = Icons.Filled.Cast,
+                leadingIcon = PebblifyIcons.Cast,
             )
         }
 
@@ -175,7 +177,7 @@ class FlowRowsTest {
                 checked = false,
                 onCheckedChange = { toggled = it },
                 modifier = Modifier.testTag(ROW_TAG),
-                leadingIcon = Icons.Rounded.Repeat,
+                leadingIcon = PebblifyIcons.Repeat,
             )
         }
 

@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.sync.linked
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Logout
@@ -71,7 +73,7 @@ internal fun LinkedGroupRows(
                     title = stringResource(R.string.linked_recovery_words),
                     onClick = onReplaceWords,
                     supportingText = stringResource(R.string.linked_replace_words_hint),
-                    leadingIcon = Icons.Outlined.Key,
+                    leadingIcon = PebblifyIcons.Key,
                     enabled = !state.busy,
                     shape = shape,
                 )
@@ -80,7 +82,7 @@ internal fun LinkedGroupRows(
                 FlowNavRow(
                     title = stringResource(R.string.linked_leave),
                     onClick = onLeave,
-                    leadingIcon = Icons.AutoMirrored.Outlined.Logout,
+                    leadingIcon = PebblifyIcons.Logout,
                     showChevron = false,
                     destructive = true,
                     enabled = !state.busy,

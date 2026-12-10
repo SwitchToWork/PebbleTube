@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shorts
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -301,14 +303,14 @@ private fun ShortsSettingsMainPage(
             onClick = onNotInterested,
         )
         FlowNavRow(
-            leadingIcon = Icons.Rounded.Block,
+            leadingIcon = PebblifyIcons.Block,
             title = stringResource(R.string.dont_show_channel),
             supportingText = stringResource(R.string.dont_show_channel_desc),
             shape = flowRowGroupShape(2, THIS_SHORT_ROWS),
             onClick = onBlockChannel,
         )
         FlowNavRow(
-            leadingIcon = Icons.Filled.Download,
+            leadingIcon = PebblifyIcons.Download,
             title = stringResource(R.string.download_video),
             shape = flowRowGroupShape(3, THIS_SHORT_ROWS),
             onClick = onDownload,
@@ -318,13 +320,13 @@ private fun ShortsSettingsMainPage(
     FlowSectionHeader(stringResource(R.string.video))
     FlowRowGroup {
         FlowNavRow(
-            leadingIcon = Icons.Filled.HighQuality,
+            leadingIcon = PebblifyIcons.HighQuality,
             title = stringResource(R.string.shorts_quality),
             shape = flowRowGroupShape(0, VIDEO_ROWS),
             onClick = onQuality,
         )
         FlowNavRow(
-            leadingIcon = Icons.Filled.ClosedCaption,
+            leadingIcon = PebblifyIcons.ClosedCaption,
             title = stringResource(R.string.captions),
             trailingText = captionLabel,
             shape = flowRowGroupShape(1, VIDEO_ROWS),
@@ -335,7 +337,7 @@ private fun ShortsSettingsMainPage(
     FlowSectionHeader(stringResource(R.string.playback_header))
     FlowRowGroup {
         FlowNavRow(
-            leadingIcon = Icons.Filled.Speed,
+            leadingIcon = PebblifyIcons.Speed,
             title = stringResource(R.string.shorts_playback_speed),
             trailingText = playbackSpeedLabel(settings.playbackSpeed),
             shape = flowRowGroupShape(0, 1),
@@ -346,7 +348,7 @@ private fun ShortsSettingsMainPage(
     FlowSectionHeader(stringResource(R.string.audio_settings_title))
     FlowRowGroup {
         FlowNavRow(
-            leadingIcon = Icons.Filled.AudioFile,
+            leadingIcon = PebblifyIcons.AudioFile,
             title = stringResource(R.string.shorts_audio_track),
             shape = flowRowGroupShape(0, 1),
             onClick = onAudio,

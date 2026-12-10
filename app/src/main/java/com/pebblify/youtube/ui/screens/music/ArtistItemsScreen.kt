@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.music
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -232,7 +234,7 @@ private fun ArtistSongsActions(
                     interactionSource = interaction,
                     contentPadding = ButtonDefaults.contentPaddingFor(height, hasStartIcon = true),
                     modifier = Modifier.weight(1f).heightIn(min = height).animateWidth(interaction),
-                ) { ActionLabel(Icons.Rounded.PlayArrow, stringResource(R.string.play), height) }
+                ) { ActionLabel(PebblifyIcons.Play, stringResource(R.string.play), height) }
             }) {}
             customItem({
                 val interaction = remember { MutableInteractionSource() }
@@ -242,7 +244,7 @@ private fun ArtistSongsActions(
                     interactionSource = interaction,
                     contentPadding = ButtonDefaults.contentPaddingFor(height, hasStartIcon = true),
                     modifier = Modifier.weight(1f).heightIn(min = height).animateWidth(interaction),
-                ) { ActionLabel(Icons.Rounded.Shuffle, stringResource(R.string.shuffle), height) }
+                ) { ActionLabel(PebblifyIcons.Shuffle, stringResource(R.string.shuffle), height) }
             }) {}
         }
     }

@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.downloads
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.text.format.Formatter
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -146,7 +148,7 @@ private fun CacheUsageRow(
         verticalAlignment = Alignment.CenterVertically,
         shapes = ListItemDefaults.shapes(shape = shape),
         colors = ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
-        leadingContent = { Icon(Icons.Outlined.Storage, contentDescription = null) },
+        leadingContent = { Icon(PebblifyIcons.Storage, contentDescription = null) },
         supportingContent = {
             Column(verticalArrangement = Arrangement.spacedBy(UsageSpacing)) {
                 Text(
@@ -294,8 +296,8 @@ private fun MediaCacheType.sizeTitle(): Int =
 private fun MediaCacheType.icon(): ImageVector =
     when (this) {
         MediaCacheType.VIDEOS -> Icons.Outlined.Movie
-        MediaCacheType.SONGS -> Icons.Outlined.MusicNote
-        MediaCacheType.ARTWORK -> Icons.Outlined.Image
+        MediaCacheType.SONGS -> PebblifyIcons.MusicNote
+        MediaCacheType.ARTWORK -> PebblifyIcons.Image
         MediaCacheType.OTHER -> Icons.Outlined.Description
     }
 

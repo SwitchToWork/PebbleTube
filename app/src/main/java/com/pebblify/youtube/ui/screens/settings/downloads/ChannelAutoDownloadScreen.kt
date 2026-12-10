@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.downloads
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -82,7 +84,7 @@ internal fun ChannelAutoDownloadScreen(
                     FlowNavRow(
                         title = restrictedTitle,
                         supportingText = restrictedBody,
-                        leadingIcon = Icons.Outlined.BatteryAlert,
+                        leadingIcon = PebblifyIcons.BatteryAlert,
                         showChevron = false,
                         shape = shape,
                         onClick = { BackgroundWorkPolicy.requestUnrestrictedBackgroundWork(context) },
@@ -93,7 +95,7 @@ internal fun ChannelAutoDownloadScreen(
                 ChannelAutoDownloadIndex.quality,
                 onClick = { picker = ChannelAutoDownloadPicker.QUALITY },
                 enabled = enabled,
-                icon = Icons.Outlined.HighQuality,
+                icon = PebblifyIcons.HighQuality,
             ) { stringResource(downloadBatchQualityLabel(quality)) }
             switch(
                 ChannelAutoDownloadIndex.shorts,
@@ -107,14 +109,14 @@ internal fun ChannelAutoDownloadScreen(
                 viewModel.wifiOnly,
                 viewModel::setWifiOnly,
                 enabled = enabled,
-                icon = Icons.Outlined.Wifi,
+                icon = PebblifyIcons.Wifi,
             )
             nav(
                 ChannelAutoDownloadIndex.interval,
                 value = intervalSummary,
                 enabled = enabled,
                 showChevron = false,
-                icon = Icons.Outlined.Schedule,
+                icon = PebblifyIcons.Clock,
                 onClick = { picker = ChannelAutoDownloadPicker.INTERVAL },
             )
         }

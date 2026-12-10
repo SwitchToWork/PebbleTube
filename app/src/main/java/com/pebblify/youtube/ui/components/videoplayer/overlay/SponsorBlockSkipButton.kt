@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.videoplayer.overlay
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.animation.*
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.*
@@ -148,7 +150,7 @@ fun SponsorBlockSkipButton(
                     )
                 }
                 Icon(
-                    imageVector = Icons.Rounded.SkipNext,
+                    imageVector = PebblifyIcons.Next,
                     contentDescription = null,
                     tint = PlayerScrimContent,
                     modifier = Modifier.size(if (visibleLabel == null) IconOnlyIconSize else LabelledIconSize),

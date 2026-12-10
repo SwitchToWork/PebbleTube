@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.recap.story
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -201,7 +203,7 @@ private fun StoryPager(
             val paused = autoplay.pausedByUser
             FilledTonalIconButton(onClick = { autoplay.pausedByUser = !paused }) {
                 Icon(
-                    if (paused) Icons.Outlined.PlayArrow else Icons.Outlined.Pause,
+                    if (paused) PebblifyIcons.Play else PebblifyIcons.Pause,
                     contentDescription = stringResource(if (paused) R.string.recap_story_play else R.string.recap_story_pause),
                 )
             }
@@ -216,7 +218,7 @@ private fun StoryPager(
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = tint.accent, contentColor = tint.container),
                 ) {
-                    Icon(Icons.Outlined.Share, contentDescription = null)
+                    Icon(PebblifyIcons.Share, contentDescription = null)
                     Text(stringResource(R.string.recap_story_share), modifier = Modifier.padding(start = IndicatorGap * 2))
                 }
             }
@@ -263,7 +265,7 @@ private fun StoryHeader(
                 ) { index -> pageClock(pager, index, autoplay) },
         )
         IconButton(onClick = onClose, colors = IconButtonDefaults.iconButtonColors(contentColor = color)) {
-            Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.recap_story_close))
+            Icon(PebblifyIcons.Close, contentDescription = stringResource(R.string.recap_story_close))
         }
     }
 }

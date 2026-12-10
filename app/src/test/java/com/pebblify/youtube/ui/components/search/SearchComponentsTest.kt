@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.search
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.app.Application
 import android.content.Context
 import androidx.compose.material.icons.Icons
@@ -255,10 +257,10 @@ class SearchComponentsTest {
         show {
             FlowSuggestionRow(
                 text = "sam sulek bulking",
-                leadingIcon = Icons.Rounded.History,
+                leadingIcon = PebblifyIcons.RefreshClockwise,
                 onClick = { submitted = true },
                 query = "sam",
-                trailingIcon = Icons.Rounded.History,
+                trailingIcon = PebblifyIcons.RefreshClockwise,
                 trailingContentDescription = string(R.string.resize_fill),
                 onTrailingClick = { filled = true },
             )

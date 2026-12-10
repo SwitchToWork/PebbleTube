@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.videoplayer.info
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
@@ -98,7 +100,7 @@ internal fun VideoShareSheet(
                     QuickActionRow("copy_link") { shape ->
                         FlowNavRow(
                             title = stringResource(R.string.player_action_copy_link),
-                            leadingIcon = Icons.Outlined.Link,
+                            leadingIcon = PebblifyIcons.Link,
                             onClick = {
                                 haptics.performHapticFeedback(HapticFeedbackType.ContextClick)
                                 copyLink(context, subject, start)
@@ -111,7 +113,7 @@ internal fun VideoShareSheet(
                     QuickActionRow("more_apps") { shape ->
                         FlowNavRow(
                             title = stringResource(R.string.share_more_apps),
-                            leadingIcon = Icons.Outlined.Apps,
+                            leadingIcon = PebblifyIcons.Apps,
                             onClick = {
                                 sheet.hideThen {
                                     openChooser(context, subject, linkOnly, start)

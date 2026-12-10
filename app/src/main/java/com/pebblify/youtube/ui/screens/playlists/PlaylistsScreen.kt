@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.playlists
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -178,12 +180,12 @@ fun PlaylistsScreen(
                     } else {
                         if (listOrder == PlaylistListOrder.CUSTOM) {
                             IconButton(onClick = { reordering = true }) {
-                                Icon(Icons.Rounded.SwapVert, contentDescription = stringResource(R.string.playlists_reorder))
+                                Icon(PebblifyIcons.SwapVert, contentDescription = stringResource(R.string.playlists_reorder))
                             }
                         }
                         IconButton(onClick = { viewModel.setCompactLayout(!compact) }) {
                             Icon(
-                                imageVector = if (compact) Icons.Rounded.GridView else Icons.Rounded.ViewAgenda,
+                                imageVector = if (compact) PebblifyIcons.Grid else Icons.Rounded.ViewAgenda,
                                 contentDescription =
                                     stringResource(if (compact) R.string.playlists_show_grid else R.string.playlists_show_list),
                             )

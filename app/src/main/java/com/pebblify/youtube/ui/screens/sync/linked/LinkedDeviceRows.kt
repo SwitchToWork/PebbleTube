@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.sync.linked
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.text.format.DateUtils
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
@@ -63,7 +65,7 @@ internal fun LinkedDeviceRows(
                         stringResource(
                             if (onScanNewDevice == null) R.string.linked_add_device_show_hint else R.string.linked_add_device_hint,
                         ),
-                    leadingIcon = Icons.Outlined.Add,
+                    leadingIcon = PebblifyIcons.Add,
                     showChevron = false,
                     enabled = !busy,
                     shape = shape,

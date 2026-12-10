@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.musicplayer.queue
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -65,7 +67,7 @@ internal fun QueueHeader(
             )
         }
         IconButton(onClick = onSelect) {
-            Icon(Icons.Rounded.Checklist, contentDescription = stringResource(R.string.select_songs))
+            Icon(PebblifyIcons.Checklist, contentDescription = stringResource(R.string.select_songs))
         }
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             FilledTonalIconButton(
@@ -98,7 +100,7 @@ internal fun QueueHeader(
                     ),
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.Shuffle,
+                    imageVector = PebblifyIcons.Shuffle,
                     contentDescription = stringResource(R.string.shuffle),
                     modifier = Modifier.size(20.dp),
                 )
@@ -133,9 +135,9 @@ internal fun QueueHeader(
                 Icon(
                     imageVector =
                         if (repeatMode == RepeatMode.ONE) {
-                            Icons.Rounded.RepeatOne
+                            PebblifyIcons.RepeatOne
                         } else {
-                            Icons.Rounded.Repeat
+                            PebblifyIcons.Repeat
                         },
                     contentDescription = stringResource(R.string.repeat),
                     modifier = Modifier.size(20.dp),

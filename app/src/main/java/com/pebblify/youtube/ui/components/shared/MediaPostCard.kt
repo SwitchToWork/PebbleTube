@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shared
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -173,14 +175,14 @@ fun MediaPostCard(
             Spacer(Modifier.weight(1f))
             TextButton(onClick = onShareClick) {
                 Icon(
-                    imageVector = Icons.Outlined.Share,
+                    imageVector = PebblifyIcons.Share,
                     contentDescription = stringResource(R.string.share),
                     modifier = Modifier.size(ActionIconSize),
                 )
             }
             TextButton(onClick = onCommentsClick) {
                 Icon(
-                    imageVector = Icons.Outlined.ChatBubbleOutline,
+                    imageVector = PebblifyIcons.Comment,
                     contentDescription = null,
                     modifier = Modifier.size(ActionIconSize),
                 )

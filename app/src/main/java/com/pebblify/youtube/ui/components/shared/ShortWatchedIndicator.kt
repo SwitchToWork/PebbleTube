@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shared
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -55,7 +57,7 @@ fun ShortWatchedIndicator(
                 color = artworkScrim(WATCHED_BADGE_SCRIM_ALPHA),
             ) {
                 Icon(
-                    imageVector = Icons.Outlined.Visibility,
+                    imageVector = PebblifyIcons.Eye,
                     contentDescription = stringResource(R.string.cd_short_watched),
                     tint = ArtworkScrimContent,
                     modifier =

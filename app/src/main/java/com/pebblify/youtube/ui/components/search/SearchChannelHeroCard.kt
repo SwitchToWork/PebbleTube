@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.search
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -164,7 +166,7 @@ private fun ChannelIdentity(
             )
             if (channel.isVerified) {
                 Icon(
-                    imageVector = Icons.Rounded.CheckCircle,
+                    imageVector = PebblifyIcons.CheckCircle,
                     contentDescription = stringResource(R.string.verified),
                     tint = tint.accent,
                     modifier = Modifier.size(VerifiedIconSize),
@@ -255,7 +257,7 @@ private fun LatestStrip(
                     modifier = Modifier.weight(1f, fill = false),
                 )
                 Icon(
-                    imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                    imageVector = PebblifyIcons.ChevronRight,
                     contentDescription = null,
                     tint = tint.onContainer,
                     modifier = Modifier.size(ChevronSize),

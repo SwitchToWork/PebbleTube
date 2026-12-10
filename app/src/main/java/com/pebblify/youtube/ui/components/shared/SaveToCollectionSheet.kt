@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shared
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import com.pebblify.youtube.ui.pebble.pebbleGlassSurfaceColor
 
 import androidx.compose.foundation.layout.Column
@@ -145,9 +147,9 @@ private fun CollectionSheetContent(
                             Icon(
                                 imageVector =
                                     if (entry.isSaved) {
-                                        Icons.Filled.Bookmark
+                                        PebblifyIcons.Bookmark
                                     } else {
-                                        Icons.Outlined.BookmarkBorder
+                                        PebblifyIcons.Bookmark
                                     },
                                 contentDescription = null,
                                 tint =

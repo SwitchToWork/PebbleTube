@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.playback
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.BatteryAlert
 import androidx.compose.runtime.Composable
@@ -53,7 +55,7 @@ internal fun SettingsListScope.playbackSections(
                 FlowNavRow(
                     title = stringResource(R.string.playback_background_restricted_title),
                     supportingText = stringResource(R.string.playback_background_restricted_subtitle),
-                    leadingIcon = Icons.Outlined.BatteryAlert,
+                    leadingIcon = PebblifyIcons.BatteryAlert,
                     showChevron = false,
                     shape = shape,
                     onClick = onAllowBackground,

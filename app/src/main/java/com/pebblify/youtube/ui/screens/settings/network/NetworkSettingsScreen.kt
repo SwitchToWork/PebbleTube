@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.network
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
@@ -94,9 +96,9 @@ internal fun NetworkSettingsScreen(
         },
     ) {
         val form = draft ?: return@SettingsPage
-        notice("network.about", text = { stringResource(R.string.proxy_settings_description) }, icon = Icons.Outlined.Info)
+        notice("network.about", text = { stringResource(R.string.proxy_settings_description) }, icon = PebblifyIcons.Info)
         group(key = "network.proxy", header = R.string.proxy_settings_title) {
-            switch(NetworkIndex.enabled, form.enabled, { on -> viewModel.edit { it.copy(enabled = on) } }, icon = Icons.Outlined.Public)
+            switch(NetworkIndex.enabled, form.enabled, { on -> viewModel.edit { it.copy(enabled = on) } }, icon = PebblifyIcons.Globe)
             toggleGroup(NetworkIndex.type, types, form.type, { type -> viewModel.edit { it.copy(type = type) } })
             switch(
                 NetworkIndex.bypassOnVpn,
@@ -105,17 +107,17 @@ internal fun NetworkSettingsScreen(
                 enabled = form.enabled,
                 icon = Icons.Outlined.VpnLock,
             )
-            if (pausedByVpn) info(NetworkIndex.vpnPaused, value = null, icon = Icons.Outlined.Info)
+            if (pausedByVpn) info(NetworkIndex.vpnPaused, value = null, icon = PebblifyIcons.Info)
         }
         group(key = "network.server", header = R.string.settings_section_proxy_server) {
-            field(NetworkIndex.host, form.host, { value -> viewModel.edit { it.copy(host = value) } }, Icons.Outlined.Public) {
+            field(NetworkIndex.host, form.host, { value -> viewModel.edit { it.copy(host = value) } }, PebblifyIcons.Globe) {
                 error = hostError.takeIf { form.hostError }
             }
             field(
                 NetworkIndex.port,
                 form.port,
                 { value -> viewModel.edit { it.copy(port = value.filter(Char::isDigit)) } },
-                Icons.Outlined.Tag,
+                PebblifyIcons.Tag,
             ) {
                 error = portError.takeIf { form.portError }
                 keyboardType = KeyboardType.Number
@@ -126,14 +128,14 @@ internal fun NetworkSettingsScreen(
             header = R.string.settings_section_proxy_sign_in,
             footer = R.string.proxy_settings_optional_auth,
         ) {
-            field(NetworkIndex.username, form.username, { value -> viewModel.edit { it.copy(username = value) } }, Icons.Outlined.Person)
-            field(NetworkIndex.password, form.password, { value -> viewModel.edit { it.copy(password = value) } }, Icons.Outlined.Lock) {
+            field(NetworkIndex.username, form.username, { value -> viewModel.edit { it.copy(username = value) } }, PebblifyIcons.Person)
+            field(NetworkIndex.password, form.password, { value -> viewModel.edit { it.copy(password = value) } }, PebblifyIcons.Lock) {
                 keyboardType = KeyboardType.Password
                 hidden = !passwordVisible
                 trailing = {
                     IconButton(onClick = { passwordVisible = !passwordVisible }) {
                         Icon(
-                            if (passwordVisible) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
+                            if (passwordVisible) PebblifyIcons.Hidden else PebblifyIcons.Eye,
                             contentDescription = passwordToggle,
                         )
                     }

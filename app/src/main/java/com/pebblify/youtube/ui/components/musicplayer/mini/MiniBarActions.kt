@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.musicplayer.mini
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material.icons.Icons
@@ -161,7 +163,7 @@ internal fun MiniBarButtons(
                                 .distinctUntilChanged()
                         }.collectAsState(initial = false)
                         MiniBarIcon(
-                            icon = if (liked) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
+                            icon = if (liked) PebblifyIcons.Heart else PebblifyIcons.Heart,
                             label = stringResource(if (liked) R.string.unlike else R.string.like),
                             active = liked,
                             onClick = { actions.run(button) },
@@ -172,7 +174,7 @@ internal fun MiniBarButtons(
                 MiniBarButton.SHUFFLE -> {
                     if (actions != null) {
                         val on by EnhancedMusicPlayerManager.shuffleEnabled.collectAsState()
-                        MiniBarIcon(Icons.Rounded.Shuffle, stringResource(R.string.shuffle), active = on, onClick = { actions.run(button) })
+                        MiniBarIcon(PebblifyIcons.Shuffle, stringResource(R.string.shuffle), active = on, onClick = { actions.run(button) })
                     }
                 }
 
@@ -180,7 +182,7 @@ internal fun MiniBarButtons(
                     if (actions != null) {
                         val mode by EnhancedMusicPlayerManager.repeatMode.collectAsState()
                         MiniBarIcon(
-                            icon = if (mode == RepeatMode.ONE) Icons.Rounded.RepeatOne else Icons.Rounded.Repeat,
+                            icon = if (mode == RepeatMode.ONE) PebblifyIcons.RepeatOne else PebblifyIcons.Repeat,
                             label = stringResource(R.string.repeat),
                             active = mode != RepeatMode.OFF,
                             onClick = { actions.run(button) },
@@ -227,19 +229,19 @@ private fun MiniBarIcon(
 /** The icon each button draws; play/pause, like and repeat change theirs with the state they show. */
 internal fun MiniBarButton.icon(): ImageVector =
     when (this) {
-        MiniBarButton.PREVIOUS -> Icons.Rounded.SkipPrevious
-        MiniBarButton.PLAY_PAUSE -> Icons.Rounded.PlayArrow
-        MiniBarButton.NEXT -> Icons.Rounded.SkipNext
-        MiniBarButton.LIKE -> Icons.Rounded.FavoriteBorder
-        MiniBarButton.ADD_TO_PLAYLIST -> Icons.AutoMirrored.Rounded.PlaylistAdd
-        MiniBarButton.SHUFFLE -> Icons.Rounded.Shuffle
-        MiniBarButton.REPEAT -> Icons.Rounded.Repeat
-        MiniBarButton.QUEUE -> Icons.AutoMirrored.Rounded.QueueMusic
-        MiniBarButton.LYRICS -> Icons.Rounded.Lyrics
-        MiniBarButton.SLEEP_TIMER -> Icons.Rounded.Bedtime
+        MiniBarButton.PREVIOUS -> PebblifyIcons.Previous
+        MiniBarButton.PLAY_PAUSE -> PebblifyIcons.Play
+        MiniBarButton.NEXT -> PebblifyIcons.Next
+        MiniBarButton.LIKE -> PebblifyIcons.Heart
+        MiniBarButton.ADD_TO_PLAYLIST -> PebblifyIcons.PlaylistAdd
+        MiniBarButton.SHUFFLE -> PebblifyIcons.Shuffle
+        MiniBarButton.REPEAT -> PebblifyIcons.Repeat
+        MiniBarButton.QUEUE -> PebblifyIcons.Queue
+        MiniBarButton.LYRICS -> PebblifyIcons.Lyrics
+        MiniBarButton.SLEEP_TIMER -> PebblifyIcons.Bedtime
         MiniBarButton.BACK_10 -> Icons.Rounded.Replay10
         MiniBarButton.FORWARD_10 -> Icons.Rounded.Forward10
-        MiniBarButton.CLOSE -> Icons.Rounded.Close
+        MiniBarButton.CLOSE -> PebblifyIcons.Close
     }
 
 internal fun MiniBarButton.labelRes(): Int =

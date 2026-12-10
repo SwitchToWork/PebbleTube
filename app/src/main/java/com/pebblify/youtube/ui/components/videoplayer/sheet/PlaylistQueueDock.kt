@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.videoplayer.sheet
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -75,7 +77,7 @@ fun PlaylistQueueDock(
             nextPosition = nextPosition,
             playlistName = playlistName,
             queueSize = queueSize,
-            actionIcon = Icons.Rounded.KeyboardArrowUp,
+            actionIcon = PebblifyIcons.ArrowDropUp,
             onAction = open,
             modifier = Modifier.fillMaxSize(),
         )
@@ -107,7 +109,7 @@ fun PlaylistQueuePaneCard(
             nextPosition = nextPosition,
             playlistName = playlistName,
             queueSize = queueSize,
-            actionIcon = Icons.AutoMirrored.Rounded.QueueMusic,
+            actionIcon = PebblifyIcons.Queue,
             onAction = open,
             modifier = Modifier.padding(vertical = 12.dp),
         )

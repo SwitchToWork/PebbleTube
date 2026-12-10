@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shared
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Check
@@ -42,7 +44,7 @@ fun MediaArtistToggleRow(
             ArtworkThumbnail(
                 thumbnailUrl = thumbnailUrl.ifBlank { null },
                 shape = flowArtistShape(),
-                placeholder = Icons.Rounded.Person,
+                placeholder = PebblifyIcons.Person,
             )
         },
         trailingContent = {
@@ -51,7 +53,7 @@ fun MediaArtistToggleRow(
                 onCheckedChange = onToggle,
                 modifier = Modifier.semantics { contentDescription = toggleDescription },
             ) {
-                Icon(if (picked) Icons.Rounded.Check else Icons.Rounded.Add, contentDescription = null)
+                Icon(if (picked) PebblifyIcons.Check else PebblifyIcons.Add, contentDescription = null)
             }
         },
     ) {

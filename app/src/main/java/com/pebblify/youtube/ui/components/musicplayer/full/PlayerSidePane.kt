@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.musicplayer.full
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -60,12 +62,12 @@ internal fun PlayerSidePane(
                             FlowToggleOption(
                                 PlayerSidePaneTab.UP_NEXT,
                                 stringResource(R.string.music_player_tab_up_next),
-                                Icons.AutoMirrored.Rounded.QueueMusic,
+                                PebblifyIcons.Queue,
                             ),
                             FlowToggleOption(
                                 PlayerSidePaneTab.LYRICS,
                                 stringResource(R.string.music_player_tab_lyrics),
-                                Icons.Rounded.Lyrics,
+                                PebblifyIcons.Lyrics,
                             ),
                         ),
                     selected = tab,

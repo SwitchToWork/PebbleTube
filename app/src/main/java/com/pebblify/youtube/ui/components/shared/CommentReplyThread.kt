@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shared
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -88,7 +90,7 @@ internal fun ReplyThread(
                             lines = lines,
                             lineColor = lineColor,
                             text = pluralStringResource(R.plurals.comment_folded_replies, row.count, row.count),
-                            icon = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                            icon = PebblifyIcons.ChevronRight,
                             onClick = { onUnfold(row.parentId) },
                         )
                     }
@@ -98,7 +100,7 @@ internal fun ReplyThread(
                             lines = lines,
                             lineColor = lineColor,
                             text = stringResource(R.string.load_more_replies),
-                            icon = Icons.Rounded.KeyboardArrowDown,
+                            icon = PebblifyIcons.ArrowDropDown,
                             loading = loadingMore,
                             onClick = onLoadMore,
                         )
@@ -168,7 +170,7 @@ internal fun RepliesToggle(
                 .padding(horizontal = 8.dp, vertical = 6.dp),
     ) {
         Icon(
-            imageVector = if (expanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
+            imageVector = if (expanded) PebblifyIcons.ArrowDropUp else PebblifyIcons.ArrowDropDown,
             contentDescription = null,
             tint = MaterialTheme.colorScheme.primary,
             modifier = Modifier.size(18.dp),

@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.appearance.theme
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -121,7 +123,7 @@ internal fun CustomThemeEditorScreen(
     ) {
         if (current == null || colors == null || scheme == null) return@SettingsPage
         group(key = "custom_theme.details") {
-            nav(CustomThemeIndex.name, value = current.name, icon = Icons.Outlined.Edit, showChevron = false, onClick = { renaming = true })
+            nav(CustomThemeIndex.name, value = current.name, icon = PebblifyIcons.Edit, showChevron = false, onClick = { renaming = true })
             toggleGroup(CustomThemeIndex.variant, variantOptions, editing, { editing = it })
         }
         item("custom_theme.preview") { CustomThemePreview(scheme) }

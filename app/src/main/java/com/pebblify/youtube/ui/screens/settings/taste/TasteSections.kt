@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.taste
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material.icons.Icons
@@ -74,11 +76,11 @@ internal fun SettingsListScope.tasteContent(
     state.music?.let(::music)
     group(key = "taste.more") {
         nav(TasteIndex.recap, onClick = actions.onOpenRecap, icon = Icons.Outlined.Insights)
-        nav(TasteIndex.hidden, onClick = actions.onOpenHidden, value = hiddenLabel, icon = Icons.Outlined.VisibilityOff)
+        nav(TasteIndex.hidden, onClick = actions.onOpenHidden, value = hiddenLabel, icon = PebblifyIcons.Hidden)
         nav(
             DestinationIndex.entry(SettingsDestination.FAVOURITE_ARTISTS),
             onClick = actions.onOpenFavouriteArtists,
-            icon = Icons.Outlined.LibraryMusic,
+            icon = PebblifyIcons.Library,
         )
         nav(
             DestinationIndex.entry(SettingsDestination.DISCOVER_CHANNELS),
@@ -96,7 +98,7 @@ internal fun SettingsListScope.learningPaused(
     status: String,
 ) {
     group(key = "taste.deep_flow") {
-        info(key = "taste.deep_flow.status", title = title, value = status, icon = Icons.Outlined.VisibilityOff)
+        info(key = "taste.deep_flow.status", title = title, value = status, icon = PebblifyIcons.Hidden)
     }
 }
 
@@ -250,7 +252,7 @@ private fun SettingsListScope.remembered(
                 ) { actions.onForgetChannel(channel.id) }
             }
         }
-        nav(TasteIndex.clearRemembered, onClick = actions.onClearChannelMemory, showChevron = false, icon = Icons.Outlined.ClearAll)
+        nav(TasteIndex.clearRemembered, onClick = actions.onClearChannelMemory, showChevron = false, icon = PebblifyIcons.ClearAll)
     }
 }
 
@@ -305,10 +307,10 @@ private fun musicStageProgress(maturity: String): Float =
 private fun SettingsListScope.data(actions: TasteActions) {
     group(key = "taste.data", header = R.string.taste_data_header) {
         actions.onExportVideo?.let { nav(TasteIndex.exportVideo, onClick = it, showChevron = false, icon = Icons.Outlined.Upload) }
-        actions.onImportVideo?.let { nav(TasteIndex.importVideo, onClick = it, showChevron = false, icon = Icons.Outlined.Download) }
+        actions.onImportVideo?.let { nav(TasteIndex.importVideo, onClick = it, showChevron = false, icon = PebblifyIcons.Download) }
         nav(TasteIndex.resetVideo, onClick = actions.onResetVideo, showChevron = false, icon = Icons.Outlined.RestartAlt)
         actions.onExportMusic?.let { nav(TasteIndex.exportMusic, onClick = it, showChevron = false, icon = Icons.Outlined.Upload) }
-        actions.onImportMusic?.let { nav(TasteIndex.importMusic, onClick = it, showChevron = false, icon = Icons.Outlined.Download) }
+        actions.onImportMusic?.let { nav(TasteIndex.importMusic, onClick = it, showChevron = false, icon = PebblifyIcons.Download) }
         nav(TasteIndex.resetMusic, onClick = actions.onResetMusic, showChevron = false, icon = Icons.Outlined.RestartAlt)
     }
 }
@@ -345,7 +347,7 @@ private fun ItemMenu(
 ) {
     Box {
         IconButton(onClick = { onOpenChange(true) }, modifier = Modifier.skipDpadFocus()) {
-            Icon(Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.taste_item_actions, label))
+            Icon(PebblifyIcons.More, contentDescription = stringResource(R.string.taste_item_actions, label))
         }
         DropdownMenu(expanded = open, onDismissRequest = { onOpenChange(false) }) {
             options.forEach { (text, action) ->

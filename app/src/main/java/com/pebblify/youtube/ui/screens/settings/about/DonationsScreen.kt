@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.about
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -131,7 +133,7 @@ private fun WalletRow(
         shapes = ListItemDefaults.shapes(shape = shape),
         colors = ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
         supportingContent = { Text(wallet.address, maxLines = 1, overflow = TextOverflow.MiddleEllipsis) },
-        trailingContent = { Icon(Icons.Outlined.ContentCopy, contentDescription = copyLabel) },
+        trailingContent = { Icon(PebblifyIcons.ContentCopy, contentDescription = copyLabel) },
         overlineContent = { Text(wallet.ticker) },
     ) {
         Text(stringResource(wallet.name))

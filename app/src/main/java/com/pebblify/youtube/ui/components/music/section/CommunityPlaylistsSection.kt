@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.music.section
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -144,7 +146,7 @@ fun CommunityPlaylistCard(
                 }
                 IconButton(onClick = onPlaylistAction) {
                     Icon(
-                        imageVector = Icons.Rounded.MoreVert,
+                        imageVector = PebblifyIcons.More,
                         contentDescription = stringResource(R.string.more_options),
                     )
                 }
@@ -178,7 +180,7 @@ fun CommunityPlaylistCard(
                     modifier = Modifier.weight(1f),
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.PlayArrow,
+                        imageVector = PebblifyIcons.Play,
                         contentDescription = null,
                         modifier = Modifier.size(ButtonDefaults.IconSize),
                     )
@@ -190,7 +192,7 @@ fun CommunityPlaylistCard(
                     shapes = IconButtonDefaults.shapes(),
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.BookmarkBorder,
+                        imageVector = PebblifyIcons.Bookmark,
                         contentDescription = stringResource(R.string.add_to_library),
                     )
                 }
@@ -199,7 +201,7 @@ fun CommunityPlaylistCard(
                     shapes = IconButtonDefaults.shapes(),
                 ) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
+                        imageVector = PebblifyIcons.ArrowForward,
                         contentDescription = stringResource(R.string.ui_navigate),
                     )
                 }

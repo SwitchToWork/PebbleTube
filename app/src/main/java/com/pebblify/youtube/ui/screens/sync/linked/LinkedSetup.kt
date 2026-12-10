@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.sync.linked
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -91,7 +93,7 @@ internal fun LinkedSetup(
     val back = { setup = Setup.CHOOSE }
     val join = if (hostOnly) Setup.JOIN_PASTE else Setup.JOIN_SCAN
     if (error != null && error != LinkedError.SERVER_HAS_GROUP) {
-        SettingsNotice(text = error.message(), icon = Icons.Outlined.ErrorOutline, isWarning = true)
+        SettingsNotice(text = error.message(), icon = PebblifyIcons.Alert, isWarning = true)
     }
     if (restoreDevices != null) {
         RestoreChoice(restoreDevices, busy, onConfirmRestore, onCancelRestore)
@@ -125,7 +127,7 @@ internal fun LinkedSetup(
             if (error == LinkedError.SERVER_HAS_GROUP) {
                 ServerHasGroup(busy, onJoin = { setup = join }, onReset = { onResetAndCreate(url, token) })
             } else {
-                SyncStepHeader(icon = Icons.Outlined.Dns, title = stringResource(R.string.linked_where_server))
+                SyncStepHeader(icon = PebblifyIcons.Dns, title = stringResource(R.string.linked_where_server))
                 ServerField(url) { url = it }
                 AdminTokenField(token) { token = it }
                 SyncActionRow(
@@ -165,7 +167,7 @@ internal fun LinkedSetup(
             var user by rememberSaveable { mutableStateOf("") }
             var password by remember { mutableStateOf("") }
             SyncStepHeader(
-                icon = Icons.Outlined.Cloud,
+                icon = PebblifyIcons.Cloud,
                 title = stringResource(R.string.linked_join_login_title),
                 body = stringResource(R.string.linked_join_login_body),
             )
@@ -185,7 +187,7 @@ internal fun LinkedSetup(
         Setup.JOIN_ADMIN -> {
             var url by rememberSaveable { mutableStateOf("") }
             var token by remember { mutableStateOf("") }
-            SyncStepHeader(icon = Icons.Outlined.Dns, title = stringResource(R.string.linked_join_admin_title))
+            SyncStepHeader(icon = PebblifyIcons.Dns, title = stringResource(R.string.linked_join_admin_title))
             ServerField(url) { url = it }
             AdminTokenField(token) { token = it }
             SyncActionRow(
@@ -210,7 +212,7 @@ internal fun LinkedSetup(
         Setup.RESTORE_SERVER -> {
             var url by rememberSaveable { mutableStateOf("") }
             var words by remember { mutableStateOf("") }
-            SyncStepHeader(icon = Icons.Outlined.Key, title = stringResource(R.string.linked_restore_title))
+            SyncStepHeader(icon = PebblifyIcons.Key, title = stringResource(R.string.linked_restore_title))
             ServerField(url) { url = it }
             WordsField(words) { words = it }
             SyncActionRow(
@@ -251,7 +253,7 @@ private fun RestoreChoice(
 ) {
     var keep by rememberSaveable { mutableStateOf(emptyList<String>()) }
     SyncStepHeader(
-        icon = Icons.Outlined.Key,
+        icon = PebblifyIcons.Key,
         title = stringResource(R.string.linked_restore_choose_title),
         body = stringResource(R.string.linked_restore_choose_body),
     )
@@ -285,7 +287,7 @@ private fun ServerHasGroup(
 ) {
     var confirming by rememberSaveable { mutableStateOf(false) }
     SyncStepHeader(
-        icon = Icons.Outlined.Dns,
+        icon = PebblifyIcons.Dns,
         title = stringResource(R.string.linked_has_group_title),
         body = stringResource(R.string.linked_has_group_body),
     )
@@ -331,24 +333,24 @@ private fun StoreChoice(
     onNetwork: (() -> Unit)?,
     onBack: () -> Unit,
 ) {
-    SyncStepHeader(icon = Icons.Outlined.AddLink, title = title)
+    SyncStepHeader(icon = PebblifyIcons.AddLink, title = title)
     SyncOptions(
         listOfNotNull(
             SyncOption(
-                Icons.Outlined.Dns,
+                PebblifyIcons.Dns,
                 stringResource(R.string.linked_where_server),
                 stringResource(R.string.linked_where_server_body),
                 onServer,
             ),
             SyncOption(
-                Icons.Outlined.Cloud,
+                PebblifyIcons.Cloud,
                 stringResource(R.string.linked_where_webdav),
                 stringResource(R.string.linked_where_webdav_body),
                 onWebDav,
             ),
             onNetwork?.let {
                 SyncOption(
-                    Icons.Outlined.Wifi,
+                    PebblifyIcons.Wifi,
                     stringResource(R.string.linked_create_lan_title),
                     stringResource(R.string.linked_create_lan_body),
                     it,
@@ -373,7 +375,7 @@ private fun WebDavForm(
     var user by rememberSaveable { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     SyncStepHeader(
-        icon = Icons.Outlined.Cloud,
+        icon = PebblifyIcons.Cloud,
         title = stringResource(R.string.linked_where_webdav),
         body = stringResource(R.string.linked_webdav_body),
     )

@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.equalizer
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -130,7 +132,7 @@ fun EqualizerScreen(
                     globalActions = FlowGlobalActionsMode.None,
                     actions = {
                         IconButton(onClick = viewModel::undo, enabled = canUndo) {
-                            Icon(Icons.AutoMirrored.Filled.Undo, contentDescription = undoLabel)
+                            Icon(PebblifyIcons.Undo, contentDescription = undoLabel)
                         }
                         CompareButton(onBypass = viewModel::setBypass)
                         FlowTopBarOverflow(
@@ -139,7 +141,7 @@ fun EqualizerScreen(
                                     FlowTopBarMenuItem(
                                         stringResource(R.string.eq_presets),
                                         { showPresets = true },
-                                        icon = Icons.Outlined.LibraryMusic,
+                                        icon = PebblifyIcons.Library,
                                     ),
                                     FlowTopBarMenuItem(
                                         stringResource(R.string.eq_import_file),
@@ -149,7 +151,7 @@ fun EqualizerScreen(
                                     FlowTopBarMenuItem(
                                         stringResource(R.string.eq_paste_text),
                                         { dialog = EqDialog.Paste },
-                                        icon = Icons.Outlined.ContentPaste,
+                                        icon = PebblifyIcons.ContentPaste,
                                     ),
                                     FlowTopBarMenuItem(exportTitle, { share(null) }, icon = Icons.Outlined.IosShare),
                                     FlowTopBarMenuItem(
@@ -267,7 +269,7 @@ private fun CompareButton(onBypass: (Boolean) -> Unit) {
         state = tooltip,
     ) {
         IconButton(onClick = { scope.launch { tooltip.show() } }, interactionSource = interactions) {
-            Icon(Icons.Outlined.Compare, contentDescription = label)
+            Icon(PebblifyIcons.Compare, contentDescription = label)
         }
     }
 }

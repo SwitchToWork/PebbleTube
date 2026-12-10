@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.musicplayer.lyrics
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -138,7 +140,7 @@ internal fun LyricsActionsSheet(
                     add(
                         lyricsRow(
                             key = "refresh",
-                            icon = Icons.Outlined.Refresh,
+                            icon = PebblifyIcons.Refresh,
                             title = stringResource(R.string.refresh_lyrics),
                             supporting =
                                 providerName.takeIf { it.isNotBlank() }?.let {
@@ -161,10 +163,10 @@ internal fun LyricsActionsSheet(
                         )
                     }
                     if (hasLyrics) {
-                        add(lyricsRow("edit", Icons.Outlined.Edit, stringResource(R.string.lyrics_edit), onClick = run(onEdit)))
-                        add(lyricsRow("copy", Icons.Outlined.ContentCopy, stringResource(R.string.lyrics_copy), onClick = run(onCopy)))
+                        add(lyricsRow("edit", PebblifyIcons.Edit, stringResource(R.string.lyrics_edit), onClick = run(onEdit)))
+                        add(lyricsRow("copy", PebblifyIcons.ContentCopy, stringResource(R.string.lyrics_copy), onClick = run(onCopy)))
                         add(lyricsRow("save", Icons.Outlined.SaveAlt, stringResource(R.string.lyrics_save_file), onClick = run(onSaveFile)))
-                        add(lyricsRow("share", Icons.Outlined.Share, stringResource(R.string.lyrics_share), onClick = run(onShare)))
+                        add(lyricsRow("share", PebblifyIcons.Share, stringResource(R.string.lyrics_share), onClick = run(onShare)))
                     }
                 },
         )
@@ -230,7 +232,7 @@ internal fun LyricsActionsSheet(
                     ),
                     lyricsSwitchRow(
                         key = "romanization",
-                        icon = Icons.Outlined.Abc,
+                        icon = PebblifyIcons.Abc,
                         title = stringResource(R.string.lyrics_show_romanization),
                         supporting = stringResource(R.string.lyrics_show_romanization_summary),
                         checked = display.showRomanization,
@@ -240,7 +242,7 @@ internal fun LyricsActionsSheet(
                     listOfNotNull(
                         lyricsSwitchRow(
                             key = "auto_romanize",
-                            icon = Icons.Outlined.AutoAwesome,
+                            icon = PebblifyIcons.AutoAwesome,
                             title = stringResource(R.string.lyrics_auto_romanize),
                             supporting =
                                 stringResource(
@@ -270,7 +272,7 @@ internal fun LyricsActionsSheet(
                     ) +
                     lyricsSwitchRow(
                         key = "blur_other_lines",
-                        icon = Icons.Outlined.BlurOn,
+                        icon = PebblifyIcons.BlurOn,
                         title = stringResource(R.string.lyrics_blur_other_lines),
                         supporting = stringResource(R.string.lyrics_blur_other_lines_summary),
                         checked = display.blurOtherLines,
@@ -278,7 +280,7 @@ internal fun LyricsActionsSheet(
                     ) +
                     lyricsRow(
                         key = "animation",
-                        icon = Icons.Outlined.Animation,
+                        icon = PebblifyIcons.Animation,
                         title = stringResource(R.string.lyrics_animation),
                         supporting = stringResource(lyricsAnimationLabel(display.animationStyle)),
                         onClick = { showAnimationChoice = true },
@@ -305,7 +307,7 @@ internal fun LyricsActionsSheet(
                 listOf(
                     lyricsRow(
                         key = "sync",
-                        icon = Icons.Outlined.Timer,
+                        icon = PebblifyIcons.Clock,
                         title = stringResource(R.string.lyrics_adjust_sync),
                         supporting =
                             syncOffsetMs.takeIf { it != 0L }?.let { offset ->

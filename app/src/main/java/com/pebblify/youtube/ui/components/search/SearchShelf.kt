@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.search
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -119,7 +121,7 @@ private fun VideoStrip(
                         ),
                 )
                 Icon(
-                    imageVector = if (expanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
+                    imageVector = if (expanded) PebblifyIcons.ArrowDropUp else PebblifyIcons.ArrowDropDown,
                     contentDescription = null,
                     modifier = Modifier.padding(start = ButtonIconSpacing),
                 )

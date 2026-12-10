@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.playlists
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.content.Context
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -262,7 +264,7 @@ fun PlaylistDetailScreen(
                 }
 
                 uiState.isGone -> {
-                    FlowGoneState(message = uiState.errorMessage.orEmpty(), icon = Icons.Outlined.PlaylistRemove, onBack = onNavigateBack)
+                    FlowGoneState(message = uiState.errorMessage.orEmpty(), icon = PebblifyIcons.PlaylistRemove, onBack = onNavigateBack)
                 }
 
                 uiState.errorMessage != null -> {
@@ -336,11 +338,11 @@ fun PlaylistDetailScreen(
                 summary = pluralStringResource(R.plurals.selected_count_template, selectedIds.size, selectedIds.size),
                 actions =
                     listOfNotNull(
-                        FlowSelectionAction(Icons.Outlined.Download, stringResource(R.string.download)) {
+                        FlowSelectionAction(PebblifyIcons.Download, stringResource(R.string.download)) {
                             leftOut?.let(viewModel::downloadAllExcept) ?: viewModel.downloadVideos(selectedIds)
                             exitSelection()
                         },
-                        FlowSelectionAction(Icons.Outlined.Delete, stringResource(R.string.remove)) {
+                        FlowSelectionAction(PebblifyIcons.Trash, stringResource(R.string.remove)) {
                             dialog = PlaylistDialog.RemoveSelected(selectedIds)
                         }.takeIf { canModify },
                     ),

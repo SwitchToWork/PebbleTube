@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.notes
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.text.format.DateUtils
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -224,7 +226,7 @@ private fun NoteListItem(
                             label = { Text(time) },
                             leadingIcon = {
                                 Icon(
-                                    imageVector = Icons.Rounded.PlayArrow,
+                                    imageVector = PebblifyIcons.Play,
                                     contentDescription = null,
                                     modifier = Modifier.size(AssistChipDefaults.IconSize),
                                 )

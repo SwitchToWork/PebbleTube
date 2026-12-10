@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shared
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
@@ -177,7 +179,7 @@ fun FlowSubscribeButton(
                             Icon(
                                 imageVector =
                                     if (isNotificationsEnabled) {
-                                        Icons.Rounded.NotificationsActive
+                                        PebblifyIcons.CircleNotifications
                                     } else {
                                         Icons.Rounded.NotificationsOff
                                     },
@@ -205,7 +207,7 @@ fun FlowSubscribeButton(
                         modifier = Modifier.heightIn(min = containerHeight),
                     ) {
                         Icon(
-                            imageVector = Icons.Rounded.KeyboardArrowDown,
+                            imageVector = PebblifyIcons.ArrowDropDown,
                             contentDescription = stringResource(R.string.subscribed),
                             modifier = Modifier.size(trailingIconSize),
                         )
@@ -247,7 +249,7 @@ fun FlowSubscribeButton(
                 )
                 DropdownMenuItem(
                     text = { Text(stringResource(R.string.on)) },
-                    leadingIcon = { Icon(Icons.Rounded.NotificationsActive, contentDescription = null) },
+                    leadingIcon = { Icon(PebblifyIcons.CircleNotifications, contentDescription = null) },
                     onClick = {
                         onNotificationChange(true)
                         menuExpanded = false
@@ -276,7 +278,7 @@ fun FlowSubscribeButton(
                     leadingIcon = {
                         Icon(
                             imageVector =
-                                if (areShortsExcluded) Icons.Rounded.Visibility else Icons.Rounded.VisibilityOff,
+                                if (areShortsExcluded) PebblifyIcons.Eye else PebblifyIcons.Hidden,
                             contentDescription = null,
                         )
                     },
@@ -292,7 +294,7 @@ fun FlowSubscribeButton(
                 DropdownMenuItem(
                     text = { Text(stringResource(R.string.subscribe_menu_download_new_uploads)) },
                     leadingIcon = { Icon(Icons.Outlined.DownloadForOffline, contentDescription = null) },
-                    trailingIcon = { if (downloadsNewUploads) Icon(Icons.Rounded.Check, contentDescription = null) },
+                    trailingIcon = { if (downloadsNewUploads) Icon(PebblifyIcons.Check, contentDescription = null) },
                     modifier = Modifier.semantics { toggleableState = ToggleableState(downloadsNewUploads) },
                     onClick = {
                         onDownloadNewUploadsChange(!downloadsNewUploads)
@@ -316,7 +318,7 @@ fun FlowSubscribeButton(
             if (onManageGroups != null) {
                 DropdownMenuItem(
                     text = { Text(stringResource(R.string.channel_add_to_group)) },
-                    leadingIcon = { Icon(Icons.Rounded.Folder, contentDescription = null) },
+                    leadingIcon = { Icon(PebblifyIcons.Folder, contentDescription = null) },
                     onClick = {
                         onManageGroups()
                         menuExpanded = false

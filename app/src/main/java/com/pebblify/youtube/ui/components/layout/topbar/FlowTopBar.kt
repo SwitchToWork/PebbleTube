@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.layout.topbar
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
@@ -106,7 +108,7 @@ fun FlowTopBar(
                 onBack != null -> {
                     IconButton(onClick = onBack) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            imageVector = PebblifyIcons.ArrowBack,
                             contentDescription = stringResource(R.string.btn_back),
                         )
                     }

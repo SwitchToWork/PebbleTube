@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.integrations
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AutoFixHigh
 import androidx.compose.material.icons.outlined.GraphicEq
@@ -90,12 +92,12 @@ internal fun IntegrationsScreen(
         group(key = "integrations.scrobbling.group", header = R.string.scrobbling_title) {
             nav(
                 DestinationIndex.entry(SettingsDestination.SCROBBLING),
-                icon = Icons.Outlined.GraphicEq,
+                icon = PebblifyIcons.Equalizer,
                 onClick = { onNavigate(SettingsTarget(SettingsDestination.SCROBBLING)) },
             )
         }
         group(key = "integrations.dearrow.group", header = R.string.player_settings_dearrow) {
-            switch(IntegrationsIndex.deArrow, viewModel.deArrow, viewModel::setDeArrow, icon = Icons.Outlined.AutoFixHigh)
+            switch(IntegrationsIndex.deArrow, viewModel.deArrow, viewModel::setDeArrow, icon = PebblifyIcons.AutoFixHigh)
             // With thumbnails only, a frame is the only fallback left, so the row reads on; the stored value is kept.
             switch(
                 IntegrationsIndex.deArrowRandomFrame,

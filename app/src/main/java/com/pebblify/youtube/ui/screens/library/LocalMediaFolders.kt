@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.library
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.text.format.Formatter
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
@@ -39,7 +41,7 @@ internal fun LocalFolderRow(
     FlowNavRow(
         title = folder.name,
         supportingText = "$files $separator ${Formatter.formatShortFileSize(context, folder.sizeBytes)}",
-        leadingIcon = Icons.Outlined.Folder,
+        leadingIcon = PebblifyIcons.Folder,
         onClick = onClick,
         selected = selected,
         shape = flowRowGroupShape(index, count),

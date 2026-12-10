@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.music.collection
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -67,7 +69,7 @@ internal fun LazyListScope.collectionSuggestions(suggestions: CollectionSuggesti
                 suggestions.onAdd?.let { add ->
                     {
                         IconButton(onClick = { add(track) }) {
-                            Icon(Icons.Rounded.Add, contentDescription = stringResource(R.string.add_to_playlist))
+                            Icon(PebblifyIcons.Add, contentDescription = stringResource(R.string.add_to_playlist))
                         }
                     }
                 },

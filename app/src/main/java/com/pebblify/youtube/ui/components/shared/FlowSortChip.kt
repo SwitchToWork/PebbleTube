@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shared
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
@@ -36,7 +38,7 @@ fun <T> FlowSortChip(
             options.forEach { option ->
                 DropdownMenuItem(
                     text = { Text(label(option)) },
-                    trailingIcon = if (option == selected) ({ Icon(Icons.Filled.Check, contentDescription = null) }) else null,
+                    trailingIcon = if (option == selected) ({ Icon(PebblifyIcons.Check, contentDescription = null) }) else null,
                     modifier = Modifier.semantics { this.selected = option == selected },
                     onClick = {
                         open = false

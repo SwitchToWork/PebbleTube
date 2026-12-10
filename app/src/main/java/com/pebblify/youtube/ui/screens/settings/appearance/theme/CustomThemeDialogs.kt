@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.appearance.theme
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -62,7 +64,7 @@ internal fun ThemeNameDialog(
                     FlowNavRow(
                         title = stringResource(R.string.settings_custom_theme_start_from),
                         supportingText = stringResource(ThemeCatalog.nameRes(base)),
-                        leadingIcon = Icons.Outlined.Palette,
+                        leadingIcon = PebblifyIcons.Palette,
                         showChevron = false,
                         onClick = { pickingBase = true },
                     )

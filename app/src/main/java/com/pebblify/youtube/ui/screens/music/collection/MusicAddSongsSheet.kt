@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.music.collection
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -61,7 +63,7 @@ internal fun MusicAddSongsSheet(
             onQueryChange = onQueryChange,
             placeholder = stringResource(R.string.ui_search_songs_to_add),
             onClear = { onQueryChange("") },
-            leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
+            leadingIcon = { Icon(PebblifyIcons.Search, contentDescription = null) },
             releaseFocusWithKeyboard = true,
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
         )
@@ -96,7 +98,7 @@ internal fun MusicAddSongsSheet(
                                 trailingContent = {
                                     IconButton(onClick = { onAdd(track) }, enabled = !added) {
                                         Icon(
-                                            imageVector = if (added) Icons.Rounded.CheckCircle else Icons.Outlined.AddCircleOutline,
+                                            imageVector = if (added) PebblifyIcons.CheckCircle else Icons.Outlined.AddCircleOutline,
                                             contentDescription = stringResource(if (added) R.string.ui_added else R.string.add_to_playlist),
                                             tint = tint,
                                         )

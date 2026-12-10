@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.backup
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
@@ -88,7 +90,7 @@ private fun MissRow(
             onSearch?.let { search ->
                 {
                     IconButton(onClick = { search(miss) }) {
-                        Icon(Icons.Outlined.Search, contentDescription = stringResource(R.string.import_report_search, miss.title))
+                        Icon(PebblifyIcons.Search, contentDescription = stringResource(R.string.import_report_search, miss.title))
                     }
                 }
             },

@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.library
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.content.Context
 import android.media.MediaExtractor
 import android.media.MediaFormat
@@ -87,14 +89,14 @@ internal fun LocalFileMenu(
                 ArtworkThumbnail(
                     thumbnailUrl = item.artworkUri,
                     size = QuickActionsDefaults.SquareArtworkSize,
-                    placeholder = Icons.Outlined.MusicNote,
+                    placeholder = PebblifyIcons.MusicNote,
                 )
             }
         }
         QuickActionsPrimaryGroup(
             listOf(
                 QuickPrimaryAction(
-                    icon = Icons.Outlined.QueuePlayNext,
+                    icon = PebblifyIcons.Queue,
                     label = stringResource(R.string.play_next),
                     onClick = {
                         actions.onPlayNext(item)
@@ -102,7 +104,7 @@ internal fun LocalFileMenu(
                     },
                 ),
                 QuickPrimaryAction(
-                    icon = Icons.AutoMirrored.Outlined.PlaylistPlay,
+                    icon = PebblifyIcons.Playlist,
                     label = stringResource(R.string.add_to_queue),
                     onClick = {
                         actions.onAddToQueue(item)
@@ -110,7 +112,7 @@ internal fun LocalFileMenu(
                     },
                 ),
                 QuickPrimaryAction(
-                    icon = Icons.Outlined.Share,
+                    icon = PebblifyIcons.Share,
                     label = stringResource(R.string.share),
                     onClick = {
                         actions.onShare(listOf(item))
@@ -123,7 +125,7 @@ internal fun LocalFileMenu(
             title = null,
             rows =
                 listOfNotNull(
-                    actionRow("details", Icons.Outlined.Info, stringResource(R.string.details_metadata)) { page = LocalMenuPage.Details },
+                    actionRow("details", PebblifyIcons.Info, stringResource(R.string.details_metadata)) { page = LocalMenuPage.Details },
                     item.folderName.takeIf { it.isNotBlank() }?.let { folder ->
                         actionRow("hide_folder", Icons.Outlined.FolderOff, stringResource(R.string.local_menu_hide_folder), folder) {
                             sheet.hideThen { actions.onHideFolder(item) }
@@ -131,7 +133,7 @@ internal fun LocalFileMenu(
                     },
                     actionRow(
                         key = "delete",
-                        icon = Icons.Outlined.Delete,
+                        icon = PebblifyIcons.Trash,
                         title = stringResource(R.string.action_delete),
                         supporting =
                             stringResource(

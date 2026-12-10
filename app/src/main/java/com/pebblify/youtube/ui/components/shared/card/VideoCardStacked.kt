@@ -1,5 +1,12 @@
 package com.pebblify.youtube.ui.components.shared.card
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.unit.dp
+import com.pebblify.youtube.ui.pebble.PebbleDim
+import com.pebblify.youtube.ui.pebble.pebble
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -10,13 +17,11 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.data.model.Video
 import com.pebblify.youtube.ui.components.shared.ChannelAvatarStack
 import com.pebblify.youtube.ui.components.shared.LocalDpadNavigation
@@ -28,6 +33,9 @@ import com.pebblify.youtube.ui.theme.cardTitleSmall
  * The thumbnail across the full width with the details beneath: feeds and grids. A dense card has no
  * room for the feedback buttons either; the long-press menu holds the same three actions.
  */
+/** The padding between a feed card's slab edge and what is printed on it. */
+private val SlabInset = 6.dp
+
 @Composable
 internal fun VideoCardStacked(
     video: Video,
@@ -45,17 +53,33 @@ internal fun VideoCardStacked(
     val actions = LocalVideoCardActions.current
     val dense = density == VideoCardDensity.Dense
 
+    // A Pebble feed card is a slab, not a thumbnail floating on the page: the picture and its text
+    // sit inside one flat card with the page's own wash showing between them. That is what makes a
+    // feed read as a column of objects rather than a wall of pictures, and it is why the card needs
+    // no shadow to sit on the page.
+    val slab = !fullBleed
     Column(
         modifier =
             modifier
                 .fillMaxWidth()
+                .then(if (useInternalPadding) Modifier.padding(horizontal = density.inset) else Modifier)
+                .then(
+                    if (slab) {
+                        Modifier
+                            .padding(vertical = 4.dp)
+                            .clip(RoundedCornerShape(PebbleDim.card))
+                            .background(pebble.card)
+                    } else {
+                        Modifier
+                    },
+                )
                 .videoCardClickable(state, onClick)
-                .then(if (useInternalPadding) Modifier.padding(horizontal = density.inset) else Modifier),
+                .then(if (slab) Modifier.padding(SlabInset) else Modifier),
     ) {
         VideoCardThumbnail(
             state = state,
             isUpcoming = video.isUpcoming,
-            shape = stackedThumbnailShape(dense, fullBleed),
+            shape = if (slab) RoundedCornerShape(PebbleDim.tile) else stackedThumbnailShape(dense, fullBleed),
             modifier = Modifier.fillMaxWidth(),
         )
 

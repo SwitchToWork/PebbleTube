@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.downloads
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.Manifest
 import android.content.Context
 import android.content.Intent
@@ -173,7 +175,7 @@ internal fun DownloadSettingsScreen(
             nav(DownloadsIndex.videoLocation, value = videoPath, icon = Icons.Outlined.VideoFile, showChevron = false, onClick = {
                 locationTarget = DownloadTarget.VIDEO
             })
-            nav(DownloadsIndex.musicLocation, value = musicPath, icon = Icons.Outlined.AudioFile, showChevron = false, onClick = {
+            nav(DownloadsIndex.musicLocation, value = musicPath, icon = PebblifyIcons.AudioFile, showChevron = false, onClick = {
                 locationTarget = DownloadTarget.MUSIC
             })
             row(DownloadsIndex.usage.key) { shape -> StorageUsageRow(usage, storage?.usedFraction, shape) }
@@ -209,7 +211,7 @@ internal fun DownloadSettingsScreen(
         group(key = "downloads.library", header = R.string.local_section_library) {
             nav(
                 DestinationIndex.entry(SettingsDestination.LOCAL_MEDIA),
-                icon = Icons.Outlined.PermMedia,
+                icon = PebblifyIcons.Image,
                 onClick = { onNavigate(SettingsTarget(SettingsDestination.LOCAL_MEDIA)) },
             )
             switch(DownloadsIndex.storageCard, viewModel.storageCard, viewModel::setStorageCard)
@@ -259,7 +261,7 @@ internal fun DownloadSettingsScreen(
                     nav(
                         DownloadsIndex.videoAccess,
                         value = if (access.video) grantedLabel else videoDeniedLabel,
-                        icon = Icons.Outlined.PermMedia,
+                        icon = PebblifyIcons.Image,
                         enabled = !access.video,
                         showChevron = false,
                         onClick = { mediaPermission.launch(Manifest.permission.READ_MEDIA_VIDEO) },
@@ -267,7 +269,7 @@ internal fun DownloadSettingsScreen(
                     nav(
                         DownloadsIndex.audioAccess,
                         value = if (access.audio) grantedLabel else audioDeniedLabel,
-                        icon = Icons.Outlined.Folder,
+                        icon = PebblifyIcons.Folder,
                         enabled = !access.audio,
                         showChevron = false,
                         onClick = { mediaPermission.launch(Manifest.permission.READ_MEDIA_AUDIO) },

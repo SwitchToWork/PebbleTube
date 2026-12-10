@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.home
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.os.SystemClock
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -172,7 +174,7 @@ internal fun HomePreviewControls(
             verticalArrangement = Arrangement.spacedBy(ControlsPadding),
         ) {
             PreviewIconButton(
-                icon = if (state.muted) Icons.AutoMirrored.Rounded.VolumeOff else Icons.AutoMirrored.Rounded.VolumeUp,
+                icon = if (state.muted) PebblifyIcons.VolumeOff else PebblifyIcons.VolumeHigh,
                 contentDescription = stringResource(if (state.muted) R.string.home_preview_unmute else R.string.home_preview_mute),
                 onClick = {
                     lastTouchMs = SystemClock.uptimeMillis()
@@ -185,7 +187,7 @@ internal fun HomePreviewControls(
                 exit = fadeOut(MaterialTheme.motionScheme.fastEffectsSpec()),
             ) {
                 PreviewIconButton(
-                    icon = if (state.captionsOn) Icons.Rounded.ClosedCaption else Icons.Rounded.ClosedCaptionOff,
+                    icon = if (state.captionsOn) PebblifyIcons.ClosedCaption else Icons.Rounded.ClosedCaptionOff,
                     contentDescription =
                         stringResource(if (state.captionsOn) R.string.home_preview_captions_off else R.string.home_preview_captions_on),
                     onClick = {

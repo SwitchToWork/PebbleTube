@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.videoplayer.sheet
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.os.Build
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -92,12 +94,12 @@ internal fun TranscriptExportMenu(
 
     Box {
         IconButton(onClick = { expanded = true }, modifier = Modifier.size(40.dp)) {
-            Icon(imageVector = Icons.Rounded.MoreVert, contentDescription = stringResource(R.string.transcript_actions))
+            Icon(imageVector = PebblifyIcons.More, contentDescription = stringResource(R.string.transcript_actions))
         }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.transcript_copy)) },
-                leadingIcon = { Icon(Icons.Outlined.ContentCopy, contentDescription = null) },
+                leadingIcon = { Icon(PebblifyIcons.ContentCopy, contentDescription = null) },
                 onClick = {
                     expanded = false
                     copy(withTimestamps = false)
@@ -105,7 +107,7 @@ internal fun TranscriptExportMenu(
             )
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.transcript_copy_with_timestamps)) },
-                leadingIcon = { Icon(Icons.Outlined.Schedule, contentDescription = null) },
+                leadingIcon = { Icon(PebblifyIcons.Clock, contentDescription = null) },
                 onClick = {
                     expanded = false
                     copy(withTimestamps = true)

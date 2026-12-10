@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.player.dialogs
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.SwapVert
@@ -96,7 +98,7 @@ internal fun SbSubmitSegmentDialog(
                             endTime = tmp
                         }) {
                             Icon(
-                                imageVector = Icons.Outlined.SwapVert,
+                                imageVector = PebblifyIcons.SwapVert,
                                 contentDescription = stringResource(R.string.sb_submit_swap),
                             )
                         }

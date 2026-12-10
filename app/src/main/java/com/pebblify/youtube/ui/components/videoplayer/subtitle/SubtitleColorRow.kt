@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.videoplayer.subtitle
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -79,7 +81,7 @@ private fun CustomSwatch(onClick: () -> Unit) {
         contentAlignment = Alignment.Center,
     ) {
         Icon(
-            imageVector = Icons.Rounded.Palette,
+            imageVector = PebblifyIcons.Palette,
             contentDescription = stringResource(R.string.subtitle_custom_color),
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.size(FlowColorSwatchDefaults.IconSize),

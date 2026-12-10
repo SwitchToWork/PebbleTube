@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shared
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -126,7 +128,7 @@ fun <T> FlowChoiceDialog(
                         placeholder = stringResource(R.string.search_hint),
                         onClear = { query = "" },
                         modifier = Modifier.fillMaxWidth(),
-                        leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
+                        leadingIcon = { Icon(PebblifyIcons.Search, contentDescription = null) },
                     )
                     Spacer(Modifier.height(SearchSpacing))
                 }

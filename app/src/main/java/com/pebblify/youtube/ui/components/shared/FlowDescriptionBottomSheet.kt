@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shared
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -202,7 +204,7 @@ fun FlowDescriptionBottomSheet(
                         },
                         modifier = Modifier.size(40.dp),
                     ) {
-                        Icon(Icons.Outlined.ContentCopy, contentDescription = stringResource(R.string.copy_description))
+                        Icon(PebblifyIcons.ContentCopy, contentDescription = stringResource(R.string.copy_description))
                     }
                 },
             )

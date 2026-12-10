@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.music
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
@@ -188,7 +190,7 @@ fun EnhancedMusicScreen(
                     onClick = onRecognizeClick,
                     modifier = Modifier.floatAboveBottomChrome(bottomInsets),
                 ) {
-                    Icon(Icons.Rounded.Mic, stringResource(R.string.recognize_music))
+                    Icon(PebblifyIcons.Mic, stringResource(R.string.recognize_music))
                 }
             }
         },
@@ -205,7 +207,7 @@ fun EnhancedMusicScreen(
                     title = stringResource(R.string.screen_title_music),
                     actions = {
                         IconButton(onClick = onSearchClick) {
-                            Icon(Icons.Outlined.Search, stringResource(R.string.search))
+                            Icon(PebblifyIcons.Search, stringResource(R.string.search))
                         }
                     },
                 )

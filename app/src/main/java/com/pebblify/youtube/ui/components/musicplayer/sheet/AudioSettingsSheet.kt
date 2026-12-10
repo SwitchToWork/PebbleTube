@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.musicplayer.sheet
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -117,7 +119,7 @@ fun AudioSettingsSheet(onDismiss: () -> Unit) {
                         EnhancedMusicPlayerManager.setPlaybackSpeed(1f)
                         EnhancedMusicPlayerManager.setPlaybackPitch(0f)
                     },
-                    leadingIcon = Icons.Filled.Refresh,
+                    leadingIcon = PebblifyIcons.Refresh,
                     showChevron = false,
                     shape = flowRowGroupShape(2, TEMPO_ROWS),
                 )
@@ -129,7 +131,7 @@ fun AudioSettingsSheet(onDismiss: () -> Unit) {
                     supportingText = stringResource(R.string.music_normalize_volume_desc),
                     checked = normalizationEnabled,
                     onCheckedChange = { enabled -> scope.launch { preferences.setMusicLoudnessNormalizationEnabled(enabled) } },
-                    leadingIcon = Icons.Filled.GraphicEq,
+                    leadingIcon = PebblifyIcons.Equalizer,
                     shape = flowRowGroupShape(0, OUTPUT_ROWS),
                 )
                 FlowSwitchRow(
@@ -137,7 +139,7 @@ fun AudioSettingsSheet(onDismiss: () -> Unit) {
                     supportingText = stringResource(R.string.music_audio_offload_desc),
                     checked = offloadEnabled,
                     onCheckedChange = { enabled -> scope.launch { preferences.setMusicAudioOffloadEnabled(enabled) } },
-                    leadingIcon = Icons.Filled.BatterySaver,
+                    leadingIcon = PebblifyIcons.BatterySaver,
                     shape = flowRowGroupShape(1, OUTPUT_ROWS),
                 )
             }

@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.sync
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.os.Build
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
@@ -152,9 +154,9 @@ internal fun SyncQrContent(
         }
     }
 
-    SyncInfoRow(icon = Icons.Outlined.Lan, text = stringResource(R.string.sync_qr_advertised_address, s.address))
-    SyncInfoRow(icon = Icons.Outlined.Wifi, text = stringResource(R.string.sync_qr_network_note))
-    SyncInfoRow(icon = Icons.Outlined.Shield, text = stringResource(R.string.sync_verification_after_connect))
+    SyncInfoRow(icon = PebblifyIcons.Lan, text = stringResource(R.string.sync_qr_advertised_address, s.address))
+    SyncInfoRow(icon = PebblifyIcons.Wifi, text = stringResource(R.string.sync_qr_network_note))
+    SyncInfoRow(icon = PebblifyIcons.Shield, text = stringResource(R.string.sync_verification_after_connect))
     SyncInfoRow(icon = Icons.Outlined.Password, text = stringResource(R.string.sync_connection_data_security_note))
 
     Row(
@@ -225,7 +227,7 @@ internal fun SyncConsentContent(
         val key = collections[index]
         SyncInfoItem(icon = collectionIcon(key), title = collectionLabel(key), shape = shape)
     }
-    SyncInfoRow(icon = Icons.Outlined.Shield, text = stringResource(R.string.sync_consent_note))
+    SyncInfoRow(icon = PebblifyIcons.Shield, text = stringResource(R.string.sync_consent_note))
     SyncActionRow(
         confirmLabel = stringResource(R.string.sync_merge),
         onConfirm = { onDecision(true) },
@@ -237,7 +239,7 @@ internal fun SyncConsentContent(
 @Composable
 internal fun SyncTransferContent(s: SyncState.Transferring) {
     SyncStepHeader(
-        icon = Icons.Outlined.Sync,
+        icon = PebblifyIcons.Refresh,
         title = stringResource(R.string.sync_transferring, collectionLabel(s.collection)),
     )
     SyncCard {
@@ -268,7 +270,7 @@ internal fun SyncDoneContent(
     onDone: () -> Unit,
 ) {
     SyncStepHeader(
-        icon = Icons.Outlined.CheckCircle,
+        icon = PebblifyIcons.CheckCircle,
         title = stringResource(R.string.sync_complete),
         body = stringResource(R.string.sync_synced_with, s.peerName),
         containerColor = MaterialTheme.colorScheme.primaryContainer,
@@ -299,7 +301,7 @@ internal fun SyncFailedContent(
     onRetry: () -> Unit,
 ) {
     SyncStepHeader(
-        icon = Icons.Outlined.ErrorOutline,
+        icon = PebblifyIcons.Alert,
         title = stringResource(R.string.sync_failed_title),
         containerColor = MaterialTheme.colorScheme.errorContainer,
         contentColor = MaterialTheme.colorScheme.onErrorContainer,

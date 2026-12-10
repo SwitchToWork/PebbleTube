@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.library
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -69,7 +71,7 @@ internal fun DownloadSwipeToDelete(
                         .padding(horizontal = IconPadding),
                 contentAlignment = Alignment.CenterEnd,
             ) {
-                Icon(Icons.Outlined.Delete, contentDescription = null, tint = MaterialTheme.colorScheme.onErrorContainer)
+                Icon(PebblifyIcons.Trash, contentDescription = null, tint = MaterialTheme.colorScheme.onErrorContainer)
             }
         },
     ) {

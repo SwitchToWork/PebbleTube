@@ -6,6 +6,8 @@
 
 package com.pebblify.youtube.ui.components.music.search
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -69,7 +71,7 @@ fun MusicSearchBar(
         ) {
             IconButton(onClick = onBackClick) {
                 Icon(
-                    imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                    imageVector = PebblifyIcons.ArrowBack,
                     contentDescription = stringResource(R.string.btn_back),
                 )
             }
@@ -88,7 +90,7 @@ fun MusicSearchBar(
             if (onVoiceSearchClick != null) {
                 IconButton(onClick = onVoiceSearchClick) {
                     Icon(
-                        imageVector = Icons.Rounded.Mic,
+                        imageVector = PebblifyIcons.Mic,
                         contentDescription = stringResource(R.string.voice_search_cd),
                     )
                 }
@@ -137,13 +139,13 @@ fun SearchSuggestionRow(
         onClick = onClick,
         leadingContent = {
             Icon(
-                imageVector = Icons.Rounded.Search,
+                imageVector = PebblifyIcons.Search,
                 contentDescription = null,
             )
         },
         trailingContent = {
             Icon(
-                imageVector = Icons.Rounded.ArrowOutward,
+                imageVector = PebblifyIcons.ArrowOutward,
                 contentDescription = null,
             )
         },

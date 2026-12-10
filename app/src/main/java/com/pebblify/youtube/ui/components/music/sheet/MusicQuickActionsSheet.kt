@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.music.sheet
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.PlaylistAdd
 import androidx.compose.material.icons.automirrored.outlined.PlaylistPlay
@@ -166,7 +168,7 @@ fun MusicQuickActionsSheet(
                             QuickActionRow("details") { shape ->
                                 FlowNavRow(
                                     title = stringResource(R.string.details_metadata),
-                                    leadingIcon = Icons.Outlined.Info,
+                                    leadingIcon = PebblifyIcons.Info,
                                     onClick = { page = SongMenuPage.Details },
                                     shape = shape,
                                 )
@@ -193,13 +195,13 @@ private fun SongPrimaryActions(
     QuickActionsPrimaryGroup(
         listOf(
             QuickPrimaryAction(
-                icon = Icons.AutoMirrored.Outlined.PlaylistAdd,
+                icon = PebblifyIcons.PlaylistAdd,
                 label = stringResource(R.string.add_to_playlist),
                 onClick = onSave,
             ),
             QuickPrimaryAction(
-                icon = Icons.Outlined.Download,
-                checkedIcon = Icons.Filled.DownloadDone,
+                icon = PebblifyIcons.Download,
+                checkedIcon = PebblifyIcons.Download,
                 label = stringResource(if (isDownloaded) R.string.downloaded else R.string.download),
                 checked = isDownloaded,
                 onClick = {
@@ -210,7 +212,7 @@ private fun SongPrimaryActions(
                 },
             ),
             QuickPrimaryAction(
-                icon = Icons.Outlined.Share,
+                icon = PebblifyIcons.Share,
                 label = stringResource(R.string.share),
                 onClick = {
                     shareSong(track)
@@ -241,7 +243,7 @@ private fun playbackRows(
     return buildList {
         if (viewModel.canStartRadio(track)) {
             add(
-                actionRow("radio", Icons.Outlined.Radio, stringResource(R.string.start_radio), stringResource(R.string.start_radio_desc)) {
+                actionRow("radio", PebblifyIcons.Radio, stringResource(R.string.start_radio), stringResource(R.string.start_radio_desc)) {
                     viewModel.startRadio(track)
                     onDismiss()
                 },
@@ -250,7 +252,7 @@ private fun playbackRows(
         add(
             actionRow(
                 "play_next",
-                Icons.Outlined.QueuePlayNext,
+                PebblifyIcons.Queue,
                 stringResource(R.string.play_next),
                 stringResource(R.string.play_next_desc),
             ) {
@@ -261,7 +263,7 @@ private fun playbackRows(
         add(
             actionRow(
                 "add_to_queue",
-                Icons.AutoMirrored.Outlined.PlaylistPlay,
+                PebblifyIcons.Playlist,
                 stringResource(R.string.add_to_queue),
                 stringResource(R.string.add_to_queue_desc),
             ) {
@@ -273,7 +275,7 @@ private fun playbackRows(
             add(
                 actionRow(
                     "watch_video",
-                    Icons.Outlined.SmartDisplay,
+                    PebblifyIcons.Tv,
                     stringResource(R.string.music_watch_video),
                     stringResource(R.string.music_watch_video_desc),
                 ) {
@@ -284,7 +286,7 @@ private fun playbackRows(
         }
         player.onCastClick?.let { open ->
             add(
-                actionRow("cast", Icons.Outlined.Cast, stringResource(R.string.cast_to_tv), stringResource(R.string.cast_to_tv_desc)) {
+                actionRow("cast", PebblifyIcons.Cast, stringResource(R.string.cast_to_tv), stringResource(R.string.cast_to_tv_desc)) {
                     open()
                     onDismiss()
                 },
@@ -292,7 +294,7 @@ private fun playbackRows(
         }
         player.onAudioEffectsClick?.let { open ->
             add(
-                actionRow("audio_effects", Icons.Outlined.GraphicEq, stringResource(R.string.audio_effects)) {
+                actionRow("audio_effects", PebblifyIcons.Equalizer, stringResource(R.string.audio_effects)) {
                     open()
                     onDismiss()
                 },
@@ -300,7 +302,7 @@ private fun playbackRows(
         }
         player.onSleepTimerClick?.let { open ->
             add(
-                actionRow("sleep_timer", Icons.Outlined.Bedtime, stringResource(R.string.sleep_timer)) {
+                actionRow("sleep_timer", PebblifyIcons.Bedtime, stringResource(R.string.sleep_timer)) {
                     open()
                     onDismiss()
                 },
@@ -372,7 +374,7 @@ private fun goToRows(
         val albumId = track.albumId
         if (!albumId.isNullOrBlank()) {
             add(
-                actionRow("album", Icons.Outlined.Album, track.album.ifBlank { stringResource(R.string.view_album) }) {
+                actionRow("album", PebblifyIcons.Album, track.album.ifBlank { stringResource(R.string.view_album) }) {
                     navigator.openAlbum(albumId)
                     onDismiss()
                 },
@@ -392,7 +394,7 @@ private fun feedbackRows(
     return listOf(
         actionRow(
             "not_interested",
-            Icons.Outlined.ThumbDown,
+            PebblifyIcons.ThumbDown,
             stringResource(R.string.not_interested),
             stringResource(R.string.not_interested_desc),
         ) {
@@ -402,7 +404,7 @@ private fun feedbackRows(
         },
         actionRow(
             key = "dont_recommend",
-            icon = Icons.Outlined.Block,
+            icon = PebblifyIcons.Block,
             title = stringResource(R.string.dont_recommend_artist, artistName),
             supporting = stringResource(R.string.dont_recommend_artist_desc),
             destructive = true,

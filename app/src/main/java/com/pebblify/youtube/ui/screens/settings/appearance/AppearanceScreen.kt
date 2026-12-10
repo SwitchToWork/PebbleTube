@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.appearance
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ViewList
 import androidx.compose.material.icons.outlined.Animation
@@ -105,7 +107,7 @@ internal fun AppearanceScreen(
     val interfaceSummary = stringResource(interfaceModeLabel(interfaceMode))
     val viewModeOptions =
         listOf(
-            FlowToggleOption(HomeViewMode.GRID, stringResource(R.string.content_settings_layout_grid), Icons.Outlined.GridView),
+            FlowToggleOption(HomeViewMode.GRID, stringResource(R.string.content_settings_layout_grid), PebblifyIcons.Grid),
             FlowToggleOption(
                 HomeViewMode.LIST,
                 stringResource(R.string.content_settings_layout_list),
@@ -140,7 +142,7 @@ internal fun AppearanceScreen(
             nav(
                 DestinationIndex.entry(SettingsDestination.THEME),
                 value = themeSummary,
-                icon = Icons.Outlined.Palette,
+                icon = PebblifyIcons.Palette,
                 onClick = { onNavigate(SettingsTarget(SettingsDestination.THEME)) },
             )
             nav(
@@ -152,14 +154,14 @@ internal fun AppearanceScreen(
             nav(
                 AppearanceIndex.appIcon,
                 value = iconSummary,
-                icon = Icons.Outlined.AppShortcut,
+                icon = PebblifyIcons.AppShortcut,
                 showChevron = false,
                 onClick = { showIconDialog = true },
             )
             nav(
                 AppearanceIndex.interfaceMode,
                 value = interfaceSummary,
-                icon = Icons.Outlined.Tv,
+                icon = PebblifyIcons.Tv,
                 showChevron = false,
                 onClick = { showInterfaceDialog = true },
             )
@@ -167,9 +169,9 @@ internal fun AppearanceScreen(
                 AppearanceIndex.skeletonGradient,
                 viewModel.skeletonGradient,
                 viewModel::setSkeletonGradient,
-                icon = Icons.Outlined.Gradient,
+                icon = PebblifyIcons.Gradient,
             )
-            choice(AppearanceIndex.loadingAnimation, onClick = { showLoadingAnimationDialog = true }, icon = Icons.Outlined.Animation) {
+            choice(AppearanceIndex.loadingAnimation, onClick = { showLoadingAnimationDialog = true }, icon = PebblifyIcons.Animation) {
                 val animation by viewModel.loadingAnimation.collectAsStateWithLifecycle()
                 stringResource(loadingAnimationLabel(animation))
             }
@@ -183,7 +185,7 @@ internal fun AppearanceScreen(
                 AppearanceIndex.classicLoadingIndicator,
                 viewModel.classicLoadingIndicator,
                 viewModel::setClassicLoadingIndicator,
-                icon = Icons.Outlined.Autorenew,
+                icon = PebblifyIcons.Autorenew,
             )
             switch(AppearanceIndex.haptics, haptics, viewModel::setHaptics, icon = Icons.Outlined.Vibration)
             switch(
@@ -200,7 +202,7 @@ internal fun AppearanceScreen(
                 icon = Icons.Outlined.FiberNew,
             )
             if (highlightNewSettings) {
-                choice(AppearanceIndex.highlightNewSettingsDays, onClick = { showNewSettingsDialog = true }, icon = Icons.Outlined.Timer) {
+                choice(AppearanceIndex.highlightNewSettingsDays, onClick = { showNewSettingsDialog = true }, icon = PebblifyIcons.Clock) {
                     val hours by viewModel.newSettingsHours.collectAsStateWithLifecycle()
                     newSettingsWindowLabel(hours)
                 }

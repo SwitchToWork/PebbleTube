@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shared
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
@@ -45,7 +47,7 @@ fun FlowColorSwatch(
         fill?.invoke()
         if (selected) {
             Icon(
-                imageVector = Icons.Rounded.Check,
+                imageVector = PebblifyIcons.Check,
                 contentDescription = null,
                 tint = if (color.luminance() > SWATCH_LUMINANCE_SPLIT) Color.Black else Color.White,
                 modifier = Modifier.size(FlowColorSwatchDefaults.IconSize),

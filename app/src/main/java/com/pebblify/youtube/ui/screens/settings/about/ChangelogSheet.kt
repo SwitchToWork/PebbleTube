@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.about
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.content.Context
 import android.util.Log
 import androidx.compose.animation.core.animateFloatAsState
@@ -285,7 +287,7 @@ private fun ReleaseHeader(
         if (installed) ReleaseBadge(stringResource(R.string.settings_changelog_installed), highlighted = true)
         if (release.preRelease) ReleaseBadge(stringResource(R.string.settings_changelog_prerelease), highlighted = false)
         Icon(
-            Icons.Rounded.ExpandMore,
+            PebblifyIcons.ArrowDropDown,
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.graphicsLayer { rotationZ = chevronTurn },

@@ -2,6 +2,8 @@
 
 package com.pebblify.youtube.ui.screens.settings.appearance.player
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -132,7 +134,7 @@ private fun ShapeCell(
             )
             if (isSelected) {
                 Icon(
-                    imageVector = Icons.Rounded.CheckCircle,
+                    imageVector = PebblifyIcons.CheckCircle,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(18.dp).background(MaterialTheme.colorScheme.surface, MaterialTheme.shapes.extraLarge),

@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.player.stage
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -152,7 +154,7 @@ internal fun BoxScope.VideoStageOverlays(session: VideoPlayerStageSession) {
                         .widthIn(max = 380.dp),
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.ErrorOutline,
+                    imageVector = PebblifyIcons.Alert,
                     contentDescription = stringResource(R.string.ui_playback_error),
                     tint = MaterialTheme.colorScheme.error,
                     modifier = Modifier.size(48.dp),
@@ -167,7 +169,7 @@ internal fun BoxScope.VideoStageOverlays(session: VideoPlayerStageSession) {
                 if (screenState.isFullscreen) {
                     Button(onClick = playerViewModel::retryLoadVideo) {
                         Icon(
-                            imageVector = Icons.Rounded.Refresh,
+                            imageVector = PebblifyIcons.Refresh,
                             contentDescription = null,
                             modifier = Modifier.size(ButtonDefaults.IconSize),
                         )

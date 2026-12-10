@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shared
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -265,7 +267,7 @@ private fun FlowSleepTimerBottomSheet(
                 title = stringResource(R.string.sleep_timer),
                 onClose = { sheetState.dismiss() },
                 modifier = dragModifier,
-                leadingIcon = Icons.Outlined.Bedtime,
+                leadingIcon = PebblifyIcons.Bedtime,
                 contentPadding = PaddingValues(start = 20.dp, end = 8.dp, top = 4.dp, bottom = 8.dp),
                 closeButtonSize = null,
                 dividerAlpha = 0.18f,
@@ -295,7 +297,7 @@ private fun SleepTimerPanelHeader(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Icon(
-                imageVector = Icons.Outlined.Bedtime,
+                imageVector = PebblifyIcons.Bedtime,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(24.dp),
@@ -308,7 +310,7 @@ private fun SleepTimerPanelHeader(
                 modifier = Modifier.weight(1f),
             )
             IconButton(onClick = onDismiss) {
-                Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.close))
+                Icon(PebblifyIcons.Close, contentDescription = stringResource(R.string.close))
             }
         }
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.18f))

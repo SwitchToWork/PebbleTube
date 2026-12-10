@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.music.collection
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CheckBox
 import androidx.compose.material.icons.rounded.Checklist
@@ -60,7 +62,7 @@ internal fun MusicCollectionTopBar(
             if (selected != null) {
                 IconButton(onClick = actions.onSelectAll) {
                     Icon(
-                        imageVector = if (state.allSelected) Icons.Rounded.CheckBox else Icons.Rounded.SelectAll,
+                        imageVector = if (state.allSelected) PebblifyIcons.CheckBox else Icons.Rounded.SelectAll,
                         contentDescription = stringResource(if (state.allSelected) R.string.deselect_all else R.string.select_all),
                     )
                 }
@@ -68,10 +70,10 @@ internal fun MusicCollectionTopBar(
             }
             if (state.hasSongs) {
                 IconButton(onClick = actions.onOpenSearch) {
-                    Icon(Icons.Rounded.Search, contentDescription = stringResource(R.string.search_in_playlist))
+                    Icon(PebblifyIcons.Search, contentDescription = stringResource(R.string.search_in_playlist))
                 }
                 IconButton(onClick = actions.onSelect) {
-                    Icon(Icons.Rounded.Checklist, contentDescription = stringResource(R.string.select_songs))
+                    Icon(PebblifyIcons.Checklist, contentDescription = stringResource(R.string.select_songs))
                 }
             }
         },

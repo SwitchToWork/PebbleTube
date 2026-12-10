@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.videoplayer.sheet
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -291,7 +293,7 @@ private fun SyncToVideoPill(
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
     ) {
         Icon(
-            imageVector = Icons.Rounded.Sync,
+            imageVector = PebblifyIcons.Refresh,
             contentDescription = null,
             modifier = Modifier.size(18.dp),
         )

@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.library
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -75,7 +77,7 @@ internal fun LocalMediaRow(
         if (item.isVideo) {
             LocalVideoThumbnail(item, isNew, Modifier, thumbnailWidth)
         } else {
-            ArtworkThumbnail(thumbnailUrl = item.artworkUri, placeholder = Icons.Outlined.MusicNote)
+            ArtworkThumbnail(thumbnailUrl = item.artworkUri, placeholder = PebblifyIcons.MusicNote)
         }
     }
 }
@@ -116,7 +118,7 @@ internal fun LocalVideoThumbnail(
         thumbnailUrl = item.contentUri,
         durationSeconds = (item.durationMs / 1_000L).toInt(),
         showWatchProgress = LocalVideoCardPreferences.current.showWatchProgress,
-        placeholder = Icons.Outlined.VideoLibrary,
+        placeholder = PebblifyIcons.Library,
         modifier = modifier,
         width = width,
         shape = shape,

@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.library
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -39,7 +41,7 @@ internal fun LocalMediaPermissionState(
     FlowEmptyState(
         title = stringResource(R.string.local_media_permission_title),
         subtitle = stringResource(if (canAsk) R.string.local_media_permission_body else R.string.local_permission_denied_body),
-        icon = Icons.Outlined.VideoLibrary,
+        icon = PebblifyIcons.Library,
         action = {
             FilledTonalButton(
                 onClick = if (canAsk) onGrant else onOpenSettings,

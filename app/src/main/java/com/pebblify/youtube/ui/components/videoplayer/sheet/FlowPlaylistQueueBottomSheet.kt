@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.videoplayer.sheet
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -140,13 +142,13 @@ fun FlowPlaylistQueueBottomSheet(
                     QueueModeToggle(
                         checked = isShuffled,
                         onCheckedChange = onShuffleToggle,
-                        imageVector = Icons.Rounded.Shuffle,
+                        imageVector = PebblifyIcons.Shuffle,
                         contentDescription = stringResource(R.string.shuffle),
                     )
                     QueueModeToggle(
                         checked = repeatMode != RepeatMode.OFF,
                         onCheckedChange = { onRepeatModeChange(repeatMode.next()) },
-                        imageVector = if (repeatMode == RepeatMode.ONE) Icons.Rounded.RepeatOne else Icons.Rounded.Repeat,
+                        imageVector = if (repeatMode == RepeatMode.ONE) PebblifyIcons.RepeatOne else PebblifyIcons.Repeat,
                         contentDescription =
                             stringResource(
                                 when (repeatMode) {

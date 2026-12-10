@@ -2,6 +2,8 @@
 
 package com.pebblify.youtube.ui.screens.crash
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.Context
@@ -184,7 +186,7 @@ private fun CrashHeader() {
         Surface(shape = flowActionShape(), color = MaterialTheme.colorScheme.errorContainer, modifier = Modifier.size(IconContainerSize)) {
             Box(contentAlignment = Alignment.Center) {
                 Icon(
-                    Icons.Outlined.BugReport,
+                    PebblifyIcons.BugReport,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onErrorContainer,
                     modifier = Modifier.size(IconSize),
@@ -262,8 +264,8 @@ private fun ReportCard(
                     style = MaterialTheme.typography.titleSmall,
                     modifier = Modifier.weight(1f),
                 )
-                IconButton(onClick = onCopy) { Icon(Icons.Outlined.ContentCopy, contentDescription = stringResource(R.string.crash_copy)) }
-                IconButton(onClick = onShare) { Icon(Icons.Outlined.Share, contentDescription = stringResource(R.string.crash_share)) }
+                IconButton(onClick = onCopy) { Icon(PebblifyIcons.ContentCopy, contentDescription = stringResource(R.string.crash_copy)) }
+                IconButton(onClick = onShare) { Icon(PebblifyIcons.Share, contentDescription = stringResource(R.string.crash_share)) }
             }
             SelectionContainer(Modifier.horizontalScroll(rememberScrollState()).padding(end = CardPadding)) {
                 Text(

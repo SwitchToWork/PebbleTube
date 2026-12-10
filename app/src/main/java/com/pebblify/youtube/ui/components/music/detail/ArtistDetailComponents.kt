@@ -6,6 +6,8 @@
 
 package com.pebblify.youtube.ui.components.music.detail
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -218,7 +220,7 @@ fun ArtistHero(
                 modifier = Modifier.weight(1f, fill = false),
             ) {
                 Icon(
-                    imageVector = if (artist.isSubscribed) Icons.Rounded.Check else Icons.Rounded.Add,
+                    imageVector = if (artist.isSubscribed) PebblifyIcons.Check else PebblifyIcons.Add,
                     contentDescription = null,
                     modifier = Modifier.size(ButtonDefaults.IconSize),
                 )
@@ -238,14 +240,14 @@ fun ArtistHero(
                 val busy = startingQueue != null
                 if (onRadioClick != null) {
                     ArtistQueueButton(
-                        icon = Icons.Rounded.Radio,
+                        icon = PebblifyIcons.Radio,
                         label = stringResource(R.string.start_radio),
                         starting = startingQueue == ArtistQueue.RADIO,
                         onClick = { if (!busy) onRadioClick() },
                     )
                 }
                 ArtistQueueButton(
-                    icon = Icons.Rounded.Shuffle,
+                    icon = PebblifyIcons.Shuffle,
                     label = stringResource(R.string.shuffle),
                     starting = startingQueue == ArtistQueue.SHUFFLE,
                     onClick = { if (!busy) onShuffleClick() },
@@ -256,7 +258,7 @@ fun ArtistHero(
                     modifier = Modifier.size(IconButtonDefaults.mediumContainerSize()),
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.PlayArrow,
+                        imageVector = PebblifyIcons.Play,
                         contentDescription = stringResource(R.string.play),
                         modifier = Modifier.size(IconButtonDefaults.mediumIconSize),
                     )

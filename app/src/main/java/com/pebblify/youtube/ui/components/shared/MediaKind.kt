@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shared
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.MusicNote
@@ -11,6 +13,6 @@ enum class MediaKind(
     @param:StringRes val labelRes: Int,
     val icon: ImageVector,
 ) {
-    Videos(R.string.tab_videos, Icons.Outlined.VideoLibrary),
-    Music(R.string.tab_music, Icons.Outlined.MusicNote),
+    Videos(R.string.tab_videos, PebblifyIcons.Library),
+    Music(R.string.tab_music, PebblifyIcons.MusicNote),
 }

@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.region
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Dns
 import androidx.compose.material.icons.outlined.GTranslate
@@ -78,7 +80,7 @@ internal fun LanguageRegionScreen(
             nav(
                 LanguageRegionIndex.appLanguage,
                 value = appLanguageLabel,
-                icon = Icons.Outlined.Language,
+                icon = PebblifyIcons.Globe,
                 showChevron = false,
                 onClick = { dialog = LanguageRegionDialog.APP_LANGUAGE },
             )
@@ -92,7 +94,7 @@ internal fun LanguageRegionScreen(
             nav(
                 LanguageRegionIndex.contentCountry,
                 value = countryLabel,
-                icon = Icons.Outlined.Public,
+                icon = PebblifyIcons.Globe,
                 showChevron = false,
                 onClick = { dialog = LanguageRegionDialog.CONTENT_COUNTRY },
             )
@@ -124,7 +126,7 @@ internal fun LanguageRegionScreen(
             nav(
                 LanguageRegionIndex.translationServer,
                 valueText = { translation.serverUrl?.let { serverLabel(translation) } },
-                icon = Icons.Outlined.Dns,
+                icon = PebblifyIcons.Dns,
                 showChevron = false,
                 onClick = { dialog = LanguageRegionDialog.TRANSLATION_SERVER },
             )
@@ -134,7 +136,7 @@ internal fun LanguageRegionScreen(
                     viewModel.contentLanguages.firstOrNull { it.tag == translation.target }?.nativeName
                         ?: stringResource(R.string.translate_to_content_language)
                 },
-                icon = Icons.Outlined.Language,
+                icon = PebblifyIcons.Globe,
                 enabled = translation.server != null,
                 showChevron = false,
                 onClick = { dialog = LanguageRegionDialog.TRANSLATE_TO },

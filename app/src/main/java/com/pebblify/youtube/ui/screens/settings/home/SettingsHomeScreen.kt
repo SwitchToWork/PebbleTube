@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.home
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -101,7 +103,7 @@ internal fun SettingsHomeScreen(
                 onQueryChange = viewModel::updateQuery,
                 placeholder = stringResource(R.string.ui_search_settings),
                 onClear = { viewModel.updateQuery("") },
-                leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
+                leadingIcon = { Icon(PebblifyIcons.Search, contentDescription = null) },
                 modifier =
                     Modifier
                         .fillMaxWidth()
@@ -140,7 +142,7 @@ internal fun SettingsHomeScreen(
         FlowChoiceDialog(
             title = stringResource(R.string.deep_flow_dialog_title),
             description = stringResource(R.string.deep_flow_dialog_body),
-            icon = Icons.Outlined.Timer,
+            icon = PebblifyIcons.Clock,
             options = DeepFlowDurations.map { FlowChoice(it, deepFlowDurationLabel(it)) },
             selected = deepFlow.expireHours,
             onSelect = viewModel::setDeepFlowExpireHours,

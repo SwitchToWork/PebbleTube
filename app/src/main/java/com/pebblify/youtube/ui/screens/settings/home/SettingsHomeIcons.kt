@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.home
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ManageSearch
 import androidx.compose.material.icons.outlined.BugReport
@@ -34,34 +36,34 @@ import com.pebblify.youtube.ui.components.settings.SettingsDestination
 /** One distinct icon per settings page, used on its row in the settings list. */
 internal fun destinationIcon(destination: SettingsDestination): ImageVector =
     when (destination.root) {
-        SettingsDestination.HOME -> Icons.Outlined.Settings
+        SettingsDestination.HOME -> PebblifyIcons.Settings
         SettingsDestination.TASTE -> Icons.Outlined.Psychology
-        SettingsDestination.APPEARANCE -> Icons.Outlined.Palette
-        SettingsDestination.LANGUAGE_REGION -> Icons.Outlined.Language
-        SettingsDestination.PLAYBACK -> Icons.Outlined.PlayCircle
-        SettingsDestination.QUALITY -> Icons.Outlined.HighQuality
+        SettingsDestination.APPEARANCE -> PebblifyIcons.Palette
+        SettingsDestination.LANGUAGE_REGION -> PebblifyIcons.Globe
+        SettingsDestination.PLAYBACK -> PebblifyIcons.PlayCircle
+        SettingsDestination.QUALITY -> PebblifyIcons.HighQuality
         SettingsDestination.CONTENT -> Icons.Outlined.ViewAgenda
         SettingsDestination.TOPICS -> Icons.Outlined.FilterAlt
         SettingsDestination.INTEGRATIONS -> Icons.Outlined.Extension
-        SettingsDestination.BACKUP -> Icons.Outlined.CloudSync
+        SettingsDestination.BACKUP -> PebblifyIcons.CloudSync
         SettingsDestination.SYNC -> Icons.Outlined.Devices
-        SettingsDestination.HISTORY -> Icons.Outlined.History
-        SettingsDestination.DOWNLOADS -> Icons.Outlined.Download
+        SettingsDestination.HISTORY -> PebblifyIcons.RefreshClockwise
+        SettingsDestination.DOWNLOADS -> PebblifyIcons.Download
         SettingsDestination.NOTIFICATIONS -> Icons.Outlined.NotificationsNone
-        SettingsDestination.NETWORK -> Icons.Outlined.Public
+        SettingsDestination.NETWORK -> PebblifyIcons.Globe
         SettingsDestination.WELLBEING -> Icons.Outlined.SelfImprovement
-        SettingsDestination.SECURITY -> Icons.Outlined.Lock
+        SettingsDestination.SECURITY -> PebblifyIcons.Lock
         SettingsDestination.WIDGETS -> Icons.Outlined.Widgets
-        SettingsDestination.ABOUT -> Icons.Outlined.Info
-        SettingsDestination.DIAGNOSTICS -> Icons.Outlined.BugReport
-        else -> Icons.Outlined.Settings
+        SettingsDestination.ABOUT -> PebblifyIcons.Info
+        SettingsDestination.DIAGNOSTICS -> PebblifyIcons.BugReport
+        else -> PebblifyIcons.Settings
     }
 
 internal object HomeRowIcons {
-    val DeepFlow: ImageVector = Icons.Outlined.VisibilityOff
-    val DeepFlowDuration: ImageVector = Icons.Outlined.Timer
+    val DeepFlow: ImageVector = PebblifyIcons.Hidden
+    val DeepFlowDuration: ImageVector = PebblifyIcons.Clock
     val DeepFlowHistory: ImageVector = Icons.Outlined.WorkHistory
-    val DeepFlowScrobble: ImageVector = Icons.Outlined.CloudUpload
+    val DeepFlowScrobble: ImageVector = PebblifyIcons.CloudUpload
     val DeepFlowOnSearch: ImageVector = Icons.AutoMirrored.Outlined.ManageSearch
     val Updates: ImageVector = Icons.Outlined.Update
     val Support: ImageVector = Icons.Outlined.VolunteerActivism

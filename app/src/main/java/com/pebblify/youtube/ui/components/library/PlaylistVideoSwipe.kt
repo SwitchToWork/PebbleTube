@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.library
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -135,5 +137,5 @@ private val PlaylistSwipeAction.icon: ImageVector?
             PlaylistSwipeAction.NONE -> null
             PlaylistSwipeAction.MOVE_TO_TOP -> Icons.Outlined.VerticalAlignTop
             PlaylistSwipeAction.MOVE_TO_BOTTOM -> Icons.Outlined.VerticalAlignBottom
-            PlaylistSwipeAction.REMOVE -> Icons.Outlined.PlaylistRemove
+            PlaylistSwipeAction.REMOVE -> PebblifyIcons.PlaylistRemove
         }

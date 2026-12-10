@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.sync.linked
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.text.format.DateUtils
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -48,9 +50,9 @@ internal fun linkedStore(storeUrl: String?): LinkedStore =
 
 internal fun LinkedStore.icon(): ImageVector =
     when (this) {
-        LinkedStore.SERVER -> Icons.Outlined.Dns
-        LinkedStore.WEBDAV -> Icons.Outlined.Cloud
-        LinkedStore.LAN -> Icons.Outlined.Wifi
+        LinkedStore.SERVER -> PebblifyIcons.Dns
+        LinkedStore.WEBDAV -> PebblifyIcons.Cloud
+        LinkedStore.LAN -> PebblifyIcons.Wifi
     }
 
 /** Where the group syncs, when this device last did, and the page's one button: Sync now. */
@@ -109,7 +111,7 @@ internal fun LinkedStatusCard(
                 shapes = ButtonDefaults.shapes(),
                 contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
             ) {
-                Icon(Icons.Outlined.Sync, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+                Icon(PebblifyIcons.Refresh, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
                 Text(stringResource(R.string.linked_sync_now), Modifier.padding(start = ButtonDefaults.IconSpacing))
             }
         }

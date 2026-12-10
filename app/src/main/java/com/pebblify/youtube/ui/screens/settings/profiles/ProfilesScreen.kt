@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.profiles
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.PersonAdd
 import androidx.compose.material.icons.outlined.Settings
@@ -123,7 +125,7 @@ private fun ProfileRow(
         supportingContent = status.takeIf { it.isNotEmpty() }?.let { { Text(it) } },
         trailingContent = {
             IconButton(onClick = onEdit, enabled = enabled) {
-                Icon(Icons.Outlined.Settings, contentDescription = stringResource(R.string.profiles_settings_for, name))
+                Icon(PebblifyIcons.Settings, contentDescription = stringResource(R.string.profiles_settings_for, name))
             }
         },
     ) {

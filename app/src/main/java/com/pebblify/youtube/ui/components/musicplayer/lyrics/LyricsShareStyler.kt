@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.musicplayer.lyrics
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.os.Build
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -185,9 +187,9 @@ internal fun ColumnScope.LyricsShareStyler(
     FlowConnectedToggleGroup(
         options =
             listOf(
-                FlowToggleOption(LyricsCardAspect.FIT, stringResource(R.string.lyrics_share_size_fit), Icons.Outlined.CropFree),
+                FlowToggleOption(LyricsCardAspect.FIT, stringResource(R.string.lyrics_share_size_fit), PebblifyIcons.CropFree),
                 FlowToggleOption(LyricsCardAspect.SQUARE, stringResource(R.string.lyrics_share_size_square), Icons.Outlined.CropDin),
-                FlowToggleOption(LyricsCardAspect.STORY, stringResource(R.string.lyrics_share_size_story), Icons.Outlined.CropPortrait),
+                FlowToggleOption(LyricsCardAspect.STORY, stringResource(R.string.lyrics_share_size_story), PebblifyIcons.CropPortrait),
             ),
         selected = aspect,
         onSelected = onAspectChange,
@@ -196,7 +198,7 @@ internal fun ColumnScope.LyricsShareStyler(
     FlowConnectedToggleGroup(
         options =
             listOf(
-                FlowToggleOption(LyricsCardFrame.SQUARE, stringResource(R.string.lyrics_share_frame_square), Icons.Outlined.BorderOuter),
+                FlowToggleOption(LyricsCardFrame.SQUARE, stringResource(R.string.lyrics_share_frame_square), PebblifyIcons.BorderOuter),
                 FlowToggleOption(
                     LyricsCardFrame.BACKDROP,
                     stringResource(R.string.lyrics_share_frame_backdrop),
@@ -221,7 +223,7 @@ internal fun ColumnScope.LyricsShareStyler(
     )
     FlowActionButtonPair(
         primary =
-            FlowPairAction(Icons.Outlined.Share, stringResource(R.string.share)) {
+            FlowPairAction(PebblifyIcons.Share, stringResource(R.string.share)) {
                 scope.launch {
                     val image = runCatching { layer.toImageBitmap() }.getOrNull()
                     if (image == null || !shareLyricsCard(context, image, chooserTitle)) report(R.string.lyrics_share_image_failed)
@@ -241,7 +243,7 @@ internal fun ColumnScope.LyricsShareStyler(
             },
         modifier = Modifier.padding(start = EdgePadding, end = EdgePadding, bottom = ControlSpacing),
         tertiary =
-            FlowPairAction(Icons.Outlined.ContentCopy, stringResource(R.string.btn_copy)) {
+            FlowPairAction(PebblifyIcons.ContentCopy, stringResource(R.string.btn_copy)) {
                 scope.launch {
                     clipboard.copyPlainText(title, lyricsCopyText(lines, title, artist))
                     // Android 13 and later confirm a copy themselves.

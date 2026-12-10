@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shared
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -59,14 +61,14 @@ data class MiniBarReveal(
 val MiniBarSwipeAction.icon: ImageVector
     get() =
         when (this) {
-            MiniBarSwipeAction.CLOSE -> Icons.Rounded.Close
-            MiniBarSwipeAction.NEXT -> Icons.Rounded.SkipNext
-            MiniBarSwipeAction.PREVIOUS -> Icons.Rounded.SkipPrevious
-            MiniBarSwipeAction.WATCH_LATER -> Icons.Rounded.WatchLater
+            MiniBarSwipeAction.CLOSE -> PebblifyIcons.Close
+            MiniBarSwipeAction.NEXT -> PebblifyIcons.Next
+            MiniBarSwipeAction.PREVIOUS -> PebblifyIcons.Previous
+            MiniBarSwipeAction.WATCH_LATER -> PebblifyIcons.Clock
             MiniBarSwipeAction.LIKE -> Icons.Rounded.ThumbUp
-            MiniBarSwipeAction.DOWNLOAD -> Icons.Rounded.Download
+            MiniBarSwipeAction.DOWNLOAD -> PebblifyIcons.Download
             MiniBarSwipeAction.NOT_INTERESTED -> Icons.Rounded.NotInterested
-            MiniBarSwipeAction.REMOVE_FROM_QUEUE -> Icons.Rounded.PlaylistRemove
+            MiniBarSwipeAction.REMOVE_FROM_QUEUE -> PebblifyIcons.PlaylistRemove
         }
 
 @get:StringRes

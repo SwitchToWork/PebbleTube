@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.channel
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -43,13 +45,13 @@ internal fun ChannelAboutSection(header: ChannelHeader) {
     val moreInfo =
         remember(header) {
             listOfNotNull(
-                header.canonicalUrl?.let { Icons.Outlined.Language to it.removePrefix("http://").removePrefix("https://") },
-                header.handle?.let { Icons.Outlined.Person to it },
-                header.subscriberCountText?.let { Icons.Outlined.Person to it },
-                header.videoCountText?.let { Icons.Outlined.VideoLibrary to it },
+                header.canonicalUrl?.let { PebblifyIcons.Globe to it.removePrefix("http://").removePrefix("https://") },
+                header.handle?.let { PebblifyIcons.Person to it },
+                header.subscriberCountText?.let { PebblifyIcons.Person to it },
+                header.videoCountText?.let { PebblifyIcons.Library to it },
                 header.viewCountText?.let { Icons.Outlined.TrendingUp to it },
-                header.countryText?.let { Icons.Outlined.Public to it },
-                header.joinedDateText?.let { Icons.Outlined.CalendarMonth to it },
+                header.countryText?.let { PebblifyIcons.Globe to it },
+                header.joinedDateText?.let { PebblifyIcons.CalendarMonth to it },
             )
         }
 
@@ -87,7 +89,7 @@ internal fun ChannelAboutSection(header: ChannelHeader) {
                     ) {
                         if (link.iconUrl.isNullOrBlank()) {
                             Icon(
-                                imageVector = Icons.Outlined.Link,
+                                imageVector = PebblifyIcons.Link,
                                 contentDescription = null,
                                 modifier = Modifier.size(24.dp),
                                 tint = MaterialTheme.extendedColors.textSecondary,

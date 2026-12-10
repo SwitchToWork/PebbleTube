@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.shared
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.PlaylistPlay
 import androidx.compose.material.icons.filled.PlaylistAdd
@@ -63,7 +65,7 @@ fun SaveVideoSheet(
     SaveToCollectionSheet(
         title = stringResource(R.string.save_to),
         entries = entries,
-        placeholderIcon = Icons.AutoMirrored.Outlined.PlaylistPlay,
+        placeholderIcon = PebblifyIcons.Playlist,
         createLabel = stringResource(R.string.create_new_playlist),
         emptyLabel = stringResource(R.string.no_playlists_found),
         onToggle = { entry -> viewModel.toggle(video, entry.id) },

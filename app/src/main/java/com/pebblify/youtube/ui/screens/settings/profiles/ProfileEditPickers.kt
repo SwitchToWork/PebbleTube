@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.profiles
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -122,7 +124,7 @@ internal fun ProfilePicturePicker(
                     )
                 } else {
                     Icon(
-                        Icons.Outlined.AddPhotoAlternate,
+                        PebblifyIcons.AddPhotoAlternate,
                         contentDescription = null,
                         modifier = Modifier.size(FlowColorSwatchDefaults.IconSize),
                     )

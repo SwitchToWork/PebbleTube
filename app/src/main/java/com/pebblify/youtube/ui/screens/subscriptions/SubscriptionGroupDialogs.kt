@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.subscriptions
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -242,7 +244,7 @@ private fun SubscriptionGroupsReorderList(
                         if (!group.isUngrouped()) {
                             IconButton(onClick = { onHiddenChange(group, !hidden) }, modifier = Modifier.size(ActionIconSize)) {
                                 Icon(
-                                    imageVector = if (hidden) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
+                                    imageVector = if (hidden) PebblifyIcons.Hidden else PebblifyIcons.Eye,
                                     contentDescription = stringResource(if (hidden) R.string.group_unhide else R.string.group_hide),
                                     modifier = Modifier.size(ActionGlyphSize),
                                     tint = if (hidden) MaterialTheme.colorScheme.primary else LocalContentColor.current,

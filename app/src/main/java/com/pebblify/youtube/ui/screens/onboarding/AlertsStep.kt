@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.onboarding
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+
 import android.Manifest
 import android.content.Context
 import android.content.Intent
@@ -83,7 +85,7 @@ internal fun AlertsStep(
                                     R.string.onboarding_alerts_allow_summary,
                                 )
                             },
-                        leadingIcon = Icons.Outlined.Notifications,
+                        leadingIcon = PebblifyIcons.CircleNotifications,
                         showChevron = !notificationsAllowed,
                         shape = flowRowGroupShape(0, rowCount),
                         onClick = {
@@ -106,7 +108,7 @@ internal fun AlertsStep(
                 FlowNavRow(
                     title = stringResource(R.string.onboarding_alerts_background),
                     supportingText = if (backgroundAllowed) allowedText else stringResource(R.string.onboarding_alerts_background_summary),
-                    leadingIcon = Icons.Outlined.BatterySaver,
+                    leadingIcon = PebblifyIcons.BatterySaver,
                     showChevron = !backgroundAllowed,
                     shape = flowRowGroupShape(offset + 1, rowCount),
                     onClick = { if (!backgroundAllowed) BackgroundWorkPolicy.requestUnrestrictedBackgroundWork(context) },
