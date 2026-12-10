@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.window.core.layout.WindowSizeClass
 import com.pebblify.youtube.data.local.NavBarLook
+import com.pebblify.youtube.ui.components.backdrop.backdrops.LayerBackdrop
 import com.pebblify.youtube.data.local.NavBarScroll
 import com.pebblify.youtube.data.local.NavBarStyle
 import com.pebblify.youtube.ui.utils.LocalWindowIsLandscape
@@ -101,6 +102,7 @@ fun FlowNavigationChrome(
     onBarHeightChanged: (Dp) -> Unit = {},
     onRailWidthChanged: (Dp) -> Unit = {},
     ownerTab: FlowTab? = selectedTab,
+    glassBackdrop: LayerBackdrop? = null,
     content: @Composable BoxScope.() -> Unit,
 ) {
     val usesRail = flowUsesNavigationRail()
@@ -209,6 +211,7 @@ private fun BoxScope.NavigationBarSlot(
                     onTabSelected = onTabSelected,
                     labels = look.labels,
                     modifier = barModifier,
+                    backdrop = glassBackdrop,
                 )
             }
 

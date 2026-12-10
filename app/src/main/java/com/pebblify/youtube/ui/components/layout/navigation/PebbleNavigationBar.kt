@@ -30,12 +30,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.ui.pebble.PebbleDim
+import com.pebblify.youtube.ui.pebble.glassRim
+import com.pebblify.youtube.ui.pebble.glassTint
+import com.pebblify.youtube.ui.pebble.pebbleGlass
 import com.pebblify.youtube.ui.pebble.PebbleType
 import com.pebblify.youtube.ui.pebble.pebble
 
@@ -55,9 +59,11 @@ import com.pebblify.youtube.ui.pebble.pebble
 @Composable
 internal fun PebbleNavBar(
     modifier: Modifier = Modifier,
+    backdrop: com.pebblify.youtube.ui.components.backdrop.backdrops.LayerBackdrop? = null,
     content: @Composable RowScope.() -> Unit,
 ) {
     val pal = pebble
+    val shape = RoundedCornerShape(PebbleDim.pill)
     Row(
         modifier =
             modifier
@@ -69,9 +75,15 @@ internal fun PebbleNavBar(
                 )
                 .padding(horizontal = PebbleDim.gutter, vertical = 8.dp)
                 .height(66.dp)
-                .clip(RoundedCornerShape(PebbleDim.pill))
-                .background(pal.card)
-                .border(1.dp, pal.hair, RoundedCornerShape(PebbleDim.pill))
+                // Frosted: the page's own wash, blurred, with the card's frost over it. The slab is
+                // glass so the feed keeps moving under it as you scroll, which is the whole point of
+                // a bar that floats over the content rather than sitting in a gutter of its own.
+                .pebbleGlass(
+                    backdrop = backdrop,
+                    shape = shape,
+                    tint = glassTint(pal),
+                    border = glassRim(pal),
+                )
                 .padding(horizontal = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(2.dp),
@@ -96,7 +108,8 @@ internal fun RowScope.PebbleNavItem(
     modifier: Modifier = Modifier,
 ) {
     val pal = pebble
-    val fill by animateColorAsState(if (selected) pal.soft else pal.card, label = "navFill")
+    // The chosen pill is the accent's wash laid on the glass; the others are the glass itself.
+    val fill by animateColorAsState(if (selected) pal.soft.copy(alpha = 0.92f) else Color.Transparent, label = "navFill")
     val tint by animateColorAsState(if (selected) pal.accentDeep else pal.muted, label = "navTint")
     val stretch by animateFloatAsState(if (selected && showsLabel) 1.4f else 1f, label = "navStretch")
 
@@ -151,7 +164,7 @@ internal fun PebbleNavMoreItem(
             modifier
                 .fillMaxSize()
                 .clip(RoundedCornerShape(PebbleDim.pill))
-                .background(if (selected) pal.soft else pal.card)
+                .background(if (selected) pal.soft.copy(alpha = 0.92f) else Color.Transparent)
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,

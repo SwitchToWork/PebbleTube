@@ -13,6 +13,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
 import com.pebblify.youtube.data.local.NavBarLabels
+import com.pebblify.youtube.ui.components.backdrop.backdrops.LayerBackdrop
 
 internal const val MAX_BAR_TABS = 5
 
@@ -31,10 +32,11 @@ internal fun FlowNavigationBar(
     onTabSelected: (FlowTab) -> Unit,
     modifier: Modifier = Modifier,
     labels: NavBarLabels = NavBarLabels.ALWAYS,
+    backdrop: LayerBackdrop? = null,
 ) {
     val (barTabs, overflowTabs) = splitTabsForOverflow(tabs, MAX_BAR_TABS)
 
-    PebbleNavBar(modifier = modifier) {
+    PebbleNavBar(modifier = modifier, backdrop = backdrop) {
         barTabs.forEach { tab ->
             val selected = tab == selectedTab
             PebbleNavItem(

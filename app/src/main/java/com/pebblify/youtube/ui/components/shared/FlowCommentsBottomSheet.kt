@@ -28,6 +28,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
+import com.pebblify.youtube.ui.pebble.pebbleGlassSurfaceColor
 import com.pebblify.youtube.data.model.Comment
 import com.pebblify.youtube.innertube.pages.VideoCommentSort
 import com.pebblify.youtube.ui.components.shared.FlowBottomSheet
@@ -75,7 +76,7 @@ fun FlowCommentsBottomSheet(
         collapsedHeight = collapsedHeight,
         dismissOnOutsideTap = dismissOnOutsideTap,
         shape = RectangleShape,
-        containerColor = MaterialTheme.colorScheme.surface,
+        containerColor = pebbleGlassSurfaceColor(),
         onProgressChange = onSheetProgressChange,
         header = { dragModifier ->
             // Not FlowSheetHeader: the sort chips sit under the title row, inside the same padding

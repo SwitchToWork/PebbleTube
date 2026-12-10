@@ -79,6 +79,8 @@ import com.pebblify.youtube.ui.screens.settings.wellbeing.TimesUpLaunchEffect
 import com.pebblify.youtube.ui.screens.sync.linked.LinkedSyncAlerts
 import com.pebblify.youtube.ui.screens.update.UPDATE_ROUTE
 import com.pebblify.youtube.ui.screens.update.UpdateLaunchEffect
+import com.pebblify.youtube.ui.pebble.pebbleBackdropSource
+import com.pebblify.youtube.ui.pebble.rememberPebbleBackdrop
 import com.pebblify.youtube.ui.theme.ThemeMode
 import com.pebblify.youtube.ui.theme.ThemeVariant
 import com.pebblify.youtube.ui.utils.rememberPowerSaveMode
@@ -404,7 +406,12 @@ fun FlowApp(
                 miniPlayerBesideShrunkBar =
                     bottomNavLook.style == NavBarStyle.FLOATING && bottomNavLook.scroll == NavBarScroll.SHRINK && bottomNavLook.miniBeside,
             )
+        // The page content is recorded once here, so the chrome floating over it — the nav slab
+        // today, a sheet or the mini player next — blurs what is actually behind it rather than
+        // approximating it with a colour.
+        val pebbleBackdrop = rememberPebbleBackdrop()
         FlowNavigationChrome(
+            glassBackdrop = pebbleBackdrop,
             tabs = navigationTabs,
             selectedTab = highlightedTab(currentTab, navigationTabs),
             ownerTab = ownerTab,
@@ -450,7 +457,8 @@ fun FlowApp(
                         modifier =
                             Modifier
                                 .padding(if (isInPipMode) PaddingValues(0.dp) else contentPadding)
-                                .nestedScroll(navScrollState.nestedScrollConnection),
+                                .nestedScroll(navScrollState.nestedScrollConnection)
+                                .pebbleBackdropSource(pebbleBackdrop),
                     ) {
                         if (needsOnboarding != null) {
                             val homeViewModel: HomeViewModel = hiltViewModel(activity!!)
