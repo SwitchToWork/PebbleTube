@@ -49,7 +49,7 @@ fun SavedShortsGridScreen(
                 onBack = onBackClick,
             )
         },
-        containerColor = MaterialTheme.colorScheme.background,
+        containerColor = androidx.compose.ui.graphics.Color.Transparent,
     ) { padding ->
         if (savedShorts.isEmpty()) {
             FlowEmptyState(

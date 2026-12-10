@@ -92,7 +92,7 @@ fun UpdateScreen(
     val release = state.release
 
     Scaffold(
-        containerColor = MaterialTheme.colorScheme.background,
+        containerColor = androidx.compose.ui.graphics.Color.Transparent,
         contentWindowInsets = WindowInsets(0.dp),
         topBar = {
             FlowTopBar(

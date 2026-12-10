@@ -149,7 +149,7 @@ internal fun ArtistPage(
                 modifier
                     .fillMaxSize()
                     .reachUnderStatusBar(statusBarTopPx),
-            containerColor = MaterialTheme.colorScheme.background,
+            containerColor = androidx.compose.ui.graphics.Color.Transparent,
             contentWindowInsets = WindowInsets(0, 0, 0, 0),
             topBar = {
                 MusicHeroTopBar(

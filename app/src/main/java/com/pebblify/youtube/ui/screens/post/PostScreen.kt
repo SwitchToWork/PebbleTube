@@ -42,7 +42,7 @@ internal fun PostScreen(
 
     Scaffold(
         topBar = { FlowTopBar(title = stringResource(R.string.post_title), onBack = onBack) },
-        containerColor = MaterialTheme.colorScheme.background,
+        containerColor = androidx.compose.ui.graphics.Color.Transparent,
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding)) {
             when (val current = state) {

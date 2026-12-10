@@ -18,6 +18,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItemColors
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
+import com.pebblify.youtube.ui.pebble.PebbleType
+import com.pebblify.youtube.ui.pebble.pebble
 import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -219,11 +221,13 @@ fun FlowSectionHeader(
     text: String,
     modifier: Modifier = Modifier,
 ) {
+    // Pebble's group heading is muted ink at section size, not the accent: the accent is a fill in
+    // this language, and a heading is a label rather than a control. It sits just above its card,
+    // so the eye reads the name and then the slab under it as one thing.
     Text(
         text = text,
-        style = MaterialTheme.typography.labelLarge,
-        fontWeight = FontWeight.SemiBold,
-        color = MaterialTheme.colorScheme.primary,
+        style = PebbleType.section,
+        color = pebble.muted,
         modifier = modifier.padding(SectionHeaderPadding),
     )
 }

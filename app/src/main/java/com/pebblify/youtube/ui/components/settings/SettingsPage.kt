@@ -36,7 +36,7 @@ import com.pebblify.youtube.ui.components.shared.LocalDpadNavigation
 import kotlinx.coroutines.flow.first
 
 internal val SettingsMaxContentWidth = FlowMaxContentWidth
-internal val SettingsHorizontalPadding = 16.dp
+internal val SettingsHorizontalPadding = 20.dp
 private val SettingsBottomSpacing = 32.dp
 private const val HIGHLIGHT_VISIBLE_OFFSET_PX = -160
 
@@ -81,7 +81,7 @@ fun SettingsPage(
     Scaffold(
         modifier = modifier,
         contentWindowInsets = WindowInsets(0.dp),
-        containerColor = MaterialTheme.colorScheme.background,
+        containerColor = androidx.compose.ui.graphics.Color.Transparent,
         topBar = {
             FlowTopBar(
                 title = title,

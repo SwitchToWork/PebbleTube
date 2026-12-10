@@ -95,7 +95,7 @@ fun MusicCollectionScreen(
             Scaffold(
                 topBar = { FlowTopBar(title = "", onBack = callbacks.onBackClick) },
                 contentWindowInsets = WindowInsets(0.dp),
-                containerColor = MaterialTheme.colorScheme.background,
+                containerColor = androidx.compose.ui.graphics.Color.Transparent,
             ) { padding ->
                 MusicCollectionLoadingHero(viewModel.collectionId, Modifier.padding(padding))
             }
@@ -105,7 +105,7 @@ fun MusicCollectionScreen(
             Scaffold(
                 topBar = { FlowTopBar(title = "", onBack = callbacks.onBackClick) },
                 contentWindowInsets = WindowInsets(0.dp),
-                containerColor = MaterialTheme.colorScheme.background,
+                containerColor = androidx.compose.ui.graphics.Color.Transparent,
             ) { padding ->
                 FlowErrorState(
                     error = stringResource(R.string.error_failed_to_load_playlist),

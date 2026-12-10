@@ -165,7 +165,7 @@ fun SyncScreen(
         // and the bar itself must consume nothing — otherwise the status-bar inset is applied twice
         // and leaves an empty band above the title.
         contentWindowInsets = WindowInsets(0.dp),
-        containerColor = MaterialTheme.colorScheme.background,
+        containerColor = androidx.compose.ui.graphics.Color.Transparent,
         topBar = {
             FlowTopBar(
                 title = state.title(step),
