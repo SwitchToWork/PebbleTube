@@ -16,7 +16,7 @@ object AppIcons {
     const val NAMESPACE = "com.pebblify.youtube"
 
     /** The alias enabled by default in the manifest. Used as a safe fallback. */
-    const val DEFAULT_SUFFIX = ".IconPtSage"
+    const val DEFAULT_SUFFIX = ".IconPtInk"
 
     /**
      * Every launcher alias, in manifest declaration order. A shipped alias is never removed or renamed:
@@ -24,15 +24,8 @@ object AppIcons {
      * pointing its alias at new art instead.
      */
     val ALL: List<LauncherIcon> =
-        listOf(
-            LauncherIcon(".IconPtSage", R.string.icon_name_pt_sage, R.mipmap.ic_launcher_pt_sage),
-            LauncherIcon(".IconPtDark", R.string.icon_name_pt_dark, R.mipmap.ic_launcher_pt_dark),
-            LauncherIcon(".IconPtPitch", R.string.icon_name_pt_pitch, R.mipmap.ic_launcher_pt_pitch),
-            LauncherIcon(".IconPtWhite", R.string.icon_name_pt_white, R.mipmap.ic_launcher_pt_white),
-            LauncherIcon(".IconPtCream", R.string.icon_name_pt_cream, R.mipmap.ic_launcher_pt_cream),
-            LauncherIcon(".IconPtInk", R.string.icon_name_pt_ink, R.mipmap.ic_launcher_pt_ink),
-            LauncherIcon(".IconPtOutline", R.string.icon_name_pt_outline, R.mipmap.ic_launcher_pt_outline),
-            LauncherIcon(".IconPtGlow", R.string.icon_name_pt_glow, R.mipmap.ic_launcher_pt_glow),,
+        listOf(,,,,,
+            LauncherIcon(".IconPtInk", R.string.icon_name_pt_ink, R.mipmap.ic_launcher_pt_ink),,,,
             LauncherIcon(".IconPtInkDark", R.string.icon_name_pt_inkdark, R.mipmap.ic_launcher_pt_inkdark),,
 
             // The set the app shipped with before PebbleTube's own, kept for anyone who picked one.,,,,,,,,,,,,,,,,,
