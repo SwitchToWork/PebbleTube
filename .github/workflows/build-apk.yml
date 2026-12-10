@@ -1,0 +1,66 @@
+name: Build APK
+
+# Builds a debug APK on every push to main and on demand, so the app can be
+# installed without a local Android toolchain. A debug build is enough to prove
+# the sources compile; a release needs a signing key this repo does not carry.
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+concurrency:
+  group: build-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    name: Assemble debug APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      # The compile errors are the point when this fails, so the whole log is
+      # printed rather than swallowed by Gradle's quiet console.
+      - name: Assemble
+        run: ./gradlew :app:assembleGithubDebug --stacktrace --console=plain
+
+      - name: Upload APK
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pebblify-debug-apk
+          path: app/build/outputs/apk/**/*.apk
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Upload compile report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: compile-report
+          path: |
+            app/build/reports/**
+            **/build/reports/**
+          if-no-files-found: ignore
+          retention-days: 7
