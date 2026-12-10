@@ -581,19 +581,6 @@
             </intent-filter>
         </activity-alias>
 
-        <!-- PebbleTube Monochrome -->
-        <activity-alias
-            android:name=".IconPtMono"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_pt_mono"
-            android:roundIcon="@mipmap/ic_launcher_pt_mono_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
         <!-- PebbleTube Ink White -->
         <activity-alias
             android:name=".IconPtInkDark"
@@ -601,19 +588,6 @@
             android:exported="true"
             android:icon="@mipmap/ic_launcher_pt_inkdark"
             android:roundIcon="@mipmap/ic_launcher_pt_inkdark_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-        <!-- PebbleTube Monochrome Dark -->
-        <activity-alias
-            android:name=".IconPtMonoDark"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_pt_monodark"
-            android:roundIcon="@mipmap/ic_launcher_pt_monodark_round"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

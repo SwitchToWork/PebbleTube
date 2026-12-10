@@ -32,10 +32,8 @@ object AppIcons {
             LauncherIcon(".IconPtCream", R.string.icon_name_pt_cream, R.mipmap.ic_launcher_pt_cream),
             LauncherIcon(".IconPtInk", R.string.icon_name_pt_ink, R.mipmap.ic_launcher_pt_ink),
             LauncherIcon(".IconPtOutline", R.string.icon_name_pt_outline, R.mipmap.ic_launcher_pt_outline),
-            LauncherIcon(".IconPtGlow", R.string.icon_name_pt_glow, R.mipmap.ic_launcher_pt_glow),
-            LauncherIcon(".IconPtMono", R.string.icon_name_pt_mono, R.mipmap.ic_launcher_pt_mono),
-            LauncherIcon(".IconPtInkDark", R.string.icon_name_pt_inkdark, R.mipmap.ic_launcher_pt_inkdark),
-            LauncherIcon(".IconPtMonoDark", R.string.icon_name_pt_monodark, R.mipmap.ic_launcher_pt_monodark),
+            LauncherIcon(".IconPtGlow", R.string.icon_name_pt_glow, R.mipmap.ic_launcher_pt_glow),,
+            LauncherIcon(".IconPtInkDark", R.string.icon_name_pt_inkdark, R.mipmap.ic_launcher_pt_inkdark),,
 
             // The set the app shipped with before PebbleTube's own, kept for anyone who picked one.,,,
             LauncherIcon(".IconAmoled", R.string.icon_name_amoled, R.mipmap.ic_launcher_amoled),
