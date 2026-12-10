@@ -46,23 +46,27 @@ jobs:
 
       # The compile errors are the point when this fails, so the whole log is
       # printed rather than swallowed by Gradle's quiet console.
+      # Nightly, not debug: it is the release build type (R8, resource shrinking, baseline
+      # profiles) signed with the debug key, so it installs with no keystore while still running
+      # at release speed. A debug APK runs Compose unminified and unprofiled, which is slow enough
+      # to read as a laggy app on its own.
       - name: Assemble
-        run: ./gradlew :app:assembleGithubDebug --stacktrace --console=plain
+        run: ./gradlew :app:assembleGithubNightly --stacktrace --console=plain
 
       - name: Collect the universal APK
         if: success()
         run: |
           mkdir -p dist
-          cp app/build/outputs/apk/github/debug/app-github-universal-debug.apk dist/Pebblify-debug.apk
+          cp app/build/outputs/apk/github/nightly/app-github-universal-nightly.apk dist/Pebblify.apk
           ls -la dist
-          sha256sum dist/Pebblify-debug.apk
+          sha256sum dist/Pebblify.apk
 
       - name: Upload APK
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: Pebblify-debug
-          path: dist/Pebblify-debug.apk
+          name: Pebblify
+          path: dist/Pebblify.apk
           if-no-files-found: error
           retention-days: 30
 
