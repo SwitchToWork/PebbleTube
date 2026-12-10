@@ -1,5 +1,6 @@
 package com.pebblify.youtube.ui.components.videoplayer.controls
 
+import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -13,8 +14,10 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.ui.theme.PlayerScrimAffordance
 import com.pebblify.youtube.ui.theme.PlayerScrimContent
+import com.pebblify.youtube.ui.theme.PlayerScrimRim
 
 /**
  * A round icon button resting on video.
@@ -48,7 +51,9 @@ internal fun PlayerPillIconButton(
                 containerColor = containerColor,
                 contentColor = contentColor,
             ),
-        modifier = modifier.size(buttonSize),
+        // A hairline of light along the edge: the rim is what makes a translucent puck read as a
+        // piece of glass lying on the video rather than a dark blob painted on it.
+        modifier = modifier.size(buttonSize).border(1.dp, PlayerScrimRim, CircleShape),
         interactionSource = interactionSource,
     ) {
         Icon(

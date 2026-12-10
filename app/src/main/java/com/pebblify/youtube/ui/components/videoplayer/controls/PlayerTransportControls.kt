@@ -40,6 +40,7 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
+import com.pebblify.youtube.ui.pebble.pebble
 import com.pebblify.youtube.ui.components.shared.FlowLoadingIndicator
 import com.pebblify.youtube.ui.components.shared.pressScale
 import com.pebblify.youtube.ui.theme.PlayerScrimAffordance
@@ -135,10 +136,12 @@ internal fun PlayerTransportControls(
                     actions.onPlayPause()
                 },
                 shapes = IconButtonDefaults.shapes(),
+                // Pebble spends its accent once per screen and always as a fill, so the one thing
+                // you are here to press is the one green thing on the video.
                 colors =
                     IconButtonDefaults.filledIconButtonColors(
-                        containerColor = PlayerScrimAffordance,
-                        contentColor = PlayerScrimContent,
+                        containerColor = pebble.accent,
+                        contentColor = pebble.onAccent,
                     ),
                 interactionSource = playPauseInteractionSource,
                 modifier =

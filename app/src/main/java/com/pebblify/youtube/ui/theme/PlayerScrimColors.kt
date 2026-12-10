@@ -32,6 +32,15 @@ val PlayerScrimEdgeGradient = PlayerScrim.copy(alpha = 0.72f)
 
 val PlayerScrimContent = Color.White
 
+/**
+ * The rim around a control resting on video.
+ *
+ * Same job as the hairline on a page: it holds the edge of a translucent puck so the puck reads as
+ * an object with a surface rather than as a hole in the picture. Light rather than dark, because
+ * the thing behind it is video and can be any colour at all.
+ */
+val PlayerScrimRim = Color.White.copy(alpha = 0.22f)
+
 /** Supporting text over video: a channel name, a total duration, a separator. */
 val PlayerScrimContentSecondary = PlayerScrimContent.copy(alpha = 0.7f)
 
