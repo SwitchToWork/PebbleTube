@@ -1,0 +1,91 @@
+package com.pebblify.youtube.ui.components.layout.navigation
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.height
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import com.pebblify.youtube.R
+import com.pebblify.youtube.data.local.NavBarLabels
+
+internal const val MAX_BAR_TABS = 5
+
+/**
+ * The bottom navigation bar. Material allows at most five destinations in a bar, so a sixth and
+ * seventh enabled tab move behind a "More" item.
+ *
+ * Pebble's own bar (see [PebbleNavBar]): one floating slab, one pill per tab, the chosen pill
+ * filled with the accent's wash. The five-tab limit is kept because it is a fact about the width
+ * of a phone, not a Material convention.
+ */
+@Composable
+internal fun FlowNavigationBar(
+    tabs: List<FlowTab>,
+    selectedTab: FlowTab?,
+    onTabSelected: (FlowTab) -> Unit,
+    modifier: Modifier = Modifier,
+    labels: NavBarLabels = NavBarLabels.ALWAYS,
+) {
+    val (barTabs, overflowTabs) = splitTabsForOverflow(tabs, MAX_BAR_TABS)
+
+    PebbleNavBar(modifier = modifier) {
+        barTabs.forEach { tab ->
+            val selected = tab == selectedTab
+            PebbleNavItem(
+                icon = tab.icon(selected),
+                name = stringResource(tab.labelRes),
+                selected = selected,
+                onClick = { onTabSelected(tab) },
+                showsLabel = labels.shows(selected),
+            )
+        }
+        if (overflowTabs.isNotEmpty()) {
+            FlowOverflowBarItem(
+                tabs = overflowTabs,
+                selectedTab = selectedTab,
+                onTabSelected = onTabSelected,
+                showsLabel = labels.shows(selectedTab in overflowTabs),
+            )
+        }
+    }
+}
+
+/** The "More" slot of a bottom bar, opening the tabs it had no room for. */
+@Composable
+internal fun RowScope.FlowOverflowBarItem(
+    tabs: List<FlowTab>,
+    selectedTab: FlowTab?,
+    onTabSelected: (FlowTab) -> Unit,
+    showsLabel: Boolean,
+    modifier: Modifier = Modifier,
+) {
+    var expanded by remember { mutableStateOf(false) }
+    val name = stringResource(R.string.nav_more)
+    // One slot per bar item: the menu's popup anchor would otherwise count as another.
+    Box(
+        modifier =
+            modifier
+                .weight(if (selectedTab in tabs) 1.4f else 1f)
+                .height(54.dp),
+    ) {
+        PebbleNavMoreItem(
+            name = name,
+            selected = selectedTab in tabs,
+            onClick = { expanded = true },
+            showsLabel = showsLabel,
+        )
+        FlowTabOverflowMenu(
+            expanded = expanded,
+            onDismissRequest = { expanded = false },
+            tabs = tabs,
+            selectedTab = selectedTab,
+            onTabSelected = onTabSelected,
+        )
+    }
+}
