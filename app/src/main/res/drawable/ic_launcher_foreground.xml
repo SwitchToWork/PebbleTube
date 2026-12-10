@@ -29,7 +29,9 @@
         </aapt:attr>
     </path>
 
-    <!-- The rim, and the glyph. -->
+    <!-- The rim, and the glyph. Every corner of the glyph is rounded, the tip most of all: a
+         triangle drawn with two round corners and a sharp point reads as a broken shape at
+         launcher size, where the point is a single pixel. -->
     <path
         android:pathData="M32,26 L76,26 C86,26 94,34 94,44 L94,64 C94,74 86,82 76,82 L32,82 C22,82 14,74 14,64 L14,44 C14,34 22,26 32,26 Z"
         android:strokeWidth="2.2"
@@ -37,5 +39,5 @@
 
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M46,40.5 C46,39 47.6,38 49,38.9 L66.6,52.6 C67.7,53.4 67.7,55 66.6,55.8 L49,69.5 C47.6,70.4 46,69.4 46,67.9 Z" />
+        android:pathData="M46,64.5 L46,42.5 Q46,39 48.9,41 L62.9,50.7 Q67,53.5 62.9,56.3 L48.9,66 Q46,68 46,64.5 Z" />
 </vector>
