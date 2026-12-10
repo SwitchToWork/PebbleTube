@@ -1,8 +1,12 @@
 name: Build APK
 
-# Builds a debug APK on every push to main and on demand, so the app can be
-# installed without a local Android toolchain. A debug build is enough to prove
-# the sources compile; a release needs a signing key this repo does not carry.
+# Builds one installable debug APK on every push to main and on demand.
+#
+# The project splits by ABI, so an assemble produces five APKs: one per
+# architecture and a universal one. Uploading all five in a single artifact is
+# what makes an install fail with "Split null was defined multiple times" — two
+# base APKs installed in one session collide. This workflow ships the universal
+# APK alone, under one name, so there is nothing to install twice.
 
 on:
   push:
@@ -45,13 +49,21 @@ jobs:
       - name: Assemble
         run: ./gradlew :app:assembleGithubDebug --stacktrace --console=plain
 
+      - name: Collect the universal APK
+        if: success()
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/github/debug/app-github-universal-debug.apk dist/Pebblify-debug.apk
+          ls -la dist
+          sha256sum dist/Pebblify-debug.apk
+
       - name: Upload APK
-        if: always()
+        if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: pebblify-debug-apk
-          path: app/build/outputs/apk/**/*.apk
-          if-no-files-found: warn
+          name: Pebblify-debug
+          path: dist/Pebblify-debug.apk
+          if-no-files-found: error
           retention-days: 30
 
       - name: Upload compile report
