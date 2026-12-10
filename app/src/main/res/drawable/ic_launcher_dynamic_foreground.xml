@@ -1,14 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The mark as a themed-icon silhouette: one colour, so the launcher's tint applies. -->
+<!-- The mark as a themed-icon silhouette: the stone with its glyph punched through, in one colour. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
     <path
+        android:fillType="evenOdd"
         android:fillColor="#FFFFFFFF"
-        android:pathData="M36,16 L72,16 A20,20 0 0 1 92,36 L92,72 A20,20 0 0 1 72,92 L36,92 A20,20 0 0 1 16,72 L16,36 A20,20 0 0 1 36,16 Z" />
-    <path
-        android:fillColor="#FF000000"
-        android:pathData="M44.8,38.9 C44.8,37.1 46.7,36 48.2,37 L71.4,52 C72.8,52.9 72.8,55.1 71.4,56 L48.2,71 C46.7,72 44.8,70.9 44.8,69.1 Z" />
+        android:pathData="M54,14 C76,13 94,29 94,51 C94,73.5 76,94 54,94 C32,94 14,74 14,52.5 C14,30 32,15 54,14 Z M44.5,35.5 C44.5,33.4 46.8,32.1 48.7,33.2 L73.2,49.7 C74.9,50.8 74.9,53.2 73.2,54.3 L48.7,70.8 C46.8,71.9 44.5,70.6 44.5,68.5 Z" />
 </vector>

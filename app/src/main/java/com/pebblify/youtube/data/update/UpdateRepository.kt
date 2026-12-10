@@ -19,8 +19,10 @@ import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import javax.inject.Singleton
 
-private const val STABLE_RELEASE_API = "https://api.github.com/repos/Flow-Tube/Flow/releases/latest"
-private const val NIGHTLY_RELEASE_API = "https://api.github.com/repos/Flow-Tube/Flow/releases/tags/nightly"
+// PebbleTube's own releases. A build only ever offers an update it could install, so these have to
+// point at the fork that publishes them rather than at the upstream client they came from.
+private const val STABLE_RELEASE_API = "https://api.github.com/repos/SwitchToWork/PebbleTube/releases/latest"
+private const val NIGHTLY_RELEASE_API = "https://api.github.com/repos/SwitchToWork/PebbleTube/releases/tags/nightly"
 private const val NIGHTLY_CHANNEL = "nightly"
 private const val GITHUB_JSON = "application/vnd.github+json"
 
