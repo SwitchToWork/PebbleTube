@@ -5785,4 +5785,6 @@
     <string name="icon_name_pt_outline">Outline</string>
     <string name="icon_name_pt_glow">Glow</string>
     <string name="icon_name_pt_mono">Monochrome</string>
+    <string name="icon_name_pt_inkdark">Ink White</string>
+    <string name="icon_name_pt_monodark">Monochrome Dark</string>
 </resources>

@@ -34,6 +34,8 @@ object AppIcons {
             LauncherIcon(".IconPtOutline", R.string.icon_name_pt_outline, R.mipmap.ic_launcher_pt_outline),
             LauncherIcon(".IconPtGlow", R.string.icon_name_pt_glow, R.mipmap.ic_launcher_pt_glow),
             LauncherIcon(".IconPtMono", R.string.icon_name_pt_mono, R.mipmap.ic_launcher_pt_mono),
+            LauncherIcon(".IconPtInkDark", R.string.icon_name_pt_inkdark, R.mipmap.ic_launcher_pt_inkdark),
+            LauncherIcon(".IconPtMonoDark", R.string.icon_name_pt_monodark, R.mipmap.ic_launcher_pt_monodark),
 
             // The set the app shipped with before PebbleTube's own, kept for anyone who picked one.
             LauncherIcon(".IconFlowRed", R.string.icon_name_flow_red, R.mipmap.ic_launcher_flow_red),
