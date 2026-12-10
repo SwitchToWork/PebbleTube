@@ -319,7 +319,7 @@ private fun rowColors(
 
 @Composable
 private fun groupedContainerColor(shape: Shape): Color =
-    if (shape == RectangleShape) Color.Transparent else MaterialTheme.colorScheme.surfaceContainerHigh
+    if (shape == RectangleShape) Color.Transparent else MaterialTheme.colorScheme.surface
 
 private fun rowHorizontalPadding(shape: Shape): Dp = if (shape == RectangleShape) RowHorizontalPadding else GroupedRowHorizontalPadding
 
