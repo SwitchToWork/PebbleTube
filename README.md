@@ -35,6 +35,9 @@ Both are GPL-3.0, and so is this. See [License](License) and [NOTICE](NOTICE).
   wash behind the chosen one.
 - **The page wash** — routes paint a vertical gradient rather than a flat fill, which is what lets
   a card be a flat slab with no shadow and still read as sitting on something.
+- **Frosted glass** — Kyant's backdrop engine is vendored as source (`ui/components/backdrop`,
+  Apache 2.0). The page is recorded once; the chrome floating over it is glass: the nav slab blurs
+  the feed behind it, and sheets and the mini player wear the same frost.
 
 ## Building
 
@@ -46,8 +49,8 @@ Same as Flow: JDK 17+, the Android SDK, and
 
 ## Status
 
-The design system and theme are in place and the shared chrome (navigation, top bars, page
-background, grouped rows, cards, sheets) is rebuilt in Pebble. Screens that were not rebuilt by
+The design system, theme and glass engine are in place and the shared chrome (navigation, top bars,
+page background, grouped rows, cards, sheets, mini player) is rebuilt in Pebble. Screens that were not rebuilt by
 hand still inherit all of it through the theme — they are Pebble in colour, type, radius and
 component shape, but their layouts are Flow's. Rebuilding the remaining screens one at a time is
 the work that is left.
