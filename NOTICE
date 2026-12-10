@@ -1,11 +1,11 @@
-Pebblify
+PebbleTube
 Copyright (C) 2026 MockUpToAlive
 
 This program is free software: you can redistribute it and/or modify it under the terms of the
 GNU General Public License as published by the Free Software Foundation, either version 3 of the
 License, or (at your option) any later version.
 
-Pebblify is a fork of Flow (https://github.com/Flow-Tube/Flow), Copyright (C) 2025-2026 Flow | A-EDev,
+PebbleTube is a fork of Flow (https://github.com/Flow-Tube/Flow), Copyright (C) 2025-2026 Flow | A-EDev,
 licensed under GPL-3.0.
 
 The Pebble design language (ui/pebble/, ui/theme/PebbleTheme.kt) is taken from the Auris project

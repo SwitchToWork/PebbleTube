@@ -1,4 +1,4 @@
-# Pebblify
+# PebbleTube
 
 A YouTube client in the Pebble design language.
 
@@ -7,12 +7,12 @@ on it as flat white (or near-black) slabs with a wide radius and no shadow, and 
 them is either ink, muted ink, or a hairline. The accent is used sparingly and always as a *fill*:
 a switch, the chosen tab, a primary button. That is the whole system.
 
-Pebblify is that system applied to a full YouTube client — watch, search, subscribe, playlists,
+PebbleTube is that system applied to a full YouTube client — watch, search, subscribe, playlists,
 Shorts, downloads, and the player.
 
 ## Where it comes from
 
-Pebblify is a fork of [Flow](https://github.com/Flow-Tube/Flow), a feature-rich YouTube and YouTube
+PebbleTube is a fork of [Flow](https://github.com/Flow-Tube/Flow), a feature-rich YouTube and YouTube
 Music client for Android built with Jetpack Compose. The Pebble design language comes from
 [Auris](https://github.com/SwitchToWork/Auris) (its `pebblify` branch), where it was drawn for a
 music player.
@@ -21,7 +21,7 @@ Both are GPL-3.0, and so is this. See [License](License) and [NOTICE](NOTICE).
 
 ## What changed from Flow
 
-- **Package and identity** — `com.pebblify.youtube`, launcher label `Pebblify`, new mark.
+- **Package and identity** — `com.pebblify.youtube`, launcher label `PebbleTube`, new mark.
 - **A design system, not a skin** — `ui/pebble/` holds Pebble's palette, type scale, dimensions,
   components and icon set, ported from Auris.
 - **The theme states Pebble in Material's roles** — `ui/theme/PebbleTheme.kt` maps Pebble's page,

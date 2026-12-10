@@ -26,6 +26,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Pebblify"
+rootProject.name = "PebbleTube"
 include(":app")
 include(":benchmark")
