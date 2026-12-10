@@ -465,14 +465,17 @@
             </intent-filter>
         </activity-alias>
 
-        <!-- App Icon Variants (via activity-alias)                          -->
-        <!-- Default: Flow Red -->
+                <!-- App Icon Variants (via activity-alias)                          -->
+        <!-- Every variant is the same PebbleTube mark: YouTube's silhouette in the app's own
+             colours. A shipped alias is never renamed or removed — a listener who picked one
+             would be left with no launcher entry after the update. -->
+        <!-- PebbleTube Sage -->
         <activity-alias
-            android:name=".IconFlowRed"
+            android:name=".IconPtSage"
             android:enabled="true"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher"
-            android:roundIcon="@mipmap/ic_launcher_round"
+            android:icon="@mipmap/ic_launcher_pt_sage"
+            android:roundIcon="@mipmap/ic_launcher_pt_sage_round"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -480,13 +483,13 @@
             </intent-filter>
         </activity-alias>
 
-        <!-- Flow Light -->
+        <!-- PebbleTube Sage Dark -->
         <activity-alias
-            android:name=".IconFlowLight"
+            android:name=".IconPtDark"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_flow_light"
-            android:roundIcon="@mipmap/ic_launcher_flow_light_round"
+            android:icon="@mipmap/ic_launcher_pt_dark"
+            android:roundIcon="@mipmap/ic_launcher_pt_dark_round"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -494,13 +497,13 @@
             </intent-filter>
         </activity-alias>
 
-        <!-- Flow Play (white background, red video frame + play mark) -->
+        <!-- PebbleTube Pitch Black -->
         <activity-alias
-            android:name=".IconFlowPlay"
+            android:name=".IconPtPitch"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_flow_play"
-            android:roundIcon="@mipmap/ic_launcher_flow_play_round"
+            android:icon="@mipmap/ic_launcher_pt_pitch"
+            android:roundIcon="@mipmap/ic_launcher_pt_pitch_round"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -508,13 +511,13 @@
             </intent-filter>
         </activity-alias>
 
-        <!-- AMOLED Dark -->
+        <!-- PebbleTube Sage White -->
         <activity-alias
-            android:name=".IconAmoled"
+            android:name=".IconPtWhite"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_amoled"
-            android:roundIcon="@mipmap/ic_launcher_amoled_round"
+            android:icon="@mipmap/ic_launcher_pt_white"
+            android:roundIcon="@mipmap/ic_launcher_pt_white_round"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -522,13 +525,13 @@
             </intent-filter>
         </activity-alias>
 
-        <!-- Monochrome (white background, dark F letter; Material You compatible) -->
+        <!-- PebbleTube Cream -->
         <activity-alias
-            android:name=".IconMonochrome"
+            android:name=".IconPtCream"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_monochrome"
-            android:roundIcon="@mipmap/ic_launcher_monochrome_round"
+            android:icon="@mipmap/ic_launcher_pt_cream"
+            android:roundIcon="@mipmap/ic_launcher_pt_cream_round"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -536,13 +539,13 @@
             </intent-filter>
         </activity-alias>
 
-        <!-- Ghost / Outline (dark background, white squircle border + white F) -->
+        <!-- PebbleTube Ink -->
         <activity-alias
-            android:name=".IconGhost"
+            android:name=".IconPtInk"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_ghost"
-            android:roundIcon="@mipmap/ic_launcher_ghost_round"
+            android:icon="@mipmap/ic_launcher_pt_ink"
+            android:roundIcon="@mipmap/ic_launcher_pt_ink_round"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -550,13 +553,13 @@
             </intent-filter>
         </activity-alias>
 
-        <!-- Dynamic / Material You (neutral bg + monochrome layer; system tints on Android 13+) -->
+        <!-- PebbleTube Outline -->
         <activity-alias
-            android:name=".IconDynamic"
+            android:name=".IconPtOutline"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_dynamic"
-            android:roundIcon="@mipmap/ic_launcher_dynamic_round"
+            android:icon="@mipmap/ic_launcher_pt_outline"
+            android:roundIcon="@mipmap/ic_launcher_pt_outline_round"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -564,13 +567,13 @@
             </intent-filter>
         </activity-alias>
 
-        <!-- Material Sky -->
+        <!-- PebbleTube Glow -->
         <activity-alias
-            android:name=".IconMaterialSky"
+            android:name=".IconPtGlow"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_material_sky"
-            android:roundIcon="@mipmap/ic_launcher_material_sky_round"
+            android:icon="@mipmap/ic_launcher_pt_glow"
+            android:roundIcon="@mipmap/ic_launcher_pt_glow_round"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -578,13 +581,13 @@
             </intent-filter>
         </activity-alias>
 
-        <!-- Material Mint -->
+        <!-- PebbleTube Monochrome -->
         <activity-alias
-            android:name=".IconMaterialMint"
+            android:name=".IconPtMono"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_material_mint"
-            android:roundIcon="@mipmap/ic_launcher_material_mint_round"
+            android:icon="@mipmap/ic_launcher_pt_mono"
+            android:roundIcon="@mipmap/ic_launcher_pt_mono_round"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -592,117 +595,6 @@
             </intent-filter>
         </activity-alias>
 
-        <!-- Scallop (Expressive) -->
-        <activity-alias
-            android:name=".IconExpressiveScallop"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_expressive_scallop"
-            android:roundIcon="@mipmap/ic_launcher_expressive_scallop_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- Segmented F (Expressive) -->
-        <activity-alias
-            android:name=".IconExpressiveSegmented"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_expressive_segmented"
-            android:roundIcon="@mipmap/ic_launcher_expressive_segmented_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- Sunny Play (Expressive) -->
-        <activity-alias
-            android:name=".IconExpressivePlay"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_expressive_play"
-            android:roundIcon="@mipmap/ic_launcher_expressive_play_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- Sky Clover (Expressive) -->
-        <activity-alias
-            android:name=".IconExpressiveSky"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_expressive_sky"
-            android:roundIcon="@mipmap/ic_launcher_expressive_sky_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- Mint Flower (Expressive) -->
-        <activity-alias
-            android:name=".IconExpressiveMint"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_expressive_mint"
-            android:roundIcon="@mipmap/ic_launcher_expressive_mint_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- Night Cookie (Expressive) -->
-        <activity-alias
-            android:name=".IconExpressiveCookie"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_expressive_cookie"
-            android:roundIcon="@mipmap/ic_launcher_expressive_cookie_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- Oval (Expressive) -->
-        <activity-alias
-            android:name=".IconExpressiveOval"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_expressive_oval"
-            android:roundIcon="@mipmap/ic_launcher_expressive_oval_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- Pill (Expressive) -->
-        <activity-alias
-            android:name=".IconExpressivePill"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_expressive_pill"
-            android:roundIcon="@mipmap/ic_launcher_expressive_pill_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
 
 
         <!-- Files Flow hands to other apps: recap cards and playlist files, only from their cache folders. -->

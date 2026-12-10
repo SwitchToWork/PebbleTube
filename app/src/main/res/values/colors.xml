@@ -27,5 +27,11 @@
     <color name="splash_background_light">#FFFFFF</color>
     <color name="splash_background_dark">#0F0F0F</color>
     <color name="splash_background_black">#000000</color>
+    <color name="icon_bg_pt_cream">#F2F5EA</color>
+    <color name="icon_bg_pt_dark">#191C17</color>
+    <color name="icon_bg_pt_pitch">#000000</color>
+    <color name="icon_bg_pt_white">#FFFFFF</color>
+    <color name="icon_bg_pt_sage">#4C6B2F</color>
+    <color name="icon_bg_pt_ink">#12140F</color>
 </resources>
 
