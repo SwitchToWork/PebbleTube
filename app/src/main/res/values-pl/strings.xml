@@ -247,7 +247,7 @@
     <string name="chapters">Sekcje</string>
     <string name="artist">Artysta</string>
     <string name="playlist">Playlista</string>
-    <string name="app_name_uppercase">FLOW</string>
+    <string name="app_name_uppercase">PEBBLETUBE</string>
     <string name="notification_badge_9_plus">9+</string>
     <string name="personalized_feed">Twoja spersonalizowana zawartość</string>
     <string name="import_newpipe_backup">Importuj kopię zapasową z NewPipe</string>
@@ -1347,7 +1347,7 @@
     <string name="subtitle_bold_text">Pogrubiony Tekst</string>
     <string name="subtitle_reset_default">Przywróć Domyślne</string>
     <string name="done">Gotowe</string>
-    <string name="about_reddit_subtitle">r/Flow_Official</string>
+    <string name="about_reddit_subtitle">r/PebbleTube</string>
     <string name="off">Wyłącz</string>
     <string name="cast_to_tv">Prześlij na TV</string>
     <string name="loop_video">Zapętl Film</string>

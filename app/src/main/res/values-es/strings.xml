@@ -228,7 +228,7 @@
     <string name="album_art">Caratula del álbum</string>
     <string name="views_template">%1$s visualizaciones</string>
     <string name="chapters">Capítulos</string>
-    <string name="app_name_uppercase">FLOW</string>
+    <string name="app_name_uppercase">PEBBLETUBE</string>
     <string name="notification_badge_9_plus">9+</string>
     <string name="personalized_feed">Tu feed personal</string>
     <string name="import_newpipe_backup">Importar respaldo de NewPipe</string>
@@ -2064,9 +2064,9 @@
     <string name="download_sabr_failed">Error en la descarga SABR</string>
     <string name="download_sabr_failed_try_again">Error en la descarga SABR. Inténtalo de nuevo.</string>
     <string name="about_creator_name">A-EDev</string>
-    <string name="about_website_address">flow-tube.org</string>
+    <string name="about_website_address">github.com/SwitchToWork/PebbleTube</string>
     <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/Flow_Official</string>
+    <string name="about_reddit_subtitle">r/PebbleTube</string>
     <string name="about_license_name">GNU GPL v3</string>
     <string name="discord_presence_title">Discord Rich Presence</string>
     <string name="discord_presence_enable">Compartir actividad de reproducción</string>
@@ -2259,7 +2259,7 @@
     <string name="subscriptions_failed_channels_more">%1$s y %2$d más</string>
     <string name="comment_edited">Editado</string>
     <string name="notif_background_restricted_title">Las verificaciones en segundo plano están restringidas</string>
-    <string name="notif_background_restricted_subtitle">Android bloquea las comprobaciones cuando Flows está cerrado. Toca para permitir actividad en segundo plano.</string>
+    <string name="notif_background_restricted_subtitle">Android bloquea las comprobaciones cuando PebbleTubes está cerrado. Toca para permitir actividad en segundo plano.</string>
     <string name="audio_track_original">Original</string>
     <string name="audio_track_dubbed">Doblado</string>
     <string name="empty_saved_shorts">Aún no tienes Shorts guardados</string>

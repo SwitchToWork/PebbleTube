@@ -416,7 +416,7 @@
     <string name="channel_links">ਲਿੰਕ</string>
     <string name="artist">ਕਲਾਕਾਰ</string>
     <string name="playlist">ਪਲੇਲਿਸਟ</string>
-    <string name="app_name_uppercase">FLOW</string>
+    <string name="app_name_uppercase">PEBBLETUBE</string>
     <string name="notification_badge_9_plus">9+</string>
     <string name="personalized_feed">ਤੁਹਾਡੀ ਵਿਅਕਤੀਗਤ ਫੀਡ</string>
     <plurals name="videos_curated_template">
@@ -1814,9 +1814,9 @@
     <string name="about_creator">ਸਿਰਜਣਹਾਰ</string>
     <string name="about_creator_name">ਏ-ਈਡੀਵ</string>
     <string name="about_website">ਵੈੱਬਸਾਈਟ</string>
-    <string name="about_website_address">flow-tube.org</string>
+    <string name="about_website_address">github.com/SwitchToWork/PebbleTube</string>
     <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/Flow_Official</string>
+    <string name="about_reddit_subtitle">r/PebbleTube</string>
     <string name="github_subtitle">ਸਰੋਤ ਕੋਡ ਅਤੇ ਮੁੱਦੇ</string>
     <string name="newpipe_extractor_title">NewPipe Extractor</string>
     <string name="newpipe_extractor_subtitle">ਕੋਰ ਐਕਸਟਰੈਕਸ਼ਨ ਲਾਇਬ੍ਰੇਰੀ</string>

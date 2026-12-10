@@ -289,7 +289,7 @@
     <string name="artist">Nghệ sĩ</string>
     <string name="playlist">Danh sách phát</string>
     <string name="playlist_visibility_metadata">%1$s • %2$s</string>
-    <string name="app_name_uppercase">FLOW</string>
+    <string name="app_name_uppercase">PEBBLETUBE</string>
     <string name="notification_badge_9_plus">9+</string>
     <string name="personalized_feed">Bảng tin cá nhân hóa</string>
     <string name="import_newpipe_backup">Nhập sao lưu NewPipe</string>
@@ -1205,9 +1205,9 @@
     <string name="about_creator">Tác giả</string>
     <string name="about_creator_name">A-EDev</string>
     <string name="about_website">Trang web</string>
-    <string name="about_website_address">flow-tube.org</string>
+    <string name="about_website_address">github.com/SwitchToWork/PebbleTube</string>
     <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/Flow_Official</string>
+    <string name="about_reddit_subtitle">r/PebbleTube</string>
     <string name="github_subtitle">Mã nguồn &amp; báo lỗi</string>
     <string name="newpipe_extractor_title">NewPipe Extractor</string>
     <string name="newpipe_extractor_subtitle">Thư viện trích xuất cốt lõi</string>

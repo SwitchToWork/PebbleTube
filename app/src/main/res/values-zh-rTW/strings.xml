@@ -328,7 +328,7 @@
     <string name="chapters">章節</string>
     <string name="artist">藝人</string>
     <string name="playlist">播放清單</string>
-    <string name="app_name_uppercase">FLOW</string>
+    <string name="app_name_uppercase">PEBBLETUBE</string>
     <string name="notification_badge_9_plus">9+</string>
     <string name="unsubscribed_from_template">已取消訂閱 %1$s</string>
     <string name="hide_channel_shorts">隱藏此頻道的 Shorts</string>
@@ -1974,9 +1974,9 @@
     <string name="about_creator">開發者</string>
     <string name="about_creator_name">A-EDev</string>
     <string name="about_website">網站</string>
-    <string name="about_website_address">flow-tube.org</string>
+    <string name="about_website_address">github.com/SwitchToWork/PebbleTube</string>
     <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/Flow_Official</string>
+    <string name="about_reddit_subtitle">r/PebbleTube</string>
     <string name="github_subtitle">原始碼與問題回報</string>
     <string name="newpipe_extractor_title">NewPipe Extractor</string>
     <string name="newpipe_extractor_subtitle">核心擷取函式庫</string>

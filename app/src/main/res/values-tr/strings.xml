@@ -210,7 +210,7 @@
     <string name="views_template">%1$s görüntüleme</string>
     <string name="artist">Sanatçı</string>
     <string name="playlist">Oynatma listesi</string>
-    <string name="app_name_uppercase">FLOW</string>
+    <string name="app_name_uppercase">PEBBLETUBE</string>
     <string name="notification_badge_9_plus">9+</string>
     <string name="import_newpipe_backup">NewPipe Yedeğini içe aktar</string>
     <string name="importing_from_backup">NewPipe yedeğinden abonelikler içe aktarılıyor...</string>
@@ -2810,9 +2810,9 @@
     </plurals>
     <string name="support_flow_open_collective">Open Collective\'de PebbleTube\'u destekle</string>
     <string name="about_creator_name">A-EDev</string>
-    <string name="about_website_address">flow-tube.org</string>
+    <string name="about_website_address">github.com/SwitchToWork/PebbleTube</string>
     <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/Flow_Official</string>
+    <string name="about_reddit_subtitle">r/PebbleTube</string>
     <string name="about_notices">Açık kaynak bildirimleri</string>
     <string name="about_notices_summary">Diğer projelerden kelime listeleri ve kodlar</string>
     <string name="about_license_name">GNU GPL v3</string>

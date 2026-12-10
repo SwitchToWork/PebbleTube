@@ -413,7 +413,7 @@
     <string name="channel_links">پیوندها</string>
     <string name="artist">هنرمند</string>
     <string name="playlist">لیست پخش</string>
-    <string name="app_name_uppercase">FLOW</string>
+    <string name="app_name_uppercase">PEBBLETUBE</string>
     <string name="notification_badge_9_plus">9+</string>
     <string name="personalized_feed">فید شخصی شما</string>
     <plurals name="videos_curated_template">
@@ -1811,9 +1811,9 @@
     <string name="about_creator">خالق</string>
     <string name="about_creator_name">A-EDev</string>
     <string name="about_website">وب سایت</string>
-    <string name="about_website_address">flow-tube.org</string>
+    <string name="about_website_address">github.com/SwitchToWork/PebbleTube</string>
     <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/Flow_Official</string>
+    <string name="about_reddit_subtitle">r/PebbleTube</string>
     <string name="github_subtitle">کد منبع و مسائل</string>
     <string name="newpipe_extractor_title">NewPipe Extractor</string>
     <string name="newpipe_extractor_subtitle">کتابخانه استخراج هسته</string>

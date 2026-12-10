@@ -185,7 +185,7 @@
     <string name="notif_type_reminders">تذكيرات وقت استخدام الشاشة</string>
     <string name="notif_type_reminders_subtitle">تذكيرات بمواعيد النوم و الإستراحة من إدارة الوقت</string>
     <string name="notif_type_updates">تحديثات التطبيق</string>
-    <string name="notif_type_updates_subtitle">نبهني عندما يتوفر تحديث جديد لFlow</string>
+    <string name="notif_type_updates_subtitle">نبهني عندما يتوفر تحديث جديد لPebbleTube</string>
     <string name="notif_type_general">الإشعارات العامة</string>
     <string name="notif_type_general_subtitle">تنبيهات وإعلانات متنوعة من التطبيق</string>
     <string name="notif_system_settings">إعدادات إشعارات النظام</string>
@@ -757,7 +757,7 @@
     <string name="stats_topics">المواضيع</string>
     <string name="empty_bubble_cloud_message">شاهد بعض الفيديوهات لتوسيع دائرة اهتمامك!</string>
     <string name="export_profile_data">تصدير بيانات الملف الشخصي</string>
-    <string name="flow_neural_profile_export_subject">تصدير ملف تعريف التدفق العصبي لFlow</string>
+    <string name="flow_neural_profile_export_subject">تصدير ملف تعريف التدفق العصبي لPebbleTube</string>
     <string name="screen_title_music_library">مكتبة الموسيقى</string>
     <string name="header_your_collection">مجموعتك</string>
     <string name="subtitle_liked_music">الأغاني المفضلة لديك</string>
@@ -1052,7 +1052,7 @@
     <string name="ago">منذ</string>
     <string name="since">منذ</string>
     <string name="play_next_desc">يُشغّل بعد الأغنية الحالية</string>
-    <string name="app_name_uppercase">FLOW</string>
+    <string name="app_name_uppercase">PEBBLETUBE</string>
     <string name="notification_badge_9_plus">9+</string>
     <string name="explicit">صريحة</string>
     <string name="filter_hd">HD</string>
@@ -1612,7 +1612,7 @@
     <string name="live_chat_show">إظهار الدردشة</string>
     <string name="live_chat_hide">إخفاء الدردشة</string>
     <string name="live_chat_jump_to_latest">إنتقل إلى أحدث رسالة دردشة</string>
-    <string name="donation_prompt_title">هل تستمتع بFlow؟</string>
+    <string name="donation_prompt_title">هل تستمتع بPebbleTube؟</string>
     <string name="donation_prompt_message">PebbleTube مجاني ومفتوح المصدر وخالٍ من الإعلانات. إذا كان PebbleTube يستحق مكانًا على هاتفك، فإن القليل من الدعم يساعد على استمراره.</string>
     <string name="donation_prompt_methods">Open Collective · Patreon · Bitcoin · Ethereum · Solana · USDT · Monero</string>
     <string name="donation_prompt_support">إدعم التطوير</string>
@@ -2121,9 +2121,9 @@
     <string name="discord_presence_gateway_warning">يستخدم هذا تسجيل الدخول عبر رمز Discord الخاص بك بدلًا من تسجيل الدخول الرسمي. هذا يخالف شروط خدمة Discord وقد يؤدي إلى تقييد حسابك أو حظره.</string>
     <string name="discord_presence_risk_dialog_title">هل تقبل مخاطر استخدام حساب Discord؟</string>
     <string name="about_creator_name">A-EDev</string>
-    <string name="about_website_address">flow-tube.org</string>
+    <string name="about_website_address">github.com/SwitchToWork/PebbleTube</string>
     <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/Flow_Official</string>
+    <string name="about_reddit_subtitle">r/PebbleTube</string>
     <string name="about_license_name">GNU GPL v3</string>
     <string name="discord_presence_risk_dialog_body">عند الاتصال، تمنح PebbleTube رمز Discord الخاص بك. يبقى مشفّرًا على هذا الجهاز ولا يُرسل إلا إلى Discord. تخالف هذه الطريقة شروط خدمة Discord، لذا قد يتم تقييد حسابك أو حظره.</string>
     <string name="discord_presence_risk_accept">أنا أفهم، اتصل</string>

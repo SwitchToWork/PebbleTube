@@ -324,7 +324,7 @@
     <string name="notifications">Сповіщення</string>
     <string name="since">З</string>
     <string name="chapters">Частини</string>
-    <string name="app_name_uppercase">FLOW</string>
+    <string name="app_name_uppercase">PEBBLETUBE</string>
     <string name="unsubscribed_from_template">Відписано від %1$s</string>
     <string name="recent_searches">Нещодавні пошуки</string>
     <string name="end_of_results">Кінець результатів</string>
@@ -1982,9 +1982,9 @@
     <string name="ui_in_library">В бібліотеці</string>
     <string name="ui_flow_logo">Логотип PebbleTube</string>
     <string name="about_creator_name">A-EDev</string>
-    <string name="about_website_address">flow-tube.org</string>
+    <string name="about_website_address">github.com/SwitchToWork/PebbleTube</string>
     <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/Flow_Official</string>
+    <string name="about_reddit_subtitle">r/PebbleTube</string>
     <string name="about_license_name">GNU GPL v3</string>
     <string name="discord_error_enable_before_connect">Увімкніть Розширену активність у Discord перед прив’язуванням облікового запису.</string>
     <string name="discord_error_unavailable">Розширена активність у Discord недоступна у цій збірці.</string>

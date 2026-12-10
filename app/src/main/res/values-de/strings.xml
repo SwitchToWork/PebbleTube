@@ -197,7 +197,7 @@
     <string name="chapters">Kapitel</string>
     <string name="artist">Künstler</string>
     <string name="playlist">Playlist</string>
-    <string name="app_name_uppercase">FLOW</string>
+    <string name="app_name_uppercase">PEBBLETUBE</string>
     <string name="notification_badge_9_plus">9+</string>
     <string name="personalized_feed">Dein persönlicher Feed</string>
     <string name="import_newpipe_backup">NewPipe-Backup importieren</string>
@@ -1444,7 +1444,7 @@
     <string name="about_creator_name">A-EDev</string>
     <string name="about_website_address">flow.aedev.me</string>
     <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/Flow_Official</string>
+    <string name="about_reddit_subtitle">r/PebbleTube</string>
     <string name="github_subtitle">Quellcode &amp; Probleme</string>
     <string name="newpipe_extractor_title">NewPipe Extractor</string>
     <string name="about_license_name">GNU GPL v3</string>
@@ -2696,7 +2696,7 @@
     <string name="eq_bass_boost">Bassverstärkung</string>
     <string name="eq_edit">Equalizer bearbeiten</string>
     <string name="eq_system">System-Equalizer</string>
-    <string name="eq_system_desc">Fügt Flows eigenem Equalizer hinzu</string>
+    <string name="eq_system_desc">Fügt PebbleTubes eigenem Equalizer hinzu</string>
     <string name="eq_graph_description">Antwortkurve, %1$d Bänder. Ziehen Sie einen Punkt, um ihn zu ändern.</string>
     <string name="eq_graph_hint">Tippen Sie auf die Kurve, um ein Band hinzuzufügen</string>
     <string name="eq_name_taken">Es existiert eine Voreinstellung mit diesem Namen</string>

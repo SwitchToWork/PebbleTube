@@ -273,7 +273,7 @@
     <string name="library_local_media_subtitle">このデバイスで動画や音楽を再生する</string>
     <string name="local_media_empty_title">%1$s が見つかりませんでした</string>
     <string name="local_media_empty_body">このデバイスに保存されている動画や音楽はここに表示されます。</string>
-    <string name="local_media_permission_body">Flowがローカルの動画や音楽を見つけて再生できるように、メディアへのアクセスを許可してください。</string>
+    <string name="local_media_permission_body">PebbleTubeがローカルの動画や音楽を見つけて再生できるように、メディアへのアクセスを許可してください。</string>
     <string name="local_media_grant">アクセスを許可</string>
     <string name="cancel">キャンセル</string>
     <string name="empty_watch_history">視聴履歴がありません</string>
@@ -532,7 +532,7 @@
     <string name="transcript_language">言語</string>
     <string name="channel_links">リンク</string>
     <string name="artist">アーティスト</string>
-    <string name="app_name_uppercase">FLOW</string>
+    <string name="app_name_uppercase">PEBBLETUBE</string>
     <string name="notification_badge_9_plus">9+</string>
     <string name="personalized_feed">あなたのパーソナライズされたフィード</string>
     <string name="import_newpipe_backup">NewPipe バックアップのインポート</string>
@@ -814,7 +814,7 @@
     <string name="settings_item_export_data_subtitle">データをバックアップする</string>
     <string name="settings_item_import_data">データのインポート</string>
     <string name="settings_item_import_data_subtitle">バックアップから復元または他のアプリからインポート</string>
-    <string name="settings_item_about_flow">Flowについて</string>
+    <string name="settings_item_about_flow">PebbleTubeについて</string>
     <string name="settings_item_about_flow_subtitle">バージョン、ライセンス、寄稿者</string>
     <string name="settings_item_support">サポートと寄付</string>
     <string name="settings_item_support_subtitle">PebbleTube の開発サポートを支援する</string>
@@ -1043,7 +1043,7 @@
     <string name="theme_desc_sky_blue">明るく開放的なスカイブルーのパレット。</string>
     <string name="theme_name_cream_paper">クリームペーパー</string>
     <string name="theme_desc_cream_paper">温かみのある紙調で、日中の快適な読書に最適です。</string>
-    <string name="theme_name_classic_dark">Flowのデフォルト</string>
+    <string name="theme_name_classic_dark">PebbleTubeのデフォルト</string>
     <string name="theme_desc_classic_dark">YouTube の赤いアクセントが付いたオリジナルの PebbleTube パレット。</string>
     <string name="theme_name_true_black">トゥルーブラック</string>
     <string name="theme_desc_true_black">ピュアOLED</string>
@@ -1278,7 +1278,7 @@
     <string name="player_settings_background_play">バックグラウンド再生</string>
     <string name="pip_listen_in_background">バックグラウンドで聞く</string>
     <string name="player_settings_background_play_subtitle">アプリがバックグラウンドでも再生を続ける</string>
-    <string name="player_settings_keep_playing_after_swipe">Flowを閉じた後も再生を続けます</string>
+    <string name="player_settings_keep_playing_after_swipe">PebbleTubeを閉じた後も再生を続けます</string>
     <string name="player_settings_keep_playing_after_swipe_subtitle">PebbleTube をスワイプして最近使用したアプリから離れると、再生が続行されます</string>
     <string name="player_settings_shorts_background_play">Shorts バックグラウンド再生</string>
     <string name="player_settings_shorts_background_play_subtitle">アプリがバックグラウンドで動作しているときに Shorts の再生を続ける</string>
@@ -1749,7 +1749,7 @@
         <item quantity="other">%1$d スレッド</item>
     </plurals>
     <string name="support_donations_title">サポートと寄付</string>
-    <string name="support_flow_dev_title">Flow開発をサポート</string>
+    <string name="support_flow_dev_title">PebbleTube開発をサポート</string>
     <string name="support_flow_dev_desc">PebbleTube が役立つ場合は、Open Collective、Patreon、または以下の暗号でサポートできます。ありがとう！</string>
     <string name="support_flow_open_collective">Open Collective で PebbleTube をサポート</string>
     <string name="support_flow_patreon">Patreon で PebbleTube をサポート</string>
@@ -1765,9 +1765,9 @@
     <string name="about_creator">クリエイター</string>
     <string name="about_creator_name">A-EDev</string>
     <string name="about_website">ウェブサイト</string>
-    <string name="about_website_address">flow-tube.org</string>
+    <string name="about_website_address">github.com/SwitchToWork/PebbleTube</string>
     <string name="about_reddit">Reddit</string>
-    <string name="about_reddit_subtitle">r/Flow_Official</string>
+    <string name="about_reddit_subtitle">r/PebbleTube</string>
     <string name="github_subtitle">ソースコードと問題点</string>
     <string name="newpipe_extractor_title">NewPipe Extractor</string>
     <string name="newpipe_extractor_subtitle">コア抽出ライブラリ</string>
@@ -2285,7 +2285,7 @@
     <string name="download_menu_style_compact_desc">編集可能なタイトル、ドロップダウン、スレッド数</string>
     <string name="download_ask_every_time_title">毎回尋ねる</string>
     <string name="download_ask_every_time_summary">オフの場合、ダウンロードではダウンロード品質が使用されます</string>
-    <string name="share_download_with_flow">Flowでダウンロード</string>
+    <string name="share_download_with_flow">PebbleTubeでダウンロード</string>
     <string name="share_download_not_a_video">共有リンクからダウンロードできるのは動画のみです</string>
     <string name="downloads_storage_card_title">ストレージの概要</string>
     <string name="downloads_storage_card_summary">ダウンロードの上部に使用済みスペースと空きスペースを表示します</string>
@@ -3045,7 +3045,7 @@
     <string name="no_match_found">一致するものが見つかりませんでした</string>
     <string name="recognition_error">認識に失敗しました</string>
     <string name="try_again">もう一度やり直してください</string>
-    <string name="search_in_flow">Flowで検索</string>
+    <string name="search_in_flow">PebbleTubeで検索</string>
     <string name="recognition_search_history">認識された曲を検索</string>
     <string name="recognition_history_empty">認識された曲がここに表示されます</string>
     <string name="recognition_clear_history">履歴をクリアしますか？</string>
@@ -3083,7 +3083,7 @@
     <string name="discord_error_not_initialized">Discord リッチ プレゼンスが初期化されていません。</string>
     <string name="discord_error_enable_before_connect">アカウントを接続する前に、Discord リッチ プレゼンスを有効にしてください。</string>
     <string name="discord_error_unavailable">このビルドでは Discord リッチ プレゼンスは利用できません。</string>
-    <string name="discord_error_open_flow">Discordに接続する前にFlowを開いてください。</string>
+    <string name="discord_error_open_flow">Discordに接続する前にPebbleTubeを開いてください。</string>
     <string name="discord_error_connection_in_progress">Discord 接続はすでに進行中です。</string>
     <string name="discord_error_login_timeout">Discordのサインインがタイムアウトになりました。</string>
     <string name="discord_error_login_cancelled">Discordの接続が解除されました。</string>
@@ -3097,7 +3097,7 @@
     <string name="discord_error_heartbeat_unacknowledged">Discord Gateway のハートビートが認識されませんでした。</string>
     <string name="discord_error_heartbeat_failed">Discord ゲートウェイのハートビートが失敗しました。</string>
     <string name="discord_account_fallback">Discordユーザー</string>
-    <string name="discord_presence_playing_fallback">Flowで再生中</string>
+    <string name="discord_presence_playing_fallback">PebbleTubeで再生中</string>
     <string name="discord_presence_by_creator">%1$s によって</string>
     <string name="settings_item_interface_mode">インターフェースモード</string>
     <string name="settings_item_interface_mode_subtitle">自動、モバイル、または TV レイアウトを選択します</string>
@@ -3205,7 +3205,7 @@
     <string name="ui_navigate">ナビゲート</string>
     <string name="ui_options">オプション</string>
     <string name="ui_selected">選択済み</string>
-    <string name="ui_flow_logo">Flowロゴ</string>
+    <string name="ui_flow_logo">PebbleTubeロゴ</string>
     <string name="ui_list_view">リストビュー</string>
     <string name="ui_grid_view">グリッドビュー</string>
     <string name="ui_back">戻る</string>
@@ -3700,7 +3700,7 @@
     <string name="settings_backup_tab_auto">自動</string>
     <string name="settings_backup_full">完全バックアップ</string>
     <string name="settings_backup_individual">個別にエクスポート</string>
-    <string name="settings_backup_restore_flow">Flowから復元</string>
+    <string name="settings_backup_restore_flow">PebbleTubeから復元</string>
     <string name="settings_backup_source_youtube">YouTube と Google Takeout （Google データのアーカイブ）</string>
     <string name="settings_backup_source_newpipe">NewPipe</string>
     <string name="settings_backup_source_libretube">LibreTube</string>
@@ -3901,7 +3901,7 @@
     <string name="recap_source_all">すべて</string>
     <string name="recap_source_video">動画</string>
     <string name="recap_source_music">音楽</string>
-    <string name="recap_total_time">Flowの時間</string>
+    <string name="recap_total_time">PebbleTubeの時間</string>
     <string name="recap_delta_up">以前よりも %1$s 増加</string>
     <string name="recap_delta_down">以前よりも %1$s 減少</string>
     <string name="recap_delta_same">前回とほぼ同じ</string>
@@ -3978,7 +3978,7 @@
     <string name="recap_ready_body">見たり聞いたりしたものを確認し、必要に応じて共有してください</string>
     <string name="recap_ready_open">開く</string>
     <string name="recap_ready_dismiss">今はしない</string>
-    <string name="recap_story_intro">%1$s のFlow</string>
+    <string name="recap_story_intro">%1$s のPebbleTube</string>
     <plurals name="recap_story_intro_body">
         <item quantity="other">%d 日間にわたる</item>
     </plurals>
@@ -4005,7 +4005,7 @@
     <string name="recap_story_next">次へ</string>
     <string name="recap_story_previous">前へ</string>
     <string name="recap_story_page">ページ %1$d/%2$d</string>
-    <string name="recap_story_made_with">Flowによる作成</string>
+    <string name="recap_story_made_with">PebbleTubeによる作成</string>
     <string name="recap_story_pause">一時停止</string>
     <string name="recap_story_play">再生</string>
     <string name="recap_summary_top_channel">トップチャンネル</string>
@@ -4265,7 +4265,7 @@
     <string name="settings_quality_lower_when_small">ミニプレイヤー・ピクチャーインピクチャーでは低画質</string>
     <string name="quality_auto_with_resolution">自動 (%1$s)</string>
     <string name="export_playlists_title">再生リスト</string>
-    <string name="export_playlists_desc">再生リスト、後で見る、高評価した動画や保存したショート動画などをまとめ、Flowが認識できるデータにします</string>
+    <string name="export_playlists_desc">再生リスト、後で見る、高評価した動画や保存したショート動画などをまとめ、PebbleTubeが認識できるデータにします</string>
     <string name="lyrics_glow_bright">発光</string>
     <string name="lyrics_on_lock_screen">ロック画面での歌詞</string>
     <string name="lyrics_animation_calm_detail">塗りつぶす、動かさない</string>

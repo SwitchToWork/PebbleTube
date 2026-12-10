@@ -4,7 +4,7 @@ import java.net.URLEncoder
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
-private const val NEW_ISSUE_URL = "https://github.com/Flow-Tube/Flow/issues/new"
+private const val NEW_ISSUE_URL = "https://github.com/SwitchToWork/PebbleTube/issues/new"
 private const val APP_PACKAGE = "com.pebblify.youtube"
 private const val MAX_URL_LOG_CHARS = 1_500
 private const val MAX_URL_ACTUAL_CHARS = 300
