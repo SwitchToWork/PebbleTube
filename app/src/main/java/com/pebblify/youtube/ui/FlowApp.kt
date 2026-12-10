@@ -472,7 +472,17 @@ fun FlowApp(
                             Modifier
                                 .padding(if (isInPipMode) PaddingValues(0.dp) else contentPadding)
                                 .nestedScroll(navScrollState.nestedScrollConnection)
-                                .pebbleBackdropSource(pebbleBackdrop),
+                                // Recorded only while the bar is actually on screen: a full-screen
+                                // player or an expanded sheet has nothing over the content to
+                                // blur, and copying a video frame into a layer every frame is
+                                // the most expensive thing this app could do for no picture.
+                                .then(
+                                    if (barComposed) {
+                                        Modifier.pebbleBackdropSource(pebbleBackdrop)
+                                    } else {
+                                        Modifier
+                                    },
+                                ),
                     ) {
                         if (needsOnboarding != null) {
                             val homeViewModel: HomeViewModel = hiltViewModel(activity!!)
