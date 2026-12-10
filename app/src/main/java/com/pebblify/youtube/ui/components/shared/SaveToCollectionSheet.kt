@@ -2,7 +2,7 @@ package com.pebblify.youtube.ui.components.shared
 
 import com.pebblify.youtube.ui.pebble.PebblifyIcons
 
-import com.pebblify.youtube.ui.pebble.pebbleGlassSurfaceColor
+import com.pebblify.youtube.ui.pebble.pebble
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -76,7 +76,7 @@ fun SaveToCollectionSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberFlowSheetState(),
-        containerColor = pebbleGlassSurfaceColor(),
+        containerColor = pebble.card,
         dragHandle = { BottomSheetDefaults.DragHandle() },
     ) {
         CollectionSheetContent(

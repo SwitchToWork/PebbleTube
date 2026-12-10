@@ -76,16 +76,16 @@ internal fun PebbleNavBar(
                 )
                 .padding(horizontal = PebbleDim.gutter, vertical = 8.dp)
                 .height(66.dp)
-                // Frosted: the page's own wash, blurred, with the card's frost over it. The slab is
-                // glass so the feed keeps moving under it as you scroll, which is the whole point of
-                // a bar that floats over the content rather than sitting in a gutter of its own.
-                .pebbleGlass(
-                    backdrop = backdrop,
-                    shape = shape,
-                    tint = glassTint(pal),
-                    border = glassRim(pal),
-                    frozen = glassFrozen,
-                )
+                // The slab is a solid card.
+                //
+                // It was glass: the page recorded into a layer and blurred under it. On a feed that
+                // scrolls that is a full-screen copy and a blur every frame, and it is what made
+                // switching tabs stutter — the cost lands exactly when a screen is being composed.
+                // Pebble's bar reads the same either way: it is a slab with a hairline, and the
+                // picture behind it is a wash rather than anything you were looking at.
+                .clip(shape)
+                .background(pal.card)
+                .border(1.dp, pal.hair, shape)
                 .padding(horizontal = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(2.dp),
@@ -113,7 +113,9 @@ internal fun RowScope.PebbleNavItem(
     // The chosen pill is the accent's wash laid on the glass; the others are the glass itself.
     val fill by animateColorAsState(if (selected) pal.soft.copy(alpha = 0.92f) else Color.Transparent, label = "navFill")
     val tint by animateColorAsState(if (selected) pal.accentDeep else pal.muted, label = "navTint")
-    val stretch by animateFloatAsState(if (selected && showsLabel) 1.4f else 1f, label = "navStretch")
+    // Not animated: a weight that springs re-measures the whole row on every frame of a tab
+    // change, which is the one moment the bar must not cost anything.
+    val stretch = if (selected && showsLabel) 1.4f else 1f
 
     Box(
         modifier =

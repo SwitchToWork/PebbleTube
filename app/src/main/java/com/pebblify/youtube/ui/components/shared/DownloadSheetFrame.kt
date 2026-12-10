@@ -2,7 +2,7 @@ package com.pebblify.youtube.ui.components.shared
 
 import com.pebblify.youtube.ui.pebble.PebblifyIcons
 
-import com.pebblify.youtube.ui.pebble.pebbleGlassSurfaceColor
+import com.pebblify.youtube.ui.pebble.pebble
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -100,7 +100,7 @@ internal fun DownloadSheetFrame(
         dismissible = !slot.asSidePanel,
         dismissOnOutsideTap = false,
         shape = RectangleShape,
-        containerColor = pebbleGlassSurfaceColor(),
+        containerColor = pebble.card,
         onProgressChange = slot.onProgressChange,
         header = { dragModifier ->
             FlowSheetHeader(

@@ -1,7 +1,6 @@
 package com.pebblify.youtube.ui.components.musicplayer.mini
 
 import com.pebblify.youtube.ui.pebble.pebble
-import com.pebblify.youtube.ui.pebble.pebbleGlassSurfaceColor
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -82,7 +81,7 @@ internal fun MiniBarSurface(
             MiniBarBackground.APP_THEME -> {
                 // The mini bar is a piece of glass lying on the page, not a second surface: it takes
                 // the frost, so the content scrolling under it stays visible as movement.
-                Modifier.background(pebbleGlassSurfaceColor())
+                Modifier.background(pebble.card)
             }
 
             MiniBarBackground.BLACK -> {
@@ -91,7 +90,7 @@ internal fun MiniBarSurface(
 
             MiniBarBackground.OUTLINED -> {
                 Modifier
-                    .background(pebbleGlassSurfaceColor())
+                    .background(pebble.card)
                     .border(OutlineWidth, pebble.hair, RoundedCornerShape(MediaMiniBarDefaults.CornerRadius))
             }
         }

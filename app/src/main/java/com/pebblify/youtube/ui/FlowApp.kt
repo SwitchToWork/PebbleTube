@@ -81,9 +81,6 @@ import com.pebblify.youtube.ui.screens.update.UPDATE_ROUTE
 import com.pebblify.youtube.ui.screens.update.UpdateLaunchEffect
 import com.pebblify.youtube.ui.pebble.PebbleDim
 import com.pebblify.youtube.ui.pebble.pebble
-import com.pebblify.youtube.ui.pebble.pebbleGlassSurfaceColor
-import com.pebblify.youtube.ui.pebble.pebbleBackdropSource
-import com.pebblify.youtube.ui.pebble.rememberPebbleBackdrop
 import com.pebblify.youtube.ui.theme.ThemeMode
 import com.pebblify.youtube.ui.theme.ThemeVariant
 import com.pebblify.youtube.ui.utils.rememberPowerSaveMode
@@ -410,22 +407,7 @@ fun FlowApp(
                 miniPlayerBesideShrunkBar =
                     bottomNavLook.style == NavBarStyle.FLOATING && bottomNavLook.scroll == NavBarScroll.SHRINK && bottomNavLook.miniBeside,
             )
-        // The page content is recorded once here, so the chrome floating over it — the nav slab
-        // today, a sheet or the mini player next — blurs what is actually behind it rather than
-        // approximating it with a colour.
-        val pebbleBackdrop = rememberPebbleBackdrop()
-        // While a screen slides, the content under the bar is in motion and its blur is re-recorded
-        // every frame for something nobody can read anyway. Holding the last capture for the length
-        // of the transition is what keeps a tab change from dropping frames.
-        var glassFrozen by remember { mutableStateOf(false) }
-        LaunchedEffect(currentEntry) {
-            glassFrozen = true
-            delay(400)
-            glassFrozen = false
-        }
         FlowNavigationChrome(
-            glassBackdrop = pebbleBackdrop,
-            glassFrozen = { glassFrozen },
             tabs = navigationTabs,
             selectedTab = highlightedTab(currentTab, navigationTabs),
             ownerTab = ownerTab,
@@ -471,18 +453,7 @@ fun FlowApp(
                         modifier =
                             Modifier
                                 .padding(if (isInPipMode) PaddingValues(0.dp) else contentPadding)
-                                .nestedScroll(navScrollState.nestedScrollConnection)
-                                // Recorded only while the bar is actually on screen: a full-screen
-                                // player or an expanded sheet has nothing over the content to
-                                // blur, and copying a video frame into a layer every frame is
-                                // the most expensive thing this app could do for no picture.
-                                .then(
-                                    if (barComposed) {
-                                        Modifier.pebbleBackdropSource(pebbleBackdrop)
-                                    } else {
-                                        Modifier
-                                    },
-                                ),
+                                .nestedScroll(navScrollState.nestedScrollConnection),
                     ) {
                         if (needsOnboarding != null) {
                             val homeViewModel: HomeViewModel = hiltViewModel(activity!!)
@@ -612,7 +583,7 @@ fun FlowApp(
             androidx.compose.material3.Snackbar(
                 snackbarData = data,
                 shape = androidx.compose.foundation.shape.RoundedCornerShape(PebbleDim.pill),
-                containerColor = pebbleGlassSurfaceColor(),
+                containerColor = pal.card,
                 contentColor = pal.ink,
                 actionColor = pal.accentDeep,
                 dismissActionContentColor = pal.muted,

@@ -29,7 +29,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
-import com.pebblify.youtube.ui.pebble.pebbleGlassSurfaceColor
+import com.pebblify.youtube.ui.pebble.pebble
 import com.pebblify.youtube.data.model.RichTextTarget
 import com.pebblify.youtube.data.model.Video
 import com.pebblify.youtube.data.model.plainRichText
@@ -148,7 +148,7 @@ fun FlowDescriptionBottomSheet(
         dismissible = enableVerticalDismiss,
         dismissOnOutsideTap = dismissOnOutsideTap,
         shape = RectangleShape,
-        containerColor = pebbleGlassSurfaceColor(),
+        containerColor = pebble.card,
         onProgressChange = onSheetProgressChange,
         header = { dragModifier ->
             FlowSheetHeader(

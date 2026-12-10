@@ -41,7 +41,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
-import com.pebblify.youtube.ui.pebble.pebbleGlassSurfaceColor
+import com.pebblify.youtube.ui.pebble.pebble
 import com.pebblify.youtube.data.local.PlayerPreferences
 import com.pebblify.youtube.player.SleepTimerManager
 import com.pebblify.youtube.ui.components.shared.FlowBottomSheet
@@ -259,7 +259,7 @@ private fun FlowSleepTimerBottomSheet(
         dismissible = enableVerticalDismiss,
         dismissOnOutsideTap = false,
         shape = RectangleShape,
-        containerColor = pebbleGlassSurfaceColor(),
+        containerColor = pebble.card,
         onProgressChange = onSheetProgressChange,
         header = { dragModifier ->
             FlowSheetHeader(

@@ -36,7 +36,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
-import com.pebblify.youtube.ui.pebble.pebbleGlassSurfaceColor
+import com.pebblify.youtube.ui.pebble.pebble
 
 private val SheetBottomPadding: Dp = 24.dp
 private val HeaderPadding = PaddingValues(horizontal = 24.dp, vertical = 16.dp)
@@ -67,7 +67,7 @@ fun MergeIntoCollectionSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberFlowSheetState(),
-        containerColor = pebbleGlassSurfaceColor(),
+        containerColor = pebble.card,
     ) {
         Column(
             modifier =
