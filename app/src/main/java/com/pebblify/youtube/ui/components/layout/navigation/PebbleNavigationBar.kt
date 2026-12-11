@@ -2,6 +2,11 @@ package com.pebblify.youtube.ui.components.layout.navigation
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -114,6 +119,44 @@ internal fun PebbleNavBar(
         var scrubbing by remember { mutableStateOf(false) }
         val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
 
+        // One pill, and only one. The tabs themselves are transparent, so there is never a fill on the
+        // tab you left behind while another appears under your finger: the same pill travels.
+        //
+        // It was two before — each tab painting its own background — which is exactly what a drag
+        // showed: the old selection sitting still while a second one moved toward the new tab.
+        val activeIndex = if (scrubbing) previewIndex else selectedIndex
+        val gapPx = with(density) { SLOT_GAP.toPx() }
+        val itemWidthPx =
+            if (slotCount > 0) (widthPx - gapPx * (slotCount - 1)) / slotCount else widthPx
+        val stepPx = itemWidthPx + gapPx
+
+        // While the finger is down the pill is placed, not animated: it sits exactly under the finger,
+        // the way Auris' does. On release it springs the remaining distance to the slot it landed on.
+        // Animating during the drag is what made it feel like it was chasing the touch.
+        val settled by animateFloatAsState(
+            targetValue = selectedIndex.coerceAtLeast(0).toFloat(),
+            animationSpec =
+                spring(
+                    dampingRatio = Spring.DampingRatioNoBouncy,
+                    stiffness = Spring.StiffnessMedium,
+                ),
+            label = "navPill",
+        )
+        val dragged = selectedIndex.coerceAtLeast(0) + dragPx / stepPx
+        val pillIndex = if (scrubbing) dragged.coerceIn(0f, (slotCount - 1).toFloat()) else settled
+        val pillOffset = pillIndex * stepPx
+
+        if (slotCount > 0 && activeIndex in 0 until slotCount) {
+            Box(
+                Modifier
+                    .width(with(density) { itemWidthPx.toDp() })
+                    .fillMaxHeight()
+                    .graphicsLayer { translationX = pillOffset }
+                    .clip(shape)
+                    .background(pal.soft),
+            )
+        }
+
         Row(
             modifier =
                 Modifier
@@ -155,12 +198,15 @@ internal fun PebbleNavBar(
                         )
                     },
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(2.dp),
+            horizontalArrangement = Arrangement.spacedBy(SLOT_GAP),
         ) {
             content(if (scrubbing) previewIndex else selectedIndex)
         }
     }
 }
+
+/** The gap between tabs. The travelling pill is sized and offset from this, so it must be one value. */
+private val SLOT_GAP = 2.dp
 
 /** How far a drag must travel, in slots, before it counts as a step rather than a wobble. */
 private const val SCRUB_THRESHOLD = 0.35f
@@ -184,7 +230,6 @@ internal fun RowScope.PebbleNavItem(
 ) {
     val pal = pebble
     val active = selected || highlighted
-    val fill by animateColorAsState(if (active) pal.soft else pal.card.copy(alpha = 0f), tween(160), label = "navFill")
     val tint by animateColorAsState(if (active) pal.accentDeep else pal.muted, tween(160), label = "navTint")
 
     Box(
@@ -193,7 +238,6 @@ internal fun RowScope.PebbleNavItem(
                 .weight(1f)
                 .height(54.dp)
                 .clip(RoundedCornerShape(PebbleDim.pill))
-                .background(fill)
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,
@@ -240,7 +284,6 @@ internal fun PebbleNavMoreItem(
             modifier
                 .fillMaxSize()
                 .clip(RoundedCornerShape(PebbleDim.pill))
-                .background(if (active) pal.soft else pal.card.copy(alpha = 0f))
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,
