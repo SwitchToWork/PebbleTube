@@ -117,6 +117,19 @@ object ArtworkTheme {
     var accent: ArtworkAccent? by mutableStateOf(null)
         private set
 
+    /**
+     * Whether the page follows the artwork at all.
+     *
+     * The listener's switch. Kept here rather than threaded through every caller: the theme reads
+     * [active] once, and turning it off empties the page's colour on the next frame without any
+     * screen having to know.
+     */
+    var enabled: Boolean by mutableStateOf(true)
+
+    /** The accent the theme should paint with — null when the switch is off. */
+    val active: ArtworkAccent?
+        get() = if (enabled) accent else null
+
     private var lastUrl: String? = null
 
     /** Publishes [url]'s accent, or clears it when [url] is blank. Cheap to call every frame. */

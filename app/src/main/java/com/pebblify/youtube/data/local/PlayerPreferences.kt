@@ -216,6 +216,7 @@ class PlayerPreferences(
         val CHANNEL_WATCH_FILTER = stringPreferencesKey("channel_watch_filter")
         val INNER_PAGES_SHOW_NAV_BAR = booleanPreferencesKey("inner_pages_show_nav_bar")
         val MUSIC_NAVIGATION_ENABLED = booleanPreferencesKey("music_navigation_enabled")
+        val ARTWORK_THEME_ENABLED = booleanPreferencesKey("artwork_theme_enabled")
         val SEARCH_NAV_TAB_ENABLED = booleanPreferencesKey("search_nav_tab_enabled")
         val CATEGORIES_NAV_TAB_ENABLED = booleanPreferencesKey("categories_nav_tab_enabled")
         val DOWNLOADS_NAV_TAB_ENABLED = booleanPreferencesKey("downloads_nav_tab_enabled")
@@ -1995,6 +1996,24 @@ class PlayerPreferences(
     suspend fun setChannelWatchFilter(state: WatchState) {
         context.playerPreferencesDataStore.edit { preferences ->
             preferences[Keys.CHANNEL_WATCH_FILTER] = state.name
+        }
+    }
+
+    /**
+     * Whether the page takes its colour from the artwork on screen.
+     *
+     * On by default, because it is the app's own idea of itself, but a tint that follows a picture is
+     * not to everyone's taste — and a picture with a strong colour can make the page fight the text.
+     */
+    val artworkThemeEnabled: Flow<Boolean> =
+        context.playerPreferencesDataStore.data
+            .map { preferences ->
+                preferences[Keys.ARTWORK_THEME_ENABLED] ?: true
+            }
+
+    suspend fun setArtworkThemeEnabled(enabled: Boolean) {
+        context.playerPreferencesDataStore.edit { preferences ->
+            preferences[Keys.ARTWORK_THEME_ENABLED] = enabled
         }
     }
 

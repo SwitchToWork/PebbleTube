@@ -5802,4 +5802,6 @@
     <string name="icon_name_pt_stonemagentadark">Magenta Dark</string>
     <string name="icon_name_pt_stonemono">Pebble Mono</string>
     <string name="icon_name_pt_stoneblack">Pebble Black</string>
+    <string name="settings_item_artwork_theme">Colour from artwork</string>
+    <string name="settings_item_artwork_theme_subtitle">Tint the page with the colour of what is on screen.</string>
 </resources>

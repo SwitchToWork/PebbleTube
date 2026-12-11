@@ -166,6 +166,12 @@ internal fun AppearanceScreen(
                 onClick = { showInterfaceDialog = true },
             )
             switch(
+                AppearanceIndex.artworkTheme,
+                viewModel.artworkTheme,
+                viewModel::setArtworkTheme,
+                icon = PebblifyIcons.Palette,
+            )
+            switch(
                 AppearanceIndex.skeletonGradient,
                 viewModel.skeletonGradient,
                 viewModel::setSkeletonGradient,

@@ -125,6 +125,10 @@ fun PebbleApp(
     val playerUiState by playerUiStateResult
 
     val preferences = remember { PlayerPreferences(context) }
+    // The switch in Appearance decides whether the page follows the artwork. Read once here and
+    // handed to the engine, so no screen has to know the setting exists.
+    val artworkThemeEnabled by preferences.artworkThemeEnabled.collectAsStateWithLifecycle(initialValue = true)
+    LaunchedEffect(artworkThemeEnabled) { ArtworkTheme.enabled = artworkThemeEnabled }
     val navigationVisibility = preferences.rememberNavigationVisibility()
     val disableShortsPlayer by preferences.effectiveDisableShortsPlayer.collectAsState(initial = false)
     val navTabOrder by preferences.navTabOrder.collectAsState(initial = com.pebblify.youtube.data.local.DEFAULT_NAV_TAB_ORDER)

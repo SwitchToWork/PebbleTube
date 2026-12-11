@@ -188,7 +188,7 @@ fun PebbleTheme(
     // every screen still read `MaterialTheme.colorScheme`, which stayed sage. The engine was
     // running and painting a room nobody was standing in. Now the scheme itself is rebuilt from the
     // tinted palette, so backgrounds, cards, chips, switches and ripples all move with the picture.
-    val artwork = ArtworkTheme.accent
+    val artwork = ArtworkTheme.active
     val colorScheme =
         if (artwork != null) {
             PebblePalette

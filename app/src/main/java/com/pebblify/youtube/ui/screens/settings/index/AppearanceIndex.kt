@@ -18,6 +18,15 @@ internal object AppearanceIndex {
             destination = page,
             availability = SettingAvailability.NotOnTv,
         )
+    val artworkTheme =
+        SettingEntry(
+            key = "appearance.artwork_theme",
+            title = R.string.settings_item_artwork_theme,
+            summary = R.string.settings_item_artwork_theme_subtitle,
+            section = R.string.settings_section_style,
+            destination = page,
+            availability = SettingAvailability.NotOnTv,
+        )
     val interfaceMode =
         SettingEntry(
             key = "appearance.interface_mode",
