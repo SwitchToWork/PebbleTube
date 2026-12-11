@@ -12,10 +12,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.PathParser
 
-// The app's own mark in a 24-unit box: the same body and the same rounded glyph the launcher
-// icon draws, so the logo in the home bar and the icon in the drawer are one shape.
+// The app's own mark in a 24-unit box: an oval carrying the rounded play glyph — the same two
+// shapes the launcher icon draws, so the logo in the home bar and the icon in the drawer match.
 @Suppress("ktlint:standard:max-line-length")
-private const val FLOW_LOGO_BG_PATH = "M7.11,5.78 L16.89,5.78 C19.11,5.78 20.89,7.56 20.89,9.78 L20.89,14.22 C20.89,16.44 19.11,18.22 16.89,18.22 L7.11,18.22 C4.89,18.22 3.11,16.44 3.11,14.22 L3.11,9.78 C3.11,7.56 4.89,5.78 7.11,5.78 Z"
+private const val FLOW_LOGO_BG_PATH = "M3.11,12 A8.89,6.67 0 1 0 20.89,12 A8.89,6.67 0 1 0 3.11,12 Z"
 private const val FLOW_LOGO_GLYPH_PATH = "M10.22,14.33 L10.22,9.44 Q10.22,8.67 10.87,9.11 L13.98,11.27 Q14.89,11.89 13.98,12.51 L10.87,14.67 Q10.22,15.11 10.22,14.33 Z"
 
 @Suppress("ktlint:standard:max-line-length")
