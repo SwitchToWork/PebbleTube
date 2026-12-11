@@ -195,9 +195,12 @@ object PebblePalette {
         //
         // At 18% every card in dark went olive — the surfaces stopped being
         // Pebble's. At 0% the controls change and the room does not, which reads
-        // as broken. Six is the value that does both: a blue accent makes a blue
-        // room, and sage still looks like the app's own page.
-        val mix = if (base.dark) 0.06f else 0.05f
+        // as broken. Twelve is the value that does both: a blue accent makes a
+        // visibly blue room, and the page still reads as Pebble's own.
+        //
+        // It was six, which was invisible on a phone. A tint nobody can see is
+        // not a tint, it is a bug report.
+        val mix = if (base.dark) 0.12f else 0.10f
         val surface = if (base.dark) {
             lerp(base.card, accent, mix)
         } else {
@@ -212,9 +215,11 @@ object PebblePalette {
             panel = lerp(base.panel, surface, 0.55f),
             chip = lerp(base.chip, surface, 0.55f),
             seg = lerp(base.seg, surface, 0.55f),
+            // The page itself carries the hue too, or the cards float on a page that is a different
+            // colour from the room they are in.
+            bg = lerp(base.bg, accent, mix * 0.45f),
+            bgTop = lerp(base.bgTop, accent, mix * 0.6f),
             hair = lerp(base.hair, accent, mix * 1.4f),
-            bg = lerp(base.bg, accent, 0.02f),
-            bgTop = lerp(base.bgTop, accent, 0.03f),
         )
     }
 
