@@ -1,5 +1,6 @@
 package com.pebblify.youtube.ui.components.shorts
 
+import com.pebblify.youtube.ui.pebble.PebbleType
 import com.pebblify.youtube.ui.pebble.PebblifyIcons
 
 import androidx.compose.animation.core.LinearEasing
@@ -20,8 +21,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.filled.ThumbUp
-import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.ChatBubbleOutline
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.rounded.MoreVert
@@ -37,7 +36,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
 import com.pebblify.youtube.ui.components.shared.ChannelAvatarImage
@@ -79,7 +77,9 @@ internal fun ShortsActionRail(
         modifier = modifier,
     ) {
         ShortsRailAction(
-            icon = if (isLiked) Icons.Filled.ThumbUp else Icons.Filled.ThumbUp,
+            // Pebble's own vocabulary: a heart, filled when you have liked it. The Material
+            // thumb was the one glyph in this rail that came from a different family.
+            icon = if (isLiked) PebblifyIcons.HeartFilled else PebblifyIcons.Heart,
             label = likeLabel,
             contentDescription = stringResource(R.string.action_like),
             contentColor = if (isLiked) MaterialTheme.colorScheme.primary else PlayerScrimContent,
@@ -93,7 +93,7 @@ internal fun ShortsActionRail(
             onClick = onCommentsClick,
         )
         ShortsRailAction(
-            icon = if (isSaved) PebblifyIcons.Bookmark else PebblifyIcons.Bookmark,
+            icon = if (isSaved) PebblifyIcons.Bookmark else PebblifyIcons.BookmarkAdd,
             label = saveLabel,
             contentDescription = stringResource(R.string.action_save),
             contentColor = if (isSaved) MaterialTheme.colorScheme.primary else PlayerScrimContent,
@@ -143,9 +143,8 @@ private fun ShortsRailAction(
             Spacer(modifier = Modifier.height(RailLabelSpacing))
             Text(
                 text = label,
-                style = MaterialTheme.typography.labelSmall.copy(shadow = ShortsOverlayDefaults.TextShadow),
+                style = PebbleType.tab.copy(shadow = ShortsOverlayDefaults.TextShadow),
                 color = PlayerScrimContent,
-                fontWeight = FontWeight.Medium,
             )
         }
     }
