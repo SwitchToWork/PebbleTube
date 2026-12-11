@@ -249,7 +249,7 @@ internal fun PebbleNavMoreItem(
             modifier
                 .fillMaxSize()
                 .clip(RoundedCornerShape(PebbleDim.pill))
-                .background(fill)
+                .background(if (active) pal.soft else pal.card.copy(alpha = 0f))
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,
