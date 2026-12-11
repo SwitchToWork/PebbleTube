@@ -532,7 +532,21 @@
             </intent-filter>
         </activity-alias>
 
-        <!-- PebbleTube Sage Dark -->
+                <!-- PebbleTube Pebble Black -->
+        <activity-alias
+            android:name=".IconPtStoneBlack"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_pt_stoneblack"
+            android:roundIcon="@mipmap/ic_launcher_pt_stoneblack_round"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+<!-- PebbleTube Sage Dark -->
         <activity-alias
             android:name=".IconPtSageDark"
             android:enabled="false"

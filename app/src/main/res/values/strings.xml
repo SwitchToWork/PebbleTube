@@ -5801,4 +5801,5 @@
     <string name="icon_name_pt_stonemagentalight">Magenta Light</string>
     <string name="icon_name_pt_stonemagentadark">Magenta Dark</string>
     <string name="icon_name_pt_stonemono">Pebble Mono</string>
+    <string name="icon_name_pt_stoneblack">Pebble Black</string>
 </resources>

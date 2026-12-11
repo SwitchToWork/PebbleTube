@@ -26,6 +26,7 @@ object AppIcons {
     val ALL: List<LauncherIcon> =
         listOf(
             LauncherIcon(".IconPtSageLight", R.string.icon_name_pt_stonesagelight, R.mipmap.ic_launcher_pt_stonesagelight),
+            LauncherIcon(".IconPtStoneBlack", R.string.icon_name_pt_stoneblack, R.mipmap.ic_launcher_pt_stoneblack),
             LauncherIcon(".IconPtSageDark", R.string.icon_name_pt_stonesagedark, R.mipmap.ic_launcher_pt_stonesagedark),
             LauncherIcon(".IconPtAmberLight", R.string.icon_name_pt_stoneamberlight, R.mipmap.ic_launcher_pt_stoneamberlight),
             LauncherIcon(".IconPtAmberDark", R.string.icon_name_pt_stoneamberdark, R.mipmap.ic_launcher_pt_stoneamberdark),
