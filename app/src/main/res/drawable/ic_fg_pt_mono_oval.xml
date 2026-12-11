@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- PebbleTube icon: Mono, oval. Themed layer: one colour, glyph punched through. -->
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp" android:height="108dp"
-    android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillType="evenOdd" android:fillColor="#FFFFFFFF"
-        android:pathData="M22,54 A32,24 0 1 0 86,54 A32,24 0 1 0 22,54 Z M46,64.5 L46,42.5 Q46,39 48.9,41 L62.9,50.7 Q67,53.5 62.9,56.3 L48.9,66 Q46,68 46,64.5 Z" />
-</vector>
