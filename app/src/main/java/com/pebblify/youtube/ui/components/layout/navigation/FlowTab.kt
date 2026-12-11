@@ -65,7 +65,10 @@ fun FlowTab.icon(selected: Boolean): ImageVector =
         FlowTab.Shorts -> ImageVector.vectorResource(if (selected) R.drawable.ic_shorts_filled else R.drawable.ic_shorts)
         FlowTab.Music -> PebblifyIcons.MusicNote
         FlowTab.Subscriptions -> PebblifyIcons.Podcast
-        FlowTab.Library -> if (selected) PebblifyIcons.LibraryFilled else PebblifyIcons.Library
+        // Both states use the three-bar library. `PebblifyIcons.Library` is a music note in a
+        // stack — the wrong mark for a video library, and the reason the tab changed shape the
+        // moment you opened it.
+        FlowTab.Library -> PebblifyIcons.LibraryFilled
         FlowTab.Search -> if (selected) PebblifyIcons.SearchFilled else PebblifyIcons.Search
         FlowTab.Explore -> PebblifyIcons.Explore
         FlowTab.Downloads -> PebblifyIcons.Download
