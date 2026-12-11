@@ -1,28 +1,15 @@
 package com.pebblify.youtube.ui.components.layout.navigation
 
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.foundation.gestures.detectHorizontalDragGestures
-import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -34,7 +21,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
@@ -42,100 +28,83 @@ import androidx.compose.material3.ShortNavigationBarDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.pebblify.youtube.ui.components.backdrop.backdrops.LayerBackdrop
 import com.pebblify.youtube.ui.pebble.PebbleDim
+import com.pebblify.youtube.ui.pebble.PebbleType
 import com.pebblify.youtube.ui.pebble.glassRim
 import com.pebblify.youtube.ui.pebble.glassTint
-import com.pebblify.youtube.ui.pebble.pebbleGlass
-import com.pebblify.youtube.ui.pebble.PebbleType
 import com.pebblify.youtube.ui.pebble.pebble
+import com.pebblify.youtube.ui.pebble.pebbleGlass
 
 /**
  * The app's primary navigation, in Pebble.
  *
- * Pebble draws navigation as one slab: a card that floats a gutter above the
- * system bar, hairline-edged, with no shadow. A tab is a pill inside it; the
- * chosen one is filled with the accent's wash and its glyph and name take the
- * deeper accent, so "where am I" is answered by a fill rather than by a colour
- * on the text alone. Everything not chosen is muted ink, and the whole bar is
- * one tap target per tab — no ripples bleeding outside the slab.
+ * One slab, floating a gutter above the system bar, and one pill per tab inside it.
+ * The chosen tab is filled with the accent's wash; everything else is muted ink.
+ * The fill belongs to the tab, not to an indicator that travels between them, so a
+ * tab can never be wider than the slot it sits in.
  *
- * The bar carries the same five-tab limit Material's does, because a sixth tab
- * would squeeze every name to an ellipsis; the overflow lives behind "More".
+ * The slab is glass: the page behind it is recorded once and blurred under it, so
+ * the feed keeps moving beneath the bar as you scroll.
  */
 @Composable
 internal fun PebbleNavBar(
     modifier: Modifier = Modifier,
     selectedIndex: Int = -1,
     slotCount: Int = 0,
+    backdrop: LayerBackdrop? = null,
+    glassFrozen: () -> Boolean = { false },
     onScrubSelect: (Int) -> Unit = {},
     content: @Composable RowScope.(activeIndex: Int) -> Unit,
 ) {
     val pal = pebble
     val shape = RoundedCornerShape(PebbleDim.pill)
-    val slab =
-        modifier
-            .fillMaxWidth()
-            .windowInsetsPadding(
-                ShortNavigationBarDefaults.windowInsets.only(
-                    WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal,
-                ),
-            )
-            .padding(horizontal = PebbleDim.gutter, vertical = 8.dp)
-            .height(66.dp)
-            .clip(shape)
-            .background(pal.card)
-            .border(1.dp, pal.hair, shape)
-            .padding(horizontal = 6.dp)
 
-    BoxWithConstraints(modifier = slab) {
+    BoxWithConstraints(
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .windowInsetsPadding(
+                    ShortNavigationBarDefaults.windowInsets.only(
+                        WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal,
+                    ),
+                )
+                .padding(horizontal = PebbleDim.gutter, vertical = 8.dp)
+                .height(66.dp)
+                .pebbleGlass(
+                    backdrop = backdrop,
+                    shape = shape,
+                    tint = glassTint(pal),
+                    border = glassRim(pal),
+                    frozen = glassFrozen,
+                )
+                .padding(horizontal = 6.dp),
+    ) {
         val density = LocalDensity.current
         val haptics = LocalHapticFeedback.current
         val widthPx = with(density) { maxWidth.toPx() }
         val slotWidth = if (slotCount > 0) widthPx / slotCount else widthPx
 
-        // Scrubbing: a drag along the bar moves the selection with the finger, and the tab under it
-        // opens when the finger lifts. Nothing is committed mid-drag, so a drag that wanders across
-        // three tabs on its way does not open three screens on the way.
+        // Scrubbing: a drag along the bar moves the highlight with the finger and the tab under it
+        // opens on release, so a drag that crosses three tabs opens the one you stopped on.
         var scrubbing by remember { mutableStateOf(false) }
-        var scrubX by remember { mutableFloatStateOf(0f) }
+        var scrubX by remember { mutableStateOf(0f) }
         var scrubIndex by remember { mutableIntStateOf(-1) }
-
-        val travel by animateFloatAsState(
-            targetValue = selectedIndex.toFloat(),
-            animationSpec =
-                spring(
-                    dampingRatio = Spring.DampingRatioNoBouncy,
-                    stiffness = Spring.StiffnessMediumLow,
-                ),
-            label = "navTravel",
-        )
-
-        if (slotCount > 0 && selectedIndex in 0 until slotCount) {
-            val pillLeft =
-                if (scrubbing) {
-                    (scrubX - slotWidth / 2f).coerceIn(0f, (widthPx - slotWidth).coerceAtLeast(0f))
-                } else {
-                    travel * slotWidth
-                }
-            Box(
-                Modifier
-                    .width(with(density) { slotWidth.toDp() })
-                    .fillMaxHeight()
-                    .graphicsLayer { translationX = pillLeft }
-                    .clip(shape)
-                    .background(pal.soft),
-            )
-        }
 
         Row(
             modifier =
@@ -181,10 +150,9 @@ internal fun PebbleNavBar(
 /**
  * One tab.
  *
- * Every tab keeps the same width, so the row is laid out once and never again: the
- * chosen one is marked by the travelling pill behind it and by its ink, not by
- * growing. A tab that widened would push its neighbours on every frame of the
- * switch, which is the jitter this bar used to have.
+ * The chosen tab takes the wash and the deeper accent for its glyph and name. The
+ * fill is this tab's own background, so it is exactly as wide as the tab and cannot
+ * spill past the bar.
  */
 @Composable
 internal fun RowScope.PebbleNavItem(
@@ -197,11 +165,9 @@ internal fun RowScope.PebbleNavItem(
     highlighted: Boolean = selected,
 ) {
     val pal = pebble
-    val tint by animateColorAsState(
-        targetValue = if (highlighted || selected) pal.accentDeep else pal.muted,
-        animationSpec = tween(180),
-        label = "navTint",
-    )
+    val active = selected || highlighted
+    val fill by animateColorAsState(if (active) pal.soft else pal.card.copy(alpha = 0f), tween(160), label = "navFill")
+    val tint by animateColorAsState(if (active) pal.accentDeep else pal.muted, tween(160), label = "navTint")
 
     Box(
         modifier =
@@ -209,6 +175,7 @@ internal fun RowScope.PebbleNavItem(
                 .weight(1f)
                 .height(54.dp)
                 .clip(RoundedCornerShape(PebbleDim.pill))
+                .background(fill)
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,
@@ -240,7 +207,7 @@ internal fun RowScope.PebbleNavItem(
 
 /** The "More" slot: a tab that opens the ones the bar had no room for. */
 @Composable
-internal fun PebbleNavMoreItem(
+internal fun RowScope.PebbleNavMoreItem(
     name: String,
     selected: Boolean,
     onClick: () -> Unit,
@@ -249,12 +216,14 @@ internal fun PebbleNavMoreItem(
     highlighted: Boolean = selected,
 ) {
     val pal = pebble
+    val active = selected || highlighted
     Box(
         modifier =
             modifier
-                .fillMaxSize()
+                .weight(1f)
+                .height(54.dp)
                 .clip(RoundedCornerShape(PebbleDim.pill))
-                .background(if (selected) pal.soft.copy(alpha = 0.92f) else Color.Transparent)
+                .background(if (active) pal.soft else pal.card.copy(alpha = 0f))
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,
@@ -267,7 +236,7 @@ internal fun PebbleNavMoreItem(
             Text(
                 text = "•••",
                 style = PebbleType.pill,
-                color = if (highlighted || selected) pal.accentDeep else pal.muted,
+                color = if (active) pal.accentDeep else pal.muted,
             )
             if (showsLabel) {
                 Spacer(Modifier.height(1.dp))

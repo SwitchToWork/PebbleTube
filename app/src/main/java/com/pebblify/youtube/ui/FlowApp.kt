@@ -80,6 +80,8 @@ import com.pebblify.youtube.ui.screens.sync.linked.LinkedSyncAlerts
 import com.pebblify.youtube.ui.screens.update.UPDATE_ROUTE
 import com.pebblify.youtube.ui.screens.update.UpdateLaunchEffect
 import com.pebblify.youtube.ui.pebble.PebbleDim
+import com.pebblify.youtube.ui.pebble.pebbleBackdropSource
+import com.pebblify.youtube.ui.pebble.rememberPebbleBackdrop
 import com.pebblify.youtube.ui.pebble.pebble
 import com.pebblify.youtube.ui.theme.ThemeMode
 import com.pebblify.youtube.ui.theme.ThemeVariant
@@ -407,7 +409,19 @@ fun FlowApp(
                 miniPlayerBesideShrunkBar =
                     bottomNavLook.style == NavBarStyle.FLOATING && bottomNavLook.scroll == NavBarScroll.SHRINK && bottomNavLook.miniBeside,
             )
+        // The page is recorded so the bar can blur what is actually behind it. Recording is skipped
+        // while nothing floats over the content, and held still while a screen slides: re-blurring a
+        // moving screen is work nobody can see.
+        val pebbleBackdrop = rememberPebbleBackdrop()
+        var glassFrozen by remember { mutableStateOf(false) }
+        LaunchedEffect(currentEntry) {
+            glassFrozen = true
+            delay(380)
+            glassFrozen = false
+        }
         FlowNavigationChrome(
+            glassBackdrop = pebbleBackdrop,
+            glassFrozen = { glassFrozen },
             tabs = navigationTabs,
             selectedTab = highlightedTab(currentTab, navigationTabs),
             ownerTab = ownerTab,
@@ -453,7 +467,8 @@ fun FlowApp(
                         modifier =
                             Modifier
                                 .padding(if (isInPipMode) PaddingValues(0.dp) else contentPadding)
-                                .nestedScroll(navScrollState.nestedScrollConnection),
+                                .nestedScroll(navScrollState.nestedScrollConnection)
+                                .then(if (barComposed) Modifier.pebbleBackdropSource(pebbleBackdrop) else Modifier),
                     ) {
                         if (needsOnboarding != null) {
                             val homeViewModel: HomeViewModel = hiltViewModel(activity!!)

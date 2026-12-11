@@ -37,6 +37,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -166,9 +167,14 @@ fun HomeScreen(
                         Text(
                             stringResource(R.string.app_name_uppercase),
                             modifier = logoClicks,
-                            // Pebble sets a page's name heavy and tight; letterspacing a wordmark out
-                            // is the one thing the type scale never does.
-                            style = PebbleType.title,
+                            // The wordmark shares the bar with four actions, so it is set smaller than
+                            // a page title and held to one line: a name that wraps to "PEBBLETU / BE"
+                            // reads as a bug, and an ellipsis on a brand reads worse, so the size is
+                            // what gives way.
+                            style = PebbleType.title.copy(fontSize = 21.sp, letterSpacing = 0.sp),
+                            maxLines = 1,
+                            softWrap = false,
+                            overflow = TextOverflow.Clip,
                         )
                     },
                     leading =

@@ -50,6 +50,8 @@ internal fun FlowNavigationBar(
         modifier = modifier,
         selectedIndex = selectedIndex,
         slotCount = slotCount,
+        backdrop = backdrop,
+        glassFrozen = glassFrozen,
         // A drag that ends on a tab opens it; ending on "More" opens nothing, because the slot is a
         // menu rather than a destination.
         onScrubSelect = { index -> barTabs.getOrNull(index)?.let(onTabSelected) },
