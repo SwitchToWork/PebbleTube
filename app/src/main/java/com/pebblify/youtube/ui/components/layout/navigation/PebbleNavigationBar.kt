@@ -148,10 +148,13 @@ internal fun PebbleNavBar(
         val pillOffset = pillIndex * stepPx
 
         if (slotCount > 0 && activeIndex in 0 until slotCount) {
+            // The pill is a tab's height, not the bar's. Filling the bar made it read as a
+            // button sitting on the navigation rather than the tab you are on.
             Box(
                 Modifier
                     .width(with(density) { itemWidthPx.toDp() })
-                    .fillMaxHeight()
+                    .height(54.dp)
+                    .align(Alignment.CenterStart)
                     .graphicsLayer { translationX = pillOffset }
                     .clip(shape)
                     .background(pal.soft),
