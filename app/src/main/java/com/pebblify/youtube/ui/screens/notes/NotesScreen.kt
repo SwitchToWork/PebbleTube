@@ -62,11 +62,11 @@ import com.pebblify.youtube.ui.components.layout.LocalFlowBottomInsets
 import com.pebblify.youtube.ui.components.layout.floatAboveBottomChrome
 import com.pebblify.youtube.ui.components.layout.navigation.LocalMediaNavigator
 import com.pebblify.youtube.ui.components.layout.rememberFlowPaneScaffoldDirective
-import com.pebblify.youtube.ui.components.layout.topbar.FlowTopBar
-import com.pebblify.youtube.ui.components.shared.FlowEmptyState
-import com.pebblify.youtube.ui.components.shared.FlowNoteEditorDialog
-import com.pebblify.youtube.ui.components.shared.FlowSelectionAction
-import com.pebblify.youtube.ui.components.shared.FlowSelectionToolbar
+import com.pebblify.youtube.ui.components.layout.topbar.PebbleTubeTopBar
+import com.pebblify.youtube.ui.components.shared.PebbleEmptyState
+import com.pebblify.youtube.ui.components.shared.PebbleNoteEditorDialog
+import com.pebblify.youtube.ui.components.shared.PebbleSelectionAction
+import com.pebblify.youtube.ui.components.shared.PebbleSelectionToolbar
 import kotlinx.coroutines.launch
 
 private val PaneCornerInset = 16.dp
@@ -152,11 +152,11 @@ internal fun NotesScreen(
         topBar = {
             when {
                 reordering -> {
-                    FlowTopBar(title = stringResource(R.string.notes_reorder_title), onBack = { reordering = false })
+                    PebbleTubeTopBar(title = stringResource(R.string.notes_reorder_title), onBack = { reordering = false })
                 }
 
                 selecting -> {
-                    FlowTopBar(
+                    PebbleTubeTopBar(
                         title = pluralStringResource(R.plurals.selected_count_template, selectedKeys.size, selectedKeys.size),
                         onBack = ::exitSelection,
                         actions = {
@@ -171,7 +171,7 @@ internal fun NotesScreen(
                 }
 
                 else -> {
-                    FlowTopBar(
+                    PebbleTubeTopBar(
                         title = if (showingDetailAlone) "" else stringResource(R.string.notes_title),
                         onBack = if (showingDetailAlone) ::back else onBackClick,
                         actions = {
@@ -240,7 +240,7 @@ internal fun NotesScreen(
                                 }
                             val note = openNote
                             if (note == null) {
-                                FlowEmptyState(
+                                PebbleEmptyState(
                                     title = stringResource(R.string.notes_pick_title),
                                     icon = Icons.Filled.StickyNote2,
                                     modifier = paneModifier.fillMaxSize(),
@@ -258,14 +258,14 @@ internal fun NotesScreen(
                     },
                 )
             }
-            FlowSelectionToolbar(
+            PebbleSelectionToolbar(
                 visible = selecting && selectedKeys.isNotEmpty(),
                 summary = pluralStringResource(R.plurals.selected_count_template, selectedKeys.size, selectedKeys.size),
                 actions =
                     listOf(
-                        FlowSelectionAction(PebblifyIcons.Trash, stringResource(R.string.action_delete)) { delete(selectedNotes) },
-                        FlowSelectionAction(PebblifyIcons.Share, stringResource(R.string.action_share)) { share(selectedNotes) },
-                        FlowSelectionAction(PebblifyIcons.SwapVert, stringResource(R.string.notes_reorder)) {
+                        PebbleSelectionAction(PebblifyIcons.Trash, stringResource(R.string.action_delete)) { delete(selectedNotes) },
+                        PebbleSelectionAction(PebblifyIcons.Share, stringResource(R.string.action_share)) { share(selectedNotes) },
+                        PebbleSelectionAction(PebblifyIcons.SwapVert, stringResource(R.string.notes_reorder)) {
                             exitSelection()
                             viewModel.startReordering()
                             reordering = true
@@ -278,7 +278,7 @@ internal fun NotesScreen(
 
     val editing = editingKey?.let { key -> state.all?.firstOrNull { it.key == key } }
     if (editing != null) {
-        FlowNoteEditorDialog(
+        PebbleNoteEditorDialog(
             initialText = editing.text,
             title = stringResource(if (editing.kind == NoteKind.Video) R.string.note_video_title else R.string.note_channel_title),
             onSave = { text -> viewModel.save(editing, text) },

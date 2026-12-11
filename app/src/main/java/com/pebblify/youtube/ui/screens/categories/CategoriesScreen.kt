@@ -46,11 +46,11 @@ import com.pebblify.youtube.ui.OnTabReselected
 import com.pebblify.youtube.ui.components.categories.CategoryPageBody
 import com.pebblify.youtube.ui.components.categories.CategorySubTabMenu
 import com.pebblify.youtube.ui.components.categories.CategoryTabBar
-import com.pebblify.youtube.ui.components.layout.navigation.FlowTab
-import com.pebblify.youtube.ui.components.layout.topbar.FlowTopBar
+import com.pebblify.youtube.ui.components.layout.navigation.PebbleTab
+import com.pebblify.youtube.ui.components.layout.topbar.PebbleTubeTopBar
 import com.pebblify.youtube.ui.components.rememberFeedGridLayout
-import com.pebblify.youtube.ui.components.shared.FlowChoice
-import com.pebblify.youtube.ui.components.shared.FlowChoiceDialog
+import com.pebblify.youtube.ui.components.shared.PebbleChoice
+import com.pebblify.youtube.ui.components.shared.PebbleChoiceDialog
 import com.pebblify.youtube.ui.components.shared.LocalDpadNavigation
 import com.pebblify.youtube.utils.RegionCatalog
 import kotlinx.coroutines.flow.drop
@@ -94,7 +94,7 @@ fun CategoriesScreen(
         if (pagerState.settledPage != selectedPage && !pagerState.isScrollInProgress) pagerState.scrollToPage(selectedPage)
     }
 
-    OnTabReselected(FlowTab.Explore.route) {
+    OnTabReselected(PebbleTab.Explore.route) {
         val page = pagerState.settledPage
         val isGridSection =
             uiState.sectionKind == ExploreSectionKind.CHART || uiState.sectionKind == ExploreSectionKind.GRID
@@ -109,7 +109,7 @@ fun CategoriesScreen(
 
     Scaffold(
         topBar = {
-            FlowTopBar(
+            PebbleTubeTopBar(
                 title = uiState.openShelfTitle ?: stringResource(R.string.categories_title),
                 onBack = uiState.openShelfTitle?.let { { viewModel.closeShelf() } },
                 actions = {
@@ -192,8 +192,8 @@ fun CategoriesScreen(
     }
 
     if (showRegionDialog) {
-        val regionOptions = remember { RegionCatalog.sorted().map { (code, name) -> FlowChoice(code, name) } }
-        FlowChoiceDialog(
+        val regionOptions = remember { RegionCatalog.sorted().map { (code, name) -> PebbleChoice(code, name) } }
+        PebbleChoiceDialog(
             title = stringResource(R.string.settings_region_dialog_title),
             options = regionOptions,
             selected = trendingRegion,

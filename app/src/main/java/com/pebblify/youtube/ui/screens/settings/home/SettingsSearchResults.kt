@@ -15,8 +15,8 @@ import com.pebblify.youtube.ui.components.settings.LocalNewSettings
 import com.pebblify.youtube.ui.components.settings.SettingEntry
 import com.pebblify.youtube.ui.components.settings.SettingsDestination
 import com.pebblify.youtube.ui.components.settings.SettingsListScope
-import com.pebblify.youtube.ui.components.shared.FlowEmptyState
-import com.pebblify.youtube.ui.components.shared.FlowNavRow
+import com.pebblify.youtube.ui.components.shared.PebbleEmptyState
+import com.pebblify.youtube.ui.components.shared.PebbleTubeNavRow
 import com.pebblify.youtube.ui.components.shared.LocalDpadNavigation
 import com.pebblify.youtube.ui.screens.settings.index.DestinationIndex
 import com.pebblify.youtube.ui.screens.settings.index.SearchableSetting
@@ -68,7 +68,7 @@ internal fun SettingsListScope.searchResults(
 ) {
     if (results.isEmpty()) {
         item("search#empty") {
-            FlowEmptyState(
+            PebbleEmptyState(
                 title = stringResource(R.string.settings_search_no_results, query),
                 icon = Icons.Filled.SearchOff,
             )
@@ -78,7 +78,7 @@ internal fun SettingsListScope.searchResults(
     group(key = "search#results") {
         results.forEach { result ->
             row(result.entry.key) { shape ->
-                FlowNavRow(
+                PebbleTubeNavRow(
                     title = result.title,
                     supportingText = result.breadcrumb,
                     onClick = { onResultClick(result.entry) },

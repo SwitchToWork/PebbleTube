@@ -38,9 +38,9 @@ import com.pebblify.youtube.data.local.SearchType
 import com.pebblify.youtube.innertube.pages.search.SearchSuggestion
 import com.pebblify.youtube.ui.components.layout.flowBottomContentPadding
 import com.pebblify.youtube.ui.components.shared.DeepFlowState
-import com.pebblify.youtube.ui.components.shared.FlowConfirmDialog
-import com.pebblify.youtube.ui.components.shared.FlowSuggestionRow
-import com.pebblify.youtube.ui.components.shared.FlowSwitchRow
+import com.pebblify.youtube.ui.components.shared.PebbleConfirmDialog
+import com.pebblify.youtube.ui.components.shared.PebbleSuggestionRow
+import com.pebblify.youtube.ui.components.shared.PebbleSwitchRow
 import com.pebblify.youtube.ui.components.shared.deepFlowStatus
 import com.pebblify.youtube.utils.NetworkState
 
@@ -75,9 +75,9 @@ fun SearchSuggestionsPanel(
     ) {
         if (deepFlow.showOnSearch && query.isBlank()) {
             item(key = "deepflow") {
-                FlowSwitchRow(
-                    title = stringResource(R.string.deep_flow_mode_title),
-                    supportingText = deepFlowStatus(deepFlow) ?: stringResource(R.string.deep_flow_mode_subtitle),
+                PebbleSwitchRow(
+                    title = stringResource(R.string.deep_pebble_mode_title),
+                    supportingText = deepFlowStatus(deepFlow) ?: stringResource(R.string.deep_pebble_mode_subtitle),
                     checked = deepFlow.active,
                     onCheckedChange = onDeepFlowChange,
                     leadingIcon = PebblifyIcons.Hidden,
@@ -98,7 +98,7 @@ fun SearchSuggestionsPanel(
         )
 
         items(remoteRows, key = { "suggestion:${it.text}" }) { suggestion ->
-            FlowSuggestionRow(
+            PebbleSuggestionRow(
                 text = suggestion.text,
                 leadingIcon = PebblifyIcons.Search,
                 onClick = { onSubmit(suggestion.text) },
@@ -130,7 +130,7 @@ fun LazyListScope.searchHistoryItems(
     val shown = history.shownHistory(showAll)
     item(key = "history:header") { SearchHistoryHeader(onClearHistory) }
     items(shown, key = { "history:${it.id}" }) { item ->
-        FlowSuggestionRow(
+        PebbleSuggestionRow(
             text = item.query,
             leadingIcon = if (item.type == SearchType.VOICE) PebblifyIcons.Mic else PebblifyIcons.RefreshClockwise,
             onClick = { onSelect(item) },
@@ -171,7 +171,7 @@ private fun SearchHistoryHeader(onClearHistory: () -> Unit) {
         }
     }
     if (confirming) {
-        FlowConfirmDialog(
+        PebbleConfirmDialog(
             title = stringResource(R.string.clear_history_dialog_title),
             text = stringResource(R.string.clear_history_dialog_text),
             confirmLabel = stringResource(R.string.clear),

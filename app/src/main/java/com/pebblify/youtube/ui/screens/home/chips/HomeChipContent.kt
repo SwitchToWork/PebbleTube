@@ -24,8 +24,8 @@ import com.pebblify.youtube.ui.components.PlaylistCard
 import com.pebblify.youtube.ui.components.PlaylistCardLayout
 import com.pebblify.youtube.ui.components.layout.flowBottomContentPadding
 import com.pebblify.youtube.ui.components.shared.FeedGridSkeleton
-import com.pebblify.youtube.ui.components.shared.FlowEmptyState
-import com.pebblify.youtube.ui.components.shared.FlowErrorState
+import com.pebblify.youtube.ui.components.shared.PebbleEmptyState
+import com.pebblify.youtube.ui.components.shared.PebbleErrorState
 import com.pebblify.youtube.ui.components.shared.dpadFocusGroup
 import com.pebblify.youtube.ui.screens.home.HomeFeedGrid
 import com.pebblify.youtube.ui.screens.home.HomeUiState
@@ -83,7 +83,7 @@ internal fun HomeChipContent(
         }
 
         ChipFeed.Empty -> {
-            FlowEmptyState(
+            PebbleEmptyState(
                 title = stringResource(R.string.home_chip_empty_title),
                 subtitle = stringResource(R.string.home_chip_empty_body),
                 icon = PebblifyIcons.Library,
@@ -92,7 +92,7 @@ internal fun HomeChipContent(
         }
 
         ChipFeed.Failed -> {
-            FlowErrorState(
+            PebbleErrorState(
                 error = stringResource(R.string.home_chip_failed),
                 onRetry = onRefresh,
                 modifier = belowHeader,

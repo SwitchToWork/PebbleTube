@@ -36,7 +36,7 @@ import com.pebblify.youtube.ui.components.layout.navigation.visibleFlowTabs
 import com.pebblify.youtube.ui.components.settings.SettingsPage
 import com.pebblify.youtube.ui.components.settings.switch
 import com.pebblify.youtube.ui.components.settings.toggleGroup
-import com.pebblify.youtube.ui.components.shared.FlowToggleOption
+import com.pebblify.youtube.ui.components.shared.PebbleToggleOption
 import com.pebblify.youtube.ui.screens.settings.index.NavigationBarIndex
 
 /** Which tabs the navigation bar shows, in what order, and which one Flow opens on. */
@@ -67,20 +67,20 @@ internal fun NavigationBarScreen(
     val shortsHiddenSummary = stringResource(R.string.settings_shorts_tab_disabled_summary)
     val styleOptions =
         listOf(
-            FlowToggleOption(NavBarStyle.STANDARD, stringResource(R.string.settings_nav_style_standard)),
-            FlowToggleOption(NavBarStyle.FLOATING, stringResource(R.string.settings_nav_style_floating)),
+            PebbleToggleOption(NavBarStyle.STANDARD, stringResource(R.string.settings_nav_style_standard)),
+            PebbleToggleOption(NavBarStyle.FLOATING, stringResource(R.string.settings_nav_style_floating)),
         )
     val labelOptions =
         listOf(
-            FlowToggleOption(NavBarLabels.ALWAYS, stringResource(R.string.settings_nav_labels_always)),
-            FlowToggleOption(NavBarLabels.SELECTED, stringResource(R.string.settings_nav_labels_selected)),
-            FlowToggleOption(NavBarLabels.NEVER, stringResource(R.string.settings_nav_labels_never)),
+            PebbleToggleOption(NavBarLabels.ALWAYS, stringResource(R.string.settings_nav_labels_always)),
+            PebbleToggleOption(NavBarLabels.SELECTED, stringResource(R.string.settings_nav_labels_selected)),
+            PebbleToggleOption(NavBarLabels.NEVER, stringResource(R.string.settings_nav_labels_never)),
         )
 
     val scrollOptions =
         listOf(
-            FlowToggleOption(NavBarScroll.HIDE, stringResource(R.string.settings_nav_scroll_hide)),
-            FlowToggleOption(NavBarScroll.SHRINK, stringResource(R.string.settings_nav_scroll_shrink)),
+            PebbleToggleOption(NavBarScroll.HIDE, stringResource(R.string.settings_nav_scroll_hide)),
+            PebbleToggleOption(NavBarScroll.SHRINK, stringResource(R.string.settings_nav_scroll_shrink)),
         )
 
     SettingsPage(

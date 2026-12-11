@@ -57,10 +57,10 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.BuildConfig
 import com.pebblify.youtube.R
-import com.pebblify.youtube.ui.components.shared.FlowEmptyState
-import com.pebblify.youtube.ui.components.shared.FlowLoadingIndicator
-import com.pebblify.youtube.ui.components.shared.FlowSegmentedGap
-import com.pebblify.youtube.ui.components.shared.FlowSheetHeader
+import com.pebblify.youtube.ui.components.shared.PebbleEmptyState
+import com.pebblify.youtube.ui.components.shared.PebbleLoadingIndicator
+import com.pebblify.youtube.ui.components.shared.PebbleSegmentedGap
+import com.pebblify.youtube.ui.components.shared.PebbleTubeSheetHeader
 import com.pebblify.youtube.ui.components.shared.flowSegmentShape
 import com.pebblify.youtube.ui.components.shared.rememberFlowSheetState
 import kotlinx.coroutines.Dispatchers
@@ -107,21 +107,21 @@ internal fun ChangelogSheet(onDismiss: () -> Unit) {
         sheetState = rememberFlowSheetState(),
         containerColor = MaterialTheme.colorScheme.surface,
     ) {
-        FlowSheetHeader(
+        PebbleTubeSheetHeader(
             title = stringResource(R.string.about_changelog),
-            subtitle = stringResource(R.string.whats_new_in_flow),
+            subtitle = stringResource(R.string.whats_new_in_pebble),
             onClose = onDismiss,
             showDragHandle = false,
         )
         val loaded = releases
         when {
             loaded == null -> {
-                Box(Modifier.fillMaxWidth().height(StateHeight), contentAlignment = Alignment.Center) { FlowLoadingIndicator() }
+                Box(Modifier.fillMaxWidth().height(StateHeight), contentAlignment = Alignment.Center) { PebbleLoadingIndicator() }
             }
 
             loaded.isEmpty() -> {
                 Box(Modifier.fillMaxWidth().height(StateHeight)) {
-                    FlowEmptyState(title = stringResource(R.string.no_changelog_found_message))
+                    PebbleEmptyState(title = stringResource(R.string.no_changelog_found_message))
                 }
             }
 
@@ -193,7 +193,7 @@ private fun LazyListScope.releaseItems(
             expanded = expanded,
             shape = if (expanded) shape.withoutBottomCorners() else shape,
             onToggle = onToggle,
-            modifier = Modifier.animateItem().padding(top = if (first) 0.dp else FlowSegmentedGap),
+            modifier = Modifier.animateItem().padding(top = if (first) 0.dp else PebbleSegmentedGap),
         )
     }
     if (!expanded) return

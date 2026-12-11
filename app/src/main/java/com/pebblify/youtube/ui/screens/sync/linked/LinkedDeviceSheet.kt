@@ -32,11 +32,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
 import com.pebblify.youtube.sync2.service.LinkedDevice
-import com.pebblify.youtube.ui.components.shared.FlowConnectedToggleGroup
-import com.pebblify.youtube.ui.components.shared.FlowNavRow
-import com.pebblify.youtube.ui.components.shared.FlowSectionHeader
-import com.pebblify.youtube.ui.components.shared.FlowSheetHeader
-import com.pebblify.youtube.ui.components.shared.FlowToggleOption
+import com.pebblify.youtube.ui.components.shared.PebbleConnectedToggleGroup
+import com.pebblify.youtube.ui.components.shared.PebbleTubeNavRow
+import com.pebblify.youtube.ui.components.shared.PebbleSectionHeader
+import com.pebblify.youtube.ui.components.shared.PebbleTubeSheetHeader
+import com.pebblify.youtube.ui.components.shared.PebbleToggleOption
 import com.pebblify.youtube.ui.components.shared.quickactions.QuickActionRow
 import com.pebblify.youtube.ui.components.shared.quickactions.QuickActionsGroup
 import com.pebblify.youtube.ui.components.shared.quickactions.QuickActionsSheet
@@ -73,7 +73,7 @@ internal fun LinkedDeviceSheet(
     when (mode) {
         SheetMode.SHEET -> {
             QuickActionsSheet(onDismiss = onDismiss) { sheet ->
-                FlowSheetHeader(
+                PebbleTubeSheetHeader(
                     title = names[device.id] ?: device.name,
                     subtitle = status,
                     leadingIcon = icon,
@@ -86,7 +86,7 @@ internal fun LinkedDeviceSheet(
                     rows =
                         listOf(
                             QuickActionRow("name") { shape ->
-                                FlowNavRow(
+                                PebbleTubeNavRow(
                                     title = stringResource(R.string.linked_device_name),
                                     onClick = { sheet.hideThen { mode = SheetMode.RENAME } },
                                     supportingText = device.name,
@@ -97,13 +97,13 @@ internal fun LinkedDeviceSheet(
                         ),
                 )
                 if (!device.thisDevice) {
-                    FlowSectionHeader(stringResource(R.string.linked_consent_title))
-                    FlowConnectedToggleGroup(
+                    PebbleSectionHeader(stringResource(R.string.linked_consent_title))
+                    PebbleConnectedToggleGroup(
                         options =
                             listOf(
-                                FlowToggleOption(null, stringResource(R.string.linked_consent_ask)),
-                                FlowToggleOption(true, stringResource(R.string.linked_consent_allowed)),
-                                FlowToggleOption(false, stringResource(R.string.linked_consent_declined)),
+                                PebbleToggleOption(null, stringResource(R.string.linked_consent_ask)),
+                                PebbleToggleOption(true, stringResource(R.string.linked_consent_allowed)),
+                                PebbleToggleOption(false, stringResource(R.string.linked_consent_declined)),
                             ),
                         selected = consent,
                         onSelected = onConsent,
@@ -115,7 +115,7 @@ internal fun LinkedDeviceSheet(
                         rows =
                             listOf(
                                 QuickActionRow("remove") { shape ->
-                                    FlowNavRow(
+                                    PebbleTubeNavRow(
                                         title = stringResource(R.string.linked_remove_from_group),
                                         onClick = { sheet.hideThen { mode = SheetMode.REMOVE } },
                                         leadingIcon = PebblifyIcons.Trash,

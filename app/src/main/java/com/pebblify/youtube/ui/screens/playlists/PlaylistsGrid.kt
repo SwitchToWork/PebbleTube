@@ -27,7 +27,7 @@ import com.pebblify.youtube.ui.components.PlaylistCardLayout
 import com.pebblify.youtube.ui.components.layout.flowBottomContentPadding
 import com.pebblify.youtube.ui.components.library.MusicPlaylistLibraryCard
 import com.pebblify.youtube.ui.components.library.libraryGridLayoutFor
-import com.pebblify.youtube.ui.components.shared.FlowEmptyState
+import com.pebblify.youtube.ui.components.shared.PebbleEmptyState
 import com.pebblify.youtube.ui.components.shared.MediaKind
 
 private val GridCellMinWidth = 160.dp
@@ -98,12 +98,12 @@ private fun LazyGridScope.emptyPlaylists(kind: MediaKind) {
         contentType = "empty",
     ) {
         if (kind == MediaKind.Videos) {
-            FlowEmptyState(
+            PebbleEmptyState(
                 title = stringResource(R.string.no_playlists_found),
                 icon = PebblifyIcons.Playlist,
             )
         } else {
-            FlowEmptyState(
+            PebbleEmptyState(
                 title = stringResource(R.string.empty_music_playlists),
                 icon = PebblifyIcons.MusicNote,
             )

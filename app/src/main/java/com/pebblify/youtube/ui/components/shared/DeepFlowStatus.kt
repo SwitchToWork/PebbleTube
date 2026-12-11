@@ -21,7 +21,7 @@ data class DeepFlowState(
 @Composable
 fun deepFlowStatus(state: DeepFlowState): String? {
     if (!state.active) return null
-    if (state.expireHours == DEEP_FLOW_NEVER_EXPIRES_HOURS) return stringResource(R.string.deep_flow_active_until_disabled)
+    if (state.expireHours == DEEP_FLOW_NEVER_EXPIRES_HOURS) return stringResource(R.string.deep_pebble_active_until_disabled)
     if (state.activatedAt == 0L) return null
     val remaining =
         Duration.between(
@@ -37,7 +37,7 @@ fun deepFlowStatus(state: DeepFlowState): String? {
         } else {
             context.getString(R.string.duration_hours_minutes_short, minutes / MINUTES_PER_HOUR, minutes % MINUTES_PER_HOUR)
         }
-    return stringResource(R.string.deep_flow_expires_in, label)
+    return stringResource(R.string.deep_pebble_expires_in, label)
 }
 
 private const val MINUTES_PER_HOUR = 60

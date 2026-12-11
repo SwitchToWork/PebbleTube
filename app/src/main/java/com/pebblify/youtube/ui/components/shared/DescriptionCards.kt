@@ -157,7 +157,7 @@ private fun DescriptionTextBlock(
     onOverflow: () -> Unit,
 ) {
     var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
-    FlowSelectionContainer {
+    PebbleSelectionContainer {
         BasicText(
             text = text,
             inlineContent = inlineContent,

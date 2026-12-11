@@ -40,7 +40,7 @@ import com.pebblify.youtube.widget.core.image.WidgetImageLoader
 import com.pebblify.youtube.widget.core.image.WidgetShape
 import com.pebblify.youtube.widget.core.state.NowPlayingSnapshot
 import com.pebblify.youtube.widget.core.state.nowPlayingSnapshotFlow
-import com.pebblify.youtube.widget.core.theme.FlowGlanceTheme
+import com.pebblify.youtube.widget.core.theme.PebbleGlanceTheme
 import com.pebblify.youtube.widget.core.theme.artworkColorProviders
 import com.pebblify.youtube.widget.core.theme.dpToPx
 import com.pebblify.youtube.widget.core.theme.widgetColorsFlow
@@ -65,7 +65,7 @@ class TurntableWidget : GlanceAppWidget() {
     ) {
         val snapshot = context.nowPlayingSnapshotFlow { NowPlayingWidgetPublisher.hasPublished }.first()?.copy(isPlaying = true)
         val colors = widgetColorsFlow(context).first()
-        provideContent { FlowGlanceTheme(colors) { TurntableContent(snapshot = snapshot, disc = null) } }
+        provideContent { PebbleGlanceTheme(colors) { TurntableContent(snapshot = snapshot, disc = null) } }
     }
 
     override suspend fun provideGlance(
@@ -96,7 +96,7 @@ class TurntableWidget : GlanceAppWidget() {
             val artworkColors by produceState<ColorProviders?>(initialArtworkColors, snapshot?.artworkUrl, style, colors) {
                 value = artworkColorProviders(context, snapshot?.artworkUrl, style, colors)
             }
-            FlowGlanceTheme(artworkColors ?: colors) {
+            PebbleGlanceTheme(artworkColors ?: colors) {
                 TurntableContent(snapshot = snapshot, disc = disc)
             }
         }

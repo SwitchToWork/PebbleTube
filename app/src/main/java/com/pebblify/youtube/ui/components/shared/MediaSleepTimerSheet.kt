@@ -44,8 +44,8 @@ import com.pebblify.youtube.R
 import com.pebblify.youtube.ui.pebble.pebble
 import com.pebblify.youtube.data.local.PlayerPreferences
 import com.pebblify.youtube.player.SleepTimerManager
-import com.pebblify.youtube.ui.components.shared.FlowBottomSheet
-import com.pebblify.youtube.ui.components.shared.FlowSheetHeader
+import com.pebblify.youtube.ui.components.shared.PebbleBottomSheet
+import com.pebblify.youtube.ui.components.shared.PebbleTubeSheetHeader
 import com.pebblify.youtube.ui.components.shared.rememberFlowBottomSheetState
 import com.pebblify.youtube.ui.utils.flowWindowDpSize
 import kotlinx.coroutines.delay
@@ -185,7 +185,7 @@ fun MediaSleepTimerSheet(
     }
 
     if (asBottomSheet) {
-        FlowSleepTimerBottomSheet(
+        PebbleSleepTimerBottomSheet(
             onDismiss = onDismiss,
             expandedHeight = expandedHeight,
             collapsedHeight = collapsedHeight,
@@ -238,7 +238,7 @@ private fun ColumnScope.SleepTimerColumn(
 }
 
 @Composable
-private fun FlowSleepTimerBottomSheet(
+private fun PebbleSleepTimerBottomSheet(
     onDismiss: () -> Unit,
     expandedHeight: Dp?,
     collapsedHeight: Dp,
@@ -249,7 +249,7 @@ private fun FlowSleepTimerBottomSheet(
     actions: @Composable (Modifier) -> Unit,
 ) {
     val sheetState = rememberFlowBottomSheetState()
-    FlowBottomSheet(
+    PebbleBottomSheet(
         onDismiss = onDismiss,
         modifier = modifier,
         state = sheetState,
@@ -262,7 +262,7 @@ private fun FlowSleepTimerBottomSheet(
         containerColor = pebble.card,
         onProgressChange = onSheetProgressChange,
         header = { dragModifier ->
-            FlowSheetHeader(
+            PebbleTubeSheetHeader(
                 inSidePane = !enableVerticalDismiss,
                 title = stringResource(R.string.sleep_timer),
                 onClose = { sheetState.dismiss() },

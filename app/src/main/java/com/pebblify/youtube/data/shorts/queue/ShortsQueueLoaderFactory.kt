@@ -3,7 +3,7 @@ package com.pebblify.youtube.data.shorts.queue
 import com.pebblify.youtube.data.local.PlayerPreferences
 import com.pebblify.youtube.data.local.PlaylistRepository
 import com.pebblify.youtube.data.local.SubscriptionRepository
-import com.pebblify.youtube.data.recommendation.FlowNeuroEngine
+import com.pebblify.youtube.data.recommendation.PebbleNeuroEngine
 import com.pebblify.youtube.data.shorts.ShortsFeedRepository
 import com.pebblify.youtube.data.subscriptions.SubscriptionFeedRepository
 import com.pebblify.youtube.data.subscriptions.SubscriptionWatchedVideos
@@ -22,7 +22,7 @@ class ShortsQueueLoaderFactory
         private val subscriptionWatchedVideos: SubscriptionWatchedVideos,
         private val playerPreferences: PlayerPreferences,
         private val handoff: ShortsQueueHandoff,
-        private val neuroEngine: FlowNeuroEngine,
+        private val neuroEngine: PebbleNeuroEngine,
     ) {
         fun create(source: ShortsQueueSource): ShortsQueueController {
             val resolved = resolve(source)

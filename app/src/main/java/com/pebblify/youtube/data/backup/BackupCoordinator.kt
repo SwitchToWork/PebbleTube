@@ -13,7 +13,7 @@ import com.pebblify.youtube.data.playlist.PlaylistTransfer
 import com.pebblify.youtube.data.profile.ProfileRegistry
 import com.pebblify.youtube.data.profile.ProfileSlices
 import com.pebblify.youtube.data.profile.TooManyProfiles
-import com.pebblify.youtube.data.recommendation.FlowNeuroEngine
+import com.pebblify.youtube.data.recommendation.PebbleNeuroEngine
 import com.pebblify.youtube.data.recommendation.music.MusicBrainEngine
 import com.pebblify.youtube.notification.NotificationHelper
 import com.pebblify.youtube.sync2.service.LinkedReset
@@ -116,7 +116,7 @@ class BackupCoordinator
 
         fun exportEngine(uri: Uri) =
             exportTo(uri, R.string.export_engine_success, R.string.export_engine_failed) {
-                writeStream(uri) { out -> FlowNeuroEngine.exportBrainToStream(out) }
+                writeStream(uri) { out -> PebbleNeuroEngine.exportBrainToStream(out) }
             }
 
         fun exportMusicBrain(uri: Uri) =
@@ -164,12 +164,12 @@ class BackupCoordinator
         }
 
         fun importFlowBackup(uri: Uri) =
-            run(context.getString(R.string.import_flow_backup_item_title)) {
+            run(context.getString(R.string.import_pebble_backup_item_title)) {
                 val result = repository.importData(uri)
                 if (result.isSuccess) resetSyncLedgers()
                 result.fold(
-                    onSuccess = { BackupOperation.Succeeded(context.getString(R.string.import_flow_backup_success)) },
-                    onFailure = { failed(R.string.import_flow_backup_failed_template, it) },
+                    onSuccess = { BackupOperation.Succeeded(context.getString(R.string.import_pebble_backup_success)) },
+                    onFailure = { failed(R.string.import_pebble_backup_failed_template, it) },
                 )
             }
 
@@ -224,7 +224,7 @@ class BackupCoordinator
 
         fun importEngine(uri: Uri) =
             run(context.getString(R.string.import_engine_data)) {
-                val ok = readStream(uri) { input -> FlowNeuroEngine.importBrainFromStream(context, input) } == true
+                val ok = readStream(uri) { input -> PebbleNeuroEngine.importBrainFromStream(context, input) } == true
                 if (ok) {
                     BackupOperation.Succeeded(context.getString(R.string.import_engine_success))
                 } else {

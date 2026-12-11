@@ -38,7 +38,7 @@ import com.pebblify.youtube.data.music.model.MusicTrack
 import com.pebblify.youtube.ui.components.layout.navigation.LocalMediaNavigator
 import com.pebblify.youtube.ui.components.shared.ArtworkThumbnail
 import com.pebblify.youtube.ui.components.shared.ChannelAvatarStack
-import com.pebblify.youtube.ui.components.shared.FlowNavRow
+import com.pebblify.youtube.ui.components.shared.PebbleTubeNavRow
 import com.pebblify.youtube.ui.components.shared.quickactions.MediaDetailsPage
 import com.pebblify.youtube.ui.components.shared.quickactions.MediaDetailsSubject
 import com.pebblify.youtube.ui.components.shared.quickactions.QuickActionRow
@@ -166,7 +166,7 @@ fun MusicQuickActionsSheet(
                     rows =
                         listOf(
                             QuickActionRow("details") { shape ->
-                                FlowNavRow(
+                                PebbleTubeNavRow(
                                     title = stringResource(R.string.details_metadata),
                                     leadingIcon = PebblifyIcons.Info,
                                     onClick = { page = SongMenuPage.Details },
@@ -347,7 +347,7 @@ private fun goToRows(
             val several = artists.size > 1
             add(
                 QuickActionRow("artist") { shape ->
-                    FlowNavRow(
+                    PebbleTubeNavRow(
                         title = if (several) artists.joinToString { it.name } else artists.first().name.ifBlank { track.artist },
                         onClick = {
                             if (several) {

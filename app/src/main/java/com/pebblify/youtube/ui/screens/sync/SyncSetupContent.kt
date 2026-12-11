@@ -50,7 +50,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.pebblify.youtube.R
-import com.pebblify.youtube.ui.components.shared.FlowSwitchRow
+import com.pebblify.youtube.ui.components.shared.PebbleSwitchRow
 import com.pebblify.youtube.utils.readPlainText
 import kotlinx.coroutines.launch
 
@@ -115,7 +115,7 @@ internal fun SyncSelectContent(
 
     SyncRowGroup(count = COLLECTION_KEYS.size) { index, shape ->
         val key = COLLECTION_KEYS[index]
-        FlowSwitchRow(
+        PebbleSwitchRow(
             title = collectionLabel(key),
             supportingText = collectionDescription(key),
             checked = key in selected,

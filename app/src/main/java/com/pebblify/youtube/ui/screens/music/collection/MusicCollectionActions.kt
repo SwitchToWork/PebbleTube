@@ -18,7 +18,7 @@ import androidx.compose.material.icons.rounded.VideoLibrary
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.pebblify.youtube.R
-import com.pebblify.youtube.ui.components.shared.FlowSelectionAction
+import com.pebblify.youtube.ui.components.shared.PebbleSelectionAction
 
 /**
  * The header's ⋮ menu: add songs, edit or delete your own playlist, or add all of these to one of yours.
@@ -91,16 +91,16 @@ internal fun selectionActions(
     onAddTo: () -> Unit,
     onDownload: () -> Unit,
     onRemove: () -> Unit,
-): List<FlowSelectionAction> =
+): List<PebbleSelectionAction> =
     buildList {
-        add(FlowSelectionAction(PebblifyIcons.Queue, stringResource(R.string.play_next), onClick = onPlayNext))
-        add(FlowSelectionAction(PebblifyIcons.AddToQueue, stringResource(R.string.add_to_queue), onClick = onAddToQueue))
-        add(FlowSelectionAction(PebblifyIcons.PlaylistAdd, stringResource(R.string.add_to_playlist), onClick = onAddTo))
-        add(FlowSelectionAction(PebblifyIcons.Download, stringResource(R.string.download), onClick = onDownload))
+        add(PebbleSelectionAction(PebblifyIcons.Queue, stringResource(R.string.play_next), onClick = onPlayNext))
+        add(PebbleSelectionAction(PebblifyIcons.AddToQueue, stringResource(R.string.add_to_queue), onClick = onAddToQueue))
+        add(PebbleSelectionAction(PebblifyIcons.PlaylistAdd, stringResource(R.string.add_to_playlist), onClick = onAddTo))
+        add(PebbleSelectionAction(PebblifyIcons.Download, stringResource(R.string.download), onClick = onDownload))
         when (state.kind) {
             MusicCollectionKind.OWN -> {
                 add(
-                    FlowSelectionAction(
+                    PebbleSelectionAction(
                         Icons.Rounded.RemoveCircleOutline,
                         stringResource(R.string.remove),
                         onClick = onRemove,
@@ -109,7 +109,7 @@ internal fun selectionActions(
             }
 
             MusicCollectionKind.LIKED -> {
-                add(FlowSelectionAction(Icons.Rounded.HeartBroken, stringResource(R.string.unlike), onClick = onRemove))
+                add(PebbleSelectionAction(Icons.Rounded.HeartBroken, stringResource(R.string.unlike), onClick = onRemove))
             }
 
             else -> {

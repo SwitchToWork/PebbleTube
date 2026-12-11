@@ -29,7 +29,7 @@ import com.pebblify.youtube.ui.components.settings.SettingsGroupScope
 import com.pebblify.youtube.ui.components.settings.SettingsPage
 import com.pebblify.youtube.ui.components.settings.nav
 import com.pebblify.youtube.ui.components.settings.switch
-import com.pebblify.youtube.ui.components.shared.FlowNavRow
+import com.pebblify.youtube.ui.components.shared.PebbleTubeNavRow
 import com.pebblify.youtube.ui.screens.settings.index.ScrobblingIndex
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 
@@ -205,7 +205,7 @@ private fun SettingsGroupScope.account(
                 !ready -> labels.needsKey
                 else -> labels.notSignedIn
             }
-        FlowNavRow(
+        PebbleTubeNavRow(
             title = stringResource(ScrobblingIndex.account(service).title),
             supportingText = value,
             enabled = account != null || ready,
@@ -223,7 +223,7 @@ private fun SettingsGroupScope.webhookRow(
 ) {
     row("scrobbling.webhook.${webhook.id}") { shape ->
         val host = webhook.url.toHttpUrlOrNull()?.host ?: webhook.url
-        FlowNavRow(
+        PebbleTubeNavRow(
             title = webhook.name.ifBlank { host },
             supportingText = host,
             leadingIcon = Icons.Filled.Webhook,

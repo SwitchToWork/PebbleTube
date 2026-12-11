@@ -7,7 +7,7 @@ import com.pebblify.youtube.data.local.ViewHistory
 import com.pebblify.youtube.data.localmedia.LocalSubtitles
 import com.pebblify.youtube.data.model.SponsorBlockSegment
 import com.pebblify.youtube.data.model.Video
-import com.pebblify.youtube.data.recommendation.FlowNeuroEngine
+import com.pebblify.youtube.data.recommendation.PebbleNeuroEngine
 import com.pebblify.youtube.data.recommendation.InteractionType
 import com.pebblify.youtube.data.repository.SponsorBlockRepository
 import com.pebblify.youtube.data.repository.YouTubeRepository
@@ -204,7 +204,7 @@ internal class PlaybackSessionApplier(
     private fun recordWatchClick(video: Video) {
         scope.launch(ioDispatcher) {
             try {
-                FlowNeuroEngine.onVideoInteraction(context, video, InteractionType.CLICK)
+                PebbleNeuroEngine.onVideoInteraction(context, video, InteractionType.CLICK)
             } catch (e: Exception) {
                 Log.e(TAG, "Failed to record interaction", e)
             }

@@ -7,7 +7,7 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import com.pebblify.youtube.data.localmedia.LocalMediaIds
 import com.pebblify.youtube.data.localmedia.LocalSubtitles
-import com.pebblify.youtube.data.recommendation.FlowNeuroEngine
+import com.pebblify.youtube.data.recommendation.PebbleNeuroEngine
 import com.pebblify.youtube.data.video.OfflineSubtitleStore
 import com.pebblify.youtube.data.video.VideoDownloadManager
 import com.pebblify.youtube.player.EnhancedPlayerManager
@@ -41,7 +41,7 @@ object PlayerManagerModule {
     @Provides
     fun provideEnhancedPlayerManager(
         videoDownloadManager: VideoDownloadManager,
-        neuroEngine: Lazy<FlowNeuroEngine>,
+        neuroEngine: Lazy<PebbleNeuroEngine>,
         localSubtitles: Lazy<LocalSubtitles>,
         offlineSubtitleStore: Lazy<OfflineSubtitleStore>,
         watchedSuggestions: Lazy<WatchedSuggestions>,

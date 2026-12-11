@@ -12,8 +12,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import com.pebblify.youtube.R
-import com.pebblify.youtube.ui.components.shared.FlowNavRow
-import com.pebblify.youtube.ui.components.shared.FlowSwitchRow
+import com.pebblify.youtube.ui.components.shared.PebbleTubeNavRow
+import com.pebblify.youtube.ui.components.shared.PebbleSwitchRow
 import com.pebblify.youtube.ui.screens.sync.COLLECTION_KEYS
 import com.pebblify.youtube.ui.screens.sync.SyncRowGroup
 import com.pebblify.youtube.ui.screens.sync.SyncSection
@@ -32,7 +32,7 @@ internal fun LinkedThisDeviceRows(
     SyncSection(stringResource(R.string.linked_this_device)) {
         SyncRowGroup(count = 2) { index, shape ->
             if (index == 0) {
-                FlowSwitchRow(
+                PebbleSwitchRow(
                     title = stringResource(R.string.linked_auto_sync),
                     checked = autoSync,
                     onCheckedChange = onAutoSync,
@@ -42,7 +42,7 @@ internal fun LinkedThisDeviceRows(
                     shape = shape,
                 )
             } else {
-                FlowNavRow(
+                PebbleTubeNavRow(
                     title = stringResource(R.string.linked_sync_choice),
                     onClick = { choosing = true },
                     supportingText = choiceSummary(leftOut),

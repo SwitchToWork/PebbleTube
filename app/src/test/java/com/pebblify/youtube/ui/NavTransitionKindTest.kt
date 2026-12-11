@@ -1,6 +1,6 @@
 package com.pebblify.youtube.ui
 
-import com.pebblify.youtube.ui.components.layout.navigation.FlowTab
+import com.pebblify.youtube.ui.components.layout.navigation.PebbleTab
 import com.pebblify.youtube.ui.screens.search.SEARCH_ROUTE_PATTERN
 import org.junit.Assert.assertEquals
 import org.junit.Test

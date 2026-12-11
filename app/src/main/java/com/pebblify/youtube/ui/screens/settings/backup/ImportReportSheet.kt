@@ -22,7 +22,7 @@ import com.pebblify.youtube.R
 import com.pebblify.youtube.data.backup.ImportMiss
 import com.pebblify.youtube.data.backup.ImportReport
 import com.pebblify.youtube.ui.components.layout.navigation.LocalMediaNavigator
-import com.pebblify.youtube.ui.components.shared.FlowSheetHeader
+import com.pebblify.youtube.ui.components.shared.PebbleTubeSheetHeader
 import com.pebblify.youtube.ui.components.shared.rememberFlowSheetState
 import kotlinx.coroutines.launch
 
@@ -52,7 +52,7 @@ internal fun ImportReportSheet(
         sheetState = sheetState,
         containerColor = MaterialTheme.colorScheme.surface,
     ) {
-        FlowSheetHeader(
+        PebbleTubeSheetHeader(
             title = stringResource(R.string.import_report_title),
             subtitle = pluralStringResource(R.plurals.import_report_count, count, count),
             onClose = { scope.launch { sheetState.hide() }.invokeOnCompletion { onDismiss() } },

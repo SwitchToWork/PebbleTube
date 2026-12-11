@@ -24,8 +24,8 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pebblify.youtube.R
-import com.pebblify.youtube.ui.components.shared.FlowConnectedToggleGroup
-import com.pebblify.youtube.ui.components.shared.FlowToggleOption
+import com.pebblify.youtube.ui.components.shared.PebbleConnectedToggleGroup
+import com.pebblify.youtube.ui.components.shared.PebbleToggleOption
 import com.pebblify.youtube.ui.screens.music.MusicCastViewModel
 import com.pebblify.youtube.ui.screens.playon.LocalPlayOn
 import com.pebblify.youtube.ui.screens.playon.PlayOnButton
@@ -125,11 +125,11 @@ internal fun PlayerModeSwitch(
         }
         return
     }
-    FlowConnectedToggleGroup(
+    PebbleConnectedToggleGroup(
         options =
             listOf(
-                FlowToggleOption(false, stringResource(R.string.music_player_mode_song)),
-                FlowToggleOption(true, stringResource(R.string.music_player_mode_video)),
+                PebbleToggleOption(false, stringResource(R.string.music_player_mode_song)),
+                PebbleToggleOption(true, stringResource(R.string.music_player_mode_video)),
             ),
         selected = showsVideo,
         onSelected = onSelect,

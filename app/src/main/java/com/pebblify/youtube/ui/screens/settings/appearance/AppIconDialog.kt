@@ -32,7 +32,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.pebblify.youtube.R
-import com.pebblify.youtube.ui.components.shared.FlowAlertDialog
+import com.pebblify.youtube.ui.components.shared.PebbleAlertDialog
 import com.pebblify.youtube.util.LauncherIcon
 
 private const val ICON_COLUMNS = 3
@@ -56,7 +56,7 @@ internal fun AppIconDialog(
 ) {
     var staged by rememberSaveable(selected) { mutableStateOf(selected) }
 
-    FlowAlertDialog(
+    PebbleAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.settings_item_app_icon)) },
         text = {

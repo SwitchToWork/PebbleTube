@@ -111,9 +111,9 @@ object DeepFlowManager {
 
     private fun Context.deepFlowMessage(active: Boolean, disableReason: DisableReason?): String {
         return when {
-            active -> getString(R.string.deep_flow_enabled_message)
-            disableReason == DisableReason.Timer -> getString(R.string.deep_flow_expired_message)
-            else -> getString(R.string.deep_flow_disabled_message)
+            active -> getString(R.string.deep_pebble_enabled_message)
+            disableReason == DisableReason.Timer -> getString(R.string.deep_pebble_expired_message)
+            else -> getString(R.string.deep_pebble_disabled_message)
         }
     }
 }

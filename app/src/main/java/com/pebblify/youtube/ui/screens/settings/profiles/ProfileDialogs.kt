@@ -18,7 +18,7 @@ import androidx.compose.ui.res.stringResource
 import com.pebblify.youtube.R
 import com.pebblify.youtube.data.profile.ProfileRegistry
 import com.pebblify.youtube.ui.components.profiles.switchRefusalText
-import com.pebblify.youtube.ui.components.shared.FlowAlertDialog
+import com.pebblify.youtube.ui.components.shared.PebbleAlertDialog
 
 @Composable
 internal fun ProfileNameField(
@@ -44,7 +44,7 @@ internal fun DeleteProfileDialog(
     onConfirm: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    FlowAlertDialog(
+    PebbleAlertDialog(
         onDismissRequest = onDismiss,
         icon = { Icon(PebblifyIcons.Trash, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
         title = { Text(stringResource(R.string.profiles_delete_title, name)) },

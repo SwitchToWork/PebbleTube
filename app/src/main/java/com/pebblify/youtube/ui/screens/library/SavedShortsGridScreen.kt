@@ -25,9 +25,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pebblify.youtube.R
 import com.pebblify.youtube.data.model.Video
 import com.pebblify.youtube.ui.components.layout.flowBottomContentPadding
-import com.pebblify.youtube.ui.components.layout.topbar.FlowTopBar
+import com.pebblify.youtube.ui.components.layout.topbar.PebbleTubeTopBar
 import com.pebblify.youtube.ui.components.rememberFeedGridLayout
-import com.pebblify.youtube.ui.components.shared.FlowEmptyState
+import com.pebblify.youtube.ui.components.shared.PebbleEmptyState
 import com.pebblify.youtube.ui.components.shared.MediaShortCard
 import com.pebblify.youtube.ui.components.shared.ShortCardDefaults
 
@@ -46,7 +46,7 @@ fun SavedShortsGridScreen(
         modifier = modifier.fillMaxSize(),
         contentWindowInsets = WindowInsets(0.dp),
         topBar = {
-            FlowTopBar(
+            PebbleTubeTopBar(
                 title = stringResource(R.string.library_saved_shorts_label),
                 onBack = onBackClick,
             )
@@ -54,7 +54,7 @@ fun SavedShortsGridScreen(
         containerColor = androidx.compose.ui.graphics.Color.Transparent,
     ) { padding ->
         if (savedShorts.isEmpty()) {
-            FlowEmptyState(
+            PebbleEmptyState(
                 modifier = Modifier.padding(padding),
                 title = stringResource(R.string.empty_saved_shorts),
                 icon = PebblifyIcons.Play,

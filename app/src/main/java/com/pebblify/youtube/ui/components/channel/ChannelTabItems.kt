@@ -40,8 +40,8 @@ import com.pebblify.youtube.ui.components.rememberFeedGridLayout
 import com.pebblify.youtube.ui.components.shared.FeedGridPlan
 import com.pebblify.youtube.ui.components.shared.FeedGridTopPadding
 import com.pebblify.youtube.ui.components.shared.FeedPagingFooter
-import com.pebblify.youtube.ui.components.shared.FlowEmptyState
-import com.pebblify.youtube.ui.components.shared.FlowLoadingIndicator
+import com.pebblify.youtube.ui.components.shared.PebbleEmptyState
+import com.pebblify.youtube.ui.components.shared.PebbleLoadingIndicator
 import com.pebblify.youtube.ui.components.shared.MediaShortCard
 import com.pebblify.youtube.ui.components.shared.RetryWhenBackOnline
 import com.pebblify.youtube.ui.components.shared.ShortCardDefaults
@@ -77,14 +77,14 @@ internal fun ChannelTabItems(
 ) {
     pagingItems?.let { RetryWhenBackOnline(it) }
     if (pagingItems == null || pagingItems.loadState.refresh is LoadState.Loading) {
-        FlowLoadingIndicator(modifier = Modifier.padding(top = topInset))
+        PebbleLoadingIndicator(modifier = Modifier.padding(top = topInset))
         return
     }
 
     if (pagingItems.itemCount == 0) {
         // A filtered first load can keep nothing yet still have pages to read.
         if (watchState != WatchState.ANY && pagingItems.loadState.append is LoadState.Loading) {
-            FlowLoadingIndicator(modifier = Modifier.padding(top = topInset))
+            PebbleLoadingIndicator(modifier = Modifier.padding(top = topInset))
             return
         }
         Box(
@@ -95,7 +95,7 @@ internal fun ChannelTabItems(
             contentAlignment = Alignment.Center,
         ) {
             if (watchState == WatchState.ANY) {
-                FlowEmptyState(title = stringResource(kind.emptyLabel()))
+                PebbleEmptyState(title = stringResource(kind.emptyLabel()))
             } else {
                 ChannelWatchFilterEmptyState(watchState = watchState, onShowAll = onShowAll)
             }
@@ -120,7 +120,7 @@ internal fun ChannelTabItems(
                     .fillMaxSize()
                     .padding(top = topInset),
             contentAlignment = Alignment.Center,
-        ) { FlowEmptyState(title = stringResource(R.string.channel_search_no_results, filterQuery)) }
+        ) { PebbleEmptyState(title = stringResource(R.string.channel_search_no_results, filterQuery)) }
         return
     }
 
@@ -252,7 +252,7 @@ private fun ChannelWatchFilterEmptyState(
     onShowAll: () -> Unit,
 ) {
     val allWatched = watchState == WatchState.UNWATCHED
-    FlowEmptyState(
+    PebbleEmptyState(
         title = stringResource(if (allWatched) R.string.channel_all_watched_title else R.string.channel_none_watched_title),
         subtitle = stringResource(if (allWatched) R.string.channel_all_watched_body else R.string.channel_none_watched_body),
         action = {

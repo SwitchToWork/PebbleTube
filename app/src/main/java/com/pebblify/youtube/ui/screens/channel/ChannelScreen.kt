@@ -93,14 +93,14 @@ import com.pebblify.youtube.data.model.Video
 import com.pebblify.youtube.innertube.pages.channel.ChannelHeader
 import com.pebblify.youtube.innertube.pages.channel.ChannelTabKind
 import com.pebblify.youtube.ui.components.channel.ChannelBanner
-import com.pebblify.youtube.ui.components.layout.topbar.FlowTopBar
+import com.pebblify.youtube.ui.components.layout.topbar.PebbleTubeTopBar
 import com.pebblify.youtube.ui.components.shared.ChannelAvatarImage
 import com.pebblify.youtube.ui.components.shared.ChannelOrganizeTarget
-import com.pebblify.youtube.ui.components.shared.FlowEmptyState
-import com.pebblify.youtube.ui.components.shared.FlowErrorState
-import com.pebblify.youtube.ui.components.shared.FlowGoneState
-import com.pebblify.youtube.ui.components.shared.FlowLoadingIndicator
-import com.pebblify.youtube.ui.components.shared.FlowSubscribeButton
+import com.pebblify.youtube.ui.components.shared.PebbleEmptyState
+import com.pebblify.youtube.ui.components.shared.PebbleErrorState
+import com.pebblify.youtube.ui.components.shared.PebbleGoneState
+import com.pebblify.youtube.ui.components.shared.PebbleLoadingIndicator
+import com.pebblify.youtube.ui.components.shared.PebbleSubscribeButton
 import com.pebblify.youtube.ui.components.shared.FullSizeImageDialog
 import com.pebblify.youtube.ui.components.shared.MediaPostCommentsSheet
 import com.pebblify.youtube.ui.components.shared.rememberChannelOrganizeActions
@@ -175,7 +175,7 @@ fun ChannelScreen(
                     .fillMaxSize()
                     .background(MaterialTheme.colorScheme.background),
         ) {
-            FlowTopBar(
+            PebbleTubeTopBar(
                 title = {
                     androidx.compose.animation.AnimatedVisibility(
                         visible = showCollapsedChannelTitle && collapsedChannelTitle.isNotBlank(),
@@ -226,11 +226,11 @@ fun ChannelScreen(
             Box(modifier = Modifier.fillMaxSize()) {
                 when {
                     uiState.isLoading -> {
-                        FlowLoadingIndicator()
+                        PebbleLoadingIndicator()
                     }
 
                     uiState.isGone -> {
-                        FlowGoneState(
+                        PebbleGoneState(
                             message = uiState.error.orEmpty(),
                             icon = Icons.Filled.PersonOff,
                             onBack = onBackClick,
@@ -239,7 +239,7 @@ fun ChannelScreen(
                     }
 
                     uiState.error != null -> {
-                        FlowErrorState(
+                        PebbleErrorState(
                             error = uiState.error ?: stringResource(R.string.failed_to_load_channel),
                             onRetry = { viewModel.loadChannel(channelUrl) },
                             modifier = Modifier.align(Alignment.Center),

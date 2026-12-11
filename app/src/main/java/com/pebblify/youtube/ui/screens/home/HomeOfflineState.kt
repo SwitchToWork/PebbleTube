@@ -28,7 +28,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pebblify.youtube.R
 import com.pebblify.youtube.data.model.Video
 import com.pebblify.youtube.ui.components.layout.flowBottomContentPadding
-import com.pebblify.youtube.ui.components.shared.FlowErrorState
+import com.pebblify.youtube.ui.components.shared.PebbleErrorState
 import com.pebblify.youtube.ui.components.shared.MediaRow
 import com.pebblify.youtube.ui.components.shared.MediaThumbnail
 import com.pebblify.youtube.ui.components.shared.card.rememberKnownCardTitle
@@ -48,12 +48,12 @@ internal fun HomeErrorState(
 ) {
     val downloads by viewModel.downloads.collectAsStateWithLifecycle()
     if (downloads.isEmpty()) {
-        FlowErrorState(error = error, onRetry = onRetry, modifier = modifier)
+        PebbleErrorState(error = error, onRetry = onRetry, modifier = modifier)
         return
     }
     LazyColumn(modifier = modifier.fillMaxSize()) {
         item(key = "error") {
-            FlowErrorState(error = error, onRetry = onRetry, modifier = Modifier.fillMaxWidth())
+            PebbleErrorState(error = error, onRetry = onRetry, modifier = Modifier.fillMaxWidth())
         }
         item(key = "downloads_header") {
             DownloadsHeader(onOpenDownloads)

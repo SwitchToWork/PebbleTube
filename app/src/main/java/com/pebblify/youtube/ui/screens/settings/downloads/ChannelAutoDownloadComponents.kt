@@ -15,9 +15,9 @@ import com.pebblify.youtube.R
 import com.pebblify.youtube.data.local.ChannelSubscription
 import com.pebblify.youtube.data.video.DownloadBatchQuality
 import com.pebblify.youtube.ui.components.shared.ChannelAvatarImage
-import com.pebblify.youtube.ui.components.shared.FlowChoice
-import com.pebblify.youtube.ui.components.shared.FlowChoiceDialog
-import com.pebblify.youtube.ui.components.shared.FlowSwitchRow
+import com.pebblify.youtube.ui.components.shared.PebbleChoice
+import com.pebblify.youtube.ui.components.shared.PebbleChoiceDialog
+import com.pebblify.youtube.ui.components.shared.PebbleSwitchRow
 
 private val AvatarSize = 40.dp
 
@@ -40,9 +40,9 @@ internal fun ChannelAutoDownloadQualityDialog(
     onSelect: (DownloadBatchQuality) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    FlowChoiceDialog(
+    PebbleChoiceDialog(
         title = stringResource(R.string.channel_auto_download_quality),
-        options = DownloadBatchQuality.entries.map { FlowChoice(it, stringResource(downloadBatchQualityLabel(it))) },
+        options = DownloadBatchQuality.entries.map { PebbleChoice(it, stringResource(downloadBatchQualityLabel(it))) },
         selected = selected,
         onSelect = onSelect,
         onDismiss = onDismiss,
@@ -58,7 +58,7 @@ internal fun ChannelAutoDownloadRow(
     onCheckedChange: (Boolean) -> Unit,
     shape: Shape,
 ) {
-    FlowSwitchRow(
+    PebbleSwitchRow(
         title = channel.channelName,
         checked = checked,
         onCheckedChange = onCheckedChange,

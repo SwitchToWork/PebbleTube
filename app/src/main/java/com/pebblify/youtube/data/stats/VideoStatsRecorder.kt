@@ -6,7 +6,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import com.pebblify.youtube.data.local.PrivacyGate
 import com.pebblify.youtube.data.local.dao.WatchHistoryDao
 import com.pebblify.youtube.data.model.Video
-import com.pebblify.youtube.data.recommendation.FlowNeuroEngine
+import com.pebblify.youtube.data.recommendation.PebbleNeuroEngine
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -60,7 +60,7 @@ class VideoStatsRecorder
         ) = record(RecapEntry.VIEW) {
             val topics =
                 if (event.counted && video != null) {
-                    runCatching { FlowNeuroEngine.topTopicsFor(video, VideoStatsParams.TOPICS_PER_VIEW) }.getOrDefault(emptyList())
+                    runCatching { PebbleNeuroEngine.topTopicsFor(video, VideoStatsParams.TOPICS_PER_VIEW) }.getOrDefault(emptyList())
                 } else {
                     emptyList()
                 }

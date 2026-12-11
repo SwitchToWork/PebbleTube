@@ -32,7 +32,7 @@ import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.ui.components.music.card.MusicHeroCaptionHeight
 import com.pebblify.youtube.ui.components.music.header.MusicSectionAction
 import com.pebblify.youtube.ui.components.music.header.MusicSectionHeader
-import com.pebblify.youtube.ui.components.shared.FlowSegmentedGap
+import com.pebblify.youtube.ui.components.shared.PebbleSegmentedGap
 import com.pebblify.youtube.ui.components.shared.flowLaneItemWidth
 import com.pebblify.youtube.ui.components.shared.flowSegmentShape
 import com.pebblify.youtube.ui.theme.Dimensions
@@ -166,10 +166,10 @@ fun <T> MusicTrackShelf(
             state = state,
             contentPadding = PaddingValues(horizontal = Dimensions.ContentPaddingHorizontal),
             horizontalArrangement = Arrangement.spacedBy(TrackShelfColumnSpacing),
-            verticalArrangement = Arrangement.spacedBy(FlowSegmentedGap),
+            verticalArrangement = Arrangement.spacedBy(PebbleSegmentedGap),
             modifier =
                 Modifier
-                    .height(rowHeight * rows + FlowSegmentedGap * (rows - 1))
+                    .height(rowHeight * rows + PebbleSegmentedGap * (rows - 1))
                     .fillMaxWidth(),
         ) {
             itemsIndexed(items = uniqueItems, key = { _, item -> key(item) }) { index, item ->

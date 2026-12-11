@@ -93,9 +93,9 @@
     </queries>
 
     <application
-        android:name=".FlowApplication"
+        android:name=".PebbleApplication"
         android:allowBackup="true"
-        android:backupAgent=".data.backup.FlowBackupAgent"
+        android:backupAgent=".data.backup.PebbleBackupAgent"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:fullBackupOnly="true"

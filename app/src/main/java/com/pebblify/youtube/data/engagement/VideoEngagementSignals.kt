@@ -3,7 +3,7 @@ package com.pebblify.youtube.data.engagement
 import android.content.Context
 import dagger.hilt.android.qualifiers.ApplicationContext
 import com.pebblify.youtube.data.model.Video
-import com.pebblify.youtube.data.recommendation.FlowNeuroEngine
+import com.pebblify.youtube.data.recommendation.PebbleNeuroEngine
 import com.pebblify.youtube.data.recommendation.InteractionType
 import com.pebblify.youtube.data.repository.YouTubeRepository
 import javax.inject.Inject
@@ -11,7 +11,7 @@ import javax.inject.Inject
 /**
  * The learning signals an engagement action feeds the recommendation engine.
  *
- * [FlowNeuroEngine] is still reached through a context-keyed global, so this is the one place that
+ * [PebbleNeuroEngine] is still reached through a context-keyed global, so this is the one place that
  * touches it: every engagement caller injects this instead, which keeps the global access isolated
  * behind a dependency a test can replace.
  */
@@ -25,13 +25,13 @@ class VideoEngagementSignals
             channelId: String,
             channelName: String,
             subscribed: Boolean,
-        ) = FlowNeuroEngine.onChannelSubscriptionChanged(context, channelId, channelName, subscribed)
+        ) = PebbleNeuroEngine.onChannelSubscriptionChanged(context, channelId, channelName, subscribed)
 
         suspend fun videoInteraction(
             video: Video,
             interactionType: InteractionType,
         ) {
-            FlowNeuroEngine.onVideoInteraction(context, video, interactionType)
+            PebbleNeuroEngine.onVideoInteraction(context, video, interactionType)
         }
 
         /** Learns a newly subscribed channel's declared keyword tags. */

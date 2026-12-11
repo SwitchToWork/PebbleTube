@@ -33,8 +33,8 @@ import com.pebblify.youtube.ui.components.settings.SettingsPage
 import com.pebblify.youtube.ui.components.settings.choice
 import com.pebblify.youtube.ui.components.settings.notice
 import com.pebblify.youtube.ui.components.settings.switch
-import com.pebblify.youtube.ui.components.shared.FlowChoice
-import com.pebblify.youtube.ui.components.shared.FlowChoiceDialog
+import com.pebblify.youtube.ui.components.shared.PebbleChoice
+import com.pebblify.youtube.ui.components.shared.PebbleChoiceDialog
 import com.pebblify.youtube.ui.components.stats.spentTimeLabel
 import com.pebblify.youtube.ui.screens.settings.index.WellbeingIndex
 import kotlinx.coroutines.launch
@@ -205,10 +205,10 @@ internal fun WellbeingScreen(
         }
 
         WellbeingDialog.BREAK_FREQUENCY -> {
-            FlowChoiceDialog(
+            PebbleChoiceDialog(
                 title = stringResource(R.string.frequency_dialog_title),
                 description = stringResource(R.string.frequency_description),
-                options = BreakFrequencies.map { FlowChoice(it, pluralStringResource(R.plurals.every_minutes_template, it, it)) },
+                options = BreakFrequencies.map { PebbleChoice(it, pluralStringResource(R.plurals.every_minutes_template, it, it)) },
                 selected = breakMinutes,
                 onSelect = viewModel::setBreakMinutes,
                 onDismiss = { dialog = null },

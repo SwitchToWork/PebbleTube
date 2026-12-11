@@ -100,7 +100,7 @@ class KizzyDiscordPresenceTransport(
     private suspend fun linkAccount(): DiscordLinkResult {
         val activity =
             activityReference.get()
-                ?: return fail(R.string.discord_error_open_flow)
+                ?: return fail(R.string.discord_error_open_pebble)
         val result =
             DiscordLoginBroker.begin()
                 ?: return fail(R.string.discord_error_connection_in_progress)

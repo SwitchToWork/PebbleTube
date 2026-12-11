@@ -38,9 +38,9 @@ import com.pebblify.youtube.ui.components.layout.flowBottomContentPadding
 import com.pebblify.youtube.ui.components.music.item.MusicItemDensity
 import com.pebblify.youtube.ui.components.music.item.MusicTrackItem
 import com.pebblify.youtube.ui.components.music.section.MusicCollectionShelf
-import com.pebblify.youtube.ui.components.shared.FlowEmptyState
-import com.pebblify.youtube.ui.components.shared.FlowSegmentedGap
-import com.pebblify.youtube.ui.components.shared.FlowSpinner
+import com.pebblify.youtube.ui.components.shared.PebbleEmptyState
+import com.pebblify.youtube.ui.components.shared.PebbleSegmentedGap
+import com.pebblify.youtube.ui.components.shared.PebbleSpinner
 import com.pebblify.youtube.ui.components.shared.ReorderHandleCell
 import com.pebblify.youtube.ui.components.shared.flowSegmentShape
 import com.pebblify.youtube.ui.components.shared.reorderHandleDrag
@@ -96,12 +96,12 @@ internal fun MusicCollectionList(
         state = listState,
         modifier = modifier.fillMaxSize(),
         contentPadding = PaddingValues(bottom = flowBottomContentPadding(ListEndPadding)),
-        verticalArrangement = Arrangement.spacedBy(FlowSegmentedGap),
+        verticalArrangement = Arrangement.spacedBy(PebbleSegmentedGap),
     ) {
         if (header != null) item(key = "collection-header", contentType = "header") { header() }
         if (tracks.isEmpty() && mode.searchQuery.isNotBlank()) {
             item(key = "collection-no-results", contentType = "empty") {
-                FlowEmptyState(
+                PebbleEmptyState(
                     title = stringResource(R.string.music_collection_no_matches, mode.searchQuery.trim()),
                     icon = Icons.Filled.SearchOff,
                 )
@@ -170,7 +170,7 @@ internal fun MusicCollectionList(
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     when {
-                        footer.isLoadingMore -> FlowSpinner()
+                        footer.isLoadingMore -> PebbleSpinner()
                         footer.moreFailed -> TextButton(onClick = footer.onRetryMore) { Text(stringResource(R.string.retry)) }
                     }
                     Text(
@@ -220,7 +220,7 @@ private fun removeButton(
 private fun CollectionEmptyState(kind: MusicCollectionKind?) {
     when (kind) {
         MusicCollectionKind.LIKED -> {
-            FlowEmptyState(
+            PebbleEmptyState(
                 title = stringResource(R.string.liked_music_empty_title),
                 subtitle = stringResource(R.string.liked_music_empty_body),
                 icon = PebblifyIcons.Heart,
@@ -228,7 +228,7 @@ private fun CollectionEmptyState(kind: MusicCollectionKind?) {
         }
 
         else -> {
-            FlowEmptyState(
+            PebbleEmptyState(
                 title = stringResource(R.string.music_playlist_empty_title),
                 subtitle = stringResource(R.string.music_playlist_empty_body),
                 icon = PebblifyIcons.Queue,

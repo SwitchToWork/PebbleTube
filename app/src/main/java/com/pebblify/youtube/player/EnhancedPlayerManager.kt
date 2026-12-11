@@ -111,7 +111,7 @@ import com.pebblify.youtube.player.subtitle.SubtitleTracks
 import com.pebblify.youtube.player.surface.SurfaceManager
 import com.pebblify.youtube.player.surface.VideoSurfacePolicy
 import com.pebblify.youtube.player.tracker.PlaybackTracker
-import com.pebblify.youtube.utils.FlowCrashHandler
+import com.pebblify.youtube.utils.PebbleCrashHandler
 import com.pebblify.youtube.utils.NetworkState
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -144,7 +144,7 @@ class EnhancedPlayerManager private constructor() {
         private const val TAG = PlayerConfig.TAG
         private const val SABR_QUALITY_KEY_PREFIX = "sabr:"
         private const val LIVE_QUALITY_KEY_PREFIX = "live:"
-        private const val AUTO_NEXT_TAG = "FlowVideoAutoNext"
+        private const val AUTO_NEXT_TAG = "PebbleVideoAutoNext"
 
         // Deliberately the error handler's tag: these lines are what a user's diagnostics dump is read for.
         private const val DENIAL_TAG = "PlayerErrorHandler"
@@ -1180,7 +1180,7 @@ class EnhancedPlayerManager private constructor() {
                     pendingSurfaceFirstFrameStartedAtMs.takeIf { it > 0L }?.let { startedAtMs ->
                         pendingSurfaceFirstFrameStartedAtMs = 0L
                         Log.w(
-                            "FlowVideoLifecycle",
+                            "PebbleVideoLifecycle",
                             "firstFrameAfterSurfaceAttach latencyMs=${SystemClock.elapsedRealtime() - startedAtMs} " +
                                 "video=$currentVideoId pos=${player?.currentPosition} pwr=${player?.playWhenReady}",
                         )
@@ -1599,7 +1599,7 @@ class EnhancedPlayerManager private constructor() {
         audioOnly: Boolean = false,
         playWhenReady: Boolean = !isStartPausedArmed(currentVideoId),
     ): Boolean {
-        FlowCrashHandler.recordPhase(
+        PebbleCrashHandler.recordPhase(
             "video-item",
             VideoLoadBreadcrumb.start(
                 videoId = currentVideoId,
@@ -1617,7 +1617,7 @@ class EnhancedPlayerManager private constructor() {
                 audioOnly = audioOnly,
                 playWhenReady = playWhenReady,
             )
-        FlowCrashHandler.recordPhase(
+        PebbleCrashHandler.recordPhase(
             "video-item",
             VideoLoadBreadcrumb.source(
                 videoId = currentVideoId,
@@ -3462,7 +3462,7 @@ class EnhancedPlayerManager private constructor() {
             if (!wasSurfaceValid) {
                 pendingSurfaceFirstFrameStartedAtMs = SystemClock.elapsedRealtime()
                 Log.w(
-                    "FlowVideoLifecycle",
+                    "PebbleVideoLifecycle",
                     "surfaceAttached video=$currentVideoId pos=${player?.currentPosition} " +
                         "pwr=${player?.playWhenReady} force=$forceAttach",
                 )
@@ -3526,7 +3526,7 @@ class EnhancedPlayerManager private constructor() {
                 if (surfaceManager?.isSurfaceValid() != true) return@launch
                 if (p.playbackState != Player.STATE_READY || !p.playWhenReady) return@launch
                 Log.w(
-                    "FlowVideoLifecycle",
+                    "PebbleVideoLifecycle",
                     "surfaceFirstFrameTimeout video=$currentVideoId pos=${p.currentPosition} — forcing a flush",
                 )
                 resyncAfterSurfaceReattach(p)
@@ -3546,7 +3546,7 @@ class EnhancedPlayerManager private constructor() {
         val position = p.currentPosition
         val target = VideoSurfacePolicy.resyncSeekTargetMs(position)
         Log.w(
-            "FlowVideoLifecycle",
+            "PebbleVideoLifecycle",
             "surfaceReattachResync video=$currentVideoId pos=$position target=$target",
         )
         p.setSeekParameters(SeekParameters.EXACT)
@@ -3563,7 +3563,7 @@ class EnhancedPlayerManager private constructor() {
             surfaceFirstFrameWatchdog = null
             pendingSurfaceFirstFrameStartedAtMs = 0L
             Log.w(
-                "FlowVideoLifecycle",
+                "PebbleVideoLifecycle",
                 "surfaceDetached video=$currentVideoId pos=${player?.currentPosition} pwr=${player?.playWhenReady}",
             )
         }

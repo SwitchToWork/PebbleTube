@@ -61,7 +61,7 @@ class HeapPressureTest {
     }
 
     private companion object {
-        // FlowCrashHandler.recordPhase keeps this much of a breadcrumb's detail.
+        // PebbleCrashHandler.recordPhase keeps this much of a breadcrumb's detail.
         const val BREADCRUMB_DETAIL_LIMIT = 240
     }
 

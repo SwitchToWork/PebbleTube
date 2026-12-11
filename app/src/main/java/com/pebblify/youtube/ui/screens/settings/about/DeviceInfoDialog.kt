@@ -25,8 +25,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
-import com.pebblify.youtube.ui.components.shared.FlowAlertDialog
-import com.pebblify.youtube.ui.components.shared.FlowLoadingIndicator
+import com.pebblify.youtube.ui.components.shared.PebbleAlertDialog
+import com.pebblify.youtube.ui.components.shared.PebbleLoadingIndicator
 import com.pebblify.youtube.utils.DeviceDetails
 import com.pebblify.youtube.utils.DeviceFactGroup
 import com.pebblify.youtube.utils.copyPlainText
@@ -51,13 +51,13 @@ internal fun DeviceInfoDialog(onDismiss: () -> Unit) {
         value = withContext(Dispatchers.IO) { DeviceDetails.collect(context) }
     }
 
-    FlowAlertDialog(
+    PebbleAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = {
             val loaded = groups
             if (loaded == null) {
-                Box(Modifier.fillMaxWidth().height(LoadingHeight), contentAlignment = Alignment.Center) { FlowLoadingIndicator() }
+                Box(Modifier.fillMaxWidth().height(LoadingHeight), contentAlignment = Alignment.Center) { PebbleLoadingIndicator() }
             } else {
                 SelectionContainer(Modifier.heightIn(max = ContentMaxHeight).verticalScroll(rememberScrollState())) {
                     Column(verticalArrangement = Arrangement.spacedBy(GroupSpacing)) {

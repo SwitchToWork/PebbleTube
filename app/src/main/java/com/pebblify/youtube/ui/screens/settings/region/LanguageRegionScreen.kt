@@ -26,8 +26,8 @@ import com.pebblify.youtube.data.translation.TranslationSettings
 import com.pebblify.youtube.ui.components.settings.SettingsPage
 import com.pebblify.youtube.ui.components.settings.nav
 import com.pebblify.youtube.ui.components.settings.switch
-import com.pebblify.youtube.ui.components.shared.FlowChoice
-import com.pebblify.youtube.ui.components.shared.FlowChoiceDialog
+import com.pebblify.youtube.ui.components.shared.PebbleChoice
+import com.pebblify.youtube.ui.components.shared.PebbleChoiceDialog
 import com.pebblify.youtube.ui.screens.settings.index.LanguageRegionIndex
 import com.pebblify.youtube.utils.AppLanguageManager
 import com.pebblify.youtube.utils.RegionCatalog
@@ -146,18 +146,18 @@ internal fun LanguageRegionScreen(
 
     when (dialog) {
         LanguageRegionDialog.APP_LANGUAGE -> {
-            FlowChoiceDialog(
+            PebbleChoiceDialog(
                 title = stringResource(R.string.settings_language_dialog_title),
                 options =
                     listOf(
-                        FlowChoice(
+                        PebbleChoice(
                             AppLanguageManager.SYSTEM_DEFAULT,
                             systemDefault,
                             stringResource(R.string.settings_item_app_language_subtitle),
                         ),
                     ) +
                         appLanguages.map { option ->
-                            FlowChoice(option.tag, option.nativeName, option.localizedName.takeIf { it != option.nativeName })
+                            PebbleChoice(option.tag, option.nativeName, option.localizedName.takeIf { it != option.nativeName })
                         },
                 selected = normalizedAppLanguage,
                 onSelect = { tag ->
@@ -170,11 +170,11 @@ internal fun LanguageRegionScreen(
         }
 
         LanguageRegionDialog.CONTENT_LANGUAGE -> {
-            FlowChoiceDialog(
+            PebbleChoiceDialog(
                 title = stringResource(R.string.music_content_language_dialog_title),
                 options =
-                    listOf(FlowChoice(CONTENT_LANGUAGE_FOLLOW_APP, followApp)) +
-                        viewModel.contentLanguages.map { FlowChoice(it.tag, it.nativeName, it.localizedName) },
+                    listOf(PebbleChoice(CONTENT_LANGUAGE_FOLLOW_APP, followApp)) +
+                        viewModel.contentLanguages.map { PebbleChoice(it.tag, it.nativeName, it.localizedName) },
                 selected = contentLanguage,
                 onSelect = viewModel::setContentLanguage,
                 onDismiss = { dialog = null },
@@ -182,9 +182,9 @@ internal fun LanguageRegionScreen(
         }
 
         LanguageRegionDialog.CONTENT_COUNTRY -> {
-            FlowChoiceDialog(
+            PebbleChoiceDialog(
                 title = stringResource(R.string.settings_region_dialog_title),
-                options = remember { RegionCatalog.sorted().map { (code, name) -> FlowChoice(code, name) } },
+                options = remember { RegionCatalog.sorted().map { (code, name) -> PebbleChoice(code, name) } },
                 selected = contentCountry,
                 onSelect = viewModel::setContentCountry,
                 onDismiss = { dialog = null },
@@ -192,12 +192,12 @@ internal fun LanguageRegionScreen(
         }
 
         LanguageRegionDialog.TRANSLATE_WITH -> {
-            FlowChoiceDialog(
+            PebbleChoiceDialog(
                 title = stringResource(R.string.settings_translate_with),
                 options =
                     listOf(
-                        FlowChoice(false, stringResource(R.string.translate_with_app), stringResource(R.string.translate_with_app_summary)),
-                        FlowChoice(
+                        PebbleChoice(false, stringResource(R.string.translate_with_app), stringResource(R.string.translate_with_app_summary)),
+                        PebbleChoice(
                             true,
                             stringResource(R.string.translate_with_server),
                             stringResource(R.string.translate_with_server_summary),
@@ -224,11 +224,11 @@ internal fun LanguageRegionScreen(
         }
 
         LanguageRegionDialog.TRANSLATE_TO -> {
-            FlowChoiceDialog(
+            PebbleChoiceDialog(
                 title = stringResource(R.string.settings_translate_to),
                 options =
-                    listOf(FlowChoice("", stringResource(R.string.translate_to_content_language))) +
-                        viewModel.contentLanguages.map { FlowChoice(it.tag, it.nativeName, it.localizedName) },
+                    listOf(PebbleChoice("", stringResource(R.string.translate_to_content_language))) +
+                        viewModel.contentLanguages.map { PebbleChoice(it.tag, it.nativeName, it.localizedName) },
                 selected = translation.target,
                 onSelect = viewModel::setTranslationTarget,
                 onDismiss = { dialog = null },

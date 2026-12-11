@@ -27,7 +27,7 @@ import com.pebblify.youtube.data.local.AppFontPreferences
 import com.pebblify.youtube.data.local.LocalDataManager
 import com.pebblify.youtube.data.local.WatchProgressStore
 import com.pebblify.youtube.data.playlist.PlaylistTransfer
-import com.pebblify.youtube.data.recommendation.FlowNeuroEngine
+import com.pebblify.youtube.data.recommendation.PebbleNeuroEngine
 import com.pebblify.youtube.data.repository.DeArrowRepository
 import com.pebblify.youtube.data.repository.OriginalTitleRepository
 import com.pebblify.youtube.data.translation.TextTranslator
@@ -48,12 +48,12 @@ import com.pebblify.youtube.ui.IncomingLinks
 import com.pebblify.youtube.ui.components.shared.HardwareKeyboardState
 import com.pebblify.youtube.ui.components.shared.LocalHardwareKeyboard
 import com.pebblify.youtube.ui.components.shared.LocalTextTranslator
-import com.pebblify.youtube.ui.startup.FlowRoot
+import com.pebblify.youtube.ui.startup.PebbleRoot
 import com.pebblify.youtube.ui.startup.SplashController
 import com.pebblify.youtube.ui.startup.ThemeSettings
 import com.pebblify.youtube.ui.startup.themeSettings
 import com.pebblify.youtube.utils.AppLanguageManager
-import com.pebblify.youtube.utils.FlowCrashHandler
+import com.pebblify.youtube.utils.PebbleCrashHandler
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -147,7 +147,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun videoLifecycleLog(message: String) {
-        Log.w("FlowVideoLifecycle", "$message | ${lifecyclePlaybackSnapshot()}")
+        Log.w("PebbleVideoLifecycle", "$message | ${lifecyclePlaybackSnapshot()}")
     }
 
     override fun attachBaseContext(newBase: Context) {
@@ -199,13 +199,13 @@ class MainActivity : ComponentActivity() {
 
         // Initialize Neuro Engine (Recommendation System)
         lifecycleScope.launch(Dispatchers.IO) {
-            FlowNeuroEngine.initialize(applicationContext)
+            PebbleNeuroEngine.initialize(applicationContext)
         }
 
         val dataManager = LocalDataManager(applicationContext)
 
         lifecycleScope.launch {
-            com.pebblify.youtube.widget.core.FlowWidgets
+            com.pebblify.youtube.widget.core.PebbleWidgets
                 .observeThemeChanges(applicationContext)
         }
         lifecycleScope.launch(Dispatchers.Default) {
@@ -221,7 +221,7 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             CompositionLocalProvider(LocalHardwareKeyboard provides hardwareKeyboard, LocalTextTranslator provides textTranslator) {
-                FlowRoot(
+                PebbleRoot(
                     storedTheme = storedTheme,
                     links = links,
                     splashController = splashController,
@@ -363,7 +363,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
-        FlowCrashHandler.recordPhase("activity", "onResume pip=$isInPictureInPictureMode")
+        PebbleCrashHandler.recordPhase("activity", "onResume pip=$isInPictureInPictureMode")
         videoLifecycleLog("onResume")
         // GlobalPlayerState outlives this Activity, so an instance destroyed straight out of PiP
         // without an onPictureInPictureModeChanged(false) would leave the flag latched true for
@@ -419,7 +419,7 @@ class MainActivity : ComponentActivity() {
     override fun onStop() {
         DiscordPresenceRuntime.setAppForeground(false)
         super.onStop()
-        FlowCrashHandler.recordPhase(
+        PebbleCrashHandler.recordPhase(
             "activity",
             "onStop pip=$isInPictureInPictureMode " +
                 "backgroundPlay=${lifecyclePlaybackPreferences.settings.backgroundPlayEnabled} " +
@@ -457,7 +457,7 @@ class MainActivity : ComponentActivity() {
         if (cachedAppUiRoot == AppUiRoot.TV) return
         val explicitBackgroundPlaybackActive =
             GlobalPlayerState.isExplicitBackgroundPlaybackActive.value
-        FlowCrashHandler.recordPhase(
+        PebbleCrashHandler.recordPhase(
             "activity",
             "onUserLeaveHint autoPip=${lifecyclePlaybackPreferences.settings.autoPipEnabled} " +
                 "explicitBackground=$explicitBackgroundPlaybackActive",
@@ -552,7 +552,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun handOffVideoPlaybackToBackground() {
-        FlowCrashHandler.recordPhase("background-handoff", "handOffVideoPlaybackToBackground")
+        PebbleCrashHandler.recordPhase("background-handoff", "handOffVideoPlaybackToBackground")
         videoLifecycleLog("handOffVideoPlaybackToBackground")
         val playerManager =
             com.pebblify.youtube.player.EnhancedPlayerManager
@@ -574,7 +574,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun handleBackgroundPlaybackOnStop() {
-        FlowCrashHandler.recordPhase("background-handoff", "handleBackgroundPlaybackOnStop")
+        PebbleCrashHandler.recordPhase("background-handoff", "handleBackgroundPlaybackOnStop")
         videoLifecycleLog("handleBackgroundPlaybackOnStop")
         val playerManager =
             com.pebblify.youtube.player.EnhancedPlayerManager

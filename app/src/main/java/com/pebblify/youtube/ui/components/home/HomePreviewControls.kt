@@ -46,7 +46,7 @@ import com.pebblify.youtube.R
 import com.pebblify.youtube.data.local.SeekIndicatorStyle
 import com.pebblify.youtube.player.stream.StoryboardLevel
 import com.pebblify.youtube.player.stream.StoryboardSpec
-import com.pebblify.youtube.ui.components.shared.FlowSpinner
+import com.pebblify.youtube.ui.components.shared.PebbleSpinner
 import com.pebblify.youtube.ui.components.shared.MediaSeekBar
 import com.pebblify.youtube.ui.components.shared.MediaTextBadge
 import com.pebblify.youtube.ui.components.shared.MediaThumbnailDefaults
@@ -207,7 +207,7 @@ internal fun HomePreviewControls(
                 horizontalArrangement = Arrangement.spacedBy(MediaThumbnailDefaults.BadgePadding),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                if (state.buffering) FlowSpinner(modifier = Modifier.size(SpinnerSize), color = PlayerScrimContent)
+                if (state.buffering) PebbleSpinner(modifier = Modifier.size(SpinnerSize), color = PlayerScrimContent)
                 MediaTextBadge(text = formatDuration(remaining))
             }
         }

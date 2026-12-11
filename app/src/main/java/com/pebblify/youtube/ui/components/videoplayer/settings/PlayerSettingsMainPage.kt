@@ -32,10 +32,10 @@ import androidx.compose.ui.res.vectorResource
 import com.pebblify.youtube.R
 import com.pebblify.youtube.player.EnhancedPlayerState
 import com.pebblify.youtube.ui.components.equalizer.equalizerSummary
-import com.pebblify.youtube.ui.components.shared.FlowNavRow
-import com.pebblify.youtube.ui.components.shared.FlowRowGroup
-import com.pebblify.youtube.ui.components.shared.FlowSectionHeader
-import com.pebblify.youtube.ui.components.shared.FlowSwitchRow
+import com.pebblify.youtube.ui.components.shared.PebbleTubeNavRow
+import com.pebblify.youtube.ui.components.shared.PebbleRowGroup
+import com.pebblify.youtube.ui.components.shared.PebbleSectionHeader
+import com.pebblify.youtube.ui.components.shared.PebbleSwitchRow
 import com.pebblify.youtube.ui.components.shared.flowRowGroupShape
 import com.pebblify.youtube.ui.components.shared.playbackSpeedLabel
 import com.pebblify.youtube.utils.formatDurationMillis
@@ -91,9 +91,9 @@ internal fun PlayerSettingsMainPage(
             effectiveQuality = playerState.effectiveQuality,
             options = playerState.availableQualities,
         )
-    FlowSectionHeader(stringResource(R.string.video))
-    FlowRowGroup {
-        FlowNavRow(
+    PebbleSectionHeader(stringResource(R.string.video))
+    PebbleRowGroup {
+        PebbleTubeNavRow(
             leadingIcon = PebblifyIcons.HighQuality,
             title = stringResource(R.string.quality),
             trailingText =
@@ -106,7 +106,7 @@ internal fun PlayerSettingsMainPage(
             onClick = { onNavigateToPage(PlayerSettingsPage.Quality) },
         )
         if (onSaveFrame != null) {
-            FlowNavRow(
+            PebbleTubeNavRow(
                 leadingIcon = Icons.Filled.PhotoCamera,
                 title = stringResource(R.string.player_frame_save),
                 shape = flowRowGroupShape(1, videoRows),
@@ -115,23 +115,23 @@ internal fun PlayerSettingsMainPage(
         }
     }
 
-    FlowSectionHeader(stringResource(R.string.playback_header))
-    FlowRowGroup {
-        FlowNavRow(
+    PebbleSectionHeader(stringResource(R.string.playback_header))
+    PebbleRowGroup {
+        PebbleTubeNavRow(
             leadingIcon = PebblifyIcons.Speed,
             title = stringResource(R.string.playback_speed),
             trailingText = playbackSpeedLabel(playerState.playbackSpeed),
             shape = flowRowGroupShape(0, playbackRows),
             onClick = { onNavigateToPage(PlayerSettingsPage.Speed) },
         )
-        FlowSwitchRow(
+        PebbleSwitchRow(
             leadingIcon = PebblifyIcons.Repeat,
             title = stringResource(R.string.loop_video),
             checked = playerState.isLooping,
             shape = flowRowGroupShape(1, playbackRows),
             onCheckedChange = onLoopToggle,
         )
-        FlowSwitchRow(
+        PebbleSwitchRow(
             leadingIcon = PebblifyIcons.Next,
             title = stringResource(R.string.autoplay_next),
             checked = autoplayEnabled,
@@ -140,7 +140,7 @@ internal fun PlayerSettingsMainPage(
             onCheckedChange = onAutoplayToggle,
         )
         if (sponsorBlockSegmentCount > 0) {
-            FlowSwitchRow(
+            PebbleSwitchRow(
                 leadingIcon = ImageVector.vectorResource(R.drawable.ic_block),
                 title = stringResource(R.string.player_settings_sponsorblock_video),
                 supportingText =
@@ -153,9 +153,9 @@ internal fun PlayerSettingsMainPage(
     }
 
     if (notePositionMs != null) {
-        FlowSectionHeader(stringResource(R.string.note_title))
-        FlowRowGroup {
-            FlowNavRow(
+        PebbleSectionHeader(stringResource(R.string.note_title))
+        PebbleRowGroup {
+            PebbleTubeNavRow(
                 leadingIcon = Icons.Filled.MoreTime,
                 title = stringResource(R.string.note_at_time, formatDurationMillis(notePositionMs)),
                 shape = flowRowGroupShape(0, 1),
@@ -164,9 +164,9 @@ internal fun PlayerSettingsMainPage(
         }
     }
 
-    FlowSectionHeader(stringResource(R.string.audio_settings_title))
-    FlowRowGroup {
-        FlowNavRow(
+    PebbleSectionHeader(stringResource(R.string.audio_settings_title))
+    PebbleRowGroup {
+        PebbleTubeNavRow(
             leadingIcon = PebblifyIcons.AudioFile,
             title = stringResource(R.string.audio_track),
             trailingText =
@@ -179,9 +179,9 @@ internal fun PlayerSettingsMainPage(
         )
     }
 
-    FlowSectionHeader(stringResource(R.string.captions))
-    FlowRowGroup {
-        FlowNavRow(
+    PebbleSectionHeader(stringResource(R.string.captions))
+    PebbleRowGroup {
+        PebbleTubeNavRow(
             leadingIcon = Icons.Filled.Subtitles,
             title = stringResource(R.string.filter_subtitles),
             trailingText =
@@ -189,7 +189,7 @@ internal fun PlayerSettingsMainPage(
             shape = flowRowGroupShape(0, CAPTION_ROWS),
             onClick = { onNavigateToPage(PlayerSettingsPage.Subtitles) },
         )
-        FlowNavRow(
+        PebbleTubeNavRow(
             leadingIcon = PebblifyIcons.Sliders,
             title = stringResource(R.string.subtitle_style),
             shape = flowRowGroupShape(1, CAPTION_ROWS),
@@ -197,21 +197,21 @@ internal fun PlayerSettingsMainPage(
         )
     }
 
-    FlowSectionHeader(stringResource(R.string.player_settings_overlay_controls))
-    FlowRowGroup {
-        FlowNavRow(
+    PebbleSectionHeader(stringResource(R.string.player_settings_overlay_controls))
+    PebbleRowGroup {
+        PebbleTubeNavRow(
             leadingIcon = PebblifyIcons.Cast,
             title = stringResource(R.string.cast_to_tv),
             shape = flowRowGroupShape(0, OVERLAY_ROWS),
             onClick = onCastClick,
         )
-        FlowNavRow(
+        PebbleTubeNavRow(
             leadingIcon = Icons.Filled.PictureInPicture,
             title = stringResource(R.string.pip_mode),
             shape = flowRowGroupShape(1, OVERLAY_ROWS),
             onClick = onPipClick,
         )
-        FlowNavRow(
+        PebbleTubeNavRow(
             leadingIcon = PebblifyIcons.Bedtime,
             title = stringResource(R.string.sleep_timer),
             shape = flowRowGroupShape(2, OVERLAY_ROWS),
@@ -219,30 +219,30 @@ internal fun PlayerSettingsMainPage(
         )
     }
 
-    FlowSectionHeader(stringResource(R.string.audio_effects))
-    FlowRowGroup {
-        FlowNavRow(
+    PebbleSectionHeader(stringResource(R.string.audio_effects))
+    PebbleRowGroup {
+        PebbleTubeNavRow(
             leadingIcon = PebblifyIcons.Equalizer,
             title = stringResource(R.string.equalizer),
             trailingText = equalizerSummary(),
             shape = flowRowGroupShape(0, EFFECT_ROWS),
             onClick = { onNavigateToPage(PlayerSettingsPage.Equalizer) },
         )
-        FlowSwitchRow(
+        PebbleSwitchRow(
             leadingIcon = PebblifyIcons.Equalizer,
             title = stringResource(R.string.player_settings_skip_silence),
             checked = playerState.isSkipSilenceEnabled,
             shape = flowRowGroupShape(1, EFFECT_ROWS),
             onCheckedChange = onSkipSilenceToggle,
         )
-        FlowSwitchRow(
+        PebbleSwitchRow(
             leadingIcon = PebblifyIcons.VolumeHigh,
             title = stringResource(R.string.player_settings_normalize_volume),
             checked = playerState.isVolumeNormalizationEnabled,
             shape = flowRowGroupShape(2, EFFECT_ROWS),
             onCheckedChange = onVolumeNormalizationToggle,
         )
-        FlowSwitchRow(
+        PebbleSwitchRow(
             leadingIcon = PebblifyIcons.Compress,
             title = stringResource(R.string.player_settings_stable_volume),
             supportingText =
@@ -258,9 +258,9 @@ internal fun PlayerSettingsMainPage(
     val sphericalRows = listOfNotNull(sphericalViewEnabled, sphericalMotionEnabled, sphericalDragSpeed).size
     val zoomRows = if (zoomToFillEnabled != null) 1 else 0
     val displayRows = DISPLAY_ROWS + glowRows + sphericalRows + zoomRows
-    FlowSectionHeader(stringResource(R.string.player_settings_display))
-    FlowRowGroup {
-        FlowSwitchRow(
+    PebbleSectionHeader(stringResource(R.string.player_settings_display))
+    PebbleRowGroup {
+        PebbleSwitchRow(
             leadingIcon = ImageVector.vectorResource(R.drawable.ic_ambient_mode),
             title = stringResource(R.string.player_settings_ambient_mode),
             supportingText = stringResource(R.string.player_settings_ambient_mode_subtitle).takeIf { ambientGlowEnabled != null },
@@ -269,7 +269,7 @@ internal fun PlayerSettingsMainPage(
             onCheckedChange = onAmbientModeToggle,
         )
         if (ambientGlowEnabled != null) {
-            FlowSwitchRow(
+            PebbleSwitchRow(
                 leadingIcon = Icons.Filled.WbTwilight,
                 title = stringResource(R.string.player_settings_ambient_glow),
                 supportingText = stringResource(R.string.player_settings_ambient_glow_subtitle),
@@ -279,7 +279,7 @@ internal fun PlayerSettingsMainPage(
             )
         }
         if (sphericalViewEnabled != null) {
-            FlowSwitchRow(
+            PebbleSwitchRow(
                 leadingIcon = Icons.AutoMirrored.Filled._360,
                 title = stringResource(R.string.player_settings_spherical_view),
                 supportingText = stringResource(R.string.player_settings_spherical_view_summary),
@@ -289,7 +289,7 @@ internal fun PlayerSettingsMainPage(
             )
         }
         if (sphericalMotionEnabled != null) {
-            FlowSwitchRow(
+            PebbleSwitchRow(
                 leadingIcon = Icons.Filled.ScreenRotation,
                 title = stringResource(R.string.player_settings_spherical_motion),
                 supportingText = stringResource(R.string.player_settings_spherical_motion_summary),
@@ -299,7 +299,7 @@ internal fun PlayerSettingsMainPage(
             )
         }
         if (sphericalDragSpeed != null) {
-            FlowNavRow(
+            PebbleTubeNavRow(
                 leadingIcon = PebblifyIcons.Speed,
                 title = stringResource(R.string.player_settings_spherical_drag_speed),
                 trailingText = playbackSpeedLabel(sphericalDragSpeed),
@@ -308,7 +308,7 @@ internal fun PlayerSettingsMainPage(
             )
         }
         if (zoomToFillEnabled != null) {
-            FlowSwitchRow(
+            PebbleSwitchRow(
                 leadingIcon = Icons.Rounded.ZoomIn,
                 title = stringResource(R.string.player_settings_zoom_to_fill),
                 supportingText = stringResource(R.string.player_fullscreen_zoom_to_fill_subtitle),
@@ -317,7 +317,7 @@ internal fun PlayerSettingsMainPage(
                 onCheckedChange = onZoomToFillToggle,
             )
         }
-        FlowNavRow(
+        PebbleTubeNavRow(
             leadingIcon = Icons.Filled.QueryStats,
             title = stringResource(R.string.stats_for_nerds),
             shape = flowRowGroupShape(displayRows - 1, displayRows),

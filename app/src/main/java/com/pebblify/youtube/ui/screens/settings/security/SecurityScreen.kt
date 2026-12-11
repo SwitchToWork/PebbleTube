@@ -25,8 +25,8 @@ import com.pebblify.youtube.ui.components.applock.rememberAppUnlock
 import com.pebblify.youtube.ui.components.settings.SettingsPage
 import com.pebblify.youtube.ui.components.settings.choice
 import com.pebblify.youtube.ui.components.settings.switch
-import com.pebblify.youtube.ui.components.shared.FlowChoice
-import com.pebblify.youtube.ui.components.shared.FlowChoiceDialog
+import com.pebblify.youtube.ui.components.shared.PebbleChoice
+import com.pebblify.youtube.ui.components.shared.PebbleChoiceDialog
 import com.pebblify.youtube.ui.screens.settings.index.SecurityIndex
 
 /**
@@ -97,10 +97,10 @@ internal fun SecurityScreen(
     }
 
     if (choosingDelay) {
-        FlowChoiceDialog(
+        PebbleChoiceDialog(
             title = stringResource(R.string.app_lock_after_title),
             description = stringResource(R.string.app_lock_after_description),
-            options = APP_LOCK_DELAYS_MINUTES.map { FlowChoice(it, delayLabel(it)) },
+            options = APP_LOCK_DELAYS_MINUTES.map { PebbleChoice(it, delayLabel(it)) },
             selected = delayMinutes,
             onSelect = viewModel::setDelayMinutes,
             onDismiss = { choosingDelay = false },

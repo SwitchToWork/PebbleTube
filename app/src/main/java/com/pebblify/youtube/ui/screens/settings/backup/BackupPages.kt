@@ -29,7 +29,7 @@ import com.pebblify.youtube.ui.components.settings.nav
 import com.pebblify.youtube.ui.components.settings.notice
 import com.pebblify.youtube.ui.components.settings.option
 import com.pebblify.youtube.ui.components.settings.toggleGroup
-import com.pebblify.youtube.ui.components.shared.FlowToggleOption
+import com.pebblify.youtube.ui.components.shared.PebbleToggleOption
 import com.pebblify.youtube.ui.screens.settings.index.BackupIndex
 
 internal fun SettingsListScope.exportPage(onExport: (ExportKind) -> Unit) {
@@ -61,7 +61,7 @@ internal class AutoBackupState(
     val lastRun: String?,
     val running: Boolean,
     val severalProfiles: Boolean,
-    val frequencyOptions: List<FlowToggleOption<AutoBackupFrequency>>,
+    val frequencyOptions: List<PebbleToggleOption<AutoBackupFrequency>>,
     val typeLabels: Map<AutoBackupType, String>,
 )
 

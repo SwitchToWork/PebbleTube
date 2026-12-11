@@ -45,13 +45,13 @@ import com.pebblify.youtube.player.shorts.ShortsCaptionState
 import com.pebblify.youtube.player.shorts.ShortsPlayerPool
 import com.pebblify.youtube.player.state.SubtitleOption
 import com.pebblify.youtube.player.stream.VideoCodecUtils
-import com.pebblify.youtube.ui.components.shared.FlowBottomSheet
-import com.pebblify.youtube.ui.components.shared.FlowNavRow
-import com.pebblify.youtube.ui.components.shared.FlowRowGroup
-import com.pebblify.youtube.ui.components.shared.FlowSectionHeader
-import com.pebblify.youtube.ui.components.shared.FlowSheetHeader
-import com.pebblify.youtube.ui.components.shared.FlowSpinner
-import com.pebblify.youtube.ui.components.shared.FlowSwitchRow
+import com.pebblify.youtube.ui.components.shared.PebbleBottomSheet
+import com.pebblify.youtube.ui.components.shared.PebbleTubeNavRow
+import com.pebblify.youtube.ui.components.shared.PebbleRowGroup
+import com.pebblify.youtube.ui.components.shared.PebbleSectionHeader
+import com.pebblify.youtube.ui.components.shared.PebbleTubeSheetHeader
+import com.pebblify.youtube.ui.components.shared.PebbleSpinner
+import com.pebblify.youtube.ui.components.shared.PebbleSwitchRow
 import com.pebblify.youtube.ui.components.shared.MediaAudioTrackRow
 import com.pebblify.youtube.ui.components.shared.MediaPlaybackSpeedPicker
 import com.pebblify.youtube.ui.components.shared.audioTrackBitrateLabel
@@ -160,7 +160,7 @@ internal fun ShortsSettingsSheet(
         withStreams { state.availableAudioTracks = viewModel.availableAudioTracks(short.id) }
     }
 
-    FlowBottomSheet(
+    PebbleBottomSheet(
         onDismiss = onDismiss,
         state = sheetState,
         expandedHeight = expandedHeight ?: defaultSheetExpandedHeight(),
@@ -170,7 +170,7 @@ internal fun ShortsSettingsSheet(
         onBack = backPage?.let { page -> { state.page = page } },
         onProgressChange = onSheetProgressChange,
         header = { dragModifier ->
-            FlowSheetHeader(
+            PebbleTubeSheetHeader(
                 title = title,
                 onClose = { sheetState.dismiss() },
                 modifier = dragModifier,
@@ -288,28 +288,28 @@ private fun ShortsSettingsMainPage(
     onCaptions: () -> Unit,
     onAmbientModeToggle: (Boolean) -> Unit,
 ) {
-    FlowSectionHeader(stringResource(R.string.shorts_settings_this_short))
-    FlowRowGroup {
-        FlowNavRow(
+    PebbleSectionHeader(stringResource(R.string.shorts_settings_this_short))
+    PebbleRowGroup {
+        PebbleTubeNavRow(
             leadingIcon = Icons.Rounded.ThumbUp,
             title = stringResource(R.string.action_want_more),
             shape = flowRowGroupShape(0, THIS_SHORT_ROWS),
             onClick = onWantMore,
         )
-        FlowNavRow(
+        PebbleTubeNavRow(
             leadingIcon = Icons.Rounded.NotInterested,
             title = stringResource(R.string.action_not_interested),
             shape = flowRowGroupShape(1, THIS_SHORT_ROWS),
             onClick = onNotInterested,
         )
-        FlowNavRow(
+        PebbleTubeNavRow(
             leadingIcon = PebblifyIcons.Block,
             title = stringResource(R.string.dont_show_channel),
             supportingText = stringResource(R.string.dont_show_channel_desc),
             shape = flowRowGroupShape(2, THIS_SHORT_ROWS),
             onClick = onBlockChannel,
         )
-        FlowNavRow(
+        PebbleTubeNavRow(
             leadingIcon = PebblifyIcons.Download,
             title = stringResource(R.string.download_video),
             shape = flowRowGroupShape(3, THIS_SHORT_ROWS),
@@ -317,15 +317,15 @@ private fun ShortsSettingsMainPage(
         )
     }
 
-    FlowSectionHeader(stringResource(R.string.video))
-    FlowRowGroup {
-        FlowNavRow(
+    PebbleSectionHeader(stringResource(R.string.video))
+    PebbleRowGroup {
+        PebbleTubeNavRow(
             leadingIcon = PebblifyIcons.HighQuality,
             title = stringResource(R.string.shorts_quality),
             shape = flowRowGroupShape(0, VIDEO_ROWS),
             onClick = onQuality,
         )
-        FlowNavRow(
+        PebbleTubeNavRow(
             leadingIcon = PebblifyIcons.ClosedCaption,
             title = stringResource(R.string.captions),
             trailingText = captionLabel,
@@ -334,9 +334,9 @@ private fun ShortsSettingsMainPage(
         )
     }
 
-    FlowSectionHeader(stringResource(R.string.playback_header))
-    FlowRowGroup {
-        FlowNavRow(
+    PebbleSectionHeader(stringResource(R.string.playback_header))
+    PebbleRowGroup {
+        PebbleTubeNavRow(
             leadingIcon = PebblifyIcons.Speed,
             title = stringResource(R.string.shorts_playback_speed),
             trailingText = playbackSpeedLabel(settings.playbackSpeed),
@@ -345,9 +345,9 @@ private fun ShortsSettingsMainPage(
         )
     }
 
-    FlowSectionHeader(stringResource(R.string.audio_settings_title))
-    FlowRowGroup {
-        FlowNavRow(
+    PebbleSectionHeader(stringResource(R.string.audio_settings_title))
+    PebbleRowGroup {
+        PebbleTubeNavRow(
             leadingIcon = PebblifyIcons.AudioFile,
             title = stringResource(R.string.shorts_audio_track),
             shape = flowRowGroupShape(0, 1),
@@ -355,9 +355,9 @@ private fun ShortsSettingsMainPage(
         )
     }
 
-    FlowSectionHeader(stringResource(R.string.player_settings_display))
-    FlowRowGroup {
-        FlowSwitchRow(
+    PebbleSectionHeader(stringResource(R.string.player_settings_display))
+    PebbleRowGroup {
+        PebbleSwitchRow(
             leadingIcon = ImageVector.vectorResource(R.drawable.ic_ambient_mode),
             title = stringResource(R.string.player_settings_ambient_mode),
             checked = settings.ambientModeEnabled,
@@ -432,7 +432,7 @@ private fun ShortsAudioPage(
         )
         return
     }
-    FlowRowGroup {
+    PebbleRowGroup {
         tracks.forEachIndexed { index, track ->
             MediaAudioTrackRow(
                 label = track.label.ifBlank { audioTrackFallbackLabel(index) },
@@ -455,7 +455,7 @@ private fun SheetLoading() {
                 .padding(LoadingPadding),
         contentAlignment = Alignment.Center,
     ) {
-        FlowSpinner()
+        PebbleSpinner()
     }
 }
 

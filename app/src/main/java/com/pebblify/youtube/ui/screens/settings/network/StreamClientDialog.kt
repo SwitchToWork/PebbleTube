@@ -5,8 +5,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.pebblify.youtube.R
 import com.pebblify.youtube.data.local.StreamClient
-import com.pebblify.youtube.ui.components.shared.FlowChoice
-import com.pebblify.youtube.ui.components.shared.FlowChoiceDialog
+import com.pebblify.youtube.ui.components.shared.PebbleChoice
+import com.pebblify.youtube.ui.components.shared.PebbleChoiceDialog
 
 @get:StringRes
 internal val StreamClient.label: Int
@@ -43,10 +43,10 @@ internal fun StreamClientDialog(
     onSelect: (StreamClient) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    FlowChoiceDialog(
+    PebbleChoiceDialog(
         title = stringResource(R.string.settings_stream_client),
         description = stringResource(R.string.settings_stream_client_dialog_body),
-        options = StreamClient.entries.map { FlowChoice(it, stringResource(it.label), stringResource(it.description)) },
+        options = StreamClient.entries.map { PebbleChoice(it, stringResource(it.label), stringResource(it.description)) },
         selected = selected,
         onSelect = onSelect,
         onDismiss = onDismiss,

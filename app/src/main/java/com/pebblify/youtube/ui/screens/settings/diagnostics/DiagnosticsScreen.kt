@@ -49,11 +49,11 @@ import com.pebblify.youtube.ui.components.settings.SettingsPage
 import com.pebblify.youtube.ui.components.settings.info
 import com.pebblify.youtube.ui.components.settings.nav
 import com.pebblify.youtube.ui.components.settings.switch
-import com.pebblify.youtube.ui.components.shared.FlowAlertDialog
-import com.pebblify.youtube.ui.components.shared.FlowConnectedToggleGroup
-import com.pebblify.youtube.ui.components.shared.FlowEmptyState
-import com.pebblify.youtube.ui.components.shared.FlowLoadingIndicator
-import com.pebblify.youtube.ui.components.shared.FlowToggleOption
+import com.pebblify.youtube.ui.components.shared.PebbleAlertDialog
+import com.pebblify.youtube.ui.components.shared.PebbleConnectedToggleGroup
+import com.pebblify.youtube.ui.components.shared.PebbleEmptyState
+import com.pebblify.youtube.ui.components.shared.PebbleLoadingIndicator
+import com.pebblify.youtube.ui.components.shared.PebbleToggleOption
 import com.pebblify.youtube.ui.screens.settings.index.DiagnosticsIndex
 import com.pebblify.youtube.ui.utils.rememberDocumentPickerAvailable
 import com.pebblify.youtube.utils.copyPlainText
@@ -106,8 +106,8 @@ internal fun DiagnosticsScreen(
         }
     val tabs =
         listOf(
-            FlowToggleOption(DiagnosticsTab.SESSION, stringResource(R.string.diagnostics_tab_session), PebblifyIcons.BugReport),
-            FlowToggleOption(DiagnosticsTab.CRASHES, stringResource(R.string.diagnostics_tab_crashes), Icons.Filled.Warning),
+            PebbleToggleOption(DiagnosticsTab.SESSION, stringResource(R.string.diagnostics_tab_session), PebblifyIcons.BugReport),
+            PebbleToggleOption(DiagnosticsTab.CRASHES, stringResource(R.string.diagnostics_tab_crashes), Icons.Filled.Warning),
         )
 
     SettingsPage(
@@ -175,7 +175,7 @@ internal fun DiagnosticsScreen(
             )
         }
         item("diagnostics.tabs") {
-            FlowConnectedToggleGroup(options = tabs, selected = tab, onSelected = { tab = it })
+            PebbleConnectedToggleGroup(options = tabs, selected = tab, onSelected = { tab = it })
         }
         when (tab) {
             DiagnosticsTab.SESSION -> {
@@ -252,14 +252,14 @@ private fun SettingsListScope.logSection(
     when (state) {
         LogState.Loading -> {
             item("$key.loading") {
-                Box(Modifier.fillMaxWidth().height(StateHeight), contentAlignment = Alignment.Center) { FlowLoadingIndicator() }
+                Box(Modifier.fillMaxWidth().height(StateHeight), contentAlignment = Alignment.Center) { PebbleLoadingIndicator() }
             }
         }
 
         LogState.Empty -> {
             item("$key.empty") {
                 Box(Modifier.fillMaxWidth().height(StateHeight)) {
-                    FlowEmptyState(title = stringResource(emptyMessage), icon = PebblifyIcons.CheckCircle)
+                    PebbleEmptyState(title = stringResource(emptyMessage), icon = PebblifyIcons.CheckCircle)
                 }
             }
         }
@@ -283,7 +283,7 @@ private fun DiagnosticsConfirmDialog(
     onConfirm: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    FlowAlertDialog(
+    PebbleAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = { Text(body) },

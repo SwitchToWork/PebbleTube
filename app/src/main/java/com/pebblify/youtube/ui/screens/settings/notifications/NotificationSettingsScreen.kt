@@ -34,7 +34,7 @@ import com.pebblify.youtube.ui.components.settings.SettingsPage
 import com.pebblify.youtube.ui.components.settings.choice
 import com.pebblify.youtube.ui.components.settings.nav
 import com.pebblify.youtube.ui.components.settings.switch
-import com.pebblify.youtube.ui.components.shared.FlowNavRow
+import com.pebblify.youtube.ui.components.shared.PebbleTubeNavRow
 import com.pebblify.youtube.ui.screens.settings.index.NotificationsIndex
 
 /** The background feed check, which kinds of alert Flow may post, and the system channel settings. */
@@ -83,7 +83,7 @@ internal fun NotificationSettingsScreen(
             )
             if (enabled && !backgroundAllowed) {
                 row("notifications.restricted") { shape ->
-                    FlowNavRow(
+                    PebbleTubeNavRow(
                         title = restrictedTitle,
                         supportingText = restrictedBody,
                         leadingIcon = PebblifyIcons.BatteryAlert,

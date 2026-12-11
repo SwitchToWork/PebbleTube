@@ -45,10 +45,10 @@ import com.pebblify.youtube.data.profile.displayName
 import com.pebblify.youtube.ui.components.layout.LocalFlowSnackbarHostState
 import com.pebblify.youtube.ui.components.settings.SettingsDestination
 import com.pebblify.youtube.ui.components.settings.SettingsTarget
-import com.pebblify.youtube.ui.components.shared.FlowNavRow
-import com.pebblify.youtube.ui.components.shared.FlowRowGroup
-import com.pebblify.youtube.ui.components.shared.FlowSectionHeader
-import com.pebblify.youtube.ui.components.shared.FlowSegmentedGap
+import com.pebblify.youtube.ui.components.shared.PebbleTubeNavRow
+import com.pebblify.youtube.ui.components.shared.PebbleRowGroup
+import com.pebblify.youtube.ui.components.shared.PebbleSectionHeader
+import com.pebblify.youtube.ui.components.shared.PebbleSegmentedGap
 import com.pebblify.youtube.ui.components.shared.flowRowGroupShape
 import com.pebblify.youtube.ui.components.shared.quickactions.QuickActionRow
 import com.pebblify.youtube.ui.components.shared.quickactions.QuickActionsGroup
@@ -126,7 +126,7 @@ internal fun ProfileSwitchSheet(
     val context = LocalContext.current
     val atLimit = profiles.size >= ProfileRegistry.MAX_PROFILES
     QuickActionsSheet(onDismiss = onDismiss) { sheet ->
-        FlowSectionHeader(text = stringResource(R.string.profiles_title))
+        PebbleSectionHeader(text = stringResource(R.string.profiles_title))
         ProfileDropdown(
             profiles = profiles,
             runningId = runningId,
@@ -141,7 +141,7 @@ internal fun ProfileSwitchSheet(
             rows =
                 listOf(
                     QuickActionRow("profiles.add") { shape ->
-                        FlowNavRow(
+                        PebbleTubeNavRow(
                             title = stringResource(R.string.profiles_add),
                             supportingText = stringResource(R.string.profiles_limit, ProfileRegistry.MAX_PROFILES).takeIf { atLimit },
                             onClick = {
@@ -155,7 +155,7 @@ internal fun ProfileSwitchSheet(
                         )
                     },
                     QuickActionRow("profiles.manage") { shape ->
-                        FlowNavRow(
+                        PebbleTubeNavRow(
                             title = stringResource(R.string.profiles_manage),
                             onClick = {
                                 sheet.close()
@@ -174,7 +174,7 @@ internal fun ProfileSwitchSheet(
                 rows =
                     listOf(
                         QuickActionRow("profiles.settings") { shape ->
-                            FlowNavRow(
+                            PebbleTubeNavRow(
                                 title = stringResource(R.string.settings),
                                 onClick = {
                                     sheet.close()
@@ -217,9 +217,9 @@ private fun ProfileDropdown(
     val sizeSpec = MaterialTheme.motionScheme.defaultEffectsSpec<IntSize>()
     val fadeSpec = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
 
-    FlowRowGroup {
+    PebbleRowGroup {
         Column {
-            FlowNavRow(
+            PebbleTubeNavRow(
                 title = running.displayName(context),
                 supportingText = stringResource(R.string.profiles_in_use),
                 onClick = { if (others.isNotEmpty()) expanded = !expanded },
@@ -248,11 +248,11 @@ private fun ProfileDropdown(
                 exit = shrinkVertically(sizeSpec) + fadeOut(fadeSpec),
             ) {
                 Column(
-                    modifier = Modifier.padding(top = FlowSegmentedGap),
-                    verticalArrangement = Arrangement.spacedBy(FlowSegmentedGap),
+                    modifier = Modifier.padding(top = PebbleSegmentedGap),
+                    verticalArrangement = Arrangement.spacedBy(PebbleSegmentedGap),
                 ) {
                     others.forEachIndexed { index, profile ->
-                        FlowNavRow(
+                        PebbleTubeNavRow(
                             title = profile.displayName(context),
                             onClick = { onSwitch(profile.id) },
                             showChevron = false,

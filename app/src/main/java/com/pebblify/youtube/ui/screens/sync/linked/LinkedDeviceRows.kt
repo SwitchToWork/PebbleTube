@@ -13,9 +13,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import com.pebblify.youtube.R
 import com.pebblify.youtube.sync2.service.LinkedDevice
-import com.pebblify.youtube.ui.components.shared.FlowChoice
-import com.pebblify.youtube.ui.components.shared.FlowChoiceDialog
-import com.pebblify.youtube.ui.components.shared.FlowNavRow
+import com.pebblify.youtube.ui.components.shared.PebbleChoice
+import com.pebblify.youtube.ui.components.shared.PebbleChoiceDialog
+import com.pebblify.youtube.ui.components.shared.PebbleTubeNavRow
 import com.pebblify.youtube.ui.components.shared.deviceKindIcon
 import com.pebblify.youtube.ui.screens.sync.SyncRowGroup
 import com.pebblify.youtube.ui.screens.sync.SyncSection
@@ -49,7 +49,7 @@ internal fun LinkedDeviceRows(
         SyncRowGroup(count = devices.size + 1) { index, shape ->
             val device = devices.getOrNull(index)
             if (device != null) {
-                FlowNavRow(
+                PebbleTubeNavRow(
                     title = names[device.id] ?: device.name,
                     onClick = { open = device.id },
                     supportingText = deviceStatus(device, presence, nearby),
@@ -58,7 +58,7 @@ internal fun LinkedDeviceRows(
                     shape = shape,
                 )
             } else {
-                FlowNavRow(
+                PebbleTubeNavRow(
                     title = stringResource(R.string.linked_add_device),
                     onClick = { if (onScanNewDevice == null) onAddDevice() else choosingAdd = true },
                     supportingText =
@@ -74,16 +74,16 @@ internal fun LinkedDeviceRows(
         }
     }
     if (choosingAdd && onScanNewDevice != null) {
-        FlowChoiceDialog(
+        PebbleChoiceDialog(
             title = stringResource(R.string.linked_add_device),
             options =
                 listOf(
-                    FlowChoice(
+                    PebbleChoice(
                         AddWay.SHOW_CODE,
                         stringResource(R.string.linked_add_show_code),
                         stringResource(R.string.linked_add_show_code_hint),
                     ),
-                    FlowChoice(
+                    PebbleChoice(
                         AddWay.SCAN_CODE,
                         stringResource(R.string.linked_add_scan_code),
                         stringResource(R.string.linked_add_scan_code_hint),

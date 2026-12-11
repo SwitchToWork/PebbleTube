@@ -30,8 +30,8 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import com.pebblify.youtube.R
 import com.pebblify.youtube.data.newmusic.InnertubeMusicService
 import com.pebblify.youtube.innertube.models.MediaInfo
-import com.pebblify.youtube.ui.components.shared.FlowLoadingIndicator
-import com.pebblify.youtube.ui.components.shared.FlowNavRow
+import com.pebblify.youtube.ui.components.shared.PebbleLoadingIndicator
+import com.pebblify.youtube.ui.components.shared.PebbleTubeNavRow
 import com.pebblify.youtube.ui.components.shared.rememberDateDisplaySettings
 import com.pebblify.youtube.ui.components.shared.rememberDateLabels
 import com.pebblify.youtube.utils.DateContext
@@ -104,7 +104,7 @@ fun MediaDetailsPage(
     MediaDetailRows(details = mediaDetailLines(subject, state), quickActions = quickActions)
     if (state.isLoading) {
         Box(modifier = Modifier.fillMaxWidth().padding(16.dp), contentAlignment = Alignment.Center) {
-            FlowLoadingIndicator()
+            PebbleLoadingIndicator()
         }
     }
 }
@@ -122,7 +122,7 @@ fun MediaDetailRows(
         rows =
             details.map { (label, value) ->
                 QuickActionRow(key = label) { shape ->
-                    FlowNavRow(
+                    PebbleTubeNavRow(
                         title = value,
                         supportingText = label,
                         onClick = {

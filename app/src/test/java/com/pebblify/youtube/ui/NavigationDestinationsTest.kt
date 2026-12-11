@@ -1,6 +1,6 @@
 package com.pebblify.youtube.ui
 
-import com.pebblify.youtube.ui.components.layout.navigation.FlowTab
+import com.pebblify.youtube.ui.components.layout.navigation.PebbleTab
 import com.pebblify.youtube.ui.components.layout.navigation.NavigationVisibility
 import com.pebblify.youtube.ui.components.layout.navigation.visibleFlowTabs
 import com.pebblify.youtube.ui.screens.update.UPDATE_ROUTE
@@ -13,33 +13,33 @@ import org.junit.Test
 class NavigationDestinationsTest {
     @Test
     fun tabRootsMapToTheirTab() {
-        FlowTab.entries.filter { it != FlowTab.Shorts }.forEach { tab ->
+        PebbleTab.entries.filter { it != PebbleTab.Shorts }.forEach { tab ->
             assertEquals(tab, flowTabForDestination(tab.route, shortsSourceArg = null))
         }
     }
 
     @Test
     fun onlyTheShortsFeedIsTheShortsTab() {
-        assertEquals(FlowTab.Shorts, flowTabForDestination(SHORTS_ROUTE_PATTERN, shortsSourceArg = null))
-        assertEquals(FlowTab.Shorts, flowTabForDestination(SHORTS_ROUTE_PATTERN, shortsSourceArg = "feed"))
+        assertEquals(PebbleTab.Shorts, flowTabForDestination(SHORTS_ROUTE_PATTERN, shortsSourceArg = null))
+        assertEquals(PebbleTab.Shorts, flowTabForDestination(SHORTS_ROUTE_PATTERN, shortsSourceArg = "feed"))
         assertNull(flowTabForDestination(SHORTS_ROUTE_PATTERN, shortsSourceArg = "feed:dQw4w9WgXcQ"))
         assertNull(flowTabForDestination(SHORTS_ROUTE_PATTERN, shortsSourceArg = "saved:"))
     }
 
     @Test
     fun aVideoOpenedFromShortsPlaysOverTheFirstOtherTab() {
-        assertEquals(FlowTab.Music, exitTab(listOf(FlowTab.Shorts, FlowTab.Music, FlowTab.Library), FlowTab.Shorts))
-        assertEquals(FlowTab.Home, exitTab(listOf(FlowTab.Home, FlowTab.Shorts), FlowTab.Shorts))
-        assertEquals(FlowTab.Home, exitTab(listOf(FlowTab.Shorts), FlowTab.Shorts))
-        assertEquals(FlowTab.Home, exitTab(emptyList(), FlowTab.Shorts))
+        assertEquals(PebbleTab.Music, exitTab(listOf(PebbleTab.Shorts, PebbleTab.Music, PebbleTab.Library), PebbleTab.Shorts))
+        assertEquals(PebbleTab.Home, exitTab(listOf(PebbleTab.Home, PebbleTab.Shorts), PebbleTab.Shorts))
+        assertEquals(PebbleTab.Home, exitTab(listOf(PebbleTab.Shorts), PebbleTab.Shorts))
+        assertEquals(PebbleTab.Home, exitTab(emptyList(), PebbleTab.Shorts))
     }
 
     @Test
     fun backFromSearchAsTheOpeningTabLandsOnAVisibleTab() {
         val homeHidden =
             visibleFlowTabs(listOf(5, 0, 3, 4), NavigationVisibility(home = false, shorts = false, music = false, search = true))
-        assertEquals(FlowTab.Search, homeHidden.first())
-        assertEquals(FlowTab.Subscriptions, exitTab(homeHidden, FlowTab.Search))
+        assertEquals(PebbleTab.Search, homeHidden.first())
+        assertEquals(PebbleTab.Subscriptions, exitTab(homeHidden, PebbleTab.Search))
     }
 
     @Test
@@ -51,8 +51,8 @@ class NavigationDestinationsTest {
 
     @Test
     fun routesFromOutsideTheGraphResolveToTheirTab() {
-        assertEquals(FlowTab.Search, flowTabForRoute("search", downloadsTab = false))
-        assertEquals(FlowTab.Music, flowTabForRoute("music", downloadsTab = false))
+        assertEquals(PebbleTab.Search, flowTabForRoute("search", downloadsTab = false))
+        assertEquals(PebbleTab.Music, flowTabForRoute("music", downloadsTab = false))
         listOf("downloads", "history", "musicRecognize", "musicPlayer/abc", "settings").forEach { route ->
             assertNull(flowTabForRoute(route, downloadsTab = false))
         }
@@ -60,30 +60,30 @@ class NavigationDestinationsTest {
 
     @Test
     fun theDownloadsPageOpensAsTheTabOnlyWhenTheBarHasIt() {
-        assertEquals(FlowTab.Downloads, flowTabForRoute("downloads", downloadsTab = true))
+        assertEquals(PebbleTab.Downloads, flowTabForRoute("downloads", downloadsTab = true))
         assertNull(flowTabForRoute("downloads", downloadsTab = false))
         assertNull(flowTabForDestination("downloads", shortsSourceArg = null))
     }
 
     @Test
     fun theLocalMediaPageOpensAsTheTabOnlyWhenTheBarHasIt() {
-        assertEquals(FlowTab.LocalMedia, flowTabForRoute("localMedia", downloadsTab = false, localMediaTab = true))
+        assertEquals(PebbleTab.LocalMedia, flowTabForRoute("localMedia", downloadsTab = false, localMediaTab = true))
         assertNull(flowTabForRoute("localMedia", downloadsTab = true, localMediaTab = false))
-        assertEquals(FlowTab.LocalMedia, flowTabForDestination("localMediaTab", shortsSourceArg = null))
+        assertEquals(PebbleTab.LocalMedia, flowTabForDestination("localMediaTab", shortsSourceArg = null))
         assertNull(flowTabForDestination("localMedia", shortsSourceArg = null))
     }
 
     @Test
     fun searchIsTheOnlyTabWithoutTheBar() {
-        FlowTab.entries.forEach { tab -> assertEquals(tab != FlowTab.Search, tab.showsNavigationBar()) }
-        assertFalse((null as FlowTab?).showsNavigationBar())
-        assertTrue(FlowTab.Home.showsNavigationBar())
+        PebbleTab.entries.forEach { tab -> assertEquals(tab != PebbleTab.Search, tab.showsNavigationBar()) }
+        assertFalse((null as PebbleTab?).showsNavigationBar())
+        assertTrue(PebbleTab.Home.showsNavigationBar())
     }
 
     @Test
     fun theSwitchPutsTheBarOnSearchOnly() {
-        FlowTab.entries.forEach { tab -> assertTrue(tab.showsNavigationBar(onSearch = true)) }
-        assertFalse((null as FlowTab?).showsNavigationBar(onSearch = true))
+        PebbleTab.entries.forEach { tab -> assertTrue(tab.showsNavigationBar(onSearch = true)) }
+        assertFalse((null as PebbleTab?).showsNavigationBar(onSearch = true))
     }
 
     @Test
@@ -128,10 +128,10 @@ class NavigationDestinationsTest {
 
     @Test
     fun aTabTappedOnSearchOpenedAsAPageLeavesSearchFirst() {
-        FlowTab.entries.filter { it != FlowTab.Search }.forEach { tapped ->
+        PebbleTab.entries.filter { it != PebbleTab.Search }.forEach { tapped ->
             assertEquals(
                 TabTap.LEAVE_SEARCH,
-                tabTapAction(tapped, FlowTab.Search, ownerTab = FlowTab.Home, searchIsTab = false, startTab = FlowTab.Home),
+                tabTapAction(tapped, PebbleTab.Search, ownerTab = PebbleTab.Home, searchIsTab = false, startTab = PebbleTab.Home),
             )
         }
     }
@@ -140,11 +140,11 @@ class NavigationDestinationsTest {
     fun withASearchTabInTheBarOtherTabsSwitchAndKeepItsResults() {
         assertEquals(
             TabTap.SWITCH,
-            tabTapAction(FlowTab.Music, FlowTab.Search, ownerTab = FlowTab.Search, searchIsTab = true, startTab = FlowTab.Home),
+            tabTapAction(PebbleTab.Music, PebbleTab.Search, ownerTab = PebbleTab.Search, searchIsTab = true, startTab = PebbleTab.Home),
         )
         assertEquals(
             TabTap.SCROLL_TO_TOP,
-            tabTapAction(FlowTab.Search, FlowTab.Search, ownerTab = FlowTab.Search, searchIsTab = true, startTab = FlowTab.Home),
+            tabTapAction(PebbleTab.Search, PebbleTab.Search, ownerTab = PebbleTab.Search, searchIsTab = true, startTab = PebbleTab.Home),
         )
     }
 
@@ -152,15 +152,15 @@ class NavigationDestinationsTest {
     fun theStartTabLeavesTheSearchTabLikeBack() {
         assertEquals(
             TabTap.LEAVE_SEARCH,
-            tabTapAction(FlowTab.Home, FlowTab.Search, ownerTab = FlowTab.Search, searchIsTab = true, startTab = FlowTab.Home),
+            tabTapAction(PebbleTab.Home, PebbleTab.Search, ownerTab = PebbleTab.Search, searchIsTab = true, startTab = PebbleTab.Home),
         )
         assertEquals(
             TabTap.LEAVE_SEARCH,
-            tabTapAction(FlowTab.Music, FlowTab.Search, ownerTab = FlowTab.Search, searchIsTab = true, startTab = FlowTab.Music),
+            tabTapAction(PebbleTab.Music, PebbleTab.Search, ownerTab = PebbleTab.Search, searchIsTab = true, startTab = PebbleTab.Music),
         )
         assertEquals(
             TabTap.SCROLL_TO_TOP,
-            tabTapAction(FlowTab.Search, FlowTab.Search, ownerTab = FlowTab.Search, searchIsTab = true, startTab = FlowTab.Search),
+            tabTapAction(PebbleTab.Search, PebbleTab.Search, ownerTab = PebbleTab.Search, searchIsTab = true, startTab = PebbleTab.Search),
         )
     }
 
@@ -168,11 +168,11 @@ class NavigationDestinationsTest {
     fun theTabAlreadyOnItsFirstScreenScrollsToTheTop() {
         assertEquals(
             TabTap.SCROLL_TO_TOP,
-            tabTapAction(FlowTab.Home, FlowTab.Home, ownerTab = FlowTab.Home, searchIsTab = false, startTab = FlowTab.Home),
+            tabTapAction(PebbleTab.Home, PebbleTab.Home, ownerTab = PebbleTab.Home, searchIsTab = false, startTab = PebbleTab.Home),
         )
         assertEquals(
             TabTap.SCROLL_TO_TOP,
-            tabTapAction(FlowTab.Music, FlowTab.Music, ownerTab = FlowTab.Music, searchIsTab = true, startTab = FlowTab.Home),
+            tabTapAction(PebbleTab.Music, PebbleTab.Music, ownerTab = PebbleTab.Music, searchIsTab = true, startTab = PebbleTab.Home),
         )
     }
 
@@ -180,11 +180,11 @@ class NavigationDestinationsTest {
     fun theOwningTabOnAPageInsideItGoesBackToItsFirstScreen() {
         assertEquals(
             TabTap.POP_TO_ROOT,
-            tabTapAction(FlowTab.Home, currentTab = null, ownerTab = FlowTab.Home, searchIsTab = false, startTab = FlowTab.Home),
+            tabTapAction(PebbleTab.Home, currentTab = null, ownerTab = PebbleTab.Home, searchIsTab = false, startTab = PebbleTab.Home),
         )
         assertEquals(
             TabTap.SWITCH,
-            tabTapAction(FlowTab.Music, currentTab = null, ownerTab = FlowTab.Home, searchIsTab = false, startTab = FlowTab.Home),
+            tabTapAction(PebbleTab.Music, currentTab = null, ownerTab = PebbleTab.Home, searchIsTab = false, startTab = PebbleTab.Home),
         )
     }
 
@@ -192,7 +192,7 @@ class NavigationDestinationsTest {
     fun anotherTabSwitches() {
         assertEquals(
             TabTap.SWITCH,
-            tabTapAction(FlowTab.Music, FlowTab.Home, ownerTab = FlowTab.Home, searchIsTab = false, startTab = FlowTab.Home),
+            tabTapAction(PebbleTab.Music, PebbleTab.Home, ownerTab = PebbleTab.Home, searchIsTab = false, startTab = PebbleTab.Home),
         )
     }
 
@@ -211,60 +211,60 @@ class NavigationDestinationsTest {
 
     @Test
     fun tabRootsAndSearchKeepTheirOwnRules() {
-        assertTrue(navigationBarShown(FlowTab.Home, "home", onSearch = false, onInnerPages = false))
-        assertFalse(navigationBarShown(FlowTab.Search, "search", onSearch = false, onInnerPages = true))
-        assertTrue(navigationBarShown(FlowTab.Search, "search", onSearch = true, onInnerPages = false))
+        assertTrue(navigationBarShown(PebbleTab.Home, "home", onSearch = false, onInnerPages = false))
+        assertFalse(navigationBarShown(PebbleTab.Search, "search", onSearch = false, onInnerPages = true))
+        assertTrue(navigationBarShown(PebbleTab.Search, "search", onSearch = true, onInnerPages = false))
     }
 
     @Test
     fun everySearchPageIsTheSearchTab() {
         assertEquals(
-            FlowTab.Search,
+            PebbleTab.Search,
             flowTabForDestination(com.pebblify.youtube.ui.screens.search.SEARCH_ROUTE_PATTERN, shortsSourceArg = null),
         )
     }
 
     @Test
     fun aTabBroughtBackWithAPageOnTopStillOwnsIt() {
-        val tabs = listOf(FlowTab.Home, FlowTab.Explore, FlowTab.Music)
-        val homeRoute = flowTabForDestination(FlowTab.Home.route, null)
-        val exploreRoute = flowTabForDestination(FlowTab.Explore.route, null)
+        val tabs = listOf(PebbleTab.Home, PebbleTab.Explore, PebbleTab.Music)
+        val homeRoute = flowTabForDestination(PebbleTab.Home.route, null)
+        val exploreRoute = flowTabForDestination(PebbleTab.Explore.route, null)
         val channel = flowTabForDestination("channel?url={channelUrl}", null)
 
-        assertEquals(FlowTab.Home, ownerTab(listOf(homeRoute, channel), tabs))
-        assertEquals(FlowTab.Explore, ownerTab(listOf(homeRoute, exploreRoute, channel), tabs))
-        assertEquals(FlowTab.Explore, ownerTab(listOf(homeRoute, exploreRoute, channel, channel), tabs))
+        assertEquals(PebbleTab.Home, ownerTab(listOf(homeRoute, channel), tabs))
+        assertEquals(PebbleTab.Explore, ownerTab(listOf(homeRoute, exploreRoute, channel), tabs))
+        assertEquals(PebbleTab.Explore, ownerTab(listOf(homeRoute, exploreRoute, channel, channel), tabs))
     }
 
     @Test
     fun aSearchPageBelongsToTheTabUnderItUnlessSearchIsATab() {
-        val stack = listOf(FlowTab.Home, FlowTab.Explore, FlowTab.Search)
+        val stack = listOf(PebbleTab.Home, PebbleTab.Explore, PebbleTab.Search)
 
-        assertEquals(FlowTab.Explore, ownerTab(stack, listOf(FlowTab.Home, FlowTab.Explore)))
-        assertEquals(FlowTab.Search, ownerTab(stack, listOf(FlowTab.Home, FlowTab.Explore, FlowTab.Search)))
+        assertEquals(PebbleTab.Explore, ownerTab(stack, listOf(PebbleTab.Home, PebbleTab.Explore)))
+        assertEquals(PebbleTab.Search, ownerTab(stack, listOf(PebbleTab.Home, PebbleTab.Explore, PebbleTab.Search)))
     }
 
     @Test
     fun aStackWithNoVisibleTabHasNoOwner() {
-        assertNull(ownerTab(listOf(null, FlowTab.Home), listOf(FlowTab.Music)))
+        assertNull(ownerTab(listOf(null, PebbleTab.Home), listOf(PebbleTab.Music)))
     }
 
     @Test
     fun onlyATabsOwnFirstScreenIsLit() {
-        val tabs = listOf(FlowTab.Home, FlowTab.Explore)
+        val tabs = listOf(PebbleTab.Home, PebbleTab.Explore)
 
-        assertEquals(FlowTab.Home, highlightedTab(FlowTab.Home, tabs))
+        assertEquals(PebbleTab.Home, highlightedTab(PebbleTab.Home, tabs))
         assertNull(highlightedTab(currentTab = null, tabs))
-        assertNull(highlightedTab(FlowTab.Search, tabs))
+        assertNull(highlightedTab(PebbleTab.Search, tabs))
     }
 
     @Test
     fun tappingTheOwnerOnARestoredPageGoesToItsFirstScreen() {
-        val owner = ownerTab(listOf(FlowTab.Home, null), listOf(FlowTab.Home, FlowTab.Explore)) ?: FlowTab.Home
+        val owner = ownerTab(listOf(PebbleTab.Home, null), listOf(PebbleTab.Home, PebbleTab.Explore)) ?: PebbleTab.Home
 
         assertEquals(
             TabTap.POP_TO_ROOT,
-            tabTapAction(FlowTab.Home, currentTab = null, ownerTab = owner, searchIsTab = false, startTab = FlowTab.Home),
+            tabTapAction(PebbleTab.Home, currentTab = null, ownerTab = owner, searchIsTab = false, startTab = PebbleTab.Home),
         )
     }
 }

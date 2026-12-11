@@ -8,7 +8,7 @@ import androidx.paging.PagingData
 import androidx.paging.cachedIn
 import dagger.hilt.android.lifecycle.HiltViewModel
 import com.pebblify.youtube.data.community.PostCommentsLoader
-import com.pebblify.youtube.data.recommendation.FlowNeuroEngine
+import com.pebblify.youtube.data.recommendation.PebbleNeuroEngine
 import com.pebblify.youtube.data.subscriptions.SubscriptionPost
 import com.pebblify.youtube.data.subscriptions.SubscriptionPostsPagingSource
 import com.pebblify.youtube.data.subscriptions.SubscriptionPostsRepository
@@ -31,7 +31,7 @@ class SubscriptionPostsViewModel
     @Inject
     constructor(
         private val repository: SubscriptionPostsRepository,
-        private val neuroEngine: FlowNeuroEngine,
+        private val neuroEngine: PebbleNeuroEngine,
     ) : ViewModel() {
         private val scope = MutableStateFlow<PostsScope?>(null)
 

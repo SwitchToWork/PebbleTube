@@ -27,12 +27,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
 import com.pebblify.youtube.data.model.Channel
-import com.pebblify.youtube.ui.components.shared.FlowPopIn
-import com.pebblify.youtube.ui.components.shared.FlowQuickSearchChips
-import com.pebblify.youtube.ui.components.shared.FlowSearchField
-import com.pebblify.youtube.ui.components.shared.FlowSectionHeader
-import com.pebblify.youtube.ui.components.shared.FlowSegmentedGap
-import com.pebblify.youtube.ui.components.shared.FlowSpinner
+import com.pebblify.youtube.ui.components.shared.PebblePopIn
+import com.pebblify.youtube.ui.components.shared.PebbleQuickSearchChips
+import com.pebblify.youtube.ui.components.shared.PebbleTubeSearchField
+import com.pebblify.youtube.ui.components.shared.PebbleSectionHeader
+import com.pebblify.youtube.ui.components.shared.PebbleSegmentedGap
+import com.pebblify.youtube.ui.components.shared.PebbleSpinner
 import com.pebblify.youtube.ui.components.shared.MediaChannelSubscribeRow
 import com.pebblify.youtube.ui.components.shared.dismissKeyboardOnPress
 import com.pebblify.youtube.ui.components.shared.flowSegmentShape
@@ -60,7 +60,7 @@ internal fun ChannelsStep(
     ) {
         header()
         item(key = "search") {
-            FlowSearchField(
+            PebbleTubeSearchField(
                 query = state.query,
                 onQueryChange = onQueryChange,
                 placeholder = stringResource(R.string.onboarding_channels_search_placeholder),
@@ -71,7 +71,7 @@ internal fun ChannelsStep(
             )
         }
         item(key = "quick") {
-            FlowQuickSearchChips(
+            PebbleQuickSearchChips(
                 searches = state.topics.take(MAX_QUICK_SEARCHES),
                 query = state.query,
                 onQueryChange = onQueryChange,
@@ -107,7 +107,7 @@ private fun LazyListScope.channelResults(
         }
 
         state.results.isNotEmpty() -> {
-            item(key = "results") { FlowSectionHeader(stringResource(R.string.onboarding_channels_results_header)) }
+            item(key = "results") { PebbleSectionHeader(stringResource(R.string.onboarding_channels_results_header)) }
             itemsIndexed(state.results, key = { _, channel -> channel.id }) { index, channel ->
                 val row: @Composable () -> Unit = {
                     MediaChannelSubscribeRow(
@@ -124,8 +124,8 @@ private fun LazyListScope.channelResults(
                         onNotificationsChange = { onNotificationsChange(channel.id, it) },
                     )
                 }
-                val modifier = Modifier.animateItem().padding(bottom = FlowSegmentedGap)
-                if (index < MAX_POPPED_ROWS) FlowPopIn(index, modifier) { row() } else Box(modifier) { row() }
+                val modifier = Modifier.animateItem().padding(bottom = PebbleSegmentedGap)
+                if (index < MAX_POPPED_ROWS) PebblePopIn(index, modifier) { row() } else Box(modifier) { row() }
             }
         }
     }
@@ -134,7 +134,7 @@ private fun LazyListScope.channelResults(
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun SearchLoading() {
-    FlowSpinner(Modifier.size(SearchLoadingSize))
+    PebbleSpinner(Modifier.size(SearchLoadingSize))
 }
 
 @Composable

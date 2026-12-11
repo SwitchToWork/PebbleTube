@@ -17,7 +17,7 @@ import com.pebblify.youtube.R
 import com.pebblify.youtube.data.local.PlayerPreferences
 import com.pebblify.youtube.data.model.SponsorBlockCategories
 import com.pebblify.youtube.data.repository.SponsorBlockRepository
-import com.pebblify.youtube.ui.components.shared.FlowDialogDefaults
+import com.pebblify.youtube.ui.components.shared.PebbleDialogDefaults
 import com.pebblify.youtube.utils.formatDurationMillis
 import com.pebblify.youtube.utils.parseTimestampMs
 import com.pebblify.youtube.utils.sponsorCategoryLabelRes
@@ -60,12 +60,12 @@ internal fun SbSubmitSegmentDialog(
                     Modifier
                         .fillMaxWidth()
                         .padding(
-                            start = FlowDialogDefaults.ContentPadding,
-                            top = FlowDialogDefaults.ContentPadding,
-                            end = FlowDialogDefaults.ContentPadding,
-                            bottom = FlowDialogDefaults.BottomPadding,
+                            start = PebbleDialogDefaults.ContentPadding,
+                            top = PebbleDialogDefaults.ContentPadding,
+                            end = PebbleDialogDefaults.ContentPadding,
+                            bottom = PebbleDialogDefaults.BottomPadding,
                         ),
-                verticalArrangement = Arrangement.spacedBy(FlowDialogDefaults.ActionsSpacing),
+                verticalArrangement = Arrangement.spacedBy(PebbleDialogDefaults.ActionsSpacing),
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                     // Title

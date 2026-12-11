@@ -19,7 +19,7 @@ import com.pebblify.youtube.data.local.PlaylistRepository
 import com.pebblify.youtube.data.model.Comment
 import com.pebblify.youtube.data.model.ShortVideo
 import com.pebblify.youtube.data.model.toVideo
-import com.pebblify.youtube.data.recommendation.FlowNeuroEngine
+import com.pebblify.youtube.data.recommendation.PebbleNeuroEngine
 import com.pebblify.youtube.data.recommendation.InteractionType
 import com.pebblify.youtube.data.repository.YouTubeRepository
 import com.pebblify.youtube.data.shorts.ShortAudioTrack
@@ -363,7 +363,7 @@ class ShortsViewModel
         fun wantMoreLikeThis(short: ShortVideo) {
             viewModelScope.launch(PerformanceDispatcher.networkIO) {
                 try {
-                    FlowNeuroEngine.onVideoInteraction(short.toVideo(), InteractionType.LIKED)
+                    PebbleNeuroEngine.onVideoInteraction(short.toVideo(), InteractionType.LIKED)
                     val page = feed.chainFrom(short)
                     if (queue?.mergeDiscovery(page) != ShortsQueueChange.None) publishQueue()
                     _snackbarMessage.value = ShortsMessage(context.getString(R.string.shorts_showing_more_like_this))

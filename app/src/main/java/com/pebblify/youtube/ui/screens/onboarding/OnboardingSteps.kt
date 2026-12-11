@@ -27,7 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pebblify.youtube.data.backup.BackupOperation
 import com.pebblify.youtube.data.backup.ImportKind
-import com.pebblify.youtube.ui.components.shared.FlowMaxContentWidth
+import com.pebblify.youtube.ui.components.shared.PebbleMaxContentWidth
 import com.pebblify.youtube.ui.utils.LocalWindowSizeClass
 import com.pebblify.youtube.ui.utils.isExpandedWidth
 
@@ -195,7 +195,7 @@ private fun StepBody(
 @Composable
 private fun Readable(content: @Composable () -> Unit) {
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
-        Box(Modifier.widthIn(max = FlowMaxContentWidth).fillMaxSize()) { content() }
+        Box(Modifier.widthIn(max = PebbleMaxContentWidth).fillMaxSize()) { content() }
     }
 }
 

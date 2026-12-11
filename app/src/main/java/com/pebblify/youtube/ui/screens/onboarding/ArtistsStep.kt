@@ -25,10 +25,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pebblify.youtube.R
 import com.pebblify.youtube.data.recommendation.music.FavouriteArtist
 import com.pebblify.youtube.data.recommendation.music.FavouriteArtistPicker
-import com.pebblify.youtube.ui.components.shared.FlowSearchField
-import com.pebblify.youtube.ui.components.shared.FlowSectionHeader
-import com.pebblify.youtube.ui.components.shared.FlowSegmentedGap
-import com.pebblify.youtube.ui.components.shared.FlowSpinner
+import com.pebblify.youtube.ui.components.shared.PebbleTubeSearchField
+import com.pebblify.youtube.ui.components.shared.PebbleSectionHeader
+import com.pebblify.youtube.ui.components.shared.PebbleSegmentedGap
+import com.pebblify.youtube.ui.components.shared.PebbleSpinner
 import com.pebblify.youtube.ui.components.shared.MediaArtistToggleRow
 import com.pebblify.youtube.ui.components.shared.dismissKeyboardOnPress
 import com.pebblify.youtube.ui.components.shared.flowSegmentShape
@@ -53,7 +53,7 @@ internal fun ArtistsStep(
     ) {
         header()
         item(key = "search") {
-            FlowSearchField(
+            PebbleTubeSearchField(
                 query = query,
                 onQueryChange = picker::onQueryChange,
                 placeholder = stringResource(R.string.onboarding_artists_search_placeholder),
@@ -67,7 +67,7 @@ internal fun ArtistsStep(
         val candidates = state.candidates
         if (candidates == null) {
             item(key = "loading") {
-                Box(Modifier.fillMaxWidth().padding(top = SectionTopPadding), contentAlignment = Alignment.Center) { FlowSpinner() }
+                Box(Modifier.fillMaxWidth().padding(top = SectionTopPadding), contentAlignment = Alignment.Center) { PebbleSpinner() }
             }
         } else {
             artistSection(
@@ -90,7 +90,7 @@ private fun LazyListScope.artistSection(
 ) {
     if (artists.isEmpty()) return
     item(key = "$key-header") {
-        FlowSectionHeader(stringResource(header), modifier = Modifier.padding(top = SectionTopPadding))
+        PebbleSectionHeader(stringResource(header), modifier = Modifier.padding(top = SectionTopPadding))
     }
     itemsIndexed(artists, key = { _, artist -> "$key:${artist.id}" }) { index, artist ->
         MediaArtistToggleRow(
@@ -99,7 +99,7 @@ private fun LazyListScope.artistSection(
             picked = artist.id in pickedIds,
             shape = flowSegmentShape(index, artists.size),
             onToggle = { onToggle(artist, it) },
-            modifier = Modifier.animateItem().padding(bottom = FlowSegmentedGap),
+            modifier = Modifier.animateItem().padding(bottom = PebbleSegmentedGap),
         )
     }
 }
