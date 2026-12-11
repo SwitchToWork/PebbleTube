@@ -25,7 +25,7 @@ import com.pebblify.youtube.data.model.Video
 import com.pebblify.youtube.data.profile.RollbackPart
 import com.pebblify.youtube.data.profile.SlicePart
 import com.pebblify.youtube.data.profile.seedFor
-import com.pebblify.youtube.data.recommendation.FlowNeuroEngine
+import com.pebblify.youtube.data.recommendation.PebbleNeuroEngine
 import com.pebblify.youtube.innertube.YouTube
 import com.pebblify.youtube.notification.AutoBackupWorker
 import com.pebblify.youtube.platform.AppIconEntryPoint
@@ -151,7 +151,7 @@ class BackupRepository(
     }
 
     private suspend fun getContentPreferencesBackup(): ContentPreferencesBackup {
-        val engine = FlowNeuroEngine.getInstance(context)
+        val engine = PebbleNeuroEngine.getInstance(context)
         engine.initialize()
         val brain = engine.getBrainSnapshot()
         return ContentPreferencesBackup(
@@ -190,7 +190,7 @@ class BackupRepository(
     }
 
     private suspend fun exportBrainBytes(): ByteArray {
-        val engine = FlowNeuroEngine.getInstance(context)
+        val engine = PebbleNeuroEngine.getInstance(context)
         engine.initialize()
         return ByteArrayOutputStream()
             .also { bos ->
@@ -231,7 +231,7 @@ class BackupRepository(
                 .toList()
 
         if (videos.isNotEmpty()) {
-            FlowNeuroEngine.bootstrapFromWatchHistory(context, videos)
+            PebbleNeuroEngine.bootstrapFromWatchHistory(context, videos)
         }
     }
 
@@ -417,7 +417,7 @@ class BackupRepository(
                 val channelNames = subscriptions.map { it.channelName }.filter { it.isNotEmpty() }
                 if (channelNames.isNotEmpty()) {
                     try {
-                        FlowNeuroEngine.bootstrapFromSubscriptions(context, channelNames)
+                        PebbleNeuroEngine.bootstrapFromSubscriptions(context, channelNames)
                     } catch (e: Exception) {
                     }
                 }
@@ -521,7 +521,7 @@ class BackupRepository(
                 val ytChannelNames = subscriptionsWithAvatars.map { it.channelName }.filter { it.isNotEmpty() }
                 if (ytChannelNames.isNotEmpty()) {
                     try {
-                        FlowNeuroEngine.bootstrapFromSubscriptions(context, ytChannelNames)
+                        PebbleNeuroEngine.bootstrapFromSubscriptions(context, ytChannelNames)
                     } catch (e: Exception) {
                     }
                 }
@@ -635,7 +635,7 @@ class BackupRepository(
                 }.toList()
         if (learnable.isNotEmpty()) {
             try {
-                FlowNeuroEngine.bootstrapFromWatchHistory(context, learnable)
+                PebbleNeuroEngine.bootstrapFromWatchHistory(context, learnable)
             } catch (_: Exception) {
             }
         }
@@ -1014,7 +1014,7 @@ class BackupRepository(
                 val ltChannelNames = finalSubs.map { it.channelName }.filter { it.isNotEmpty() }
                 if (ltChannelNames.isNotEmpty()) {
                     try {
-                        FlowNeuroEngine.bootstrapFromSubscriptions(context, ltChannelNames)
+                        PebbleNeuroEngine.bootstrapFromSubscriptions(context, ltChannelNames)
                     } catch (e: Exception) {
                     }
                 }
@@ -1524,7 +1524,7 @@ class BackupRepository(
                 }
 
                 brainBytes?.let { bytes ->
-                    FlowNeuroEngine.importBrainFromStream(context, bytes.inputStream())
+                    PebbleNeuroEngine.importBrainFromStream(context, bytes.inputStream())
                 }
 
                 musicBrainBytes?.let { bytes -> onMusicBrain?.invoke(bytes) }
@@ -1532,7 +1532,7 @@ class BackupRepository(
                 favouriteArtistBytes?.let { bytes -> onFavouriteArtists?.invoke(bytes) }
 
                 contentPreferences?.let { preferences ->
-                    FlowNeuroEngine.restoreContentPreferences(
+                    PebbleNeuroEngine.restoreContentPreferences(
                         context = context,
                         preferredTopics = preferences.preferredTopics,
                         blockedTopics = preferences.blockedTopics,
@@ -1561,7 +1561,7 @@ class BackupRepository(
             val channelNames = subs.map { it.channelName }.filter { it.isNotEmpty() }
             if (channelNames.isNotEmpty()) {
                 try {
-                    FlowNeuroEngine.bootstrapFromSubscriptions(context, channelNames)
+                    PebbleNeuroEngine.bootstrapFromSubscriptions(context, channelNames)
                 } catch (_: Exception) {
                 }
             }
@@ -1583,7 +1583,7 @@ class BackupRepository(
         }
         if (restoreContentPreferences) {
             backupData.contentPreferences?.let { preferences ->
-                FlowNeuroEngine.restoreContentPreferences(
+                PebbleNeuroEngine.restoreContentPreferences(
                     context = context,
                     preferredTopics = preferences.preferredTopics,
                     blockedTopics = preferences.blockedTopics,

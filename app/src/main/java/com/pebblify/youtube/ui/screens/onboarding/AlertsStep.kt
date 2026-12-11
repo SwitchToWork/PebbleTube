@@ -38,9 +38,9 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import com.pebblify.youtube.R
 import com.pebblify.youtube.notification.BackgroundWorkPolicy
-import com.pebblify.youtube.ui.components.shared.FlowNavRow
-import com.pebblify.youtube.ui.components.shared.FlowSegmentedGap
-import com.pebblify.youtube.ui.components.shared.FlowSwitchRow
+import com.pebblify.youtube.ui.components.shared.PebbleTubeNavRow
+import com.pebblify.youtube.ui.components.shared.PebbleSegmentedGap
+import com.pebblify.youtube.ui.components.shared.PebbleSwitchRow
 import com.pebblify.youtube.ui.components.shared.flowRowGroupShape
 
 private val FootnotePadding = 16.dp
@@ -73,9 +73,9 @@ internal fun AlertsStep(
     LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = contentPadding) {
         header()
         item(key = "rows") {
-            Column(verticalArrangement = Arrangement.spacedBy(FlowSegmentedGap)) {
+            Column(verticalArrangement = Arrangement.spacedBy(PebbleSegmentedGap)) {
                 if (asksPermission) {
-                    FlowNavRow(
+                    PebbleTubeNavRow(
                         title = stringResource(R.string.onboarding_alerts_allow),
                         supportingText =
                             if (notificationsAllowed) {
@@ -97,7 +97,7 @@ internal fun AlertsStep(
                         },
                     )
                 }
-                FlowSwitchRow(
+                PebbleSwitchRow(
                     title = stringResource(R.string.onboarding_alerts_new_videos),
                     supportingText = stringResource(R.string.onboarding_alerts_new_videos_summary),
                     leadingIcon = Icons.Filled.NewReleases,
@@ -105,7 +105,7 @@ internal fun AlertsStep(
                     onCheckedChange = onNewVideoAlertsChange,
                     shape = flowRowGroupShape(offset, rowCount),
                 )
-                FlowNavRow(
+                PebbleTubeNavRow(
                     title = stringResource(R.string.onboarding_alerts_background),
                     supportingText = if (backgroundAllowed) allowedText else stringResource(R.string.onboarding_alerts_background_summary),
                     leadingIcon = PebblifyIcons.BatterySaver,

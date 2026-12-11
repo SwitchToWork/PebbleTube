@@ -42,7 +42,7 @@ fun CollectionEditDialog(
     var name by remember(initialName) { mutableStateOf(initialName) }
     var description by remember(initialDescription) { mutableStateOf(initialDescription) }
 
-    FlowAlertDialog(
+    PebbleAlertDialog(
         onDismissRequest = onDismiss,
         icon =
             if (icon != null) {
@@ -102,7 +102,7 @@ fun DeleteCollectionDialog(
     onDismiss: () -> Unit,
     onConfirm: () -> Unit,
 ) {
-    FlowAlertDialog(
+    PebbleAlertDialog(
         onDismissRequest = onDismiss,
         icon = {
             Icon(

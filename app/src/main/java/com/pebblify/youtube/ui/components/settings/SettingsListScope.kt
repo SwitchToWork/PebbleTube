@@ -9,11 +9,11 @@ import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.pebblify.youtube.ui.components.shared.FlowSectionHeader
-import com.pebblify.youtube.ui.components.shared.FlowSegmentedGap
+import com.pebblify.youtube.ui.components.shared.PebbleSectionHeader
+import com.pebblify.youtube.ui.components.shared.PebbleSegmentedGap
 import com.pebblify.youtube.ui.components.shared.flowRowGroupShape
 
-internal val SettingsRowGap = FlowSegmentedGap
+internal val SettingsRowGap = PebbleSegmentedGap
 private val GroupHeaderTopPadding = 8.dp
 
 /** Lines the header text up with the row titles below it, whose own padding is 16 dp. */
@@ -59,7 +59,7 @@ class SettingsListScope internal constructor(
         lazy.item(key = keys.add(key)) {
             SettingsColumnFrame(Modifier.padding(horizontal = GroupHeaderInset)) {
                 SettingsHighlightFrame(key = key, shape = RectangleShape) {
-                    FlowSectionHeader(
+                    PebbleSectionHeader(
                         text = text(),
                         modifier = Modifier.padding(top = GroupHeaderTopPadding),
                     )

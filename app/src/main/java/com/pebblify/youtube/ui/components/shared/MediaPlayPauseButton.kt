@@ -59,7 +59,7 @@ fun MediaPlayPauseButton(
         interactionSource = interactionSource,
     ) {
         if (isBuffering) {
-            FlowSpinner(
+            PebbleSpinner(
                 modifier = Modifier.size(28.dp),
                 color = MaterialTheme.colorScheme.onPrimary,
             )

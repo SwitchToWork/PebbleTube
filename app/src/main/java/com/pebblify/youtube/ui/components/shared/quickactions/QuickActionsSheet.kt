@@ -45,11 +45,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.pebblify.youtube.ui.components.shared.FlowModalSheetDefaults
-import com.pebblify.youtube.ui.components.shared.FlowRowGroup
-import com.pebblify.youtube.ui.components.shared.FlowSectionHeader
-import com.pebblify.youtube.ui.components.shared.FlowSheetHeader
-import com.pebblify.youtube.ui.components.shared.FlowSheetPresenter
+import com.pebblify.youtube.ui.components.shared.PebbleModalSheetDefaults
+import com.pebblify.youtube.ui.components.shared.PebbleRowGroup
+import com.pebblify.youtube.ui.components.shared.PebbleSectionHeader
+import com.pebblify.youtube.ui.components.shared.PebbleTubeSheetHeader
+import com.pebblify.youtube.ui.components.shared.PebbleSheetPresenter
 import com.pebblify.youtube.ui.components.shared.LocalFlowSheetPresenter
 import com.pebblify.youtube.ui.components.shared.connectedButtonShapes
 import com.pebblify.youtube.ui.components.shared.flowRowGroupShape
@@ -134,8 +134,8 @@ fun QuickActionsSheet(
         onDismissRequest = dismissRequest,
         sheetState = sheetState,
         properties = properties,
-        modifier = FlowModalSheetDefaults.modifier,
-        contentWindowInsets = FlowModalSheetDefaults.contentWindowInsets,
+        modifier = PebbleModalSheetDefaults.modifier,
+        contentWindowInsets = PebbleModalSheetDefaults.contentWindowInsets,
     ) {
         BackHandler(enabled = onBack != null) { onBack?.invoke() }
         Column(
@@ -153,7 +153,7 @@ fun QuickActionsSheet(
 /** A presenter has no hide animation of its own to wait for, so every way out closes at once. */
 @Composable
 private fun PresentedQuickActionsSheet(
-    presenter: FlowSheetPresenter,
+    presenter: PebbleSheetPresenter,
     onDismiss: () -> Unit,
     page: Any?,
     onBack: (() -> Unit)?,
@@ -225,7 +225,7 @@ fun QuickActionsPageHeader(
     onBack: (() -> Unit)?,
     onClose: () -> Unit,
 ) {
-    FlowSheetHeader(
+    PebbleTubeSheetHeader(
         title = title,
         onClose = onClose,
         onBack = onBack,
@@ -329,8 +329,8 @@ fun QuickActionsGroup(
     rows: List<QuickActionRow>,
 ) {
     if (rows.isEmpty()) return
-    if (title != null) FlowSectionHeader(text = title)
-    FlowRowGroup {
+    if (title != null) PebbleSectionHeader(text = title)
+    PebbleRowGroup {
         rows.forEachIndexed { index, row ->
             key(row.key) { row.content(flowRowGroupShape(index = index, count = rows.size)) }
         }

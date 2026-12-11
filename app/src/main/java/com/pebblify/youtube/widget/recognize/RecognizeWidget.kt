@@ -34,7 +34,7 @@ import com.pebblify.youtube.R
 import com.pebblify.youtube.widget.core.action.WidgetDeepLink
 import com.pebblify.youtube.widget.core.image.ShapeDecor
 import com.pebblify.youtube.widget.core.image.WidgetShape
-import com.pebblify.youtube.widget.core.theme.FlowGlanceTheme
+import com.pebblify.youtube.widget.core.theme.PebbleGlanceTheme
 import com.pebblify.youtube.widget.core.theme.WidgetDimens
 import com.pebblify.youtube.widget.core.theme.WidgetText
 import com.pebblify.youtube.widget.core.theme.widgetColorsFlow
@@ -50,7 +50,7 @@ class RecognizeWidget : GlanceAppWidget() {
         widgetCategory: Int,
     ) {
         val colors = widgetColorsFlow(context).first()
-        provideContent { FlowGlanceTheme(colors) { RecognizeContent() } }
+        provideContent { PebbleGlanceTheme(colors) { RecognizeContent() } }
     }
 
     override suspend fun provideGlance(
@@ -61,7 +61,7 @@ class RecognizeWidget : GlanceAppWidget() {
         val initialColors = colorsFlow.first()
         provideContent {
             val colors by colorsFlow.collectAsState(initialColors)
-            FlowGlanceTheme(colors) {
+            PebbleGlanceTheme(colors) {
                 RecognizeContent()
             }
         }

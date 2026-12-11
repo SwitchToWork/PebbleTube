@@ -29,9 +29,9 @@ import com.pebblify.youtube.data.profile.SlicePart
 import com.pebblify.youtube.data.profile.displayName
 import com.pebblify.youtube.ui.components.profiles.profilePhotoRequest
 import com.pebblify.youtube.ui.components.settings.SettingsPage
-import com.pebblify.youtube.ui.components.shared.FlowConnectedToggleGroup
-import com.pebblify.youtube.ui.components.shared.FlowSwitchRow
-import com.pebblify.youtube.ui.components.shared.FlowToggleOption
+import com.pebblify.youtube.ui.components.shared.PebbleConnectedToggleGroup
+import com.pebblify.youtube.ui.components.shared.PebbleSwitchRow
+import com.pebblify.youtube.ui.components.shared.PebbleToggleOption
 import com.pebblify.youtube.ui.components.shared.LocalDpadNavigation
 
 private val PreviewSize = 88.dp
@@ -160,11 +160,11 @@ internal fun ProfileEditScreen(
         if (isNew) {
             header("profile_edit.start", R.string.profiles_start_with)
             item("profile_edit.start_choice") {
-                FlowConnectedToggleGroup(
+                PebbleConnectedToggleGroup(
                     options =
                         listOf(
-                            FlowToggleOption(false, stringResource(R.string.profiles_start_fresh)),
-                            FlowToggleOption(true, stringResource(R.string.profiles_copy_from, runningName)),
+                            PebbleToggleOption(false, stringResource(R.string.profiles_start_fresh)),
+                            PebbleToggleOption(true, stringResource(R.string.profiles_copy_from, runningName)),
                         ),
                     selected = copying,
                     onSelected = { copying = it },
@@ -227,7 +227,7 @@ private fun CopyRow(
     onCheckedChange: (Boolean) -> Unit,
     shape: Shape,
 ) {
-    FlowSwitchRow(
+    PebbleSwitchRow(
         title = stringResource(title),
         supportingText = stringResource(summary),
         checked = checked,

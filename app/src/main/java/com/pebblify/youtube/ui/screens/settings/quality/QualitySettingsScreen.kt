@@ -29,10 +29,10 @@ import com.pebblify.youtube.ui.components.settings.nav
 import com.pebblify.youtube.ui.components.settings.notice
 import com.pebblify.youtube.ui.components.settings.option
 import com.pebblify.youtube.ui.components.settings.switch
-import com.pebblify.youtube.ui.components.shared.FlowChoice
-import com.pebblify.youtube.ui.components.shared.FlowChoiceDialog
-import com.pebblify.youtube.ui.components.shared.FlowConnectedToggleGroup
-import com.pebblify.youtube.ui.components.shared.FlowToggleOption
+import com.pebblify.youtube.ui.components.shared.PebbleChoice
+import com.pebblify.youtube.ui.components.shared.PebbleChoiceDialog
+import com.pebblify.youtube.ui.components.shared.PebbleConnectedToggleGroup
+import com.pebblify.youtube.ui.components.shared.PebbleToggleOption
 import com.pebblify.youtube.ui.screens.settings.index.QualityIndex
 
 private val TabsBottomPadding = 8.dp
@@ -71,9 +71,9 @@ internal fun QualitySettingsScreen(
 
     val tabs =
         listOf(
-            FlowToggleOption(SettingsTabs.QUALITY_VIDEO, stringResource(R.string.settings_quality_tab_video), PebblifyIcons.Tv),
-            FlowToggleOption(SettingsTabs.QUALITY_SHORTS, stringResource(R.string.settings_quality_tab_shorts), Icons.Filled.Slideshow),
-            FlowToggleOption(SettingsTabs.QUALITY_MUSIC, stringResource(R.string.settings_quality_tab_music), PebblifyIcons.MusicNote),
+            PebbleToggleOption(SettingsTabs.QUALITY_VIDEO, stringResource(R.string.settings_quality_tab_video), PebblifyIcons.Tv),
+            PebbleToggleOption(SettingsTabs.QUALITY_SHORTS, stringResource(R.string.settings_quality_tab_shorts), Icons.Filled.Slideshow),
+            PebbleToggleOption(SettingsTabs.QUALITY_MUSIC, stringResource(R.string.settings_quality_tab_music), PebblifyIcons.MusicNote),
         )
     val videoWifiLabel = stringResource(videoQualityLabel(videoWifi))
     val videoMobileLabel = stringResource(videoQualityLabel(videoMobile))
@@ -91,7 +91,7 @@ internal fun QualitySettingsScreen(
         onBack = onBack,
         highlight = highlight,
         header = {
-            FlowConnectedToggleGroup(
+            PebbleConnectedToggleGroup(
                 options = tabs,
                 selected = selectedTab,
                 onSelected = { selectedTab = it },
@@ -218,9 +218,9 @@ private fun QualityPickerDialog(
         options: List<VideoQuality>,
         selected: VideoQuality,
         onSelect: (VideoQuality) -> Unit,
-    ) = FlowChoiceDialog(
+    ) = PebbleChoiceDialog(
         title = stringResource(title),
-        options = options.map { FlowChoice(it, stringResource(videoQualityLabel(it))) },
+        options = options.map { PebbleChoice(it, stringResource(videoQualityLabel(it))) },
         selected = selected,
         onSelect = onSelect,
         onDismiss = onDismiss,
@@ -231,11 +231,11 @@ private fun QualityPickerDialog(
         title: Int,
         selected: ThumbnailQuality,
         onSelect: (ThumbnailQuality) -> Unit,
-    ) = FlowChoiceDialog(
+    ) = PebbleChoiceDialog(
         title = stringResource(title),
         options =
             ThumbnailQualities.map {
-                FlowChoice(it, stringResource(thumbnailQualityLabel(it)), stringResource(thumbnailQualityDescription(it)))
+                PebbleChoice(it, stringResource(thumbnailQualityLabel(it)), stringResource(thumbnailQualityDescription(it)))
             },
         selected = selected,
         onSelect = onSelect,
@@ -269,12 +269,12 @@ private fun QualityPickerDialog(
 
         QualityPicker.CODEC -> {
             val autoDescription = stringResource(R.string.player_settings_video_codec_auto_desc)
-            FlowChoiceDialog(
+            PebbleChoiceDialog(
                 title = stringResource(R.string.player_settings_video_codec_dialog_title),
                 description = stringResource(R.string.player_settings_video_codec_dialog_body),
                 options =
                     codecChoices(state.hardwareAv1, state.codec).map {
-                        FlowChoice(it, codecLabel(it), autoDescription.takeIf { _ -> it == VideoCodec.AUTO })
+                        PebbleChoice(it, codecLabel(it), autoDescription.takeIf { _ -> it == VideoCodec.AUTO })
                     },
                 selected = state.codec,
                 onSelect = viewModel::setCodec,
@@ -284,12 +284,12 @@ private fun QualityPickerDialog(
 
         QualityPicker.FALLBACK_CODEC -> {
             val autoDescription = stringResource(R.string.player_settings_video_codec_fallback_auto_desc)
-            FlowChoiceDialog(
+            PebbleChoiceDialog(
                 title = stringResource(R.string.player_settings_video_codec_fallback),
                 description = stringResource(R.string.player_settings_video_codec_fallback_dialog_body),
                 options =
                     fallbackCodecs(state.codec, codecChoices(state.hardwareAv1, state.fallbackCodec)).map {
-                        FlowChoice(
+                        PebbleChoice(
                             it,
                             codecLabel(it),
                             autoDescription.takeIf { _ ->

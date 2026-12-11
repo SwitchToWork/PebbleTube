@@ -69,7 +69,7 @@ import com.pebblify.youtube.R
 import com.pebblify.youtube.data.local.LYRICS_ALIGN_LEFT
 import com.pebblify.youtube.data.local.LYRICS_ALIGN_RIGHT
 import com.pebblify.youtube.ui.components.PlayingWaveform
-import com.pebblify.youtube.ui.components.shared.FlowSpinner
+import com.pebblify.youtube.ui.components.shared.PebbleSpinner
 import kotlinx.coroutines.delay
 
 internal fun lyricsTextAlignFor(pref: String): TextAlign =
@@ -139,7 +139,7 @@ internal fun LyricsTrackPill(
                 )
             }
             if (isLoading) {
-                FlowSpinner(
+                PebbleSpinner(
                     modifier = Modifier.size(24.dp),
                     color = MaterialTheme.colorScheme.primary,
                 )

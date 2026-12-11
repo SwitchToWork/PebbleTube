@@ -9,7 +9,7 @@ import android.os.Bundle
  * so an OutOfMemoryError report shows a recreation that rebuilt the screens in memory.
  */
 internal class ActivityCreationBreadcrumbs(
-    private val record: (phase: String, detail: String) -> Unit = FlowCrashHandler::recordPhase,
+    private val record: (phase: String, detail: String) -> Unit = PebbleCrashHandler::recordPhase,
 ) : Application.ActivityLifecycleCallbacks {
     override fun onActivityCreated(
         activity: Activity,

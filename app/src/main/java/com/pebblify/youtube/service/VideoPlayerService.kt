@@ -16,7 +16,7 @@ import com.pebblify.youtube.player.EnhancedPlayerManager
 import com.pebblify.youtube.player.GlobalPlayerState
 import com.pebblify.youtube.player.PopupPlayerWindow
 import com.pebblify.youtube.player.error.PlayerDiagnostics
-import com.pebblify.youtube.utils.FlowCrashHandler
+import com.pebblify.youtube.utils.PebbleCrashHandler
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.map
@@ -73,7 +73,7 @@ class VideoPlayerService : MediaSessionService() {
         setMediaNotificationProvider(notificationProvider)
         recordForegroundStartFailures("video-service")
 
-        FlowCrashHandler.recordPhase("video-service", "onCreate")
+        PebbleCrashHandler.recordPhase("video-service", "onCreate")
         serviceLog("onCreate")
 
         EnhancedPlayerManager.getInstance().initialize(applicationContext)
@@ -107,7 +107,7 @@ class VideoPlayerService : MediaSessionService() {
         startId: Int,
     ): Int {
         val startResult = super.onStartCommand(intent, flags, startId)
-        FlowCrashHandler.recordPhase("video-service", "onStartCommand action=${intent?.action}")
+        PebbleCrashHandler.recordPhase("video-service", "onStartCommand action=${intent?.action}")
         serviceLog("onStartCommand action=${intent?.action}")
 
         when (intent?.action) {

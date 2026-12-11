@@ -65,7 +65,7 @@ import com.pebblify.youtube.data.music.model.MusicTrack
 import com.pebblify.youtube.ui.components.PlayingWaveform
 import com.pebblify.youtube.ui.components.musicplayer.common.formatTime
 import com.pebblify.youtube.ui.components.musicplayer.motion.QueueRowSwipeGestureHandler
-import com.pebblify.youtube.ui.components.shared.FlowSpinner
+import com.pebblify.youtube.ui.components.shared.PebbleSpinner
 import com.pebblify.youtube.ui.components.shared.LocalDpadNavigation
 import com.pebblify.youtube.ui.components.shared.onMenuKey
 
@@ -79,7 +79,7 @@ internal fun RadioLoadingRow() {
                 .padding(vertical = 14.dp),
         horizontalArrangement = Arrangement.Center,
     ) {
-        FlowSpinner(
+        PebbleSpinner(
             modifier = Modifier.size(30.dp),
             color = MaterialTheme.colorScheme.primary,
         )

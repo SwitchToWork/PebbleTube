@@ -49,7 +49,7 @@ import com.pebblify.youtube.data.video.downloader.work.DownloadWaitReason
 import com.pebblify.youtube.ui.components.music.sheet.LocalMusicMenus
 import com.pebblify.youtube.ui.components.shared.ArtworkThumbnail
 import com.pebblify.youtube.ui.components.shared.ExplicitBadge
-import com.pebblify.youtube.ui.components.shared.FlowEmptyState
+import com.pebblify.youtube.ui.components.shared.PebbleEmptyState
 import com.pebblify.youtube.ui.components.shared.MediaKind
 import com.pebblify.youtube.ui.components.shared.MediaRow
 import com.pebblify.youtube.ui.components.shared.MediaRowAction
@@ -364,7 +364,7 @@ internal fun DownloadsEmptyState(
 ) {
     val label = stringResource(kind.labelRes)
     Box(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-        FlowEmptyState(
+        PebbleEmptyState(
             title = stringResource(R.string.empty_offline_title, label),
             subtitle = stringResource(R.string.empty_offline_body, label),
             icon = kind.icon,

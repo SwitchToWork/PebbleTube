@@ -48,16 +48,16 @@ import com.pebblify.youtube.ui.components.layout.LocalFlowBottomInsets
 import com.pebblify.youtube.ui.components.layout.LocalFlowSnackbarHostState
 import com.pebblify.youtube.ui.components.layout.floatAboveBottomChrome
 import com.pebblify.youtube.ui.components.layout.flowBottomContentPadding
-import com.pebblify.youtube.ui.components.layout.navigation.FlowTab
-import com.pebblify.youtube.ui.components.layout.topbar.FlowScrollAwayLayout
-import com.pebblify.youtube.ui.components.layout.topbar.FlowTopBar
+import com.pebblify.youtube.ui.components.layout.navigation.PebbleTab
+import com.pebblify.youtube.ui.components.layout.topbar.PebbleScrollAwayLayout
+import com.pebblify.youtube.ui.components.layout.topbar.PebbleTubeTopBar
 import com.pebblify.youtube.ui.components.layout.topbar.rememberFlowScrollAwayState
 import com.pebblify.youtube.ui.components.music.section.HomeSectionType
 import com.pebblify.youtube.ui.components.music.section.MusicHomeLibrary
 import com.pebblify.youtube.ui.components.music.section.musicHomeFeed
 import com.pebblify.youtube.ui.components.music.sheet.LocalMusicMenus
-import com.pebblify.youtube.ui.components.shared.FlowErrorState
-import com.pebblify.youtube.ui.components.shared.FlowPullToRefreshBox
+import com.pebblify.youtube.ui.components.shared.PebbleErrorState
+import com.pebblify.youtube.ui.components.shared.PebblePullToRefreshBox
 import com.pebblify.youtube.ui.components.shared.MusicScreenShimmerLoading
 import com.pebblify.youtube.ui.utils.reachUnderStatusBar
 import kotlinx.coroutines.flow.collectLatest
@@ -180,7 +180,7 @@ fun EnhancedMusicScreen(
     val bottomInsets = LocalFlowBottomInsets.current
     val headerState = rememberFlowScrollAwayState()
     val headerSpec = MaterialTheme.motionScheme.fastSpatialSpec<Float>()
-    OnTabReselected(FlowTab.Music.route) { headerState.show(headerSpec) }
+    OnTabReselected(PebbleTab.Music.route) { headerState.show(headerSpec) }
 
     Scaffold(
         modifier = Modifier.reachUnderStatusBar(),
@@ -198,12 +198,12 @@ fun EnhancedMusicScreen(
         containerColor = MaterialTheme.colorScheme.background,
         contentWindowInsets = WindowInsets(0.dp),
     ) { paddingValues ->
-        FlowScrollAwayLayout(
+        PebbleScrollAwayLayout(
             modifier = Modifier.padding(paddingValues),
             state = headerState,
             hideOnScroll = topBarHideOnScroll,
             header = {
-                FlowTopBar(
+                PebbleTubeTopBar(
                     title = stringResource(R.string.screen_title_music),
                     actions = {
                         IconButton(onClick = onSearchClick) {
@@ -221,7 +221,7 @@ fun EnhancedMusicScreen(
                 }
 
                 uiState.error != null && uiState.trendingSongs.isEmpty() -> {
-                    FlowErrorState(
+                    PebbleErrorState(
                         error = uiState.error ?: stringResource(R.string.error_occurred),
                         onRetry = { viewModel.retry() },
                         modifier = Modifier.padding(top = topPadding),
@@ -251,7 +251,7 @@ fun EnhancedMusicScreen(
                         }
                     val pullState = rememberPullToRefreshState()
 
-                    FlowPullToRefreshBox(
+                    PebblePullToRefreshBox(
                         isRefreshing = uiState.isRefreshing || uiState.homeChipPage?.status == MusicHomeChipStatus.REFRESHING,
                         onRefresh = { viewModel.refresh() },
                         state = pullState,

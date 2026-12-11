@@ -29,8 +29,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
 import com.pebblify.youtube.ui.components.layout.LocalFlowBottomInsets
-import com.pebblify.youtube.ui.components.shared.FlowActionButton
-import com.pebblify.youtube.ui.components.shared.FlowMaxContentWidth
+import com.pebblify.youtube.ui.components.shared.PebbleActionButton
+import com.pebblify.youtube.ui.components.shared.PebbleMaxContentWidth
 
 private val BarPadding = 20.dp
 private val BarSpacing = 12.dp
@@ -48,7 +48,7 @@ internal fun UpdateActionBar(
         contentAlignment = Alignment.Center,
     ) {
         Row(
-            modifier = Modifier.widthIn(max = FlowMaxContentWidth).fillMaxWidth().padding(BarPadding),
+            modifier = Modifier.widthIn(max = PebbleMaxContentWidth).fillMaxWidth().padding(BarPadding),
             horizontalArrangement = Arrangement.spacedBy(BarSpacing, Alignment.End),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -66,7 +66,7 @@ internal fun UpdateActionBar(
                     is UpdateStage.Installing -> stage.progress ?: 0f
                     else -> null
                 }
-            FlowActionButton(
+            PebbleActionButton(
                 text = action.label(),
                 onClick = onPrimary,
                 enabled = action.enabled,

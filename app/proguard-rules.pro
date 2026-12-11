@@ -68,3 +68,17 @@
 
 ## DedupingAnalyticsCollector proxies this interface, so it must stay a real interface (#2591)
 -keep interface androidx.media3.exoplayer.analytics.AnalyticsCollector
+
+## PebbleTube: the vendored backdrop engine.
+## It builds render effects from shader source and caches them behind an object the drawing code
+## looks up by type. R8 is free to rename or fold those classes, and the failure mode is a crash on
+## the first frame the nav bar draws rather than a build error — which is what a minified build does
+## that a debug build does not.
+-keep class com.pebblify.youtube.ui.components.backdrop.** { *; }
+-keepclassmembers class com.pebblify.youtube.ui.components.backdrop.** { *; }
+-dontwarn com.pebblify.youtube.ui.components.backdrop.**
+
+## The icon and palette tables are read through reflection-free lookups today, but they are large
+## static objects that R8 likes to fold; keeping them costs nothing and removes a class of failure.
+-keep class com.pebblify.youtube.ui.pebble.PebblifyIcons { *; }
+-keep class com.pebblify.youtube.ui.pebble.PebblePalette { *; }

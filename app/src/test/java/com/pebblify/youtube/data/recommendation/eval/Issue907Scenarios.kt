@@ -9,7 +9,7 @@ package com.pebblify.youtube.data.recommendation.eval
 
 import com.pebblify.youtube.data.model.Video
 import com.pebblify.youtube.data.recommendation.ContentVector
-import com.pebblify.youtube.data.recommendation.FlowNeuroEngine
+import com.pebblify.youtube.data.recommendation.PebbleNeuroEngine
 import com.pebblify.youtube.data.recommendation.GraphSeedInput
 import com.pebblify.youtube.data.recommendation.GraphSeedSelector
 import com.pebblify.youtube.data.recommendation.GraphSeedSource
@@ -85,7 +85,7 @@ internal object Issue907Scenarios {
 
     private fun family(family: Family) = NeuroLearningBenchmark.pool().filter { NeuroLearningBenchmark.familyOf(it.id) == family }
 
-    private suspend fun FlowNeuroEngine.watchAll(videos: List<Video>) = with(NeuroLearningBenchmark) { videos.forEach { watch(it) } }
+    private suspend fun PebbleNeuroEngine.watchAll(videos: List<Video>) = with(NeuroLearningBenchmark) { videos.forEach { watch(it) } }
 
     private fun rankOnce(
         brain: UserBrain,
@@ -647,7 +647,7 @@ internal object Issue907Scenarios {
                     coEvery { save(any()) } answers { saves++ }
                 }
             val contentStore: NeuroContentStore = mockk(relaxed = true)
-            val engine = FlowNeuroEngine(mockk(relaxed = true), storage, contentStore, learningPaused = { false })
+            val engine = PebbleNeuroEngine(mockk(relaxed = true), storage, contentStore, learningPaused = { false })
             engine.initialize()
             val held = engine.getBrainSnapshot()
             engine.shutdown()

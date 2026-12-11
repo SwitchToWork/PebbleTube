@@ -15,9 +15,9 @@ import com.pebblify.youtube.R
 import com.pebblify.youtube.data.recommendation.music.FavouriteArtist
 import com.pebblify.youtube.ui.components.settings.SettingsListScope
 import com.pebblify.youtube.ui.components.settings.SettingsPage
-import com.pebblify.youtube.ui.components.shared.FlowEmptyState
-import com.pebblify.youtube.ui.components.shared.FlowLoadingIndicator
-import com.pebblify.youtube.ui.components.shared.FlowSearchField
+import com.pebblify.youtube.ui.components.shared.PebbleEmptyState
+import com.pebblify.youtube.ui.components.shared.PebbleLoadingIndicator
+import com.pebblify.youtube.ui.components.shared.PebbleTubeSearchField
 import com.pebblify.youtube.ui.components.shared.MediaArtistToggleRow
 
 private val LoadingHeight = 160.dp
@@ -36,7 +36,7 @@ internal fun FavouriteArtistsScreen(
 
     SettingsPage(title = stringResource(R.string.favourite_artists_title), onBack = onBack, highlight = highlight) {
         item("artists.search") {
-            FlowSearchField(
+            PebbleTubeSearchField(
                 query = query,
                 onQueryChange = picker::onQueryChange,
                 placeholder = stringResource(R.string.favourite_artists_search),
@@ -50,12 +50,12 @@ internal fun FavouriteArtistsScreen(
         val candidates = state.candidates
         when {
             candidates == null -> {
-                item("artists.loading") { FlowLoadingIndicator(Modifier.fillMaxWidth().height(LoadingHeight)) }
+                item("artists.loading") { PebbleLoadingIndicator(Modifier.fillMaxWidth().height(LoadingHeight)) }
             }
 
             candidates.isEmpty() && state.searching -> {
                 item("artists.none") {
-                    FlowEmptyState(title = stringResource(R.string.favourite_artists_none), icon = Icons.Filled.PersonSearch)
+                    PebbleEmptyState(title = stringResource(R.string.favourite_artists_none), icon = Icons.Filled.PersonSearch)
                 }
             }
 

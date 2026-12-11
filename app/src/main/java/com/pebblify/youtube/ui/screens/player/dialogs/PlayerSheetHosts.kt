@@ -31,9 +31,9 @@ import com.pebblify.youtube.player.RepeatMode
 import com.pebblify.youtube.player.state.EnhancedPlayerState
 import com.pebblify.youtube.player.videoRepeatMode
 import com.pebblify.youtube.ui.components.layout.navigation.LocalMediaNavigator
-import com.pebblify.youtube.ui.components.shared.FlowDescriptionBottomSheet
-import com.pebblify.youtube.ui.components.shared.FlowNoteEditorDialog
-import com.pebblify.youtube.ui.components.shared.FlowSheetHeader
+import com.pebblify.youtube.ui.components.shared.PebbleDescriptionBottomSheet
+import com.pebblify.youtube.ui.components.shared.PebbleNoteEditorDialog
+import com.pebblify.youtube.ui.components.shared.PebbleTubeSheetHeader
 import com.pebblify.youtube.ui.components.shared.MediaDownloadPrompt
 import com.pebblify.youtube.ui.components.shared.MediaSheetSlot
 import com.pebblify.youtube.ui.components.shared.MediaSleepTimerSheet
@@ -43,9 +43,9 @@ import com.pebblify.youtube.ui.components.shared.oldestCommentsNote
 import com.pebblify.youtube.ui.components.shared.quickactions.QuickActionUndo
 import com.pebblify.youtube.ui.components.shared.quickactions.sharedQuickActionsViewModel
 import com.pebblify.youtube.ui.components.shared.rememberDateDisplaySettings
-import com.pebblify.youtube.ui.components.videoplayer.sheet.FlowChaptersBottomSheet
-import com.pebblify.youtube.ui.components.videoplayer.sheet.FlowPlaylistQueueBottomSheet
-import com.pebblify.youtube.ui.components.videoplayer.sheet.FlowTranscriptBottomSheet
+import com.pebblify.youtube.ui.components.videoplayer.sheet.PebbleChaptersBottomSheet
+import com.pebblify.youtube.ui.components.videoplayer.sheet.PebblePlaylistQueueBottomSheet
+import com.pebblify.youtube.ui.components.videoplayer.sheet.PebbleTranscriptBottomSheet
 import com.pebblify.youtube.ui.components.videoplayer.sheet.LiveChatList
 import com.pebblify.youtube.ui.components.videoplayer.sheet.PlayerCommentsPanel
 import com.pebblify.youtube.ui.components.videoplayer.sheet.PlayerPanelHeaderPadding
@@ -82,7 +82,7 @@ internal fun PlayerChaptersSheetHost(
     val chaptersPositionMs by remember {
         derivedStateOf { (screenState.currentPosition / 1_000L) * 1_000L }
     }
-    FlowChaptersBottomSheet(
+    PebbleChaptersBottomSheet(
         chapters = chapters,
         currentPosition = chaptersPositionMs,
         durationMs = screenState.duration,
@@ -114,7 +114,7 @@ internal fun PlayerQueueSheetHost(
     val quickActions = sharedQuickActionsViewModel()
     val removedFromQueue = stringResource(R.string.removed_from_queue)
 
-    FlowPlaylistQueueBottomSheet(
+    PebblePlaylistQueueBottomSheet(
         queueVideos = queueVideos,
         currentQueueIndex = currentQueueIndex,
         playlistTitle = playerState.queueTitle,
@@ -165,7 +165,7 @@ internal fun PlayerDescriptionSheetHost(
     LaunchedEffect(video.id) {
         viewModel.loadDescription(video.id)
     }
-    FlowDescriptionBottomSheet(
+    PebbleDescriptionBottomSheet(
         video = video,
         onHashtagClick = { tag -> navigator.openSearch("#$tag") },
         descriptionPage = descriptionPage,
@@ -190,7 +190,7 @@ internal fun PlayerDescriptionSheetHost(
 
     if (showNoteEditor && videoNotesEnabled) {
         val insertPositionMs = remember { EnhancedPlayerManager.getInstance().getCurrentPosition().takeUnless { video.isLive } }
-        FlowNoteEditorDialog(
+        PebbleNoteEditorDialog(
             initialText = videoNote.orEmpty(),
             title = stringResource(R.string.note_video_title),
             onSave = { text -> viewModel.saveVideoNote(video.id, text) },
@@ -229,7 +229,7 @@ internal fun PlayerTranscriptSheetHost(
                 TranscriptChapter(startMs = chapter.startTimeSeconds.toLong() * 1000L, title = chapter.title)
             }
         }
-    FlowTranscriptBottomSheet(
+    PebbleTranscriptBottomSheet(
         cues = transcript.cues,
         isLoading = transcript.isLoading,
         currentPositionMs = { screenState.currentPosition },
@@ -354,7 +354,7 @@ internal fun PlayerLiveChatColumn(
     isReplay: Boolean = false,
 ) {
     Column(modifier.fillMaxHeight()) {
-        FlowSheetHeader(
+        PebbleTubeSheetHeader(
             title = stringResource(if (isReplay) R.string.chat_replay else R.string.live_chat),
             onClose = onClose,
             contentPadding = PlayerPanelHeaderPadding,

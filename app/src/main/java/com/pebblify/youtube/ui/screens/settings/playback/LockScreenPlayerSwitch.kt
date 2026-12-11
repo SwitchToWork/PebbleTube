@@ -17,7 +17,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pebblify.youtube.R
 import com.pebblify.youtube.ui.components.settings.isNew
-import com.pebblify.youtube.ui.components.shared.FlowSwitchRow
+import com.pebblify.youtube.ui.components.shared.PebbleSwitchRow
 import com.pebblify.youtube.ui.screens.settings.index.PlaybackIndex
 import kotlinx.coroutines.flow.StateFlow
 
@@ -44,7 +44,7 @@ internal fun LockScreenPlayerSwitch(
             if (canDraw) onCheckedChange(true)
         }
     val entry = PlaybackIndex.lockScreenPlayer
-    FlowSwitchRow(
+    PebbleSwitchRow(
         title = stringResource(entry.title),
         supportingText =
             stringResource(

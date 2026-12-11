@@ -16,7 +16,7 @@ import com.pebblify.youtube.ui.components.music.header.MusicSectionAction
 import com.pebblify.youtube.ui.components.music.item.MusicTrackItem
 import com.pebblify.youtube.ui.components.music.item.MusicVideoCard
 import com.pebblify.youtube.ui.components.music.section.MusicShelf
-import com.pebblify.youtube.ui.components.shared.FlowSegmentedGap
+import com.pebblify.youtube.ui.components.shared.PebbleSegmentedGap
 import com.pebblify.youtube.ui.components.shared.flowSegmentShape
 import com.pebblify.youtube.ui.theme.Dimensions
 import com.pebblify.youtube.utils.formatViewCount
@@ -42,7 +42,7 @@ internal fun LazyListScope.segmentedTracks(
             modifier =
                 Modifier
                     .padding(horizontal = Dimensions.ContentPaddingHorizontal)
-                    .padding(bottom = FlowSegmentedGap),
+                    .padding(bottom = PebbleSegmentedGap),
         )
     }
 }

@@ -54,11 +54,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
 import com.pebblify.youtube.ui.components.shared.FittedShareCard
-import com.pebblify.youtube.ui.components.shared.FlowActionButtonPair
-import com.pebblify.youtube.ui.components.shared.FlowColorSwatch
-import com.pebblify.youtube.ui.components.shared.FlowConnectedToggleGroup
-import com.pebblify.youtube.ui.components.shared.FlowPairAction
-import com.pebblify.youtube.ui.components.shared.FlowToggleOption
+import com.pebblify.youtube.ui.components.shared.PebbleActionButtonPair
+import com.pebblify.youtube.ui.components.shared.PebbleColorSwatch
+import com.pebblify.youtube.ui.components.shared.PebbleConnectedToggleGroup
+import com.pebblify.youtube.ui.components.shared.PebblePairAction
+import com.pebblify.youtube.ui.components.shared.PebbleToggleOption
 import com.pebblify.youtube.ui.components.shared.rememberMediaPalette
 import com.pebblify.youtube.ui.utils.captureInto
 import com.pebblify.youtube.utils.copyPlainText
@@ -158,7 +158,7 @@ internal fun ColumnScope.LyricsShareStyler(
         horizontalArrangement = Arrangement.spacedBy(ControlSpacing),
     ) {
         items(styles) { option ->
-            FlowColorSwatch(
+            PebbleColorSwatch(
                 color = colorsByStyle.getValue(option).ground,
                 selected = option == style,
                 onClick = { onStyleChange(option) },
@@ -169,68 +169,68 @@ internal fun ColumnScope.LyricsShareStyler(
             )
         }
     }
-    FlowConnectedToggleGroup(
+    PebbleConnectedToggleGroup(
         options =
             listOf(
-                FlowToggleOption(
+                PebbleToggleOption(
                     LyricsCardLayout.CLASSIC,
                     stringResource(R.string.lyrics_share_layout_classic),
                     Icons.AutoMirrored.Filled.Notes,
                 ),
-                FlowToggleOption(LyricsCardLayout.POSTER, stringResource(R.string.lyrics_share_layout_poster), Icons.Filled.FormatQuote),
-                FlowToggleOption(LyricsCardLayout.SHAPE, stringResource(R.string.lyrics_share_layout_shape), Icons.Filled.Interests),
+                PebbleToggleOption(LyricsCardLayout.POSTER, stringResource(R.string.lyrics_share_layout_poster), Icons.Filled.FormatQuote),
+                PebbleToggleOption(LyricsCardLayout.SHAPE, stringResource(R.string.lyrics_share_layout_shape), Icons.Filled.Interests),
             ),
         selected = layout,
         onSelected = onLayoutChange,
         modifier = Modifier.padding(start = EdgePadding, end = EdgePadding, top = ControlSpacing),
     )
-    FlowConnectedToggleGroup(
+    PebbleConnectedToggleGroup(
         options =
             listOf(
-                FlowToggleOption(LyricsCardAspect.FIT, stringResource(R.string.lyrics_share_size_fit), PebblifyIcons.CropFree),
-                FlowToggleOption(LyricsCardAspect.SQUARE, stringResource(R.string.lyrics_share_size_square), Icons.Filled.CropDin),
-                FlowToggleOption(LyricsCardAspect.STORY, stringResource(R.string.lyrics_share_size_story), PebblifyIcons.CropPortrait),
+                PebbleToggleOption(LyricsCardAspect.FIT, stringResource(R.string.lyrics_share_size_fit), PebblifyIcons.CropFree),
+                PebbleToggleOption(LyricsCardAspect.SQUARE, stringResource(R.string.lyrics_share_size_square), Icons.Filled.CropDin),
+                PebbleToggleOption(LyricsCardAspect.STORY, stringResource(R.string.lyrics_share_size_story), PebblifyIcons.CropPortrait),
             ),
         selected = aspect,
         onSelected = onAspectChange,
         modifier = Modifier.padding(start = EdgePadding, end = EdgePadding, top = ControlSpacing),
     )
-    FlowConnectedToggleGroup(
+    PebbleConnectedToggleGroup(
         options =
             listOf(
-                FlowToggleOption(LyricsCardFrame.SQUARE, stringResource(R.string.lyrics_share_frame_square), PebblifyIcons.BorderOuter),
-                FlowToggleOption(
+                PebbleToggleOption(LyricsCardFrame.SQUARE, stringResource(R.string.lyrics_share_frame_square), PebblifyIcons.BorderOuter),
+                PebbleToggleOption(
                     LyricsCardFrame.BACKDROP,
                     stringResource(R.string.lyrics_share_frame_backdrop),
                     Icons.Filled.FilterFrames,
                 ),
-                FlowToggleOption(LyricsCardFrame.TRANSPARENT, stringResource(R.string.lyrics_share_frame_clear), Icons.Filled.Opacity),
+                PebbleToggleOption(LyricsCardFrame.TRANSPARENT, stringResource(R.string.lyrics_share_frame_clear), Icons.Filled.Opacity),
             ),
         selected = frame,
         onSelected = onFrameChange,
         modifier = Modifier.padding(start = EdgePadding, end = EdgePadding, top = ControlSpacing),
     )
-    FlowConnectedToggleGroup(
+    PebbleConnectedToggleGroup(
         options =
             listOf(
-                FlowToggleOption(TextAlign.Left, stringResource(R.string.lyrics_share_align_left), Icons.Filled.FormatAlignLeft),
-                FlowToggleOption(TextAlign.Center, stringResource(R.string.lyrics_share_align_center), Icons.Filled.FormatAlignCenter),
-                FlowToggleOption(TextAlign.Right, stringResource(R.string.lyrics_share_align_right), Icons.Filled.FormatAlignRight),
+                PebbleToggleOption(TextAlign.Left, stringResource(R.string.lyrics_share_align_left), Icons.Filled.FormatAlignLeft),
+                PebbleToggleOption(TextAlign.Center, stringResource(R.string.lyrics_share_align_center), Icons.Filled.FormatAlignCenter),
+                PebbleToggleOption(TextAlign.Right, stringResource(R.string.lyrics_share_align_right), Icons.Filled.FormatAlignRight),
             ),
         selected = align,
         onSelected = onAlignChange,
         modifier = Modifier.padding(horizontal = EdgePadding, vertical = ControlSpacing),
     )
-    FlowActionButtonPair(
+    PebbleActionButtonPair(
         primary =
-            FlowPairAction(PebblifyIcons.Share, stringResource(R.string.share)) {
+            PebblePairAction(PebblifyIcons.Share, stringResource(R.string.share)) {
                 scope.launch {
                     val image = runCatching { layer.toImageBitmap() }.getOrNull()
                     if (image == null || !shareLyricsCard(context, image, chooserTitle)) report(R.string.lyrics_share_image_failed)
                 }
             },
         secondary =
-            FlowPairAction(Icons.Filled.SaveAlt, stringResource(R.string.lyrics_share_save_image)) {
+            PebblePairAction(Icons.Filled.SaveAlt, stringResource(R.string.lyrics_share_save_image)) {
                 scope.launch {
                     val image = runCatching { layer.toImageBitmap() }.getOrNull()
                     if (image == null) {
@@ -243,7 +243,7 @@ internal fun ColumnScope.LyricsShareStyler(
             },
         modifier = Modifier.padding(start = EdgePadding, end = EdgePadding, bottom = ControlSpacing),
         tertiary =
-            FlowPairAction(PebblifyIcons.ContentCopy, stringResource(R.string.btn_copy)) {
+            PebblePairAction(PebblifyIcons.ContentCopy, stringResource(R.string.btn_copy)) {
                 scope.launch {
                     clipboard.copyPlainText(title, lyricsCopyText(lines, title, artist))
                     // Android 13 and later confirm a copy themselves.

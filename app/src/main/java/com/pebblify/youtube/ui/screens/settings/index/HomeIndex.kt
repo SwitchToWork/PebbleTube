@@ -14,46 +14,46 @@ internal object HomeIndex {
             key = "home.persona",
             title = R.string.taste_title,
             summary = R.string.taste_summary,
-            section = R.string.settings_flow_engine_header,
+            section = R.string.settings_pebble_engine_header,
             destination = home,
         )
     val deepFlow =
         SettingEntry(
             key = "home.deep_flow",
-            title = R.string.deep_flow_mode_title,
-            summary = R.string.deep_flow_mode_subtitle,
-            section = R.string.settings_flow_engine_header,
+            title = R.string.deep_pebble_mode_title,
+            summary = R.string.deep_pebble_mode_subtitle,
+            section = R.string.settings_pebble_engine_header,
             destination = home,
         )
     val deepFlowDuration =
         SettingEntry(
             key = "home.deep_flow_duration",
-            title = R.string.deep_flow_expire_duration_title,
-            section = R.string.settings_flow_engine_header,
+            title = R.string.deep_pebble_expire_duration_title,
+            section = R.string.settings_pebble_engine_header,
             destination = home,
         )
     val deepFlowHistory =
         SettingEntry(
             key = "home.deep_flow_history",
-            title = R.string.deep_flow_save_history_title,
-            summary = R.string.deep_flow_save_history_subtitle,
-            section = R.string.settings_flow_engine_header,
+            title = R.string.deep_pebble_save_history_title,
+            summary = R.string.deep_pebble_save_history_subtitle,
+            section = R.string.settings_pebble_engine_header,
             destination = home,
         )
     val deepFlowScrobble =
         SettingEntry(
             key = "home.deep_flow_scrobble",
-            title = R.string.deep_flow_scrobble_title,
-            summary = R.string.deep_flow_scrobble_subtitle,
-            section = R.string.settings_flow_engine_header,
+            title = R.string.deep_pebble_scrobble_title,
+            summary = R.string.deep_pebble_scrobble_subtitle,
+            section = R.string.settings_pebble_engine_header,
             destination = home,
         )
     val deepFlowOnSearch =
         SettingEntry(
             key = "home.deep_flow_on_search",
-            title = R.string.deep_flow_on_search_title,
-            summary = R.string.deep_flow_on_search_subtitle,
-            section = R.string.settings_flow_engine_header,
+            title = R.string.deep_pebble_on_search_title,
+            summary = R.string.deep_pebble_on_search_subtitle,
+            section = R.string.settings_pebble_engine_header,
             destination = home,
         )
     val checkForUpdates =

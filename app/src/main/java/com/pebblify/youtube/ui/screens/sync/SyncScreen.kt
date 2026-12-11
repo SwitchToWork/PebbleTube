@@ -36,8 +36,8 @@ import com.pebblify.youtube.R
 import com.pebblify.youtube.sync.SyncState
 import com.pebblify.youtube.sync.protocol.SyncRole
 import com.pebblify.youtube.ui.components.layout.LocalFlowBottomInsets
-import com.pebblify.youtube.ui.components.layout.topbar.FlowGlobalActionsMode
-import com.pebblify.youtube.ui.components.layout.topbar.FlowTopBar
+import com.pebblify.youtube.ui.components.layout.topbar.PebbleGlobalActionsMode
+import com.pebblify.youtube.ui.components.layout.topbar.PebbleTubeTopBar
 import com.pebblify.youtube.ui.components.settings.SettingsNotice
 import com.pebblify.youtube.ui.components.shared.dpadFocusOnEnter
 import com.pebblify.youtube.ui.screens.sync.linked.LinkedDevicesSection
@@ -167,10 +167,10 @@ fun SyncScreen(
         contentWindowInsets = WindowInsets(0.dp),
         containerColor = androidx.compose.ui.graphics.Color.Transparent,
         topBar = {
-            FlowTopBar(
+            PebbleTubeTopBar(
                 title = state.title(step),
                 onBack = if (atStart && onBack == null) null else ::goBack,
-                globalActions = FlowGlobalActionsMode.None,
+                globalActions = PebbleGlobalActionsMode.None,
             )
         },
     ) { padding ->

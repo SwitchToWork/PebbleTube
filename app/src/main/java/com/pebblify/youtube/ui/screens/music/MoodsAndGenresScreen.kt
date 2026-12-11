@@ -22,10 +22,10 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.pebblify.youtube.R
 import com.pebblify.youtube.innertube.pages.MoodAndGenres
 import com.pebblify.youtube.ui.components.layout.flowBottomContentPadding
-import com.pebblify.youtube.ui.components.layout.topbar.FlowTopBar
+import com.pebblify.youtube.ui.components.layout.topbar.PebbleTubeTopBar
 import com.pebblify.youtube.ui.components.music.section.MoodCategorySection
-import com.pebblify.youtube.ui.components.shared.FlowEmptyState
-import com.pebblify.youtube.ui.components.shared.FlowErrorState
+import com.pebblify.youtube.ui.components.shared.PebbleEmptyState
+import com.pebblify.youtube.ui.components.shared.PebbleErrorState
 import com.pebblify.youtube.ui.components.shared.ShimmerHost
 import com.pebblify.youtube.ui.components.shared.ShimmerMoodButton
 import com.pebblify.youtube.ui.components.shared.flowGridColumns
@@ -45,7 +45,7 @@ fun MoodsAndGenresScreen(
 
     Scaffold(
         topBar = {
-            FlowTopBar(
+            PebbleTubeTopBar(
                 title = stringResource(R.string.section_moods_and_genres),
                 onBack = onBackClick,
             )
@@ -93,14 +93,14 @@ fun MoodsAndGenresScreen(
                 }
 
                 error != null && moodAndGenresList == null -> {
-                    FlowErrorState(
+                    PebbleErrorState(
                         error = error ?: stringResource(R.string.unknown_error),
                         onRetry = { viewModel.retry() },
                     )
                 }
 
                 moodAndGenresList.isNullOrEmpty() -> {
-                    FlowEmptyState(title = stringResource(R.string.empty_moods_genres))
+                    PebbleEmptyState(title = stringResource(R.string.empty_moods_genres))
                 }
 
                 else -> {

@@ -40,8 +40,8 @@ import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.graphics.shapes.RoundedPolygon
 import com.pebblify.youtube.R
-import com.pebblify.youtube.ui.components.shared.FlowLogo
-import com.pebblify.youtube.ui.components.shared.FlowPopIn
+import com.pebblify.youtube.ui.components.shared.PebbleLogo
+import com.pebblify.youtube.ui.components.shared.PebblePopIn
 
 internal val HeroStageSize = 300.dp
 private val SatelliteIconSize = 24.dp
@@ -74,7 +74,7 @@ internal fun WelcomeStep(
         stage = {
             hero(HeroLarge)
             Satellites.forEachIndexed { index, satellite ->
-                FlowPopIn(index + 1, Modifier.offset(satellite.offset.x, satellite.offset.y)) {
+                PebblePopIn(index + 1, Modifier.offset(satellite.offset.x, satellite.offset.y)) {
                     Surface(
                         shape = satellite.shape.toShape(),
                         color = MaterialTheme.colorScheme.surfaceContainerHigh,
@@ -89,7 +89,7 @@ internal fun WelcomeStep(
         },
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(BrandSpacing), verticalAlignment = Alignment.CenterVertically) {
-            FlowLogo(Modifier.width(BrandLogoWidth))
+            PebbleLogo(Modifier.width(BrandLogoWidth))
             Text(
                 text = stringResource(R.string.app_name),
                 style = MaterialTheme.typography.titleMedium,

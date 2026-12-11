@@ -58,12 +58,12 @@ import com.pebblify.youtube.data.local.LYRICS_ALIGN_RIGHT
 import com.pebblify.youtube.data.local.LyricsAnimationStyle
 import com.pebblify.youtube.data.local.LyricsBackgroundStyle
 import com.pebblify.youtube.data.local.LyricsGlow
-import com.pebblify.youtube.ui.components.shared.FlowAlertDialog
-import com.pebblify.youtube.ui.components.shared.FlowChoice
-import com.pebblify.youtube.ui.components.shared.FlowChoiceDialog
-import com.pebblify.youtube.ui.components.shared.FlowNavRow
-import com.pebblify.youtube.ui.components.shared.FlowSectionHeader
-import com.pebblify.youtube.ui.components.shared.FlowSwitchRow
+import com.pebblify.youtube.ui.components.shared.PebbleAlertDialog
+import com.pebblify.youtube.ui.components.shared.PebbleChoice
+import com.pebblify.youtube.ui.components.shared.PebbleChoiceDialog
+import com.pebblify.youtube.ui.components.shared.PebbleTubeNavRow
+import com.pebblify.youtube.ui.components.shared.PebbleSectionHeader
+import com.pebblify.youtube.ui.components.shared.PebbleSwitchRow
 import com.pebblify.youtube.ui.components.shared.quickactions.QuickActionRow
 import com.pebblify.youtube.ui.components.shared.quickactions.QuickActionsGroup
 import com.pebblify.youtube.ui.components.shared.quickactions.QuickActionsSheet
@@ -93,11 +93,11 @@ internal fun LyricsActionsSheet(
     var showAnimationChoice by remember { mutableStateOf(false) }
     var showGlowChoice by remember { mutableStateOf(false) }
     if (showAnimationChoice) {
-        FlowChoiceDialog(
+        PebbleChoiceDialog(
             title = stringResource(R.string.lyrics_animation),
             options =
                 LyricsAnimationStyle.entries.map {
-                    FlowChoice(it, stringResource(lyricsAnimationLabel(it)), stringResource(lyricsAnimationDetail(it)))
+                    PebbleChoice(it, stringResource(lyricsAnimationLabel(it)), stringResource(lyricsAnimationDetail(it)))
                 },
             selected = display.animationStyle,
             onSelect = { onDisplayChange(display.copy(animationStyle = it)) },
@@ -105,20 +105,20 @@ internal fun LyricsActionsSheet(
         )
     }
     if (showGlowChoice) {
-        FlowChoiceDialog(
+        PebbleChoiceDialog(
             title = stringResource(R.string.lyrics_glow),
-            options = LyricsGlow.entries.map { FlowChoice(it, stringResource(lyricsGlowLabel(it))) },
+            options = LyricsGlow.entries.map { PebbleChoice(it, stringResource(lyricsGlowLabel(it))) },
             selected = display.glow,
             onSelect = { onDisplayChange(display.copy(glow = it)) },
             onDismiss = { showGlowChoice = false },
         )
     }
     if (showBackgroundChoice) {
-        FlowChoiceDialog(
+        PebbleChoiceDialog(
             title = stringResource(R.string.lyrics_background),
             options =
                 LyricsBackgroundStyle.entries.map {
-                    FlowChoice(it, stringResource(lyricsBackgroundLabel(it)), stringResource(lyricsBackgroundDetail(it)))
+                    PebbleChoice(it, stringResource(lyricsBackgroundLabel(it)), stringResource(lyricsBackgroundDetail(it)))
                 },
             selected = display.background,
             onSelect = { onDisplayChange(display.copy(background = it)) },
@@ -170,7 +170,7 @@ internal fun LyricsActionsSheet(
                     }
                 },
         )
-        FlowSectionHeader(stringResource(R.string.lyrics_display_header))
+        PebbleSectionHeader(stringResource(R.string.lyrics_display_header))
         Row(
             modifier =
                 Modifier
@@ -328,7 +328,7 @@ private fun lyricsRow(
     onClick: () -> Unit,
 ): QuickActionRow =
     QuickActionRow(key) { shape ->
-        FlowNavRow(title = title, supportingText = supporting, leadingIcon = icon, onClick = onClick, showChevron = false, shape = shape)
+        PebbleTubeNavRow(title = title, supportingText = supporting, leadingIcon = icon, onClick = onClick, showChevron = false, shape = shape)
     }
 
 private fun lyricsSwitchRow(
@@ -341,7 +341,7 @@ private fun lyricsSwitchRow(
     onCheckedChange: (Boolean) -> Unit,
 ): QuickActionRow =
     QuickActionRow(key) { shape ->
-        FlowSwitchRow(
+        PebbleSwitchRow(
             title = title,
             checked = checked,
             onCheckedChange = onCheckedChange,
@@ -398,7 +398,7 @@ internal fun LyricsEditDialog(
     onDismiss: () -> Unit,
 ) {
     var text by remember(initialText) { mutableStateOf(initialText) }
-    FlowAlertDialog(
+    PebbleAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.lyrics_edit)) },
         text = {

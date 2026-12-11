@@ -34,8 +34,8 @@ import com.pebblify.youtube.R
 import com.pebblify.youtube.data.profile.Profile
 import com.pebblify.youtube.data.profile.ProfileAvatar
 import com.pebblify.youtube.ui.components.profiles.ProfileAvatar
-import com.pebblify.youtube.ui.components.shared.FlowColorSwatch
-import com.pebblify.youtube.ui.components.shared.FlowColorSwatchDefaults
+import com.pebblify.youtube.ui.components.shared.PebbleColorSwatch
+import com.pebblify.youtube.ui.components.shared.PebbleColorSwatchDefaults
 import com.pebblify.youtube.ui.theme.ProfileColors
 import com.pebblify.youtube.ui.theme.profileTones
 
@@ -83,7 +83,7 @@ internal fun ProfileColorPicker(
     ) {
         ProfileColors.seeds.forEach { (key, _) ->
             val name = ColorNames[key]?.let { stringResource(it) } ?: key
-            FlowColorSwatch(
+            PebbleColorSwatch(
                 color = profileTones(key).container,
                 selected = key == selected,
                 onClick = { onSelect(key) },
@@ -126,7 +126,7 @@ internal fun ProfilePicturePicker(
                     Icon(
                         PebblifyIcons.AddPhotoAlternate,
                         contentDescription = null,
-                        modifier = Modifier.size(FlowColorSwatchDefaults.IconSize),
+                        modifier = Modifier.size(PebbleColorSwatchDefaults.IconSize),
                     )
                 }
             }
@@ -152,7 +152,7 @@ private fun PictureCell(
     Surface(
         modifier =
             Modifier
-                .size(FlowColorSwatchDefaults.Size)
+                .size(PebbleColorSwatchDefaults.Size)
                 .clip(CircleShape)
                 .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
                 .semantics { contentDescription = label },

@@ -59,10 +59,10 @@ import androidx.compose.ui.unit.sp
 import com.pebblify.youtube.R
 import com.pebblify.youtube.data.music.model.MusicTrack
 import com.pebblify.youtube.player.RepeatMode
-import com.pebblify.youtube.ui.components.layout.FlowBottomInsets
+import com.pebblify.youtube.ui.components.layout.PebbleBottomInsets
 import com.pebblify.youtube.ui.components.layout.LocalFlowBottomInsets
-import com.pebblify.youtube.ui.components.shared.FlowSelectionToolbar
-import com.pebblify.youtube.ui.components.shared.FlowSwitch
+import com.pebblify.youtube.ui.components.shared.PebbleSelectionToolbar
+import com.pebblify.youtube.ui.components.shared.PebbleTubeSwitch
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
 
@@ -318,8 +318,8 @@ internal fun QueueList(
             }
         }
         // The toolbar floats over the queue's own bottom edge, not above the app's bars under the player.
-        CompositionLocalProvider(LocalFlowBottomInsets provides FlowBottomInsets.None) {
-            FlowSelectionToolbar(
+        CompositionLocalProvider(LocalFlowBottomInsets provides PebbleBottomInsets.None) {
+            PebbleSelectionToolbar(
                 // The player's own accent, like its play button; its inverse pair is plain white.
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.onPrimary,

@@ -57,11 +57,11 @@ import com.pebblify.youtube.data.notes.NoteMoments
 import com.pebblify.youtube.ui.components.layout.flowBottomContentPadding
 import com.pebblify.youtube.ui.components.shared.ChannelAvatarImage
 import com.pebblify.youtube.ui.components.shared.DurationBadge
-import com.pebblify.youtube.ui.components.shared.FlowActionButtonPair
-import com.pebblify.youtube.ui.components.shared.FlowNavRow
-import com.pebblify.youtube.ui.components.shared.FlowPairAction
-import com.pebblify.youtube.ui.components.shared.FlowRowGroup
-import com.pebblify.youtube.ui.components.shared.FlowSectionHeader
+import com.pebblify.youtube.ui.components.shared.PebbleActionButtonPair
+import com.pebblify.youtube.ui.components.shared.PebbleTubeNavRow
+import com.pebblify.youtube.ui.components.shared.PebblePairAction
+import com.pebblify.youtube.ui.components.shared.PebbleRowGroup
+import com.pebblify.youtube.ui.components.shared.PebbleSectionHeader
 import com.pebblify.youtube.ui.components.shared.VideoThumbnailImage
 import com.pebblify.youtube.ui.components.shared.flowRowGroupShape
 import com.pebblify.youtube.ui.components.shared.rememberNoteText
@@ -71,7 +71,7 @@ private val TwoColumnMinWidth = 720.dp
 private val ChannelAvatarLarge = 96.dp
 private val ChannelAvatarSmall = 36.dp
 
-/** [FlowRowGroup] insets its rows by this much, so everything else in the pane does too. */
+/** [PebbleRowGroup] insets its rows by this much, so everything else in the pane does too. */
 private val ContentInset = 12.dp
 
 /**
@@ -125,15 +125,15 @@ private fun NoteSubjectHeader(
     val channelId = if (isVideo) note.subject?.channelId?.takeIf { it.isNotBlank() } else note.targetId
     Column(modifier = Modifier.padding(horizontal = ContentInset), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         if (isVideo) VideoHero(note, onPlay, onOpenChannel) else ChannelHero(note)
-        val edit = FlowPairAction(Icons.Filled.EditNote, stringResource(R.string.note_edit), onEdit)
+        val edit = PebblePairAction(Icons.Filled.EditNote, stringResource(R.string.note_edit), onEdit)
         when {
             isVideo -> {
-                FlowActionButtonPair(FlowPairAction(PebblifyIcons.Play, stringResource(R.string.resume)) { onPlay(null) }, edit)
+                PebbleActionButtonPair(PebblePairAction(PebblifyIcons.Play, stringResource(R.string.resume)) { onPlay(null) }, edit)
             }
 
             channelId != null -> {
-                FlowActionButtonPair(
-                    FlowPairAction(PebblifyIcons.AccountCircle, stringResource(R.string.note_open_channel)) { onOpenChannel(channelId) },
+                PebbleActionButtonPair(
+                    PebblePairAction(PebblifyIcons.AccountCircle, stringResource(R.string.note_open_channel)) { onOpenChannel(channelId) },
                     edit,
                 )
             }
@@ -277,11 +277,11 @@ private fun ColumnScope.NoteBody(
     onPlay: (Long?) -> Unit,
 ) {
     if (moments.isNotEmpty()) {
-        FlowSectionHeader(stringResource(R.string.note_timestamps))
-        FlowRowGroup {
+        PebbleSectionHeader(stringResource(R.string.note_timestamps))
+        PebbleRowGroup {
             moments.forEachIndexed { index, moment ->
                 val time = formatDurationMillis(moment.positionMs)
-                FlowNavRow(
+                PebbleTubeNavRow(
                     title = moment.label.ifBlank { time },
                     onClick = { onPlay(moment.positionMs) },
                     shape = flowRowGroupShape(index, moments.size),
@@ -296,7 +296,7 @@ private fun ColumnScope.NoteBody(
             }
         }
     }
-    FlowSectionHeader(stringResource(R.string.note_title))
+    PebbleSectionHeader(stringResource(R.string.note_title))
     Surface(
         shape = MaterialTheme.shapes.large,
         color = MaterialTheme.colorScheme.surfaceContainerHigh,

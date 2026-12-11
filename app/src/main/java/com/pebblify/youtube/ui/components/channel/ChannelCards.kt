@@ -27,8 +27,8 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.pebblify.youtube.data.model.Channel
 import com.pebblify.youtube.data.model.Video
-import com.pebblify.youtube.ui.components.shared.FlowSubscribeButton
-import com.pebblify.youtube.ui.components.shared.FlowSubscribeButtonSize
+import com.pebblify.youtube.ui.components.shared.PebbleSubscribeButton
+import com.pebblify.youtube.ui.components.shared.PebbleSubscribeButtonSize
 import com.pebblify.youtube.ui.components.shared.ShortWatchedIndicator
 import com.pebblify.youtube.ui.components.shared.rememberChannelOrganizeActions
 import com.pebblify.youtube.ui.components.shared.toOrganizeTarget
@@ -88,13 +88,13 @@ internal fun ChannelRow(
                     target = remember(channel) { channel.toOrganizeTarget() },
                     isSubscribed = isSubscribed,
                 )
-            FlowSubscribeButton(
+            PebbleSubscribeButton(
                 isSubscribed = isSubscribed,
                 onSubscribeClick = onSubscribeClick,
                 onUnsubscribeClick = onUnsubscribeClick,
                 isNotificationsEnabled = isNotificationsEnabled,
                 onNotificationChange = onNotificationChange,
-                size = FlowSubscribeButtonSize.Compact,
+                size = PebbleSubscribeButtonSize.Compact,
                 onAddNote = organize.onAddNote,
                 onManageGroups = organize.onManageGroups,
             )

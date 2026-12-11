@@ -17,7 +17,7 @@ import com.pebblify.youtube.innertube.YouTube
 import com.pebblify.youtube.player.factory.LoadControlFactory
 import com.pebblify.youtube.player.factory.PlayerBuffers
 import com.pebblify.youtube.player.sabr.integration.SabrSegmentBuffer
-import com.pebblify.youtube.utils.FlowCrashHandler
+import com.pebblify.youtube.utils.PebbleCrashHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -50,7 +50,7 @@ class HeapSampler
         private var lastGc: GcSample? = null
 
         fun install() {
-            FlowCrashHandler.holdingsReader = { HeapPressure.describeHoldings(holdings(), gcSince(lastGc, readGc())) }
+            PebbleCrashHandler.holdingsReader = { HeapPressure.describeHoldings(holdings(), gcSince(lastGc, readGc())) }
             scope.launch(Dispatchers.Main.immediate) {
                 ProcessLifecycleOwner.get().lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
                     // A fresh baseline, so no window spans the time Flow spent in the background.
@@ -72,7 +72,7 @@ class HeapSampler
             val used = runtime.totalMemory() - runtime.freeMemory()
             val max = runtime.maxMemory()
             if (!HeapPressure.isHigh(used, max)) return false
-            FlowCrashHandler.recordPhase("heap", HeapPressure.describe(used, max, holdings(), gcSince(previous, gc)))
+            PebbleCrashHandler.recordPhase("heap", HeapPressure.describe(used, max, holdings(), gcSince(previous, gc)))
             return true
         }
 

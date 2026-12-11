@@ -449,7 +449,7 @@ class YouTubeRepository
             val info = getChannelInfo(channelId) ?: return
             val tags = info.keywords
             if (tags.isEmpty() && info.description.isNullOrBlank()) return
-            com.pebblify.youtube.data.recommendation.FlowNeuroEngine
+            com.pebblify.youtube.data.recommendation.PebbleNeuroEngine
                 .onChannelTagsLearned(context, channelId, tags, info.description)
         }
 

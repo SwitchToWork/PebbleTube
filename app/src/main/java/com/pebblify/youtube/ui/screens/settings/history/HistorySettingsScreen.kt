@@ -27,9 +27,9 @@ import com.pebblify.youtube.ui.components.settings.SettingsPage
 import com.pebblify.youtube.ui.components.settings.choice
 import com.pebblify.youtube.ui.components.settings.nav
 import com.pebblify.youtube.ui.components.settings.switch
-import com.pebblify.youtube.ui.components.shared.FlowAlertDialog
-import com.pebblify.youtube.ui.components.shared.FlowChoice
-import com.pebblify.youtube.ui.components.shared.FlowChoiceDialog
+import com.pebblify.youtube.ui.components.shared.PebbleAlertDialog
+import com.pebblify.youtube.ui.components.shared.PebbleChoice
+import com.pebblify.youtube.ui.components.shared.PebbleChoiceDialog
 import com.pebblify.youtube.ui.screens.settings.index.HistoryIndex
 
 private enum class HistoryDialog { MAX_SIZE, RETENTION, CLEAR }
@@ -118,10 +118,10 @@ internal fun HistorySettingsScreen(
 
     when (dialog) {
         HistoryDialog.MAX_SIZE -> {
-            FlowChoiceDialog(
+            PebbleChoiceDialog(
                 title = stringResource(R.string.max_history_size_title),
                 description = stringResource(R.string.choose_history_size),
-                options = HistorySizes.map { FlowChoice(it, pluralStringResource(R.plurals.searches_count_template, it, it)) },
+                options = HistorySizes.map { PebbleChoice(it, pluralStringResource(R.plurals.searches_count_template, it, it)) },
                 selected = maxSize,
                 onSelect = viewModel::setMaxSize,
                 onDismiss = { dialog = null },
@@ -129,10 +129,10 @@ internal fun HistorySettingsScreen(
         }
 
         HistoryDialog.RETENTION -> {
-            FlowChoiceDialog(
+            PebbleChoiceDialog(
                 title = stringResource(R.string.retention_period_title),
                 description = stringResource(R.string.delete_searches_older_than),
-                options = RetentionPeriods.map { (days, label) -> FlowChoice(days, stringResource(label)) },
+                options = RetentionPeriods.map { (days, label) -> PebbleChoice(days, stringResource(label)) },
                 selected = retentionDays,
                 onSelect = viewModel::setRetentionDays,
                 onDismiss = { dialog = null },
@@ -140,7 +140,7 @@ internal fun HistorySettingsScreen(
         }
 
         HistoryDialog.CLEAR -> {
-            FlowAlertDialog(
+            PebbleAlertDialog(
                 onDismissRequest = { dialog = null },
                 title = { Text(stringResource(R.string.clear_history_dialog_title)) },
                 text = { Text(stringResource(R.string.clear_history_dialog_text)) },

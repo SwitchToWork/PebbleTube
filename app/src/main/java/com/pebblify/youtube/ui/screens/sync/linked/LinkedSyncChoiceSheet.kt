@@ -3,8 +3,8 @@ package com.pebblify.youtube.ui.screens.sync.linked
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.pebblify.youtube.R
-import com.pebblify.youtube.ui.components.shared.FlowSheetHeader
-import com.pebblify.youtube.ui.components.shared.FlowSwitchRow
+import com.pebblify.youtube.ui.components.shared.PebbleTubeSheetHeader
+import com.pebblify.youtube.ui.components.shared.PebbleSwitchRow
 import com.pebblify.youtube.ui.components.shared.quickactions.QuickActionRow
 import com.pebblify.youtube.ui.components.shared.quickactions.QuickActionsGroup
 import com.pebblify.youtube.ui.components.shared.quickactions.QuickActionsSheet
@@ -21,7 +21,7 @@ internal fun LinkedSyncChoiceSheet(
     onDismiss: () -> Unit,
 ) {
     QuickActionsSheet(onDismiss = onDismiss, expandFully = true) {
-        FlowSheetHeader(
+        PebbleTubeSheetHeader(
             title = stringResource(R.string.linked_sync_choice),
             subtitle = stringResource(R.string.linked_sync_choice_body),
             onClose = null,
@@ -33,7 +33,7 @@ internal fun LinkedSyncChoiceSheet(
             rows =
                 COLLECTION_KEYS.map { key ->
                     QuickActionRow(key) { shape ->
-                        FlowSwitchRow(
+                        PebbleSwitchRow(
                             title = collectionLabel(key),
                             checked = key !in leftOut,
                             onCheckedChange = { on -> onLeftOut(if (on) leftOut - key else leftOut + key) },

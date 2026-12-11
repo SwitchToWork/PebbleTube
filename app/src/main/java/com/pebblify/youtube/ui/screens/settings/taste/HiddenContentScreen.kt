@@ -27,7 +27,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pebblify.youtube.R
 import com.pebblify.youtube.ui.components.settings.SettingsListScope
 import com.pebblify.youtube.ui.components.settings.SettingsPage
-import com.pebblify.youtube.ui.components.shared.FlowEmptyState
+import com.pebblify.youtube.ui.components.shared.PebbleEmptyState
 
 /** Every topic, channel and artist blocked in either engine, each one tap from coming back. */
 @Composable
@@ -43,7 +43,7 @@ internal fun HiddenContentScreen(
     SettingsPage(title = stringResource(R.string.taste_hidden_title), onBack = onBack, highlight = highlight) {
         if (!state.loading && hidden.count == 0 && allowedAi.isEmpty()) {
             item("hidden.empty") {
-                FlowEmptyState(
+                PebbleEmptyState(
                     title = stringResource(R.string.taste_hidden_empty_title),
                     subtitle = stringResource(R.string.taste_hidden_empty_body),
                     icon = PebblifyIcons.Hidden,

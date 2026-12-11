@@ -62,7 +62,7 @@ import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import com.pebblify.youtube.R
 import com.pebblify.youtube.ui.components.layout.LocalFlowBottomInsets
-import com.pebblify.youtube.ui.components.shared.FlowLoadingIndicator
+import com.pebblify.youtube.ui.components.shared.PebbleLoadingIndicator
 import com.pebblify.youtube.ui.components.shared.LocalSharedArtworkImages
 import com.pebblify.youtube.ui.components.shared.connectedButtonShapes
 import com.pebblify.youtube.ui.components.shared.flowHeroArtworkSize
@@ -204,7 +204,7 @@ internal fun MusicCollectionLoadingHero(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         CollectionArtwork(url = "", artworkKey = artworkKey, modifier = Modifier.size(flowHeroArtworkSize()))
-        FlowLoadingIndicator()
+        PebbleLoadingIndicator()
     }
 }
 

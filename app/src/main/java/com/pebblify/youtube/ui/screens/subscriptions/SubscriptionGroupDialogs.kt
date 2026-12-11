@@ -59,10 +59,10 @@ import com.pebblify.youtube.R
 import com.pebblify.youtube.data.model.Channel
 import com.pebblify.youtube.data.model.SubscriptionGroup
 import com.pebblify.youtube.ui.components.shared.ChannelAvatarImage
-import com.pebblify.youtube.ui.components.shared.FlowAlertDialog
-import com.pebblify.youtube.ui.components.shared.FlowReorderButtons
-import com.pebblify.youtube.ui.components.shared.FlowSearchField
-import com.pebblify.youtube.ui.components.shared.FlowSwitchRow
+import com.pebblify.youtube.ui.components.shared.PebbleAlertDialog
+import com.pebblify.youtube.ui.components.shared.PebbleReorderButtons
+import com.pebblify.youtube.ui.components.shared.PebbleTubeSearchField
+import com.pebblify.youtube.ui.components.shared.PebbleSwitchRow
 import com.pebblify.youtube.ui.components.shared.LocalDpadNavigation
 import com.pebblify.youtube.ui.components.shared.ReorderHandle
 import com.pebblify.youtube.ui.utils.flowWindowDpSize
@@ -89,7 +89,7 @@ internal fun SubscriptionGroupsManagerDialog(
     onHiddenChange: (SubscriptionGroup, Boolean) -> Unit,
     onOrderChanged: (List<String>) -> Unit,
 ) {
-    FlowAlertDialog(
+    PebbleAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.manage_groups)) },
         text = {
@@ -199,7 +199,7 @@ private fun SubscriptionGroupsReorderList(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         if (LocalDpadNavigation.current) {
-                            FlowReorderButtons(
+                            PebbleReorderButtons(
                                 onMoveUp = if (index > 0) ({ move(index, index - 1) }) else null,
                                 onMoveDown = if (index < ordered.lastIndex) ({ move(index, index + 1) }) else null,
                             )
@@ -301,7 +301,7 @@ internal fun SubscriptionCreateEditGroupDialog(
             }
         }
 
-    FlowAlertDialog(
+    PebbleAlertDialog(
         onDismissRequest = onDismiss,
         title = {
             Text(
@@ -317,14 +317,14 @@ internal fun SubscriptionCreateEditGroupDialog(
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
-                FlowSwitchRow(
+                PebbleSwitchRow(
                     title = stringResource(R.string.group_show_in_all),
                     checked = inAll && !hidden,
                     onCheckedChange = { inAll = it },
                     enabled = !hidden,
                     supportingText = if (hidden) stringResource(R.string.group_show_in_all_hidden) else null,
                 )
-                FlowSearchField(
+                PebbleTubeSearchField(
                     query = searchQuery,
                     onQueryChange = { searchQuery = it },
                     placeholder = stringResource(R.string.search_channels_hint),

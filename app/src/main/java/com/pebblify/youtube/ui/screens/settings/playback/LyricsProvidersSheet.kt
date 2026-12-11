@@ -37,9 +37,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pebblify.youtube.R
-import com.pebblify.youtube.ui.components.shared.FlowReorderButtons
-import com.pebblify.youtube.ui.components.shared.FlowSheetHeader
-import com.pebblify.youtube.ui.components.shared.FlowSwitch
+import com.pebblify.youtube.ui.components.shared.PebbleReorderButtons
+import com.pebblify.youtube.ui.components.shared.PebbleTubeSheetHeader
+import com.pebblify.youtube.ui.components.shared.PebbleTubeSwitch
 import com.pebblify.youtube.ui.components.shared.LocalDpadNavigation
 import com.pebblify.youtube.ui.components.shared.ReorderHandle
 import com.pebblify.youtube.ui.components.shared.rememberFlowSheetState
@@ -79,7 +79,7 @@ internal fun LyricsProvidersSheet(
         sheetState = rememberFlowSheetState(),
         containerColor = MaterialTheme.colorScheme.surface,
     ) {
-        FlowSheetHeader(
+        PebbleTubeSheetHeader(
             title = stringResource(R.string.lyrics_provider_title),
             subtitle = stringResource(R.string.settings_lyrics_provider_order_description),
             onClose = onDismiss,
@@ -130,7 +130,7 @@ internal fun LyricsProvidersSheet(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             if (LocalDpadNavigation.current) {
-                                FlowReorderButtons(
+                                PebbleReorderButtons(
                                     onMoveUp = if (index > 0) ({ move(index, index - 1) }) else null,
                                     onMoveDown = if (index < providers.lastIndex) ({ move(index, index + 1) }) else null,
                                 )
@@ -164,7 +164,7 @@ internal fun LyricsProvidersSheet(
                                     )
                                 }
                             }
-                            FlowSwitch(
+                            PebbleTubeSwitch(
                                 checked = provider.enabled,
                                 onCheckedChange = { viewModel.setLyricsProviderEnabled(provider.name, it) },
                             )

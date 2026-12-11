@@ -21,7 +21,7 @@ import androidx.compose.ui.res.stringResource
 import com.pebblify.youtube.R
 import com.pebblify.youtube.sync2.data.WEBDAV_STORE
 import com.pebblify.youtube.sync2.service.LinkedError
-import com.pebblify.youtube.ui.components.shared.FlowNavRow
+import com.pebblify.youtube.ui.components.shared.PebbleTubeNavRow
 import com.pebblify.youtube.ui.screens.sync.SyncActionRow
 import com.pebblify.youtube.ui.screens.sync.SyncInfoItem
 import com.pebblify.youtube.ui.screens.sync.SyncRowGroup
@@ -59,7 +59,7 @@ internal fun LinkedGroupRows(
             }
             if (canChangeLogin) {
                 add { shape ->
-                    FlowNavRow(
+                    PebbleTubeNavRow(
                         title = stringResource(R.string.linked_login_change_title),
                         onClick = { changingLogin = true },
                         leadingIcon = Icons.Filled.Password,
@@ -69,7 +69,7 @@ internal fun LinkedGroupRows(
                 }
             }
             add { shape ->
-                FlowNavRow(
+                PebbleTubeNavRow(
                     title = stringResource(R.string.linked_recovery_words),
                     onClick = onReplaceWords,
                     supportingText = stringResource(R.string.linked_replace_words_hint),
@@ -79,7 +79,7 @@ internal fun LinkedGroupRows(
                 )
             }
             add { shape ->
-                FlowNavRow(
+                PebbleTubeNavRow(
                     title = stringResource(R.string.linked_leave),
                     onClick = onLeave,
                     leadingIcon = PebblifyIcons.Logout,

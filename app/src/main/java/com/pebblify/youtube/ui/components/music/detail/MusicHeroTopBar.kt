@@ -35,7 +35,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import com.pebblify.youtube.R
-import com.pebblify.youtube.ui.components.layout.topbar.FlowTopBarDefaults
+import com.pebblify.youtube.ui.components.layout.topbar.PebbleTopBarDefaults
 import com.pebblify.youtube.ui.components.shared.dpadDownTo
 import com.pebblify.youtube.ui.theme.ArtworkScrimAffordance
 import com.pebblify.youtube.ui.theme.ArtworkScrimContent
@@ -73,7 +73,7 @@ fun MusicHeroTopBar(
             AnimatedVisibility(visible = showTitle, enter = fadeIn(), exit = fadeOut()) {
                 Text(
                     text = title,
-                    style = FlowTopBarDefaults.titleStyle,
+                    style = PebbleTopBarDefaults.titleStyle,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )

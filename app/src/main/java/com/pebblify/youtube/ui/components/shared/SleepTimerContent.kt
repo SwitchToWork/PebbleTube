@@ -374,7 +374,7 @@ private fun InactiveTimerContent(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                FlowSwitch(
+                PebbleTubeSwitch(
                     checked = closeAppOnExpiry,
                     onCheckedChange = onCloseAppToggle,
                 )

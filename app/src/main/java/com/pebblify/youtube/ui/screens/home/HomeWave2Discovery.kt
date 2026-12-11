@@ -3,7 +3,7 @@ package com.pebblify.youtube.ui.screens.home
 import android.util.Log
 import com.pebblify.youtube.data.local.HomeFeedCacheRepository
 import com.pebblify.youtube.data.model.Video
-import com.pebblify.youtube.data.recommendation.FlowNeuroEngine
+import com.pebblify.youtube.data.recommendation.PebbleNeuroEngine
 import com.pebblify.youtube.data.recommendation.NeuroScoring
 import com.pebblify.youtube.utils.PerformanceDispatcher
 import kotlinx.coroutines.CancellationException
@@ -63,10 +63,10 @@ internal class HomeWave2Discovery(
                         if (wave2Valid.isEmpty()) return@wave2
 
                         val wave2Ranked =
-                            FlowNeuroEngine
+                            PebbleNeuroEngine
                                 .shareByInterest(
                                     demoteByFit(
-                                        FlowNeuroEngine.rank(
+                                        PebbleNeuroEngine.rank(
                                             wave2Valid,
                                             userSubs,
                                             NeuroScoring.LANE_RELEVANCE_FLOOR,
@@ -153,12 +153,12 @@ internal suspend fun askInRounds(
 internal suspend fun reportQueryNovelty(pairs: List<Pair<String, List<Video>>>) {
     if (pairs.isEmpty()) return
     runCatching {
-        val recentlyShown = FlowNeuroEngine.getRecentlyShownVideoIds(48L)
+        val recentlyShown = PebbleNeuroEngine.getRecentlyShownVideoIds(48L)
         if (recentlyShown.isEmpty()) return
         pairs.forEach { (query, queryResults) ->
             if (queryResults.size >= 5) {
                 val novel = queryResults.count { it.id !in recentlyShown }
-                FlowNeuroEngine.reportQueryResultNovelty(
+                PebbleNeuroEngine.reportQueryResultNovelty(
                     query,
                     novel.toDouble() / queryResults.size,
                 )

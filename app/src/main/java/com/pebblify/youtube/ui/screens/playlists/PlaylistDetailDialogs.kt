@@ -24,7 +24,7 @@ import com.pebblify.youtube.data.model.PlaylistInfo
 import com.pebblify.youtube.ui.components.shared.CollectionEditDialog
 import com.pebblify.youtube.ui.components.shared.CollectionTarget
 import com.pebblify.youtube.ui.components.shared.DeleteCollectionDialog
-import com.pebblify.youtube.ui.components.shared.FlowAlertDialog
+import com.pebblify.youtube.ui.components.shared.PebbleAlertDialog
 import com.pebblify.youtube.ui.components.shared.MergeIntoCollectionSheet
 
 /** The dialog or sheet the playlist page has open, if any. */
@@ -117,7 +117,7 @@ internal fun PlaylistDetailDialogs(
 
         is PlaylistDialog.RemoveSelected -> {
             val count = dialog.ids.size
-            FlowAlertDialog(
+            PebbleAlertDialog(
                 onDismissRequest = onDismiss,
                 icon = { Icon(PebblifyIcons.Trash, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
                 title = { Text(pluralStringResource(R.plurals.remove_selected_videos_title, count, count)) },

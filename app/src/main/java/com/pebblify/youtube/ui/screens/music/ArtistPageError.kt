@@ -9,8 +9,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.pebblify.youtube.R
-import com.pebblify.youtube.ui.components.layout.topbar.FlowTopBar
-import com.pebblify.youtube.ui.components.shared.FlowErrorState
+import com.pebblify.youtube.ui.components.layout.topbar.PebbleTubeTopBar
+import com.pebblify.youtube.ui.components.shared.PebbleErrorState
 
 /** The artist route when the page could not be loaded: the error with Retry, under a bar that leads back. */
 @Composable
@@ -23,9 +23,9 @@ fun ArtistPageError(
         modifier = modifier.fillMaxSize(),
         containerColor = androidx.compose.ui.graphics.Color.Transparent,
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
-        topBar = { FlowTopBar(title = "", onBack = onBackClick) },
+        topBar = { PebbleTubeTopBar(title = "", onBack = onBackClick) },
     ) { padding ->
-        FlowErrorState(
+        PebbleErrorState(
             error = stringResource(R.string.error_failed_to_load_artist),
             onRetry = onRetry,
             modifier = Modifier.padding(padding),

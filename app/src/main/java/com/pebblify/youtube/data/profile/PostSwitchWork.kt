@@ -2,7 +2,7 @@ package com.pebblify.youtube.data.profile
 
 import android.content.Context
 import dagger.hilt.android.qualifiers.ApplicationContext
-import com.pebblify.youtube.widget.core.FlowWidgets
+import com.pebblify.youtube.widget.core.PebbleWidgets
 import com.pebblify.youtube.widget.core.refresh.WidgetContentSync
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -21,6 +21,6 @@ class PostSwitchWork
         suspend fun runIfSwitched() {
             if (!ActiveProfile.registry(context).finishPostSwitch()) return
             widgetContentSync.redrawAfterSwitch()
-            FlowWidgets.updateAll(context, except = widgetContentSync.widgets)
+            PebbleWidgets.updateAll(context, except = widgetContentSync.widgets)
         }
     }

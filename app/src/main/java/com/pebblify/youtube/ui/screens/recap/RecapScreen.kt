@@ -32,12 +32,12 @@ import com.pebblify.youtube.R
 import com.pebblify.youtube.data.stats.RecapPeriod
 import com.pebblify.youtube.data.stats.RecapSummary
 import com.pebblify.youtube.ui.components.layout.flowBottomContentPadding
-import com.pebblify.youtube.ui.components.layout.topbar.FlowTopBar
-import com.pebblify.youtube.ui.components.shared.FlowConnectedToggleGroup
-import com.pebblify.youtube.ui.components.shared.FlowEmptyState
-import com.pebblify.youtube.ui.components.shared.FlowFilterChip
-import com.pebblify.youtube.ui.components.shared.FlowLoadingIndicator
-import com.pebblify.youtube.ui.components.shared.FlowToggleOption
+import com.pebblify.youtube.ui.components.layout.topbar.PebbleTubeTopBar
+import com.pebblify.youtube.ui.components.shared.PebbleConnectedToggleGroup
+import com.pebblify.youtube.ui.components.shared.PebbleEmptyState
+import com.pebblify.youtube.ui.components.shared.PebbleFilterChip
+import com.pebblify.youtube.ui.components.shared.PebbleLoadingIndicator
+import com.pebblify.youtube.ui.components.shared.PebbleToggleOption
 import java.time.format.TextStyle
 import java.util.Locale
 
@@ -69,7 +69,7 @@ internal fun RecapScreen(
     Scaffold(
         contentWindowInsets = WindowInsets(0.dp),
         containerColor = androidx.compose.ui.graphics.Color.Transparent,
-        topBar = { FlowTopBar(title = stringResource(R.string.recap_title), onBack = onBack) },
+        topBar = { PebbleTubeTopBar(title = stringResource(R.string.recap_title), onBack = onBack) },
     ) { padding ->
         LazyVerticalStaggeredGrid(
             columns = StaggeredGridCells.Adaptive(CardMinWidth),
@@ -87,13 +87,13 @@ internal fun RecapScreen(
             when {
                 state.loading -> {
                     item(key = "loading", span = StaggeredGridItemSpan.FullLine) {
-                        FlowLoadingIndicator(Modifier.fillMaxWidth().height(LoadingHeight))
+                        PebbleLoadingIndicator(Modifier.fillMaxWidth().height(LoadingHeight))
                     }
                 }
 
                 state.isEmpty -> {
                     item(key = "empty", span = StaggeredGridItemSpan.FullLine) {
-                        FlowEmptyState(
+                        PebbleEmptyState(
                             title = stringResource(R.string.recap_empty_title),
                             subtitle = stringResource(R.string.recap_empty_body),
                             icon = Icons.Filled.Insights,
@@ -120,7 +120,7 @@ private fun LazyStaggeredGridScope.recapCards(
 ) {
     if (summary.isEmpty) {
         item(key = "period-empty", span = StaggeredGridItemSpan.FullLine) {
-            FlowEmptyState(title = stringResource(R.string.recap_period_empty), icon = Icons.Filled.Insights)
+            PebbleEmptyState(title = stringResource(R.string.recap_period_empty), icon = Icons.Filled.Insights)
         }
         return
     }
@@ -202,18 +202,18 @@ private fun RecapControls(
         }
     val scopes =
         listOf(
-            FlowToggleOption(RecapScope.MONTH, stringResource(R.string.recap_period_month)),
-            FlowToggleOption(RecapScope.YEAR, stringResource(R.string.recap_period_year)),
-            FlowToggleOption(RecapScope.ALL, stringResource(R.string.recap_period_all)),
+            PebbleToggleOption(RecapScope.MONTH, stringResource(R.string.recap_period_month)),
+            PebbleToggleOption(RecapScope.YEAR, stringResource(R.string.recap_period_year)),
+            PebbleToggleOption(RecapScope.ALL, stringResource(R.string.recap_period_all)),
         )
     val sources =
         listOf(
-            FlowToggleOption(RecapSource.ALL, stringResource(R.string.recap_source_all)),
-            FlowToggleOption(RecapSource.VIDEO, stringResource(R.string.recap_source_video)),
-            FlowToggleOption(RecapSource.MUSIC, stringResource(R.string.recap_source_music)),
+            PebbleToggleOption(RecapSource.ALL, stringResource(R.string.recap_source_all)),
+            PebbleToggleOption(RecapSource.VIDEO, stringResource(R.string.recap_source_video)),
+            PebbleToggleOption(RecapSource.MUSIC, stringResource(R.string.recap_source_music)),
         )
     Column(verticalArrangement = Arrangement.spacedBy(ControlSpacing)) {
-        FlowConnectedToggleGroup(options = scopes, selected = scope, onSelected = { selected ->
+        PebbleConnectedToggleGroup(options = scopes, selected = scope, onSelected = { selected ->
             when (selected) {
                 RecapScope.MONTH -> state.months.firstOrNull()?.let { onPeriod(RecapPeriod.Month(it)) }
                 RecapScope.YEAR -> state.years.firstOrNull()?.let { onPeriod(RecapPeriod.Year(it)) }
@@ -224,7 +224,7 @@ private fun RecapControls(
             is RecapPeriod.Month -> {
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(ControlSpacing)) {
                     items(state.months, key = { it.toString() }) { month ->
-                        FlowFilterChip(
+                        PebbleFilterChip(
                             label = "${month.month.getDisplayName(TextStyle.SHORT_STANDALONE, locale)} ${month.year}",
                             selected = month == period.month,
                             onClick = { onPeriod(RecapPeriod.Month(month)) },
@@ -236,7 +236,7 @@ private fun RecapControls(
             is RecapPeriod.Year -> {
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(ControlSpacing)) {
                     items(state.years, key = { it }) { year ->
-                        FlowFilterChip(
+                        PebbleFilterChip(
                             label = year.toString(),
                             selected = year == period.year,
                             onClick = { onPeriod(RecapPeriod.Year(year)) },
@@ -249,6 +249,6 @@ private fun RecapControls(
                 Unit
             }
         }
-        FlowConnectedToggleGroup(options = sources, selected = state.source, onSelected = onSource)
+        PebbleConnectedToggleGroup(options = sources, selected = state.source, onSelected = onSource)
     }
 }

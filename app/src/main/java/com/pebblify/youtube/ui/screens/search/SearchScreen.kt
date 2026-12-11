@@ -37,7 +37,7 @@ import com.pebblify.youtube.data.model.Video
 import com.pebblify.youtube.data.paging.SearchResultItem
 import com.pebblify.youtube.data.shorts.queue.ShortsQueueSource
 import com.pebblify.youtube.ui.OnTabReselected
-import com.pebblify.youtube.ui.components.layout.navigation.FlowTab
+import com.pebblify.youtube.ui.components.layout.navigation.PebbleTab
 import com.pebblify.youtube.ui.components.search.SearchFilterDialog
 import com.pebblify.youtube.ui.components.search.SearchSuggestionsPanel
 import com.pebblify.youtube.ui.components.search.SearchTopBar
@@ -116,7 +116,7 @@ fun SearchScreen(
         }
     }
 
-    OnTabReselected(FlowTab.Search.route) {
+    OnTabReselected(PebbleTab.Search.route) {
         when (searchTabReselect(showResults = showResults, isTyping = state.isTyping)) {
             SearchTabReselect.EDIT_QUERY -> {
                 state.textFieldState.edit { selectAll() }

@@ -36,7 +36,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pebblify.youtube.R
-import com.pebblify.youtube.ui.components.shared.FlowAlertDialog
+import com.pebblify.youtube.ui.components.shared.PebbleAlertDialog
 
 private val HeartSize = 64.dp
 private val HeartIconSize = 28.dp
@@ -58,7 +58,7 @@ fun DonationPromptHost(
     var dontAskAgain by rememberSaveable { mutableStateOf(false) }
     val platforms = listOf(stringResource(R.string.donation_method_open_collective), stringResource(R.string.donation_method_patreon))
     val methods = (platforms + DonationWallets.map { stringResource(it.name) }).joinToString(METHOD_SEPARATOR)
-    FlowAlertDialog(
+    PebbleAlertDialog(
         onDismissRequest = { viewModel.dismiss(dontAskAgain) },
         icon = { Heart() },
         title = { Text(stringResource(R.string.donation_prompt_title)) },

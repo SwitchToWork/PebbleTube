@@ -41,14 +41,14 @@ import com.pebblify.youtube.data.music.model.MusicTrack
 import com.pebblify.youtube.data.shorts.queue.ShortsQueueSource
 import com.pebblify.youtube.ui.components.layout.LocalFlowBottomInsets
 import com.pebblify.youtube.ui.components.layout.floatAboveBottomChrome
-import com.pebblify.youtube.ui.components.layout.topbar.FlowTopBar
-import com.pebblify.youtube.ui.components.layout.topbar.FlowTopBarMenuItem
-import com.pebblify.youtube.ui.components.layout.topbar.FlowTopBarOverflow
+import com.pebblify.youtube.ui.components.layout.topbar.PebbleTubeTopBar
+import com.pebblify.youtube.ui.components.layout.topbar.PebbleTopBarMenuItem
+import com.pebblify.youtube.ui.components.layout.topbar.PebbleTopBarOverflow
 import com.pebblify.youtube.ui.components.library.HistoryFilterRow
 import com.pebblify.youtube.ui.components.library.HistoryList
-import com.pebblify.youtube.ui.components.shared.FlowAlertDialog
-import com.pebblify.youtube.ui.components.shared.FlowEmptyState
-import com.pebblify.youtube.ui.components.shared.FlowSearchField
+import com.pebblify.youtube.ui.components.shared.PebbleAlertDialog
+import com.pebblify.youtube.ui.components.shared.PebbleEmptyState
+import com.pebblify.youtube.ui.components.shared.PebbleTubeSearchField
 import kotlinx.coroutines.launch
 
 private val SearchFieldPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
@@ -94,16 +94,16 @@ fun HistoryScreen(
     Scaffold(
         contentWindowInsets = WindowInsets(0.dp),
         topBar = {
-            FlowTopBar(
+            PebbleTubeTopBar(
                 title = stringResource(R.string.library_history_label),
                 onBack = onBackClick,
                 actions = {
-                    FlowTopBarOverflow(
+                    PebbleTopBarOverflow(
                         items =
                             buildList {
                                 if (uiState.shortsEnabled) {
                                     add(
-                                        FlowTopBarMenuItem(
+                                        PebbleTopBarMenuItem(
                                             label = stringResource(R.string.history_delete_shorts),
                                             enabled = uiState.historyEntries.any { it.isShort },
                                             onClick = { showClearShortsDialog = true },
@@ -111,7 +111,7 @@ fun HistoryScreen(
                                     )
                                 }
                                 add(
-                                    FlowTopBarMenuItem(
+                                    PebbleTopBarMenuItem(
                                         label = stringResource(R.string.clear_all),
                                         enabled = uiState.historyEntries.isNotEmpty(),
                                         onClick = { showClearDialog = true },
@@ -134,7 +134,7 @@ fun HistoryScreen(
                     .background(MaterialTheme.colorScheme.background)
                     .padding(paddingValues),
         ) {
-            FlowSearchField(
+            PebbleTubeSearchField(
                 query = searchQuery,
                 onQueryChange = viewModel::setSearchQuery,
                 placeholder = stringResource(R.string.search_watch_history),
@@ -172,7 +172,7 @@ fun HistoryScreen(
                 }
 
                 displayEntries.isEmpty() -> {
-                    FlowEmptyState(
+                    PebbleEmptyState(
                         modifier = Modifier.fillMaxSize(),
                         title =
                             if (uiState.historyEntries.isEmpty()) {
@@ -206,7 +206,7 @@ fun HistoryScreen(
     }
 
     if (showClearDialog) {
-        FlowAlertDialog(
+        PebbleAlertDialog(
             onDismissRequest = { showClearDialog = false },
             title = { Text(stringResource(R.string.clear_watch_history_alert_title)) },
             text = { Text(stringResource(R.string.clear_watch_history_alert_body)) },
@@ -229,7 +229,7 @@ fun HistoryScreen(
     }
 
     if (showClearShortsDialog) {
-        FlowAlertDialog(
+        PebbleAlertDialog(
             onDismissRequest = { showClearShortsDialog = false },
             title = { Text(stringResource(R.string.history_delete_shorts_title)) },
             text = { Text(stringResource(R.string.history_delete_shorts_body)) },

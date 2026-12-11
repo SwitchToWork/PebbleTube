@@ -40,7 +40,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
 import com.pebblify.youtube.ui.components.layout.LocalFlowBottomInsets
-import com.pebblify.youtube.ui.components.shared.FlowActionButton
+import com.pebblify.youtube.ui.components.shared.PebbleActionButton
 import com.pebblify.youtube.ui.components.shared.drawSegmentedProgress
 
 /** Draws the current step's hero at the given size; the screen builds it so it can be shared between steps. */
@@ -136,7 +136,7 @@ internal fun OnboardingBottomBar(
             TextButton(onClick = onRestore, modifier = Modifier.heightIn(min = ButtonDefaults.MediumContainerHeight)) {
                 Text(stringResource(R.string.onboarding_restore_backup))
             }
-            FlowActionButton(
+            PebbleActionButton(
                 stringResource(R.string.onboarding_get_started),
                 onNext,
                 Modifier.weight(1f),
@@ -153,7 +153,7 @@ internal fun OnboardingBottomBar(
         }
         when {
             state.step == OnboardingStep.READY -> {
-                FlowActionButton(
+                PebbleActionButton(
                     stringResource(R.string.onboarding_start_watching),
                     onNext,
                     Modifier.weight(1f),
@@ -162,7 +162,7 @@ internal fun OnboardingBottomBar(
             }
 
             !state.canAdvance -> {
-                FlowActionButton(
+                PebbleActionButton(
                     text = pluralStringResource(R.plurals.onboarding_pick_more, state.topicsLeft, state.topicsLeft),
                     onClick = onNext,
                     modifier = Modifier.weight(1f),
@@ -171,7 +171,7 @@ internal fun OnboardingBottomBar(
             }
 
             else -> {
-                FlowActionButton(
+                PebbleActionButton(
                     stringResource(R.string.onboarding_btn_continue),
                     onNext,
                     Modifier.weight(1f),

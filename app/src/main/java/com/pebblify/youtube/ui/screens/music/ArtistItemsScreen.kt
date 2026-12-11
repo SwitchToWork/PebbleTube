@@ -58,14 +58,14 @@ import com.pebblify.youtube.innertube.models.PlaylistItem
 import com.pebblify.youtube.innertube.models.SongItem
 import com.pebblify.youtube.innertube.models.YTItem
 import com.pebblify.youtube.ui.components.layout.flowBottomContentPadding
-import com.pebblify.youtube.ui.components.layout.topbar.FlowTopBar
+import com.pebblify.youtube.ui.components.layout.topbar.PebbleTubeTopBar
 import com.pebblify.youtube.ui.components.music.item.MusicCardOverflowButton
 import com.pebblify.youtube.ui.components.music.item.MusicCollectionCard
 import com.pebblify.youtube.ui.components.music.item.MusicTrackItem
 import com.pebblify.youtube.ui.components.music.sheet.LocalMusicMenus
 import com.pebblify.youtube.ui.components.music.sheet.toCollectionActionItem
-import com.pebblify.youtube.ui.components.shared.FlowFeedProgress
-import com.pebblify.youtube.ui.components.shared.FlowLoadingIndicator
+import com.pebblify.youtube.ui.components.shared.PebbleFeedProgress
+import com.pebblify.youtube.ui.components.shared.PebbleLoadingIndicator
 import com.pebblify.youtube.ui.components.shared.flowArtistShape
 
 private val GridCellMinWidth = 150.dp
@@ -123,7 +123,7 @@ fun ArtistItemsScreen(
     Scaffold(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
-            FlowTopBar(
+            PebbleTubeTopBar(
                 title = artistItemsPage?.title ?: "",
                 onBack = onBackClick,
             )
@@ -136,7 +136,7 @@ fun ArtistItemsScreen(
                     .fillMaxSize(),
         ) {
             if (isLoading) {
-                FlowLoadingIndicator()
+                PebbleLoadingIndicator()
             } else if (artistItemsPage != null) {
                 val tracks =
                     remember(artistItemsPage.items) { artistItemsPage.items.filterIsInstance<SongItem>().map(::convertSongToMusicTrack) }
@@ -162,7 +162,7 @@ fun ArtistItemsScreen(
                             )
                         }
                         if (isMoreLoading) {
-                            item(key = "more_loading") { FlowFeedProgress() }
+                            item(key = "more_loading") { PebbleFeedProgress() }
                         }
                     }
                 } else {
@@ -200,7 +200,7 @@ fun ArtistItemsScreen(
                             )
                         }
                         if (isMoreLoading) {
-                            item(key = "more_loading") { FlowFeedProgress() }
+                            item(key = "more_loading") { PebbleFeedProgress() }
                         }
                     }
                 }

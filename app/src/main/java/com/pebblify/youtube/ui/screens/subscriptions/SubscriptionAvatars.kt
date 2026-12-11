@@ -43,7 +43,7 @@ import com.pebblify.youtube.R
 import com.pebblify.youtube.data.model.Channel
 import com.pebblify.youtube.ui.components.shared.ChannelAvatarImage
 import com.pebblify.youtube.ui.components.shared.ChannelGroupBadge
-import com.pebblify.youtube.ui.components.shared.FlowNewBadge
+import com.pebblify.youtube.ui.components.shared.PebbleNewBadge
 import com.pebblify.youtube.ui.components.shared.flowArtistShape
 import com.pebblify.youtube.ui.components.shared.focusLift
 import com.pebblify.youtube.ui.components.shared.rememberChannelOrganizeActions
@@ -143,7 +143,7 @@ internal fun ChannelAvatarItem(
                 textAlign = TextAlign.Center,
                 modifier = Modifier.weight(1f, fill = false).titleMarquee(),
             )
-            if (hasNewUploads) FlowNewBadge()
+            if (hasNewUploads) PebbleNewBadge()
         }
     }
 }

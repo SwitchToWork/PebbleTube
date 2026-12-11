@@ -2,7 +2,7 @@ package com.pebblify.youtube.sync.apply
 
 import android.content.Context
 import dagger.hilt.android.qualifiers.ApplicationContext
-import com.pebblify.youtube.data.recommendation.FlowNeuroEngine
+import com.pebblify.youtube.data.recommendation.PebbleNeuroEngine
 import com.pebblify.youtube.data.recommendation.NeuroKeySpec
 import com.pebblify.youtube.data.recommendation.music.MusicBrainEngine
 import com.pebblify.youtube.data.recommendation.music.MusicBrainStorage
@@ -43,9 +43,9 @@ class BrainSyncAccess
         private val musicBrainCrdtStore: MusicBrainCrdtStore,
         private val musicBrainEngine: MusicBrainEngine,
     ) {
-        private val neuroEngine: FlowNeuroEngine by lazy { FlowNeuroEngine.getInstance(context) }
+        private val neuroEngine: PebbleNeuroEngine by lazy { PebbleNeuroEngine.getInstance(context) }
 
-        // --- FlowNeuro ---
+        // --- PebbleNeuro ---
 
         /** This device's snapshot, carrying the shared CRDT state, then one vector snapshot per peer. */
         suspend fun exportBrain(
@@ -134,13 +134,13 @@ class BrainSyncAccess
                     exported = neuroEngine.exportBrainToStream(bos)
                     bos.toByteArray()
                 }
-            if (!exported) throw IllegalStateException("could not read the local FlowNeuro brain")
+            if (!exported) throw IllegalStateException("could not read the local PebbleNeuro brain")
             return bytes
         }
 
         private fun parseLocalBrain(bytes: ByteArray): BrainMapper.SBrain =
             runCatching { BrainMapper.parse(bytes) }
-                .getOrElse { throw IllegalStateException("the local FlowNeuro brain could not be parsed", it) }
+                .getOrElse { throw IllegalStateException("the local PebbleNeuro brain could not be parsed", it) }
 
         /**
          * Fold everything that changed locally since the last sync into the sidecar: counter growth

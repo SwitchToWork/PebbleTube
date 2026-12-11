@@ -68,9 +68,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.pebblify.youtube.R
-import com.pebblify.youtube.ui.components.shared.FlowActionButtonPair
-import com.pebblify.youtube.ui.components.shared.FlowPairAction
-import com.pebblify.youtube.ui.components.shared.FlowSortChip
+import com.pebblify.youtube.ui.components.shared.PebbleActionButtonPair
+import com.pebblify.youtube.ui.components.shared.PebblePairAction
+import com.pebblify.youtube.ui.components.shared.PebbleSortChip
 import com.pebblify.youtube.ui.components.shared.connectedButtonShapes
 import com.pebblify.youtube.ui.components.shared.thumbnailUrlOrNull
 
@@ -282,9 +282,9 @@ private fun PlaylistNote(text: String) {
 
 @Composable
 private fun PlaylistPrimaryActions(actions: PlaylistHeaderActions) {
-    FlowActionButtonPair(
-        primary = FlowPairAction(PebblifyIcons.Play, stringResource(R.string.play_all), actions.onPlayAll),
-        secondary = FlowPairAction(PebblifyIcons.Shuffle, stringResource(R.string.shuffle), actions.onShuffle),
+    PebbleActionButtonPair(
+        primary = PebblePairAction(PebblifyIcons.Play, stringResource(R.string.play_all), actions.onPlayAll),
+        secondary = PebblePairAction(PebblifyIcons.Shuffle, stringResource(R.string.shuffle), actions.onShuffle),
     )
 }
 
@@ -389,7 +389,7 @@ internal fun PlaylistSortChip(
     modifier: Modifier = Modifier,
     default: PlaylistSortOrder = PlaylistSortOrder.MANUAL,
 ) {
-    FlowSortChip(
+    PebbleSortChip(
         options = options,
         selected = selected,
         default = default,

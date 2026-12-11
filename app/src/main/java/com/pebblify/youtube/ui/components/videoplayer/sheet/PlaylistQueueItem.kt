@@ -43,7 +43,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
 import com.pebblify.youtube.data.model.Video
-import com.pebblify.youtube.ui.components.shared.FlowReorderButtons
+import com.pebblify.youtube.ui.components.shared.PebbleReorderButtons
 import com.pebblify.youtube.ui.components.shared.LocalDpadNavigation
 import com.pebblify.youtube.ui.components.shared.MediaThumbnail
 import com.pebblify.youtube.ui.components.shared.ReorderHandle
@@ -201,7 +201,7 @@ private fun QueueRowContent(
             }
 
             if (LocalDpadNavigation.current) {
-                FlowReorderButtons(onMoveUp = onMoveUp, onMoveDown = onMoveDown)
+                PebbleReorderButtons(onMoveUp = onMoveUp, onMoveDown = onMoveDown)
             } else {
                 val reorderLabel = stringResource(R.string.reorder_queue_item)
                 Box(

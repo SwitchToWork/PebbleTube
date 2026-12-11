@@ -31,7 +31,7 @@ import com.pebblify.youtube.ui.components.settings.SettingsPage
 import com.pebblify.youtube.ui.components.settings.choice
 import com.pebblify.youtube.ui.components.settings.nav
 import com.pebblify.youtube.ui.components.settings.switch
-import com.pebblify.youtube.ui.components.shared.FlowNavRow
+import com.pebblify.youtube.ui.components.shared.PebbleTubeNavRow
 import com.pebblify.youtube.ui.screens.settings.index.ChannelAutoDownloadIndex
 import com.pebblify.youtube.ui.screens.settings.notifications.SubscriptionCheckIntervalDialog
 import com.pebblify.youtube.ui.screens.settings.notifications.subscriptionCheckIntervalLabel
@@ -81,7 +81,7 @@ internal fun ChannelAutoDownloadScreen(
             )
             if (enabled && !backgroundAllowed) {
                 row("channel_auto_download.restricted") { shape ->
-                    FlowNavRow(
+                    PebbleTubeNavRow(
                         title = restrictedTitle,
                         supportingText = restrictedBody,
                         leadingIcon = PebblifyIcons.BatteryAlert,
@@ -133,7 +133,7 @@ internal fun ChannelAutoDownloadScreen(
         group(key = "channel_auto_download.channel_rows") {
             if (channels.isEmpty()) {
                 row("channel_auto_download.no_channels") { shape ->
-                    FlowNavRow(title = noChannels, onClick = {}, enabled = false, showChevron = false, shape = shape)
+                    PebbleTubeNavRow(title = noChannels, onClick = {}, enabled = false, showChevron = false, shape = shape)
                 }
             }
             channels.forEach { channel ->

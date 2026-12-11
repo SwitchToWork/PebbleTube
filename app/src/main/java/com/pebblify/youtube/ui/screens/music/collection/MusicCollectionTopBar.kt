@@ -13,8 +13,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.pebblify.youtube.R
-import com.pebblify.youtube.ui.components.layout.topbar.FlowSearchTopBar
-import com.pebblify.youtube.ui.components.layout.topbar.FlowTopBar
+import com.pebblify.youtube.ui.components.layout.topbar.PebbleSearchTopBar
+import com.pebblify.youtube.ui.components.layout.topbar.PebbleTubeTopBar
 
 /** What the top bar is doing: showing the page, searching it, or counting a selection. */
 internal class CollectionTopBarState(
@@ -46,7 +46,7 @@ internal fun MusicCollectionTopBar(
 ) {
     val selected = state.selectedCount
     if (state.searchQuery != null && selected == null) {
-        FlowSearchTopBar(
+        PebbleSearchTopBar(
             query = state.searchQuery,
             onQueryChange = actions.onQueryChange,
             onClose = actions.onCloseSearch,
@@ -55,7 +55,7 @@ internal fun MusicCollectionTopBar(
         )
         return
     }
-    FlowTopBar(
+    PebbleTubeTopBar(
         title = if (selected != null) pluralStringResource(R.plurals.selected_count_template, selected, selected) else state.title,
         onBack = if (selected != null) actions.onClearSelection else actions.onBack,
         actions = {
@@ -66,7 +66,7 @@ internal fun MusicCollectionTopBar(
                         contentDescription = stringResource(if (state.allSelected) R.string.deselect_all else R.string.select_all),
                     )
                 }
-                return@FlowTopBar
+                return@PebbleTubeTopBar
             }
             if (state.hasSongs) {
                 IconButton(onClick = actions.onOpenSearch) {

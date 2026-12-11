@@ -34,10 +34,10 @@ import com.pebblify.youtube.data.audio.eq.BuiltInEqPresets
 import com.pebblify.youtube.data.audio.eq.EqLimits
 import com.pebblify.youtube.data.audio.eq.EqState
 import com.pebblify.youtube.data.audio.eq.isEdited
-import com.pebblify.youtube.ui.components.shared.FlowFilterChip
-import com.pebblify.youtube.ui.components.shared.FlowNavRow
-import com.pebblify.youtube.ui.components.shared.FlowRowGroup
-import com.pebblify.youtube.ui.components.shared.FlowSwitchRow
+import com.pebblify.youtube.ui.components.shared.PebbleFilterChip
+import com.pebblify.youtube.ui.components.shared.PebbleTubeNavRow
+import com.pebblify.youtube.ui.components.shared.PebbleRowGroup
+import com.pebblify.youtube.ui.components.shared.PebbleSwitchRow
 import com.pebblify.youtube.ui.components.shared.flowRowGroupShape
 import com.pebblify.youtube.ui.screens.equalizer.EqualizerViewModel
 import kotlinx.coroutines.flow.StateFlow
@@ -60,8 +60,8 @@ internal fun EqQuickPanel(
     viewModel: EqualizerViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    FlowRowGroup(modifier = modifier) {
-        FlowSwitchRow(
+    PebbleRowGroup(modifier = modifier) {
+        PebbleSwitchRow(
             title = stringResource(R.string.equalizer),
             supportingText = presetSummary(state),
             checked = state.enabled,
@@ -84,14 +84,14 @@ internal fun EqQuickPanel(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 items(state.userPresets, key = { it.id }) { preset ->
-                    FlowFilterChip(
+                    PebbleFilterChip(
                         label = preset.name,
                         selected = state.active.presetId == preset.id,
                         onClick = { viewModel.selectPreset(preset.id) },
                     )
                 }
                 items(BuiltInEqPresets.all, key = { it.id }) { preset ->
-                    FlowFilterChip(
+                    PebbleFilterChip(
                         label = stringResource(preset.nameRes),
                         selected = state.active.presetId == preset.id,
                         onClick = { viewModel.selectPreset(preset.id) },
@@ -107,7 +107,7 @@ internal fun EqQuickPanel(
                 modifier = Modifier.padding(RowPadding),
             )
         }
-        FlowNavRow(
+        PebbleTubeNavRow(
             title = stringResource(R.string.eq_edit),
             onClick = onEdit,
             leadingIcon = PebblifyIcons.Sliders,
@@ -169,7 +169,7 @@ internal fun presetSummary(state: EqState): String {
     }
 }
 
-/** A free-form row inside a [FlowRowGroup], on the same container and shape as the kit's rows. */
+/** A free-form row inside a [PebbleRowGroup], on the same container and shape as the kit's rows. */
 @Composable
 internal fun PanelRow(
     shape: Shape,

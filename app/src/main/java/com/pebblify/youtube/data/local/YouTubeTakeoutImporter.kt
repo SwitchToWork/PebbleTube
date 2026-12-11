@@ -7,7 +7,7 @@ import com.pebblify.youtube.R
 import com.pebblify.youtube.data.local.entity.PlaylistEntity
 import com.pebblify.youtube.data.local.entity.PlaylistVideoCrossRef
 import com.pebblify.youtube.data.local.entity.VideoEntity
-import com.pebblify.youtube.data.recommendation.FlowNeuroEngine
+import com.pebblify.youtube.data.recommendation.PebbleNeuroEngine
 import com.pebblify.youtube.di.ProfileDb
 import com.pebblify.youtube.utils.ThumbnailUrlResolver
 import kotlinx.coroutines.Dispatchers
@@ -292,7 +292,7 @@ internal class YouTubeTakeoutImporter(
         }
         subscriptions.subscribeAll(imported)
         val names = rows.map { it.channelName }.filter { it.isNotEmpty() }
-        if (names.isNotEmpty()) runCatching { FlowNeuroEngine.bootstrapFromSubscriptions(context, names) }
+        if (names.isNotEmpty()) runCatching { PebbleNeuroEngine.bootstrapFromSubscriptions(context, names) }
         return imported.size
     }
 

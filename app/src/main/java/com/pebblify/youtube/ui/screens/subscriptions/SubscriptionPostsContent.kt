@@ -33,10 +33,10 @@ import com.pebblify.youtube.data.model.Channel
 import com.pebblify.youtube.data.model.Video
 import com.pebblify.youtube.ui.components.layout.flowBottomContentPadding
 import com.pebblify.youtube.ui.components.shared.FeedPagingFooter
-import com.pebblify.youtube.ui.components.shared.FlowEmptyState
-import com.pebblify.youtube.ui.components.shared.FlowErrorState
-import com.pebblify.youtube.ui.components.shared.FlowLoadingIndicator
-import com.pebblify.youtube.ui.components.shared.FlowPullToRefreshBox
+import com.pebblify.youtube.ui.components.shared.PebbleEmptyState
+import com.pebblify.youtube.ui.components.shared.PebbleErrorState
+import com.pebblify.youtube.ui.components.shared.PebbleLoadingIndicator
+import com.pebblify.youtube.ui.components.shared.PebblePullToRefreshBox
 import com.pebblify.youtube.ui.components.shared.MediaPostCard
 import com.pebblify.youtube.ui.components.shared.MediaPostCommentsSheet
 import com.pebblify.youtube.ui.components.shared.RetryWhenBackOnline
@@ -72,7 +72,7 @@ internal fun SubscriptionPostsContent(
     }
 
     Box(modifier = modifier.fillMaxSize()) {
-        FlowPullToRefreshBox(
+        PebblePullToRefreshBox(
             isRefreshing = userRefreshing,
             onRefresh = {
                 userRefreshing = true
@@ -94,7 +94,7 @@ internal fun SubscriptionPostsContent(
                         val stateModifier = Modifier.fillParentMaxWidth().padding(vertical = StatePadding)
                         when {
                             refreshState is LoadState.Error || appendState is LoadState.Error -> {
-                                FlowErrorState(
+                                PebbleErrorState(
                                     error = stringResource(R.string.community_posts_load_failed),
                                     onRetry = posts::retry,
                                     modifier = stateModifier,
@@ -102,7 +102,7 @@ internal fun SubscriptionPostsContent(
                             }
 
                             refreshState is LoadState.NotLoading && appendState.endOfPaginationReached -> {
-                                FlowEmptyState(
+                                PebbleEmptyState(
                                     title = stringResource(R.string.subscription_posts_empty),
                                     icon = PebblifyIcons.Comment,
                                     modifier = stateModifier,
@@ -110,7 +110,7 @@ internal fun SubscriptionPostsContent(
                             }
 
                             else -> {
-                                Box(stateModifier, contentAlignment = Alignment.Center) { FlowLoadingIndicator() }
+                                Box(stateModifier, contentAlignment = Alignment.Center) { PebbleLoadingIndicator() }
                             }
                         }
                     }

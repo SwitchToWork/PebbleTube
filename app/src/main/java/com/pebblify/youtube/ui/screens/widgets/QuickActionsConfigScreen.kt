@@ -13,7 +13,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.glance.GlanceId
 import com.pebblify.youtube.R
 import com.pebblify.youtube.ui.components.settings.SettingsPage
-import com.pebblify.youtube.ui.components.shared.FlowSwitchRow
+import com.pebblify.youtube.ui.components.shared.PebbleSwitchRow
 import com.pebblify.youtube.widget.quickactions.QuickActionsConfig
 import com.pebblify.youtube.widget.quickactions.QuickShortcut
 import kotlinx.coroutines.launch
@@ -48,7 +48,7 @@ internal fun QuickActionsConfigScreen(
             QuickShortcut.entries.forEach { shortcut ->
                 row("quick_actions.${shortcut.key}") { shape ->
                     val checked = shortcut in current
-                    FlowSwitchRow(
+                    PebbleSwitchRow(
                         title = stringResource(shortcut.label),
                         checked = checked,
                         onCheckedChange = { toggle(shortcut, it) },

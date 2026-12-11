@@ -40,9 +40,9 @@ import com.pebblify.youtube.R
 import com.pebblify.youtube.data.contentfilter.aislist.AiVerdict
 import com.pebblify.youtube.innertube.pages.channel.ChannelHeader
 import com.pebblify.youtube.ui.components.shared.ChannelAvatarImage
-import com.pebblify.youtube.ui.components.shared.FlowNoteCard
-import com.pebblify.youtube.ui.components.shared.FlowNoticeBanner
-import com.pebblify.youtube.ui.components.shared.FlowSubscribeButton
+import com.pebblify.youtube.ui.components.shared.PebbleNoteCard
+import com.pebblify.youtube.ui.components.shared.PebbleNoticeBanner
+import com.pebblify.youtube.ui.components.shared.PebbleSubscribeButton
 import com.pebblify.youtube.ui.components.shared.FullSizeImageDialog
 import com.pebblify.youtube.ui.theme.extendedColors
 import com.pebblify.youtube.utils.ThumbnailUrlResolver
@@ -107,7 +107,7 @@ internal fun ChannelHeaderSection(
 
             Spacer(modifier = Modifier.weight(1f))
 
-            FlowSubscribeButton(
+            PebbleSubscribeButton(
                 isSubscribed = isSubscribed,
                 isNotificationsEnabled = isNotificationsEnabled,
                 onSubscribeClick = onSubscribeClick,
@@ -147,7 +147,7 @@ internal fun ChannelHeaderSection(
             }
 
             if (aiVerdict != AiVerdict.NONE) {
-                FlowNoticeBanner(
+                PebbleNoticeBanner(
                     icon = ImageVector.vectorResource(R.drawable.ic_ai_content),
                     message =
                         stringResource(
@@ -160,7 +160,7 @@ internal fun ChannelHeaderSection(
             }
 
             if (!note.isNullOrBlank() && onEditNote != null) {
-                FlowNoteCard(
+                PebbleNoteCard(
                     text = note,
                     onEdit = onEditNote,
                     modifier = Modifier.padding(top = 8.dp),

@@ -41,10 +41,10 @@ import com.pebblify.youtube.data.shorts.queue.ShortsQueueSource
 import com.pebblify.youtube.player.GlobalPlayerState
 import com.pebblify.youtube.player.shorts.ShortsPlayerPool
 import com.pebblify.youtube.ui.components.shared.CommentSortFilter
-import com.pebblify.youtube.ui.components.shared.FlowCommentsBottomSheet
-import com.pebblify.youtube.ui.components.shared.FlowDescriptionBottomSheet
-import com.pebblify.youtube.ui.components.shared.FlowErrorState
-import com.pebblify.youtube.ui.components.shared.FlowLoadingIndicator
+import com.pebblify.youtube.ui.components.shared.PebbleCommentsBottomSheet
+import com.pebblify.youtube.ui.components.shared.PebbleDescriptionBottomSheet
+import com.pebblify.youtube.ui.components.shared.PebbleErrorState
+import com.pebblify.youtube.ui.components.shared.PebbleLoadingIndicator
 import com.pebblify.youtube.ui.components.shared.MediaSheetSlot
 import com.pebblify.youtube.ui.components.shared.applyVideoCommentFilters
 import com.pebblify.youtube.ui.components.shared.defaultSheetExpandedHeight
@@ -170,11 +170,11 @@ fun ShortsScreen(
 
         when {
             uiState.isLoading && uiState.shorts.isEmpty() -> {
-                FlowLoadingIndicator()
+                PebbleLoadingIndicator()
             }
 
             uiState.error != null && uiState.shorts.isEmpty() -> {
-                FlowErrorState(
+                PebbleErrorState(
                     error = uiState.error ?: stringResource(R.string.error_short_load),
                     onRetry = { viewModel.retry(source) },
                     modifier = Modifier.align(Alignment.Center),
@@ -262,7 +262,7 @@ fun ShortsScreen(
 
         if (showCommentsSheet) {
             DisposableEffect(Unit) { onDispose { sheetInsets.release() } }
-            FlowCommentsBottomSheet(
+            PebbleCommentsBottomSheet(
                 comments = visibleComments,
                 isLoading = isLoadingComments,
                 selectedFilter = commentSortFilter,
@@ -311,7 +311,7 @@ fun ShortsScreen(
             DisposableEffect(Unit) { onDispose { sheetInsets.release() } }
             val safeIndex = uiState.currentIndex.coerceIn(0, uiState.shorts.size - 1)
             val short = uiState.shorts[safeIndex]
-            FlowDescriptionBottomSheet(
+            PebbleDescriptionBottomSheet(
                 video = short.toVideo(),
                 descriptionPage = descriptionPages[short.id],
                 expandedHeight = sheetExpandedHeight,

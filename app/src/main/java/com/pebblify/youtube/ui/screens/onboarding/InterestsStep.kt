@@ -22,8 +22,8 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.data.recommendation.NeuroTopicCatalog
 import com.pebblify.youtube.data.recommendation.TopicCategory
-import com.pebblify.youtube.ui.components.shared.FlowPillChip
-import com.pebblify.youtube.ui.components.shared.FlowPillSection
+import com.pebblify.youtube.ui.components.shared.PebblePillChip
+import com.pebblify.youtube.ui.components.shared.PebblePillSection
 import com.pebblify.youtube.ui.components.topicCategoryIcon
 import com.pebblify.youtube.ui.components.topicCategoryNameRes
 import kotlinx.coroutines.delay
@@ -85,13 +85,13 @@ private fun InterestCategorySection(
     selectedTopics: Set<String>,
     onTopicToggle: (String) -> Unit,
 ) {
-    FlowPillSection(
+    PebblePillSection(
         title = stringResource(topicCategoryNameRes(category.name)),
         icon = topicCategoryIcon(category.icon),
         selectedCount = category.topics.count(selectedTopics::contains),
     ) {
         category.topics.forEach { topic ->
-            FlowPillChip(
+            PebblePillChip(
                 label = topic,
                 selected = selectedTopics.contains(topic),
                 onClick = { onTopicToggle(topic) },

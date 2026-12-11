@@ -43,8 +43,8 @@ import com.pebblify.youtube.ui.components.search.SearchResultActions
 import com.pebblify.youtube.ui.components.search.SearchResults
 import com.pebblify.youtube.ui.components.search.SearchShortsGrid
 import com.pebblify.youtube.ui.components.shared.FeedGridSkeleton
-import com.pebblify.youtube.ui.components.shared.FlowEmptyState
-import com.pebblify.youtube.ui.components.shared.FlowErrorState
+import com.pebblify.youtube.ui.components.shared.PebbleEmptyState
+import com.pebblify.youtube.ui.components.shared.PebbleErrorState
 import com.pebblify.youtube.ui.components.shared.RetryWhenBackOnline
 import com.pebblify.youtube.ui.components.shared.SubscriptionBellViewModel
 import com.pebblify.youtube.ui.components.shared.quickactions.QuickActionsViewModel
@@ -171,14 +171,14 @@ internal fun ColumnScope.SearchResultsBody(
             }
 
             refreshState is LoadState.Error && pagingItems.itemCount == 0 -> {
-                FlowErrorState(
+                PebbleErrorState(
                     error = stringResource(LoadErrorKind.of(refreshState.error).messageRes(R.string.search_failed)),
                     onRetry = pagingItems::retry,
                 )
             }
 
             pagingItems.itemCount == 0 -> {
-                FlowEmptyState(
+                PebbleEmptyState(
                     title = stringResource(filters.emptyResultsRes()),
                     icon = PebblifyIcons.Search,
                 )

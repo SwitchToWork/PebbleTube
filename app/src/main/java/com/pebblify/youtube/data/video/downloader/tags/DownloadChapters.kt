@@ -27,7 +27,7 @@ object DownloadChapters {
             .sortedBy { it.startTimeSeconds }
             .distinctBy { it.startTimeSeconds }
             .take(MAX_CHAPTERS)
-            .map { DownloadChapter(FlowTagFields.truncate(it.title.trim(), TITLE_MAX_CHARS), it.startTimeSeconds) }
+            .map { DownloadChapter(PebbleTagFields.truncate(it.title.trim(), TITLE_MAX_CHARS), it.startTimeSeconds) }
 
     fun encode(chapters: List<DownloadChapter>): String = json.encodeToString(listSerializer, chapters)
 

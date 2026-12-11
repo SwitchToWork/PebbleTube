@@ -19,9 +19,9 @@ import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
 import com.pebblify.youtube.data.translation.TranslationServerType
 import com.pebblify.youtube.data.translation.TranslationSettings
-import com.pebblify.youtube.ui.components.shared.FlowAlertDialog
-import com.pebblify.youtube.ui.components.shared.FlowConnectedToggleGroup
-import com.pebblify.youtube.ui.components.shared.FlowToggleOption
+import com.pebblify.youtube.ui.components.shared.PebbleAlertDialog
+import com.pebblify.youtube.ui.components.shared.PebbleConnectedToggleGroup
+import com.pebblify.youtube.ui.components.shared.PebbleToggleOption
 
 private val FieldSpacing = 8.dp
 
@@ -39,20 +39,20 @@ internal fun TranslationServerDialog(
     var url by rememberSaveable { mutableStateOf(initial.serverUrl.orEmpty()) }
     var apiKey by rememberSaveable { mutableStateOf(initial.apiKey.orEmpty()) }
     var invalid by rememberSaveable { mutableStateOf(false) }
-    FlowAlertDialog(
+    PebbleAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.translation_server_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(FieldSpacing)) {
                 Text(stringResource(R.string.translation_server_dialog_body), style = MaterialTheme.typography.bodyMedium)
-                FlowConnectedToggleGroup(
+                PebbleConnectedToggleGroup(
                     options =
                         listOf(
-                            FlowToggleOption(
+                            PebbleToggleOption(
                                 TranslationServerType.LIBRETRANSLATE,
                                 stringResource(R.string.translation_server_libretranslate),
                             ),
-                            FlowToggleOption(TranslationServerType.LINGVA, stringResource(R.string.translation_server_lingva)),
+                            PebbleToggleOption(TranslationServerType.LINGVA, stringResource(R.string.translation_server_lingva)),
                         ),
                     selected = type,
                     onSelected = { type = it },

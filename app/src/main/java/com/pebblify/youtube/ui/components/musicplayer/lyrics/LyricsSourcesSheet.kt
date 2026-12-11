@@ -36,7 +36,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
 import com.pebblify.youtube.data.lyrics.LyricsCandidate
-import com.pebblify.youtube.ui.components.shared.FlowSpinner
+import com.pebblify.youtube.ui.components.shared.PebbleSpinner
 import com.pebblify.youtube.ui.components.shared.rememberFlowSheetState
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
@@ -75,7 +75,7 @@ internal fun LyricsSourcesSheet(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(14.dp),
                     ) {
-                        FlowSpinner(
+                        PebbleSpinner(
                             modifier = Modifier.size(30.dp),
                             color = MaterialTheme.colorScheme.primary,
                         )
@@ -121,7 +121,7 @@ internal fun LyricsSourcesSheet(
                                             .padding(vertical = 10.dp),
                                     contentAlignment = Alignment.Center,
                                 ) {
-                                    FlowSpinner(
+                                    PebbleSpinner(
                                         modifier = Modifier.size(26.dp),
                                         color = MaterialTheme.colorScheme.primary,
                                     )

@@ -2,7 +2,7 @@ package com.pebblify.youtube.ui
 
 import com.pebblify.youtube.ui.components.layout.navigation.DOWNLOADS_ROUTE
 import com.pebblify.youtube.ui.components.layout.navigation.DOWNLOADS_TAB_ROUTE
-import com.pebblify.youtube.ui.components.layout.navigation.FlowTab
+import com.pebblify.youtube.ui.components.layout.navigation.PebbleTab
 import com.pebblify.youtube.ui.components.layout.navigation.LOCAL_MEDIA_ROUTE
 import com.pebblify.youtube.ui.components.layout.navigation.LOCAL_MEDIA_TAB_ROUTE
 import com.pebblify.youtube.ui.screens.recap.RecapRoutes
@@ -15,7 +15,7 @@ import org.junit.Test
 class RouteKeysTest {
     @Test
     fun everyTabRootIsItsOwnKey() {
-        FlowTab.entries.filter { it != FlowTab.Shorts && it != FlowTab.Search }.forEach { tab ->
+        PebbleTab.entries.filter { it != PebbleTab.Shorts && it != PebbleTab.Search }.forEach { tab ->
             assertEquals(tab.route, routeKeyFor(tab.route))
         }
     }

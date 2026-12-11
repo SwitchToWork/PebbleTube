@@ -29,13 +29,13 @@ import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.ui.components.layout.LocalFlowBottomInsets
 import com.pebblify.youtube.ui.components.layout.floatAboveBottomChrome
 import com.pebblify.youtube.ui.components.layout.flowBottomContentPadding
-import com.pebblify.youtube.ui.components.layout.topbar.FlowGlobalActionsMode
-import com.pebblify.youtube.ui.components.layout.topbar.FlowTopBar
-import com.pebblify.youtube.ui.components.shared.FlowMaxContentWidth
+import com.pebblify.youtube.ui.components.layout.topbar.PebbleGlobalActionsMode
+import com.pebblify.youtube.ui.components.layout.topbar.PebbleTubeTopBar
+import com.pebblify.youtube.ui.components.shared.PebbleMaxContentWidth
 import com.pebblify.youtube.ui.components.shared.LocalDpadNavigation
 import kotlinx.coroutines.flow.first
 
-internal val SettingsMaxContentWidth = FlowMaxContentWidth
+internal val SettingsMaxContentWidth = PebbleMaxContentWidth
 internal val SettingsHorizontalPadding = 20.dp
 private val SettingsBottomSpacing = 32.dp
 
@@ -86,12 +86,12 @@ fun SettingsPage(
         contentWindowInsets = WindowInsets(0.dp),
         containerColor = androidx.compose.ui.graphics.Color.Transparent,
         topBar = {
-            FlowTopBar(
+            PebbleTubeTopBar(
                 title = title,
                 subtitle = subtitle,
                 onBack = onBack,
                 actions = actions,
-                globalActions = FlowGlobalActionsMode.None,
+                globalActions = PebbleGlobalActionsMode.None,
             )
         },
         snackbarHost = {

@@ -28,7 +28,7 @@ import androidx.compose.ui.semantics.semantics
 import com.pebblify.youtube.R
 import com.pebblify.youtube.data.model.PlaylistInfo
 import com.pebblify.youtube.ui.components.layout.flowBottomContentPadding
-import com.pebblify.youtube.ui.components.shared.FlowReorderButtons
+import com.pebblify.youtube.ui.components.shared.PebbleReorderButtons
 import com.pebblify.youtube.ui.components.shared.LocalDpadNavigation
 import com.pebblify.youtube.ui.components.shared.ReorderHandle
 import sh.calvin.reorderable.ReorderableItem
@@ -98,7 +98,7 @@ internal fun PlaylistsReorderList(
                             },
                         trailing = {
                             if (LocalDpadNavigation.current) {
-                                FlowReorderButtons(
+                                PebbleReorderButtons(
                                     onMoveUp = if (index > 0) ({ move(index, index - 1) }) else null,
                                     onMoveDown = if (index < ordered.lastIndex) ({ move(index, index + 1) }) else null,
                                 )

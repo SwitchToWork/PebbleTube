@@ -10,7 +10,7 @@ import com.pebblify.youtube.data.local.notifyingIds
 import com.pebblify.youtube.data.model.Channel
 import com.pebblify.youtube.data.paging.ChannelSearch
 import com.pebblify.youtube.data.recommendation.ChannelMemoryRepository
-import com.pebblify.youtube.data.recommendation.FlowNeuroEngine
+import com.pebblify.youtube.data.recommendation.PebbleNeuroEngine
 import com.pebblify.youtube.data.recommendation.NeighbourChannel
 import com.pebblify.youtube.data.recommendation.NeighbourChannelsRepository
 import com.pebblify.youtube.data.recommendation.RememberedChannel
@@ -80,14 +80,14 @@ internal class DiscoverChannelsViewModel
 
         private val local =
             flow {
-                val brain = FlowNeuroEngine.getBrainSnapshot()
+                val brain = PebbleNeuroEngine.getBrainSnapshot()
                 val topics =
                     (
                         brain.preferredTopics +
                             brain.globalVector.topics.entries
                                 .sortedByDescending { it.value }
                                 .map { it.key }
-                    ).filterNot { it in brain.blockedTopics || FlowNeuroEngine.specificity(it) < QUICK_SEARCH_MIN_SPECIFICITY }
+                    ).filterNot { it in brain.blockedTopics || PebbleNeuroEngine.specificity(it) < QUICK_SEARCH_MIN_SPECIFICITY }
                         .distinct()
                         .take(MAX_QUICK_SEARCHES)
                 val followed = subscriptions.getAllSubscriptions().first().associate { it.channelId to it.channelName }

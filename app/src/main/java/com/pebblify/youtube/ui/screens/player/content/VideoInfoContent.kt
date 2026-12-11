@@ -17,7 +17,7 @@ import com.pebblify.youtube.data.localmedia.LocalMediaIds
 import com.pebblify.youtube.data.model.Comment
 import com.pebblify.youtube.data.model.Video
 import com.pebblify.youtube.player.EnhancedPlayerManager
-import com.pebblify.youtube.ui.components.shared.FlowNoteEditorDialog
+import com.pebblify.youtube.ui.components.shared.PebbleNoteEditorDialog
 import com.pebblify.youtube.ui.components.shared.SaveVideoSheet
 import com.pebblify.youtube.ui.components.shared.card.isWatchedProgress
 import com.pebblify.youtube.ui.components.shared.card.rememberWatchProgress
@@ -259,7 +259,7 @@ internal fun VideoInfoContent(
 
     if (showNoteEditor && videoNotesEnabled) {
         val insertPositionMs = remember { EnhancedPlayerManager.getInstance().getCurrentPosition().takeUnless { video.isLive } }
-        FlowNoteEditorDialog(
+        PebbleNoteEditorDialog(
             initialText = videoNote.orEmpty(),
             title = stringResource(R.string.note_video_title),
             onSave = { text -> viewModel.saveVideoNote(video.id, text) },

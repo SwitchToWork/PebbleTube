@@ -26,9 +26,9 @@ import com.pebblify.youtube.player.QualityOption
 import com.pebblify.youtube.player.SubtitleOption
 import com.pebblify.youtube.player.state.SubtitleOrigin
 import com.pebblify.youtube.player.stream.VideoCodecUtils
-import com.pebblify.youtube.ui.components.shared.FlowNavRow
-import com.pebblify.youtube.ui.components.shared.FlowRowGroup
-import com.pebblify.youtube.ui.components.shared.FlowSelectionRow
+import com.pebblify.youtube.ui.components.shared.PebbleTubeNavRow
+import com.pebblify.youtube.ui.components.shared.PebbleRowGroup
+import com.pebblify.youtube.ui.components.shared.PebbleSelectionRow
 import com.pebblify.youtube.ui.components.shared.MediaAudioTrackRow
 import com.pebblify.youtube.ui.components.shared.MediaPlaybackSpeedPicker
 import com.pebblify.youtube.ui.components.shared.MediaQualitySelectorContent
@@ -81,8 +81,8 @@ internal fun PlayerSettingsQualityPage(
     }
     if (onStreamOnline != null) {
         Spacer(modifier = Modifier.height(SubtitleStyleRowSpacing))
-        FlowRowGroup {
-            FlowNavRow(
+        PebbleRowGroup {
+            PebbleTubeNavRow(
                 title = stringResource(R.string.quality_stream_online),
                 supportingText = stringResource(R.string.quality_stream_online_summary),
                 leadingIcon = PebblifyIcons.Cloud,
@@ -145,9 +145,9 @@ internal fun PlayerSettingsSphericalDragSpeedPage(
     currentSpeed: Float,
     onSpeedSelected: (Float) -> Unit,
 ) {
-    FlowRowGroup {
+    PebbleRowGroup {
         SPHERICAL_DRAG_SPEEDS.forEachIndexed { index, speed ->
-            FlowSelectionRow(
+            PebbleSelectionRow(
                 title = playbackSpeedLabel(speed),
                 selected = speed == currentSpeed,
                 shape = flowRowGroupShape(index, SPHERICAL_DRAG_SPEEDS.size),
@@ -163,7 +163,7 @@ internal fun PlayerSettingsAudioPage(
     currentAudioTrack: Int,
     onTrackSelected: (Int) -> Unit,
 ) {
-    FlowRowGroup {
+    PebbleRowGroup {
         availableAudioTracks.forEachIndexed { index, track ->
             MediaAudioTrackRow(
                 label = audioTrackDisplayLabel(track, index),
@@ -189,15 +189,15 @@ internal fun PlayerSettingsSubtitlesPage(
     onSubtitleOffsetChange: ((Long) -> Unit)? = null,
 ) {
     val rowCount = availableSubtitles.size + 1
-    FlowRowGroup {
-        FlowSelectionRow(
+    PebbleRowGroup {
+        PebbleSelectionRow(
             title = stringResource(R.string.off),
             selected = !subtitlesEnabled,
             shape = flowRowGroupShape(0, rowCount),
             onClick = onDisableSubtitles,
         )
         availableSubtitles.forEachIndexed { index, subtitle ->
-            FlowSelectionRow(
+            PebbleSelectionRow(
                 title = subtitleRowTitle(subtitle, index),
                 supportingText =
                     when (subtitle.origin) {
@@ -226,16 +226,16 @@ internal fun PlayerSettingsSubtitlesPage(
     }
     Spacer(modifier = Modifier.height(SubtitleStyleRowSpacing))
     val navRows = if (onAddSubtitleFile != null) 2 else 1
-    FlowRowGroup {
+    PebbleRowGroup {
         if (onAddSubtitleFile != null) {
-            FlowNavRow(
+            PebbleTubeNavRow(
                 title = stringResource(R.string.subtitle_add_file),
                 leadingIcon = Icons.Filled.FileOpen,
                 shape = flowRowGroupShape(0, navRows),
                 onClick = onAddSubtitleFile,
             )
         }
-        FlowNavRow(
+        PebbleTubeNavRow(
             title = stringResource(R.string.subtitle_style),
             leadingIcon = PebblifyIcons.Sliders,
             shape = flowRowGroupShape(navRows - 1, navRows),

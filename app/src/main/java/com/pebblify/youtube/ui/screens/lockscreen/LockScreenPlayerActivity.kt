@@ -22,7 +22,7 @@ import com.pebblify.youtube.data.local.AppFontPreferences
 import com.pebblify.youtube.data.local.LocalDataManager
 import com.pebblify.youtube.player.EnhancedMusicPlayerManager
 import com.pebblify.youtube.service.LockScreenPlayerLauncher
-import com.pebblify.youtube.ui.startup.FlowTheme
+import com.pebblify.youtube.ui.startup.PebbleTheme
 import com.pebblify.youtube.ui.startup.themeSettings
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
@@ -71,7 +71,7 @@ class LockScreenPlayerActivity : ComponentActivity() {
         val theme = LocalDataManager(applicationContext).themeSettings(appFontPreferences)
         setContent {
             val settings = theme.collectAsState(initial = null).value ?: return@setContent
-            FlowTheme(settings) {
+            PebbleTheme(settings) {
                 LockScreenPlayerScreen(onUnlock = ::unlock)
             }
         }

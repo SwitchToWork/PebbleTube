@@ -16,9 +16,9 @@ import com.pebblify.youtube.data.wellbeing.DailyLimitSettings
 import com.pebblify.youtube.ui.components.settings.SettingsListScope
 import com.pebblify.youtube.ui.components.settings.choice
 import com.pebblify.youtube.ui.components.settings.switch
-import com.pebblify.youtube.ui.components.shared.FlowAlertDialog
-import com.pebblify.youtube.ui.components.shared.FlowChoice
-import com.pebblify.youtube.ui.components.shared.FlowChoiceDialog
+import com.pebblify.youtube.ui.components.shared.PebbleAlertDialog
+import com.pebblify.youtube.ui.components.shared.PebbleChoice
+import com.pebblify.youtube.ui.components.shared.PebbleChoiceDialog
 import com.pebblify.youtube.ui.components.stats.spentTimeLabel
 import com.pebblify.youtube.ui.screens.settings.index.WellbeingIndex
 
@@ -53,10 +53,10 @@ internal fun DailyLimitMinutesDialog(
     onSelect: (Int) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    FlowChoiceDialog(
+    PebbleChoiceDialog(
         title = stringResource(R.string.daily_limit_time_title),
         description = stringResource(R.string.daily_limit_time_description),
-        options = DailyLimitPolicy.minuteChoices.map { FlowChoice(it, spentTimeLabel(it * MILLIS_PER_MINUTE)) },
+        options = DailyLimitPolicy.minuteChoices.map { PebbleChoice(it, spentTimeLabel(it * MILLIS_PER_MINUTE)) },
         selected = selected,
         onSelect = onSelect,
         onDismiss = onDismiss,
@@ -72,7 +72,7 @@ internal fun DailyLimitWaitDialog(
     onDismiss: () -> Unit,
 ) {
     val secondsLeft = rememberSecondsUntil(pending.waitEndsAt)
-    FlowAlertDialog(
+    PebbleAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.daily_limit_wait_title)) },
         text = { Text(stringResource(R.string.daily_limit_wait_body)) },

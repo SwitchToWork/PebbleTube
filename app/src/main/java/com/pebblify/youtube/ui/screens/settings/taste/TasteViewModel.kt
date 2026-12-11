@@ -13,8 +13,8 @@ import com.pebblify.youtube.data.local.dao.WatchHistoryDao
 import com.pebblify.youtube.data.recommendation.BlockedChannelNames
 import com.pebblify.youtube.data.recommendation.ChannelMemoryRepository
 import com.pebblify.youtube.data.recommendation.ContentVector
-import com.pebblify.youtube.data.recommendation.FlowNeuroEngine
-import com.pebblify.youtube.data.recommendation.FlowPersona
+import com.pebblify.youtube.data.recommendation.PebbleNeuroEngine
+import com.pebblify.youtube.data.recommendation.PebblePersona
 import com.pebblify.youtube.data.recommendation.NeighbourChannelsRepository
 import com.pebblify.youtube.data.recommendation.TimeBucket
 import com.pebblify.youtube.data.recommendation.UserBrain
@@ -108,7 +108,7 @@ data class HiddenContent(
 @Immutable
 data class TasteState(
     val loading: Boolean = true,
-    val persona: FlowPersona? = null,
+    val persona: PebblePersona? = null,
     val maturity: Float = 0f,
     val profile: TasteTraits? = null,
     val now: TasteTraits? = null,
@@ -182,16 +182,16 @@ class TasteViewModel
             topic: String,
             preferred: Boolean,
         ) = act {
-            if (preferred) FlowNeuroEngine.addPreferredTopic(context, topic) else FlowNeuroEngine.removePreferredTopic(context, topic)
+            if (preferred) PebbleNeuroEngine.addPreferredTopic(context, topic) else PebbleNeuroEngine.removePreferredTopic(context, topic)
         }
 
-        fun blockTopic(topic: String) = act { FlowNeuroEngine.addBlockedTopic(context, topic) }
+        fun blockTopic(topic: String) = act { PebbleNeuroEngine.addBlockedTopic(context, topic) }
 
-        fun unblockTopic(topic: String) = act { FlowNeuroEngine.removeBlockedTopic(context, topic) }
+        fun unblockTopic(topic: String) = act { PebbleNeuroEngine.removeBlockedTopic(context, topic) }
 
         fun blockChannel(channelId: String) =
             act {
-                FlowNeuroEngine.blockChannel(context, channelId)
+                PebbleNeuroEngine.blockChannel(context, channelId)
                 _state.value.channels
                     .firstOrNull { it.id == channelId && it.name != channelId }
                     ?.let { blockedNames.remember(channelId, it.name) }
@@ -199,7 +199,7 @@ class TasteViewModel
 
         fun unblockChannel(channelId: String) =
             act {
-                FlowNeuroEngine.unblockChannel(context, channelId)
+                PebbleNeuroEngine.unblockChannel(context, channelId)
                 blockedNames.forget(channelId)
             }
 
@@ -219,7 +219,7 @@ class TasteViewModel
                     if (missing.isEmpty()) return@launch
                     _state.update { it.copy(hidden = it.hidden.copy(resolvingNames = true)) }
                     try {
-                        val blocked = FlowNeuroEngine.getSavedBrainSnapshot().blockedChannels
+                        val blocked = PebbleNeuroEngine.getSavedBrainSnapshot().blockedChannels
                         blockedNames.resolve(missing, blocked) { names ->
                             _state.update { state ->
                                 val channels = state.hidden.channels.map { item -> names[item.id]?.let { item.copy(name = it) } ?: item }
@@ -244,7 +244,7 @@ class TasteViewModel
 
         fun resetVideoProfile() =
             act {
-                FlowNeuroEngine.resetBrain(context)
+                PebbleNeuroEngine.resetBrain(context)
                 preferences.setOnboardingDone(false)
                 homeSnapshots.clear()
                 neighbours.clear()
@@ -270,24 +270,24 @@ class TasteViewModel
         }
 
         private suspend fun load(): TasteState {
-            FlowNeuroEngine.initialize(context)
-            val brain = FlowNeuroEngine.getSavedBrainSnapshot()
+            PebbleNeuroEngine.initialize(context)
+            val brain = PebbleNeuroEngine.getSavedBrainSnapshot()
             val names = channelNames()
             val profile = runCatching { musicBrain.tasteProfile() }.getOrNull()
             return TasteState(
                 loading = false,
-                persona = FlowNeuroEngine.getPersona(brain),
+                persona = PebbleNeuroEngine.getPersona(brain),
                 maturity = (brain.totalInteractions / MATURE_INTERACTIONS).coerceIn(0f, 1f),
                 profile = brain.globalVector.traits(),
                 now = (brain.timeVectors[TimeBucket.current()] ?: ContentVector()).traits(),
-                picks = tastePicks(brain, FlowNeuroEngine.pickKeysByLabel(brain)),
-                topics = tasteTopics(brain, TOPIC_COUNT, FlowNeuroEngine.pickKeys(brain), FlowNeuroEngine::specificity),
+                picks = tastePicks(brain, PebbleNeuroEngine.pickKeysByLabel(brain)),
+                topics = tasteTopics(brain, TOPIC_COUNT, PebbleNeuroEngine.pickKeys(brain), PebbleNeuroEngine::specificity),
                 groups =
                     tasteGroups(
                         brain,
-                        runCatching { FlowNeuroEngine.interestClusters(brain) }.getOrDefault(emptyList()),
-                        FlowNeuroEngine.pickKeys(brain),
-                        FlowNeuroEngine::specificity,
+                        runCatching { PebbleNeuroEngine.interestClusters(brain) }.getOrDefault(emptyList()),
+                        PebbleNeuroEngine.pickKeys(brain),
+                        PebbleNeuroEngine::specificity,
                         GROUP_COUNT,
                     ),
                 channels = tasteChannels(brain, names),

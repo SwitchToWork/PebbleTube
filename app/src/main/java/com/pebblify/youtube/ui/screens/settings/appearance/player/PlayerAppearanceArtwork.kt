@@ -9,27 +9,27 @@ import com.pebblify.youtube.data.music.artwork.ArtworkSource
 import com.pebblify.youtube.ui.components.settings.SettingsGroupScope
 import com.pebblify.youtube.ui.components.settings.switch
 import com.pebblify.youtube.ui.components.settings.toggleGroup
-import com.pebblify.youtube.ui.components.shared.FlowToggleOption
+import com.pebblify.youtube.ui.components.shared.PebbleToggleOption
 import com.pebblify.youtube.ui.screens.settings.index.PlayerAppearanceIndex
 
 /** The choices the animated artwork rows offer, resolved once per screen. */
 @Immutable
 internal class ArtworkOptions(
-    val source: List<FlowToggleOption<ArtworkSource>>,
-    val canvasFirst: List<FlowToggleOption<Boolean>>,
-    val quality: List<FlowToggleOption<ArtworkLoopQuality>>,
+    val source: List<PebbleToggleOption<ArtworkSource>>,
+    val canvasFirst: List<PebbleToggleOption<Boolean>>,
+    val quality: List<PebbleToggleOption<ArtworkLoopQuality>>,
 )
 
 @Composable
 internal fun rememberArtworkOptions(): ArtworkOptions =
     ArtworkOptions(
-        source = ArtworkSource.entries.map { FlowToggleOption(it, stringResource(artworkSourceLabel(it))) },
+        source = ArtworkSource.entries.map { PebbleToggleOption(it, stringResource(artworkSourceLabel(it))) },
         canvasFirst =
             listOf(
-                FlowToggleOption(false, stringResource(R.string.player_appearance_animated_artwork_source_apple)),
-                FlowToggleOption(true, stringResource(R.string.player_appearance_animated_artwork_source_canvas)),
+                PebbleToggleOption(false, stringResource(R.string.player_appearance_animated_artwork_source_apple)),
+                PebbleToggleOption(true, stringResource(R.string.player_appearance_animated_artwork_source_canvas)),
             ),
-        quality = ArtworkLoopQuality.entries.map { FlowToggleOption(it, stringResource(artworkQualityLabel(it))) },
+        quality = ArtworkLoopQuality.entries.map { PebbleToggleOption(it, stringResource(artworkQualityLabel(it))) },
     )
 
 private fun artworkSourceLabel(source: ArtworkSource): Int =

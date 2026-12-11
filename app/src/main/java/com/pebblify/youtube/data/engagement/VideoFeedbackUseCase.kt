@@ -9,7 +9,7 @@ import com.pebblify.youtube.data.local.WatchLaterCleanup
 import com.pebblify.youtube.data.model.Video
 import com.pebblify.youtube.data.model.VideoCollaborator
 import com.pebblify.youtube.data.recommendation.BlockedChannelNames
-import com.pebblify.youtube.data.recommendation.FlowNeuroEngine
+import com.pebblify.youtube.data.recommendation.PebbleNeuroEngine
 import com.pebblify.youtube.data.recommendation.InteractionType
 import com.pebblify.youtube.data.repository.YouTubeRepository
 import com.pebblify.youtube.data.stats.LedgerAction
@@ -51,7 +51,7 @@ class VideoFeedbackUseCase
             if (playlistRepository.isInWatchLater(video.id)) return false
             playlistRepository.addToWatchLater(video)
             videoStats.onAction(LedgerAction.SAVE)
-            runCatching { FlowNeuroEngine.onVideoInteraction(context, video, InteractionType.SAVED) }
+            runCatching { PebbleNeuroEngine.onVideoInteraction(context, video, InteractionType.SAVED) }
             return true
         }
 
@@ -78,7 +78,7 @@ class VideoFeedbackUseCase
             val channelId = picked?.channelId ?: metadata?.channelId.orEmpty().ifBlank { video.channelId }
             check(channelId.isNotBlank()) { context.getString(R.string.channel_metadata_unavailable) }
             val channelName = picked?.name?.ifBlank { null } ?: metadata?.channelName.orEmpty().ifBlank { video.channelName }
-            FlowNeuroEngine.blockChannel(context, channelId)
+            PebbleNeuroEngine.blockChannel(context, channelId)
             blockedNames.remember(channelId, channelName)
             videoStats.onAction(LedgerAction.BLOCK_CHANNEL)
             FeedInvalidationBus.emit(FeedInvalidationBus.Event.ChannelBlocked(channelId, video.id))
@@ -86,26 +86,26 @@ class VideoFeedbackUseCase
         }
 
         suspend fun unblockChannel(channelId: String) {
-            FlowNeuroEngine.unblockChannel(context, channelId)
+            PebbleNeuroEngine.unblockChannel(context, channelId)
             blockedNames.forget(channelId)
         }
 
         suspend fun markNotInterested(video: Video): FeedbackUndo {
-            val brain = FlowNeuroEngine.markNotInterested(context, video)
+            val brain = PebbleNeuroEngine.markNotInterested(context, video)
             videoStats.onAction(LedgerAction.NOT_INTERESTED)
             FeedInvalidationBus.emit(FeedInvalidationBus.Event.NotInterested(video.id, video.channelId))
             return FeedbackUndo(video, brain = brain, ledger = LedgerAction.NOT_INTERESTED, returnsToFeeds = true)
         }
 
         suspend fun markInterested(video: Video): FeedbackUndo {
-            val brain = FlowNeuroEngine.onVideoInteraction(context, video, InteractionType.LIKED, percentWatched = 0f)
+            val brain = PebbleNeuroEngine.onVideoInteraction(context, video, InteractionType.LIKED, percentWatched = 0f)
             return FeedbackUndo(video, brain = brain)
         }
 
         /** Records [video] as watched to the end, so every card shows it full and the engine learns from it. */
         suspend fun markWatched(video: Video): FeedbackUndo {
             val history = HistoryBefore(viewHistory.getEntries(listOf(video.id)).firstOrNull())
-            val brain = FlowNeuroEngine.onVideoInteraction(context, video, InteractionType.WATCHED, percentWatched = 1.0f)
+            val brain = PebbleNeuroEngine.onVideoInteraction(context, video, InteractionType.WATCHED, percentWatched = 1.0f)
             val durationMs = if (video.duration > 0) video.duration * 1000L else 1000L
             viewHistory.savePlaybackPosition(
                 videoId = video.id,
@@ -141,7 +141,7 @@ class VideoFeedbackUseCase
                 if (entry == null) viewHistory.clearVideoHistory(undo.video.id) else viewHistory.restoreEntry(entry)
             }
             undo.ledger?.let(videoStats::onActionUndone)
-            undo.brain?.let { FlowNeuroEngine.revert(context, it) }
+            undo.brain?.let { PebbleNeuroEngine.revert(context, it) }
             if (undo.returnsToFeeds) FeedInvalidationBus.emit(FeedInvalidationBus.Event.Restored(undo.video))
         }
     }

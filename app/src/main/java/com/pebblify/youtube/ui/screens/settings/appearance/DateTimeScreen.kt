@@ -21,7 +21,7 @@ import com.pebblify.youtube.R
 import com.pebblify.youtube.ui.components.settings.SettingsPage
 import com.pebblify.youtube.ui.components.settings.option
 import com.pebblify.youtube.ui.components.settings.toggleGroup
-import com.pebblify.youtube.ui.components.shared.FlowToggleOption
+import com.pebblify.youtube.ui.components.shared.PebbleToggleOption
 import com.pebblify.youtube.ui.components.shared.rememberDateLabels
 import com.pebblify.youtube.ui.screens.settings.index.DateTimeIndex
 import com.pebblify.youtube.utils.DateContext
@@ -84,10 +84,10 @@ internal fun DateTimeScreen(
         }
     val overrideOptions =
         listOf(
-            FlowToggleOption(DateContextMode.DEFAULT, stringResource(R.string.datetime_override_default)),
-            FlowToggleOption(DateContextMode.RELATIVE, stringResource(R.string.datetime_override_relative)),
-            FlowToggleOption(DateContextMode.EXACT, stringResource(R.string.datetime_override_exact)),
-            FlowToggleOption(DateContextMode.BOTH, stringResource(R.string.datetime_override_both)),
+            PebbleToggleOption(DateContextMode.DEFAULT, stringResource(R.string.datetime_override_default)),
+            PebbleToggleOption(DateContextMode.RELATIVE, stringResource(R.string.datetime_override_relative)),
+            PebbleToggleOption(DateContextMode.EXACT, stringResource(R.string.datetime_override_exact)),
+            PebbleToggleOption(DateContextMode.BOTH, stringResource(R.string.datetime_override_both)),
         )
 
     SettingsPage(

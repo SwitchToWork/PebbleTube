@@ -39,8 +39,8 @@ import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
 import com.pebblify.youtube.data.model.Channel
 import com.pebblify.youtube.ui.components.layout.flowBottomContentPadding
-import com.pebblify.youtube.ui.components.shared.FlowConnectedToggleGroup
-import com.pebblify.youtube.ui.components.shared.FlowToggleOption
+import com.pebblify.youtube.ui.components.shared.PebbleConnectedToggleGroup
+import com.pebblify.youtube.ui.components.shared.PebbleToggleOption
 
 private val ContentHorizontalPadding = 16.dp
 private val SelectorVerticalPadding = 8.dp
@@ -122,15 +122,15 @@ internal fun SubscriptionsManageContent(
     )
 
     Column(modifier = modifier.fillMaxSize()) {
-        FlowConnectedToggleGroup(
+        PebbleConnectedToggleGroup(
             options =
                 listOf(
-                    FlowToggleOption(
+                    PebbleToggleOption(
                         value = 0,
                         label = stringResource(R.string.video),
                         icon = Icons.Default.OndemandVideo,
                     ),
-                    FlowToggleOption(
+                    PebbleToggleOption(
                         value = 1,
                         label = stringResource(R.string.subscriptions_music_chip_label),
                         icon = PebblifyIcons.MusicNote,

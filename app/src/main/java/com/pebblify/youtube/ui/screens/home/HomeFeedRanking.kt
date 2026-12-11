@@ -1,7 +1,7 @@
 package com.pebblify.youtube.ui.screens.home
 
 import com.pebblify.youtube.data.model.Video
-import com.pebblify.youtube.data.recommendation.FlowPersona
+import com.pebblify.youtube.data.recommendation.PebblePersona
 import com.pebblify.youtube.data.recommendation.UserBrain
 import kotlinx.coroutines.flow.map
 
@@ -36,15 +36,15 @@ internal data class FeedTasteProfile(
 
 internal fun feedTasteProfile(
     brain: UserBrain,
-    persona: FlowPersona,
+    persona: PebblePersona,
 ): FeedTasteProfile {
     val comfort =
         when (persona) {
-            FlowPersona.DEEP_DIVER, FlowPersona.SCHOLAR,
-            FlowPersona.BINGER, FlowPersona.AUDIOPHILE,
+            PebblePersona.DEEP_DIVER, PebblePersona.SCHOLAR,
+            PebblePersona.BINGER, PebblePersona.AUDIOPHILE,
             -> 0
 
-            FlowPersona.SKIMMER -> DURATION_COMFORT_SKIMMER_SEC
+            PebblePersona.SKIMMER -> DURATION_COMFORT_SKIMMER_SEC
 
             else -> DURATION_COMFORT_DEFAULT_SEC
         }

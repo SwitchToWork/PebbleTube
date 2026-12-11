@@ -46,9 +46,9 @@ import com.pebblify.youtube.data.model.Video
 import com.pebblify.youtube.data.music.model.MusicTrack
 import com.pebblify.youtube.innertube.pages.MoodAndGenres
 import com.pebblify.youtube.ui.components.search.SearchSuggestionsPanel
-import com.pebblify.youtube.ui.components.shared.FlowConnectedToggleGroup
-import com.pebblify.youtube.ui.components.shared.FlowSearchField
-import com.pebblify.youtube.ui.components.shared.FlowToggleOption
+import com.pebblify.youtube.ui.components.shared.PebbleConnectedToggleGroup
+import com.pebblify.youtube.ui.components.shared.PebbleTubeSearchField
+import com.pebblify.youtube.ui.components.shared.PebbleToggleOption
 import com.pebblify.youtube.ui.components.shared.MediaKind
 import com.pebblify.youtube.ui.components.shared.quickactions.sharedQuickActionsViewModel
 import com.pebblify.youtube.ui.screens.music.MusicSearchBody
@@ -100,7 +100,7 @@ fun TvSearchScreen(
     val pagingItems = viewModel.searchResults.collectAsLazyPagingItems()
     val gridState = rememberLazyGridState()
     val text = state.textFieldState
-    val kinds = MediaKind.entries.map { FlowToggleOption(it, stringResource(it.labelRes), it.icon) }
+    val kinds = MediaKind.entries.map { PebbleToggleOption(it, stringResource(it.labelRes), it.icon) }
 
     // As on the phone: a query edited over finished results goes back to those results first.
     BackHandler(enabled = kind != MediaKind.Music && state.isTyping && uiState.query.isNotBlank()) { state.stopTyping() }
@@ -140,7 +140,7 @@ fun TvSearchScreen(
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                FlowSearchField(
+                PebbleTubeSearchField(
                     state = text,
                     placeholder = stringResource(R.string.search_videos_channels_placeholder),
                     onSearch = { submit() },
@@ -152,7 +152,7 @@ fun TvSearchScreen(
                         Icon(imageVector = PebblifyIcons.Mic, contentDescription = stringResource(R.string.voice_search_cd))
                     }
                 }
-                FlowConnectedToggleGroup(
+                PebbleConnectedToggleGroup(
                     options = kinds,
                     selected = kind,
                     onSelected = { kind = it },

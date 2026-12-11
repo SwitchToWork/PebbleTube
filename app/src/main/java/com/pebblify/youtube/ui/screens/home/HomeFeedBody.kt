@@ -43,7 +43,7 @@ import com.pebblify.youtube.ui.TabScrollEventBus
 import com.pebblify.youtube.ui.components.FeedGridLayout
 import com.pebblify.youtube.ui.components.shared.BackOnlineEffect
 import com.pebblify.youtube.ui.components.shared.FeedGridSkeleton
-import com.pebblify.youtube.ui.components.shared.FlowNewItemsButton
+import com.pebblify.youtube.ui.components.shared.PebbleNewItemsButton
 import com.pebblify.youtube.ui.components.shared.LocalNetworkOnline
 import com.pebblify.youtube.ui.screens.home.chips.HomeChipContent
 import com.pebblify.youtube.ui.screens.home.chips.HomeChipsState
@@ -263,7 +263,7 @@ internal fun HomeFeedBody(
                     showShorts = showShorts,
                     topPadding = topPadding,
                 )
-                FlowNewItemsButton(
+                PebbleNewItemsButton(
                     visible = uiState.pendingFeed != null && newVideosButtonEnabled,
                     label = stringResource(R.string.home_new_videos),
                     onClick = {
@@ -277,7 +277,7 @@ internal fun HomeFeedBody(
                             IntOffset(0, top.roundToInt().coerceAtLeast(statusBars.getTop(this)))
                         },
                 )
-                FlowNewItemsButton(
+                PebbleNewItemsButton(
                     visible = backOnline && uiState.pendingFeed == null,
                     onClick = {
                         backOnline = false

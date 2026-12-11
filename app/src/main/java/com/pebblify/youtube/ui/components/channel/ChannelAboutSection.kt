@@ -33,7 +33,7 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.pebblify.youtube.R
 import com.pebblify.youtube.innertube.pages.channel.ChannelHeader
-import com.pebblify.youtube.ui.components.shared.FlowSelectionContainer
+import com.pebblify.youtube.ui.components.shared.PebbleSelectionContainer
 import com.pebblify.youtube.ui.theme.extendedColors
 
 /**
@@ -65,7 +65,7 @@ internal fun ChannelAboutSection(header: ChannelHeader) {
         if (!header.description.isNullOrBlank()) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 ChannelAboutHeading(stringResource(R.string.about))
-                FlowSelectionContainer {
+                PebbleSelectionContainer {
                     Text(
                         text = header.description,
                         style = MaterialTheme.typography.bodyMedium,
@@ -125,7 +125,7 @@ internal fun ChannelAboutSection(header: ChannelHeader) {
             HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant, thickness = 0.5.dp)
             Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 ChannelAboutHeading(stringResource(R.string.channel_about_more_info))
-                FlowSelectionContainer {
+                PebbleSelectionContainer {
                     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                         moreInfo.forEach { (icon, value) ->
                             Row(

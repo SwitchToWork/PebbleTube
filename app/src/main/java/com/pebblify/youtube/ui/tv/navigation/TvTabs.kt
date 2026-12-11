@@ -1,7 +1,7 @@
 package com.pebblify.youtube.ui.tv.navigation
 
 import androidx.compose.runtime.Immutable
-import com.pebblify.youtube.ui.components.layout.navigation.FlowTab
+import com.pebblify.youtube.ui.components.layout.navigation.PebbleTab
 import com.pebblify.youtube.ui.components.layout.navigation.NavigationVisibility
 import com.pebblify.youtube.ui.components.layout.navigation.resolveDefaultFlowTab
 import com.pebblify.youtube.ui.components.layout.navigation.visibleFlowTabs
@@ -12,10 +12,10 @@ const val TV_SETTINGS_ROUTE = "settings"
 /** The rail's tabs in the user's order, and the tab the app opens on. */
 @Immutable
 data class TvNavigation(
-    val tabs: List<FlowTab>,
-    val startTab: FlowTab,
+    val tabs: List<PebbleTab>,
+    val startTab: PebbleTab,
 ) {
-    val rootRoutes: Set<String> get() = tabs.mapTo(mutableSetOf(), FlowTab::route) + TV_SETTINGS_ROUTE
+    val rootRoutes: Set<String> get() = tabs.mapTo(mutableSetOf(), PebbleTab::route) + TV_SETTINGS_ROUTE
 
     /**
      * The root whose pages are showing: the nearest root from the top of [stackRoutes]. A root brought back

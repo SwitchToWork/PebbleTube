@@ -15,25 +15,25 @@ import com.pebblify.youtube.ui.components.musicplayer.lyrics.lyricsGlowLabel
 import com.pebblify.youtube.ui.components.settings.SettingsListScope
 import com.pebblify.youtube.ui.components.settings.switch
 import com.pebblify.youtube.ui.components.settings.toggleGroup
-import com.pebblify.youtube.ui.components.shared.FlowToggleOption
+import com.pebblify.youtube.ui.components.shared.PebbleToggleOption
 import com.pebblify.youtube.ui.screens.settings.index.PlayerAppearanceIndex
 
 /** The choices the lyrics group offers, resolved once per screen. */
 @Immutable
 internal class LyricsLookOptions(
-    val animation: List<FlowToggleOption<LyricsAnimationStyle>>,
-    val glow: List<FlowToggleOption<LyricsGlow>>,
-    val background: List<FlowToggleOption<LyricsBackgroundStyle>>,
-    val alignment: List<FlowToggleOption<String>>,
+    val animation: List<PebbleToggleOption<LyricsAnimationStyle>>,
+    val glow: List<PebbleToggleOption<LyricsGlow>>,
+    val background: List<PebbleToggleOption<LyricsBackgroundStyle>>,
+    val alignment: List<PebbleToggleOption<String>>,
 )
 
 @Composable
 internal fun rememberLyricsLookOptions(): LyricsLookOptions =
     LyricsLookOptions(
-        animation = LyricsAnimationStyle.entries.map { FlowToggleOption(it, stringResource(lyricsAnimationLabel(it))) },
-        glow = LyricsGlow.entries.map { FlowToggleOption(it, stringResource(lyricsGlowLabel(it))) },
-        background = LyricsBackgroundStyle.entries.map { FlowToggleOption(it, stringResource(lyricsBackgroundLabel(it))) },
-        alignment = LyricsAlignments.map { FlowToggleOption(it, stringResource(lyricsAlignmentLabel(it))) },
+        animation = LyricsAnimationStyle.entries.map { PebbleToggleOption(it, stringResource(lyricsAnimationLabel(it))) },
+        glow = LyricsGlow.entries.map { PebbleToggleOption(it, stringResource(lyricsGlowLabel(it))) },
+        background = LyricsBackgroundStyle.entries.map { PebbleToggleOption(it, stringResource(lyricsBackgroundLabel(it))) },
+        alignment = LyricsAlignments.map { PebbleToggleOption(it, stringResource(lyricsAlignmentLabel(it))) },
     )
 
 /** How synced lyrics look and move, beside the music player's other looks. */

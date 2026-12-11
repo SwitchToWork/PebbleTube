@@ -23,9 +23,9 @@ import com.pebblify.youtube.ui.components.settings.SettingsPage
 import com.pebblify.youtube.ui.components.settings.choice
 import com.pebblify.youtube.ui.components.settings.info
 import com.pebblify.youtube.ui.components.settings.switch
-import com.pebblify.youtube.ui.components.shared.FlowChoice
-import com.pebblify.youtube.ui.components.shared.FlowChoiceDialog
-import com.pebblify.youtube.ui.components.shared.FlowNavRow
+import com.pebblify.youtube.ui.components.shared.PebbleChoice
+import com.pebblify.youtube.ui.components.shared.PebbleChoiceDialog
+import com.pebblify.youtube.ui.components.shared.PebbleTubeNavRow
 import com.pebblify.youtube.ui.screens.settings.index.LocalMediaIndex
 
 /** What Local media leaves out: voice notes and recordings, short audio, and folders the viewer hid. */
@@ -57,7 +57,7 @@ internal fun LocalMediaSettingsScreen(
             } else {
                 hidden.forEach { folder ->
                     row("local_media.folder.${folder.id}") { shape ->
-                        FlowNavRow(
+                        PebbleTubeNavRow(
                             title = folder.name,
                             onClick = { viewModel.showFolder(folder.id) },
                             leadingIcon = Icons.Filled.FolderOff,
@@ -75,9 +75,9 @@ internal fun LocalMediaSettingsScreen(
     }
 
     if (pickingMinimum) {
-        FlowChoiceDialog(
+        PebbleChoiceDialog(
             title = stringResource(R.string.local_setting_min_audio),
-            options = LocalMediaSettings.MIN_AUDIO_CHOICES.map { FlowChoice(it, minimumLabel(it)) },
+            options = LocalMediaSettings.MIN_AUDIO_CHOICES.map { PebbleChoice(it, minimumLabel(it)) },
             selected = settings.minAudioSeconds,
             onSelect = viewModel::setMinAudioSeconds,
             onDismiss = { pickingMinimum = false },

@@ -37,9 +37,9 @@ import com.pebblify.youtube.ui.components.music.sheet.toCollectionActionItem
 import com.pebblify.youtube.ui.components.search.searchHistoryItems
 import com.pebblify.youtube.ui.components.search.shownHistory
 import com.pebblify.youtube.ui.components.search.withoutShownHistory
-import com.pebblify.youtube.ui.components.shared.FlowEmptyState
-import com.pebblify.youtube.ui.components.shared.FlowErrorState
-import com.pebblify.youtube.ui.components.shared.FlowLoadingIndicator
+import com.pebblify.youtube.ui.components.shared.PebbleEmptyState
+import com.pebblify.youtube.ui.components.shared.PebbleErrorState
+import com.pebblify.youtube.ui.components.shared.PebbleLoadingIndicator
 import kotlinx.coroutines.launch
 
 private const val RECOMMENDED_SOURCE = "Recommended"
@@ -240,9 +240,9 @@ internal fun MusicSearchBody(
 
         val error = uiState.error
         if (uiState.isLoading) {
-            FlowLoadingIndicator()
+            PebbleLoadingIndicator()
         } else if (!hasResults && error != null) {
-            FlowErrorState(
+            PebbleErrorState(
                 error = error,
                 onRetry = {
                     val filter = uiState.activeFilter
@@ -250,7 +250,7 @@ internal fun MusicSearchBody(
                 },
             )
         } else if (!hasResults) {
-            FlowEmptyState(
+            PebbleEmptyState(
                 title = stringResource(R.string.music_search_no_results, query),
                 icon = Icons.Rounded.SearchOff,
             )

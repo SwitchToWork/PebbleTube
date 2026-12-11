@@ -63,7 +63,7 @@ import com.pebblify.youtube.data.music.model.MusicTrack
 import com.pebblify.youtube.data.recognition.RecognitionResult
 import com.pebblify.youtube.ui.components.music.common.rememberMusicArtworkColors
 import com.pebblify.youtube.ui.components.music.sheet.SaveSongSheet
-import com.pebblify.youtube.ui.components.shared.FlowPopIn
+import com.pebblify.youtube.ui.components.shared.PebblePopIn
 import com.pebblify.youtube.ui.components.shared.flowArtistShape
 import com.pebblify.youtube.ui.components.shared.flowHeroArtworkSize
 import com.pebblify.youtube.utils.shareLink
@@ -102,7 +102,7 @@ internal fun RecognitionResultCard(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            FlowPopIn(index = 0) {
+            PebblePopIn(index = 0) {
                 Surface(
                     shape = flowArtistShape(),
                     color = colors.tonalContainer,
@@ -194,7 +194,7 @@ internal fun RecognitionResultCard(
                     } else {
                         ResultButton(
                             icon = PebblifyIcons.Search,
-                            label = stringResource(R.string.search_in_flow),
+                            label = stringResource(R.string.search_in_pebble),
                             onClick = { onSearch(searchQuery) },
                             colors = primaryColors,
                             shapes = ButtonDefaults.shapes(),
@@ -266,7 +266,7 @@ private fun ResultOverflowMenu(
                     expanded = false
                     saving = true
                 }
-                MenuItem(PebblifyIcons.Search, stringResource(R.string.search_in_flow)) {
+                MenuItem(PebblifyIcons.Search, stringResource(R.string.search_in_pebble)) {
                     expanded = false
                     onSearch()
                 }

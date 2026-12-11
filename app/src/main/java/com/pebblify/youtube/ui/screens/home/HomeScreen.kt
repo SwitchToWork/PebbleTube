@@ -1,5 +1,6 @@
 package com.pebblify.youtube.ui.screens.home
 
+import com.pebblify.youtube.ui.pebble.ArtworkTheme
 import com.pebblify.youtube.ui.pebble.PebbleType
 
 import com.pebblify.youtube.ui.pebble.PebblifyIcons
@@ -55,12 +56,12 @@ import com.pebblify.youtube.ui.OnTabReselected
 import com.pebblify.youtube.ui.TabScrollEventBus
 import com.pebblify.youtube.ui.components.layout.LocalFlowBottomInsets
 import com.pebblify.youtube.ui.components.layout.floatAboveBottomChrome
-import com.pebblify.youtube.ui.components.layout.navigation.FlowTab
-import com.pebblify.youtube.ui.components.layout.topbar.FlowScrollAwayLayout
-import com.pebblify.youtube.ui.components.layout.topbar.FlowTopBar
+import com.pebblify.youtube.ui.components.layout.navigation.PebbleTab
+import com.pebblify.youtube.ui.components.layout.topbar.PebbleScrollAwayLayout
+import com.pebblify.youtube.ui.components.layout.topbar.PebbleTubeTopBar
 import com.pebblify.youtube.ui.components.layout.topbar.rememberFlowScrollAwayState
 import com.pebblify.youtube.ui.components.rememberFeedGridLayout
-import com.pebblify.youtube.ui.components.shared.FlowPullToRefreshBox
+import com.pebblify.youtube.ui.components.shared.PebblePullToRefreshBox
 import com.pebblify.youtube.ui.components.shared.card.LocalVideoCardThumbnailOverlay
 import com.pebblify.youtube.ui.screens.home.chips.HomeChipRow
 import com.pebblify.youtube.ui.utils.reachUnderStatusBar
@@ -107,6 +108,14 @@ fun HomeScreen(
     val refreshFailed = stringResource(R.string.home_refresh_failed)
     val retryLabel = stringResource(R.string.retry)
 
+    // The page takes its colour from the first thing on it, the way an album page takes its colour
+    // from the sleeve. Home is where a listener spends the most time and where the tint is most
+    // visible, so it is published from here rather than only from whatever is playing.
+    val artworkUrl = uiState.videos.firstOrNull()?.thumbnailUrl
+    LaunchedEffect(artworkUrl) {
+        ArtworkTheme.follow(artworkUrl, context)
+    }
+
     LaunchedEffect(viewModel) {
         viewModel.refreshFailures.collectLatest {
             val result = snackbarHostState.showSnackbar(refreshFailed, actionLabel = retryLabel, duration = SnackbarDuration.Short)
@@ -141,14 +150,14 @@ fun HomeScreen(
 
     val haptic = LocalHapticFeedback.current
     val homeLabel = stringResource(R.string.nav_home)
-    val deepFlowLabel = stringResource(R.string.deep_flow_mode_title)
-    val reselectHome: () -> Unit = { TabScrollEventBus.emitScrollToTop(FlowTab.Home.route) }
+    val deepFlowLabel = stringResource(R.string.deep_pebble_mode_title)
+    val reselectHome: () -> Unit = { TabScrollEventBus.emitScrollToTop(PebbleTab.Home.route) }
     val toggleDeepFlow: () -> Unit = {
         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
         coroutineScope.launch { DeepFlowManager.toggle(context) }
     }
     val logoClicks = Modifier.homeLogoClicks(homeLabel, deepFlowLabel, onClick = reselectHome, onLongClick = toggleDeepFlow)
-    OnTabReselected(FlowTab.Home.route) { headerState.show(headerSpec) }
+    OnTabReselected(PebbleTab.Home.route) { headerState.show(headerSpec) }
 
     Scaffold(
         modifier = modifier.fillMaxSize().reachUnderStatusBar(),
@@ -157,12 +166,12 @@ fun HomeScreen(
             SnackbarHost(snackbarHostState, Modifier.floatAboveBottomChrome(LocalFlowBottomInsets.current))
         },
     ) { padding ->
-        FlowScrollAwayLayout(
+        PebbleScrollAwayLayout(
             modifier = Modifier.padding(padding),
             state = headerState,
             hideOnScroll = topBarHideOnScroll,
             header = {
-                FlowTopBar(
+                PebbleTubeTopBar(
                     title = {
                         Text(
                             stringResource(R.string.app_name_uppercase),
@@ -171,7 +180,7 @@ fun HomeScreen(
                             // a page title and held to one line: a name that wraps to "PEBBLETU / BE"
                             // reads as a bug, and an ellipsis on a brand reads worse, so the size is
                             // what gives way.
-                            style = PebbleType.title.copy(fontSize = 21.sp, letterSpacing = 0.sp),
+                            style = PebbleType.title.copy(fontSize = 26.sp, letterSpacing = 0.sp),
                             maxLines = 1,
                             softWrap = false,
                             overflow = TextOverflow.Clip,
@@ -180,7 +189,7 @@ fun HomeScreen(
                     leading =
                         if (showAppLogoIcon) {
                             {
-                                FlowHeaderLogoIcon(
+                                PebbleHeaderLogoIcon(
                                     isDeepFlowActive = deepFlowActive,
                                     modifier = Modifier.size(34.dp).then(logoClicks),
                                 )
@@ -268,7 +277,7 @@ private fun ResettableHomePullToRefreshBox(
     content: @Composable BoxScope.() -> Unit,
 ) {
     key(resetKey) {
-        FlowPullToRefreshBox(
+        PebblePullToRefreshBox(
             isRefreshing = isRefreshing,
             onRefresh = onRefresh,
             indicatorTopPadding = indicatorTopPadding,

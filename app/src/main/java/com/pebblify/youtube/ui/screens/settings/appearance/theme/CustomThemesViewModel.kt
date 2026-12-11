@@ -9,7 +9,7 @@ import com.pebblify.youtube.data.local.CustomThemeCodec
 import com.pebblify.youtube.data.local.LocalDataManager
 import com.pebblify.youtube.ui.screens.settings.SettingsViewModel
 import com.pebblify.youtube.ui.theme.CustomTheme
-import com.pebblify.youtube.ui.theme.FlowPalettes
+import com.pebblify.youtube.ui.theme.PebblePalettes
 import com.pebblify.youtube.ui.theme.ThemeMode
 import com.pebblify.youtube.ui.theme.ThemeVariant
 import kotlinx.coroutines.Dispatchers
@@ -72,7 +72,7 @@ class CustomThemesViewModel
                 _message.value = CustomThemeMessage.LimitReached
                 return null
             }
-            val theme = CustomTheme.from(newId(), name, FlowPalettes.forMode(base))
+            val theme = CustomTheme.from(newId(), name, PebblePalettes.forMode(base))
             write { dataManager.saveCustomTheme(theme) }
             return theme.id
         }

@@ -35,8 +35,8 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.pebblify.youtube.ui.components.shared.FlowSheetHeader
-import com.pebblify.youtube.ui.components.shared.FlowSwitch
+import com.pebblify.youtube.ui.components.shared.PebbleTubeSheetHeader
+import com.pebblify.youtube.ui.components.shared.PebbleTubeSwitch
 import com.pebblify.youtube.ui.components.shared.rememberFlowSheetState
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
@@ -87,7 +87,7 @@ internal fun <T : Enum<T>> PlayerButtonsSheet(
         sheetState = rememberFlowSheetState(),
         containerColor = MaterialTheme.colorScheme.surface,
     ) {
-        FlowSheetHeader(
+        PebbleTubeSheetHeader(
             title = title,
             subtitle = subtitle,
             onClose = onDismiss,
@@ -171,6 +171,6 @@ private fun ButtonRow(
             color = if (enabled || checked) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.weight(1f),
         )
-        FlowSwitch(checked = checked, onCheckedChange = onCheckedChange, enabled = enabled)
+        PebbleTubeSwitch(checked = checked, onCheckedChange = onCheckedChange, enabled = enabled)
     }
 }

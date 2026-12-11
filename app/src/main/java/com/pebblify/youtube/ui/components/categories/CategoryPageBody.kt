@@ -10,7 +10,7 @@ import com.pebblify.youtube.innertube.pages.renderer.FeedItem
 import com.pebblify.youtube.innertube.pages.renderer.FeedShelf
 import com.pebblify.youtube.ui.components.FeedGridLayout
 import com.pebblify.youtube.ui.components.shared.FeedGridSkeleton
-import com.pebblify.youtube.ui.components.shared.FlowErrorState
+import com.pebblify.youtube.ui.components.shared.PebbleErrorState
 import com.pebblify.youtube.ui.screens.categories.CategoriesUiState
 
 /** One category page in whichever of its three shapes [state] holds, or its skeleton or error. */
@@ -36,7 +36,7 @@ internal fun CategoryPageBody(
         }
 
         error != null -> {
-            FlowErrorState(error = error, onRetry = onRetry)
+            PebbleErrorState(error = error, onRetry = onRetry)
         }
 
         state.sectionKind == ExploreSectionKind.CHART -> {

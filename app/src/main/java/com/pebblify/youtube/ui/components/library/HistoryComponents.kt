@@ -46,7 +46,7 @@ import com.pebblify.youtube.data.model.toVideo
 import com.pebblify.youtube.data.music.model.MusicTrack
 import com.pebblify.youtube.ui.components.layout.flowBottomContentPadding
 import com.pebblify.youtube.ui.components.shared.FastScrollbar
-import com.pebblify.youtube.ui.components.shared.FlowFilterChip
+import com.pebblify.youtube.ui.components.shared.PebbleFilterChip
 import com.pebblify.youtube.ui.components.shared.MediaRowAction
 import com.pebblify.youtube.ui.components.shared.MediaShortCard
 import com.pebblify.youtube.ui.components.shared.MediaThumbnailDefaults
@@ -91,7 +91,7 @@ internal fun HistoryFilterRow(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         items(items = visibleFilters, key = { it.name }) { filter ->
-            FlowFilterChip(
+            PebbleFilterChip(
                 label = filter.label(),
                 selected = selectedFilter == filter,
                 onClick = { onFilterSelected(filter) },
@@ -100,7 +100,7 @@ internal fun HistoryFilterRow(
 
         item(key = "sort") {
             Box {
-                FlowFilterChip(
+                PebbleFilterChip(
                     label = selectedSort.label(),
                     selected = selectedSort != HistorySort.Newest,
                     onClick = { sortExpanded = true },
@@ -124,7 +124,7 @@ internal fun HistoryFilterRow(
 
         item(key = "year") {
             Box {
-                FlowFilterChip(
+                PebbleFilterChip(
                     label = selectedYear?.toString() ?: stringResource(R.string.history_filter_all_years),
                     selected = selectedYear != null,
                     onClick = { yearExpanded = true },

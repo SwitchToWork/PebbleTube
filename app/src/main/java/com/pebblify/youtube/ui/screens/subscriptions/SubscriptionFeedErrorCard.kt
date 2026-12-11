@@ -28,7 +28,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
-import com.pebblify.youtube.utils.FlowDiagnostics
+import com.pebblify.youtube.utils.PebbleDiagnostics
 import com.pebblify.youtube.utils.copyPlainText
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -109,12 +109,12 @@ internal fun SubscriptionFeedErrorCard(
                             val report =
                                 withContext(Dispatchers.IO) {
                                     buildSubscriptionFailureReport(
-                                        deviceInfo = FlowDiagnostics.buildDeviceInfo(context),
+                                        deviceInfo = PebbleDiagnostics.buildDeviceInfo(context),
                                         failedChannelNames = failedChannelNames,
                                         failedChannelIds = failedChannelIds,
                                         failedChannelReasons = failedChannelReasons,
                                         sessionLogs =
-                                            FlowDiagnostics.readSessionLogs(SUBSCRIPTION_FAILURE_LOG_LINES),
+                                            PebbleDiagnostics.readSessionLogs(SUBSCRIPTION_FAILURE_LOG_LINES),
                                     )
                                 }
                             clipboard.copyPlainText(

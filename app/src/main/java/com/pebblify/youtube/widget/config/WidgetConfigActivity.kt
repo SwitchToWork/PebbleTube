@@ -13,7 +13,7 @@ import com.pebblify.youtube.data.local.AppFontPreferences
 import com.pebblify.youtube.data.local.LocalDataManager
 import com.pebblify.youtube.ui.screens.widgets.PlaylistConfigScreen
 import com.pebblify.youtube.ui.screens.widgets.QuickActionsConfigScreen
-import com.pebblify.youtube.ui.startup.FlowTheme
+import com.pebblify.youtube.ui.startup.PebbleTheme
 import com.pebblify.youtube.ui.startup.themeSettings
 import com.pebblify.youtube.widget.playlist.PlaylistWidgetReceiver
 import com.pebblify.youtube.widget.quickactions.QuickActionsWidgetReceiver
@@ -50,7 +50,7 @@ class WidgetConfigActivity : ComponentActivity() {
         val theme = LocalDataManager(applicationContext).themeSettings(appFontPreferences)
         setContent {
             val settings = theme.collectAsState(initial = null).value ?: return@setContent
-            FlowTheme(settings) {
+            PebbleTheme(settings) {
                 when (provider) {
                     QuickActionsWidgetReceiver::class.java.name -> QuickActionsConfigScreen(glanceId, onDone = ::done)
                     PlaylistWidgetReceiver::class.java.name -> PlaylistConfigScreen(glanceId, onDone = ::done)

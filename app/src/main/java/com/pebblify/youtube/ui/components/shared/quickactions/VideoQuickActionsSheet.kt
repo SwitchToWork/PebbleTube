@@ -41,7 +41,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pebblify.youtube.R
 import com.pebblify.youtube.data.model.Video
 import com.pebblify.youtube.data.model.VideoCollaborator
-import com.pebblify.youtube.ui.components.shared.FlowNavRow
+import com.pebblify.youtube.ui.components.shared.PebbleTubeNavRow
 import com.pebblify.youtube.ui.components.shared.LocalYouTubeFramesOnly
 import com.pebblify.youtube.ui.components.shared.MediaThumbnail
 import com.pebblify.youtube.ui.components.shared.SaveVideoSheet
@@ -297,7 +297,7 @@ private fun feedRows(
             onDismiss()
         },
         QuickActionRow("watched") { shape ->
-            FlowNavRow(
+            PebbleTubeNavRow(
                 title = stringResource(if (isWatched) R.string.mark_as_unwatched else R.string.mark_as_watched),
                 leadingIcon = if (isWatched) PebblifyIcons.Hidden else PebblifyIcons.Eye,
                 onClick = {
@@ -311,7 +311,7 @@ private fun feedRows(
             )
         },
         QuickActionRow("block") { shape ->
-            FlowNavRow(
+            PebbleTubeNavRow(
                 title = stringResource(R.string.dont_show_channel),
                 supportingText = stringResource(R.string.dont_show_channel_desc),
                 leadingIcon = PebblifyIcons.Block,
@@ -330,7 +330,7 @@ private fun feedRows(
         },
         if (reportAi && video.channelId.isNotBlank()) {
             QuickActionRow("report_ai") { shape ->
-                FlowNavRow(
+                PebbleTubeNavRow(
                     title = stringResource(R.string.ai_report_action),
                     leadingIcon = Icons.Filled.Flag,
                     onClick = onReportAi,
@@ -367,7 +367,7 @@ private fun moreRows(
             }
         },
         QuickActionRow("details") { shape ->
-            FlowNavRow(
+            PebbleTubeNavRow(
                 title = stringResource(R.string.details_metadata),
                 leadingIcon = PebblifyIcons.Info,
                 onClick = onOpenDetails,
@@ -387,7 +387,7 @@ internal fun actionRow(
     onClick: () -> Unit,
 ): QuickActionRow =
     QuickActionRow(key) { shape ->
-        FlowNavRow(
+        PebbleTubeNavRow(
             title = title,
             supportingText = supporting,
             leadingIcon = icon,
