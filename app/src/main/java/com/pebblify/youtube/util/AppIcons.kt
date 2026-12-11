@@ -16,7 +16,7 @@ object AppIcons {
     const val NAMESPACE = "com.pebblify.youtube"
 
     /** The alias enabled by default in the manifest. Used as a safe fallback. */
-    const val DEFAULT_SUFFIX = ".IconPtStone"
+    const val DEFAULT_SUFFIX = ".IconPtSageLight"
 
     /**
      * Every launcher alias, in manifest declaration order. A shipped alias is never removed or renamed:
@@ -25,34 +25,31 @@ object AppIcons {
      */
     val ALL: List<LauncherIcon> =
         listOf(
-            LauncherIcon(".IconPtStone", R.string.icon_name_pt_stone, R.mipmap.ic_launcher_pt_stone),
-            LauncherIcon(".IconPtStoneBlack", R.string.icon_name_pt_stoneblack, R.mipmap.ic_launcher_pt_stoneblack),
-            LauncherIcon(".IconPtStoneWhite", R.string.icon_name_pt_stonewhite, R.mipmap.ic_launcher_pt_stonewhite),
+            LauncherIcon(".IconPtSageLight", R.string.icon_name_pt_stonesagelight, R.mipmap.ic_launcher_pt_stonesagelight),
+            LauncherIcon(".IconPtSageDark", R.string.icon_name_pt_stonesagedark, R.mipmap.ic_launcher_pt_stonesagedark),
+            LauncherIcon(".IconPtAmberLight", R.string.icon_name_pt_stoneamberlight, R.mipmap.ic_launcher_pt_stoneamberlight),
+            LauncherIcon(".IconPtAmberDark", R.string.icon_name_pt_stoneamberdark, R.mipmap.ic_launcher_pt_stoneamberdark),
+            LauncherIcon(".IconPtClayLight", R.string.icon_name_pt_stoneclaylight, R.mipmap.ic_launcher_pt_stoneclaylight),
+            LauncherIcon(".IconPtClayDark", R.string.icon_name_pt_stoneclaydark, R.mipmap.ic_launcher_pt_stoneclaydark),
+            LauncherIcon(".IconPtRoseLight", R.string.icon_name_pt_stoneroselight, R.mipmap.ic_launcher_pt_stoneroselight),
+            LauncherIcon(".IconPtRoseDark", R.string.icon_name_pt_stonerosedark, R.mipmap.ic_launcher_pt_stonerosedark),
+            LauncherIcon(".IconPtLavenderLight", R.string.icon_name_pt_stonelavenderlight, R.mipmap.ic_launcher_pt_stonelavenderlight),
+            LauncherIcon(".IconPtLavenderDark", R.string.icon_name_pt_stonelavenderdark, R.mipmap.ic_launcher_pt_stonelavenderdark),
+            LauncherIcon(".IconPtOceanLight", R.string.icon_name_pt_stoneoceanlight, R.mipmap.ic_launcher_pt_stoneoceanlight),
+            LauncherIcon(".IconPtOceanDark", R.string.icon_name_pt_stoneoceandark, R.mipmap.ic_launcher_pt_stoneoceandark),
+            LauncherIcon(".IconPtRedLight", R.string.icon_name_pt_stoneredlight, R.mipmap.ic_launcher_pt_stoneredlight),
+            LauncherIcon(".IconPtRedDark", R.string.icon_name_pt_stonereddark, R.mipmap.ic_launcher_pt_stonereddark),
+            LauncherIcon(".IconPtGreenLight", R.string.icon_name_pt_stonegreenlight, R.mipmap.ic_launcher_pt_stonegreenlight),
+            LauncherIcon(".IconPtGreenDark", R.string.icon_name_pt_stonegreendark, R.mipmap.ic_launcher_pt_stonegreendark),
+            LauncherIcon(".IconPtMintLight", R.string.icon_name_pt_stonemintlight, R.mipmap.ic_launcher_pt_stonemintlight),
+            LauncherIcon(".IconPtMintDark", R.string.icon_name_pt_stonemintdark, R.mipmap.ic_launcher_pt_stonemintdark),
+            LauncherIcon(".IconPtCyanLight", R.string.icon_name_pt_stonecyanlight, R.mipmap.ic_launcher_pt_stonecyanlight),
+            LauncherIcon(".IconPtCyanDark", R.string.icon_name_pt_stonecyandark, R.mipmap.ic_launcher_pt_stonecyandark),
+            LauncherIcon(".IconPtIndigoLight", R.string.icon_name_pt_stoneindigolight, R.mipmap.ic_launcher_pt_stoneindigolight),
+            LauncherIcon(".IconPtIndigoDark", R.string.icon_name_pt_stoneindigodark, R.mipmap.ic_launcher_pt_stoneindigodark),
+            LauncherIcon(".IconPtMagentaLight", R.string.icon_name_pt_stonemagentalight, R.mipmap.ic_launcher_pt_stonemagentalight),
+            LauncherIcon(".IconPtMagentaDark", R.string.icon_name_pt_stonemagentadark, R.mipmap.ic_launcher_pt_stonemagentadark),
             LauncherIcon(".IconPtStoneMono", R.string.icon_name_pt_stonemono, R.mipmap.ic_launcher_pt_stonemono),
-            LauncherIcon(".IconPtSageOval", R.string.icon_name_pt_sage_oval, R.mipmap.ic_launcher_pt_sage_oval),
-            LauncherIcon(".IconPtSageRect", R.string.icon_name_pt_sage_rect, R.mipmap.ic_launcher_pt_sage_rect),
-            LauncherIcon(".IconPtAmberOval", R.string.icon_name_pt_amber_oval, R.mipmap.ic_launcher_pt_amber_oval),
-            LauncherIcon(".IconPtAmberRect", R.string.icon_name_pt_amber_rect, R.mipmap.ic_launcher_pt_amber_rect),
-            LauncherIcon(".IconPtClayOval", R.string.icon_name_pt_clay_oval, R.mipmap.ic_launcher_pt_clay_oval),
-            LauncherIcon(".IconPtClayRect", R.string.icon_name_pt_clay_rect, R.mipmap.ic_launcher_pt_clay_rect),
-            LauncherIcon(".IconPtRoseOval", R.string.icon_name_pt_rose_oval, R.mipmap.ic_launcher_pt_rose_oval),
-            LauncherIcon(".IconPtRoseRect", R.string.icon_name_pt_rose_rect, R.mipmap.ic_launcher_pt_rose_rect),
-            LauncherIcon(".IconPtLavenderOval", R.string.icon_name_pt_lavender_oval, R.mipmap.ic_launcher_pt_lavender_oval),
-            LauncherIcon(".IconPtLavenderRect", R.string.icon_name_pt_lavender_rect, R.mipmap.ic_launcher_pt_lavender_rect),
-            LauncherIcon(".IconPtOceanOval", R.string.icon_name_pt_ocean_oval, R.mipmap.ic_launcher_pt_ocean_oval),
-            LauncherIcon(".IconPtOceanRect", R.string.icon_name_pt_ocean_rect, R.mipmap.ic_launcher_pt_ocean_rect),
-            LauncherIcon(".IconPtRedOval", R.string.icon_name_pt_red_oval, R.mipmap.ic_launcher_pt_red_oval),
-            LauncherIcon(".IconPtRedRect", R.string.icon_name_pt_red_rect, R.mipmap.ic_launcher_pt_red_rect),
-            LauncherIcon(".IconPtGreenOval", R.string.icon_name_pt_green_oval, R.mipmap.ic_launcher_pt_green_oval),
-            LauncherIcon(".IconPtGreenRect", R.string.icon_name_pt_green_rect, R.mipmap.ic_launcher_pt_green_rect),
-            LauncherIcon(".IconPtMintOval", R.string.icon_name_pt_mint_oval, R.mipmap.ic_launcher_pt_mint_oval),
-            LauncherIcon(".IconPtMintRect", R.string.icon_name_pt_mint_rect, R.mipmap.ic_launcher_pt_mint_rect),
-            LauncherIcon(".IconPtCyanOval", R.string.icon_name_pt_cyan_oval, R.mipmap.ic_launcher_pt_cyan_oval),
-            LauncherIcon(".IconPtCyanRect", R.string.icon_name_pt_cyan_rect, R.mipmap.ic_launcher_pt_cyan_rect),
-            LauncherIcon(".IconPtIndigoOval", R.string.icon_name_pt_indigo_oval, R.mipmap.ic_launcher_pt_indigo_oval),
-            LauncherIcon(".IconPtIndigoRect", R.string.icon_name_pt_indigo_rect, R.mipmap.ic_launcher_pt_indigo_rect),
-            LauncherIcon(".IconPtMagentaOval", R.string.icon_name_pt_magenta_oval, R.mipmap.ic_launcher_pt_magenta_oval),
-            LauncherIcon(".IconPtMagentaRect", R.string.icon_name_pt_magenta_rect, R.mipmap.ic_launcher_pt_magenta_rect),
         )
 
     val ALL_SUFFIXES: List<String> = ALL.map { it.suffix }

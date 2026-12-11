@@ -491,13 +491,40 @@
 
 
 
-                        <!-- PebbleTube Pebble (the default) -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                <!-- PebbleTube Sage Light (the default) -->
         <activity-alias
-            android:name=".IconPtStone"
+            android:name=".IconPtSageLight"
             android:enabled="true"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_pt_stone"
-            android:roundIcon="@mipmap/ic_launcher_pt_stone_round"
+            android:icon="@mipmap/ic_launcher_pt_stonesagelight"
+            android:roundIcon="@mipmap/ic_launcher_pt_stonesagelight_round"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -505,13 +532,13 @@
             </intent-filter>
         </activity-alias>
 
-        <!-- PebbleTube Pebble Black -->
+        <!-- PebbleTube Sage Dark -->
         <activity-alias
-            android:name=".IconPtStoneBlack"
+            android:name=".IconPtSageDark"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_pt_stoneblack"
-            android:roundIcon="@mipmap/ic_launcher_pt_stoneblack_round"
+            android:icon="@mipmap/ic_launcher_pt_stonesagedark"
+            android:roundIcon="@mipmap/ic_launcher_pt_stonesagedark_round"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -519,13 +546,307 @@
             </intent-filter>
         </activity-alias>
 
-        <!-- PebbleTube Pebble White -->
+        <!-- PebbleTube Amber Light -->
         <activity-alias
-            android:name=".IconPtStoneWhite"
+            android:name=".IconPtAmberLight"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_pt_stonewhite"
-            android:roundIcon="@mipmap/ic_launcher_pt_stonewhite_round"
+            android:icon="@mipmap/ic_launcher_pt_stoneamberlight"
+            android:roundIcon="@mipmap/ic_launcher_pt_stoneamberlight_round"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- PebbleTube Amber Dark -->
+        <activity-alias
+            android:name=".IconPtAmberDark"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_pt_stoneamberdark"
+            android:roundIcon="@mipmap/ic_launcher_pt_stoneamberdark_round"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- PebbleTube Clay Light -->
+        <activity-alias
+            android:name=".IconPtClayLight"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_pt_stoneclaylight"
+            android:roundIcon="@mipmap/ic_launcher_pt_stoneclaylight_round"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- PebbleTube Clay Dark -->
+        <activity-alias
+            android:name=".IconPtClayDark"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_pt_stoneclaydark"
+            android:roundIcon="@mipmap/ic_launcher_pt_stoneclaydark_round"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- PebbleTube Rose Light -->
+        <activity-alias
+            android:name=".IconPtRoseLight"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_pt_stoneroselight"
+            android:roundIcon="@mipmap/ic_launcher_pt_stoneroselight_round"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- PebbleTube Rose Dark -->
+        <activity-alias
+            android:name=".IconPtRoseDark"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_pt_stonerosedark"
+            android:roundIcon="@mipmap/ic_launcher_pt_stonerosedark_round"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- PebbleTube Lavender Light -->
+        <activity-alias
+            android:name=".IconPtLavenderLight"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_pt_stonelavenderlight"
+            android:roundIcon="@mipmap/ic_launcher_pt_stonelavenderlight_round"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- PebbleTube Lavender Dark -->
+        <activity-alias
+            android:name=".IconPtLavenderDark"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_pt_stonelavenderdark"
+            android:roundIcon="@mipmap/ic_launcher_pt_stonelavenderdark_round"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- PebbleTube Ocean Light -->
+        <activity-alias
+            android:name=".IconPtOceanLight"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_pt_stoneoceanlight"
+            android:roundIcon="@mipmap/ic_launcher_pt_stoneoceanlight_round"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- PebbleTube Ocean Dark -->
+        <activity-alias
+            android:name=".IconPtOceanDark"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_pt_stoneoceandark"
+            android:roundIcon="@mipmap/ic_launcher_pt_stoneoceandark_round"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- PebbleTube Red Light -->
+        <activity-alias
+            android:name=".IconPtRedLight"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_pt_stoneredlight"
+            android:roundIcon="@mipmap/ic_launcher_pt_stoneredlight_round"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- PebbleTube Red Dark -->
+        <activity-alias
+            android:name=".IconPtRedDark"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_pt_stonereddark"
+            android:roundIcon="@mipmap/ic_launcher_pt_stonereddark_round"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- PebbleTube Green Light -->
+        <activity-alias
+            android:name=".IconPtGreenLight"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_pt_stonegreenlight"
+            android:roundIcon="@mipmap/ic_launcher_pt_stonegreenlight_round"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- PebbleTube Green Dark -->
+        <activity-alias
+            android:name=".IconPtGreenDark"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_pt_stonegreendark"
+            android:roundIcon="@mipmap/ic_launcher_pt_stonegreendark_round"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- PebbleTube Mint Light -->
+        <activity-alias
+            android:name=".IconPtMintLight"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_pt_stonemintlight"
+            android:roundIcon="@mipmap/ic_launcher_pt_stonemintlight_round"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- PebbleTube Mint Dark -->
+        <activity-alias
+            android:name=".IconPtMintDark"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_pt_stonemintdark"
+            android:roundIcon="@mipmap/ic_launcher_pt_stonemintdark_round"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- PebbleTube Cyan Light -->
+        <activity-alias
+            android:name=".IconPtCyanLight"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_pt_stonecyanlight"
+            android:roundIcon="@mipmap/ic_launcher_pt_stonecyanlight_round"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- PebbleTube Cyan Dark -->
+        <activity-alias
+            android:name=".IconPtCyanDark"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_pt_stonecyandark"
+            android:roundIcon="@mipmap/ic_launcher_pt_stonecyandark_round"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- PebbleTube Indigo Light -->
+        <activity-alias
+            android:name=".IconPtIndigoLight"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_pt_stoneindigolight"
+            android:roundIcon="@mipmap/ic_launcher_pt_stoneindigolight_round"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- PebbleTube Indigo Dark -->
+        <activity-alias
+            android:name=".IconPtIndigoDark"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_pt_stoneindigodark"
+            android:roundIcon="@mipmap/ic_launcher_pt_stoneindigodark_round"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- PebbleTube Magenta Light -->
+        <activity-alias
+            android:name=".IconPtMagentaLight"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_pt_stonemagentalight"
+            android:roundIcon="@mipmap/ic_launcher_pt_stonemagentalight_round"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- PebbleTube Magenta Dark -->
+        <activity-alias
+            android:name=".IconPtMagentaDark"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_pt_stonemagentadark"
+            android:roundIcon="@mipmap/ic_launcher_pt_stonemagentadark_round"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -540,341 +861,6 @@
             android:exported="true"
             android:icon="@mipmap/ic_launcher_pt_stonemono"
             android:roundIcon="@mipmap/ic_launcher_pt_stonemono_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-<!-- PebbleTube Sage, oval (the default) -->
-        <activity-alias
-            android:name=".IconPtSageOval"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_pt_sage_oval"
-            android:roundIcon="@mipmap/ic_launcher_pt_sage_oval_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- PebbleTube Sage, rect -->
-        <activity-alias
-            android:name=".IconPtSageRect"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_pt_sage_rect"
-            android:roundIcon="@mipmap/ic_launcher_pt_sage_rect_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- PebbleTube Amber, oval -->
-        <activity-alias
-            android:name=".IconPtAmberOval"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_pt_amber_oval"
-            android:roundIcon="@mipmap/ic_launcher_pt_amber_oval_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- PebbleTube Amber, rect -->
-        <activity-alias
-            android:name=".IconPtAmberRect"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_pt_amber_rect"
-            android:roundIcon="@mipmap/ic_launcher_pt_amber_rect_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- PebbleTube Clay, oval -->
-        <activity-alias
-            android:name=".IconPtClayOval"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_pt_clay_oval"
-            android:roundIcon="@mipmap/ic_launcher_pt_clay_oval_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- PebbleTube Clay, rect -->
-        <activity-alias
-            android:name=".IconPtClayRect"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_pt_clay_rect"
-            android:roundIcon="@mipmap/ic_launcher_pt_clay_rect_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- PebbleTube Rose, oval -->
-        <activity-alias
-            android:name=".IconPtRoseOval"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_pt_rose_oval"
-            android:roundIcon="@mipmap/ic_launcher_pt_rose_oval_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- PebbleTube Rose, rect -->
-        <activity-alias
-            android:name=".IconPtRoseRect"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_pt_rose_rect"
-            android:roundIcon="@mipmap/ic_launcher_pt_rose_rect_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- PebbleTube Lavender, oval -->
-        <activity-alias
-            android:name=".IconPtLavenderOval"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_pt_lavender_oval"
-            android:roundIcon="@mipmap/ic_launcher_pt_lavender_oval_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- PebbleTube Lavender, rect -->
-        <activity-alias
-            android:name=".IconPtLavenderRect"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_pt_lavender_rect"
-            android:roundIcon="@mipmap/ic_launcher_pt_lavender_rect_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- PebbleTube Ocean, oval -->
-        <activity-alias
-            android:name=".IconPtOceanOval"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_pt_ocean_oval"
-            android:roundIcon="@mipmap/ic_launcher_pt_ocean_oval_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- PebbleTube Ocean, rect -->
-        <activity-alias
-            android:name=".IconPtOceanRect"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_pt_ocean_rect"
-            android:roundIcon="@mipmap/ic_launcher_pt_ocean_rect_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- PebbleTube Red, oval -->
-        <activity-alias
-            android:name=".IconPtRedOval"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_pt_red_oval"
-            android:roundIcon="@mipmap/ic_launcher_pt_red_oval_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- PebbleTube Red, rect -->
-        <activity-alias
-            android:name=".IconPtRedRect"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_pt_red_rect"
-            android:roundIcon="@mipmap/ic_launcher_pt_red_rect_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- PebbleTube Green, oval -->
-        <activity-alias
-            android:name=".IconPtGreenOval"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_pt_green_oval"
-            android:roundIcon="@mipmap/ic_launcher_pt_green_oval_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- PebbleTube Green, rect -->
-        <activity-alias
-            android:name=".IconPtGreenRect"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_pt_green_rect"
-            android:roundIcon="@mipmap/ic_launcher_pt_green_rect_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- PebbleTube Mint, oval -->
-        <activity-alias
-            android:name=".IconPtMintOval"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_pt_mint_oval"
-            android:roundIcon="@mipmap/ic_launcher_pt_mint_oval_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- PebbleTube Mint, rect -->
-        <activity-alias
-            android:name=".IconPtMintRect"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_pt_mint_rect"
-            android:roundIcon="@mipmap/ic_launcher_pt_mint_rect_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- PebbleTube Cyan, oval -->
-        <activity-alias
-            android:name=".IconPtCyanOval"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_pt_cyan_oval"
-            android:roundIcon="@mipmap/ic_launcher_pt_cyan_oval_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- PebbleTube Cyan, rect -->
-        <activity-alias
-            android:name=".IconPtCyanRect"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_pt_cyan_rect"
-            android:roundIcon="@mipmap/ic_launcher_pt_cyan_rect_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- PebbleTube Indigo, oval -->
-        <activity-alias
-            android:name=".IconPtIndigoOval"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_pt_indigo_oval"
-            android:roundIcon="@mipmap/ic_launcher_pt_indigo_oval_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- PebbleTube Indigo, rect -->
-        <activity-alias
-            android:name=".IconPtIndigoRect"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_pt_indigo_rect"
-            android:roundIcon="@mipmap/ic_launcher_pt_indigo_rect_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- PebbleTube Magenta, oval -->
-        <activity-alias
-            android:name=".IconPtMagentaOval"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_pt_magenta_oval"
-            android:roundIcon="@mipmap/ic_launcher_pt_magenta_oval_round"
-            android:targetActivity=".MainActivity">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <!-- PebbleTube Magenta, rect -->
-        <activity-alias
-            android:name=".IconPtMagentaRect"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_pt_magenta_rect"
-            android:roundIcon="@mipmap/ic_launcher_pt_magenta_rect_round"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
