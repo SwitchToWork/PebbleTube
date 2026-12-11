@@ -4,12 +4,12 @@
     xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <path android:pathData="M14,54 A40,30 0 1 0 94,54 A40,30 0 1 0 14,54 Z">
+    <path android:pathData="M22,54 A32,24 0 1 0 86,54 A32,24 0 1 0 22,54 Z">
         <aapt:attr name="android:fillColor">
             <gradient android:type="linear" android:startX="20" android:startY="24"
                 android:endX="88" android:endY="84"><item android:offset="0" android:color="#2A2D26"/><item android:offset="1" android:color="#0C0D0A"/></gradient>
         </aapt:attr>
     </path>
-    <path android:pathData="M14,54 A40,30 0 1 0 94,54 A40,30 0 1 0 14,54 Z" android:strokeWidth="2.2" android:strokeColor="#33FFFFFF" />
+    <path android:pathData="M22,54 A32,24 0 1 0 86,54 A32,24 0 1 0 22,54 Z" android:strokeWidth="2.2" android:strokeColor="#33FFFFFF" />
     <path android:fillColor="#FFFFFF" android:pathData="M46,64.5 L46,42.5 Q46,39 48.9,41 L62.9,50.7 Q67,53.5 62.9,56.3 L48.9,66 Q46,68 46,64.5 Z" />
 </vector>
