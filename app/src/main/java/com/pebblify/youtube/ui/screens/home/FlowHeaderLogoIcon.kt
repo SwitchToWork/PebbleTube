@@ -12,11 +12,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.PathParser
 
-// The Pebble mark in a 24-unit box: one smooth stone with the play glyph cut into it. A pebble is
-// the only shape in the language that is neither a card nor a pill, which is why it is the mark.
+// The app's own mark in a 24-unit box: the same body and the same rounded glyph the launcher
+// icon draws, so the logo in the home bar and the icon in the drawer are one shape.
 @Suppress("ktlint:standard:max-line-length")
-private const val FLOW_LOGO_BG_PATH = "M12 4.2C16.8 3.9 20.4 7.2 20.4 11.2C20.4 15.4 16.6 18.4 12 18.4C7.4 18.4 3.6 15.4 3.6 11.3C3.6 7.3 7.2 4.5 12 4.2Z"
-private const val FLOW_LOGO_GLYPH_PATH = "M10.4 9C10.4 8.4 11 8 11.5 8.3L16.2 11.4C16.7 11.7 16.7 12.3 16.2 12.6L11.5 15.7C11 16 10.4 15.6 10.4 15Z"
+private const val FLOW_LOGO_BG_PATH = "M7.11,5.78 L16.89,5.78 C19.11,5.78 20.89,7.56 20.89,9.78 L20.89,14.22 C20.89,16.44 19.11,18.22 16.89,18.22 L7.11,18.22 C4.89,18.22 3.11,16.44 3.11,14.22 L3.11,9.78 C3.11,7.56 4.89,5.78 7.11,5.78 Z"
+private const val FLOW_LOGO_GLYPH_PATH = "M10.22,14.33 L10.22,9.44 Q10.22,8.67 10.87,9.11 L13.98,11.27 Q14.89,11.89 13.98,12.51 L10.87,14.67 Q10.22,15.11 10.22,14.33 Z"
 
 @Suppress("ktlint:standard:max-line-length")
 private const val FLOW_INCOGNITO_GLYPH_PATH = "M17.06 13C15.2 13 13.64 14.33 13.24 16.1C12.29 15.69 11.42 15.8 10.76 16.09C10.35 14.31 8.79 13 6.94 13C4.77 13 3 14.79 3 17C3 19.21 4.77 21 6.94 21C9 21 10.68 19.38 10.84 17.32C11.18 17.08 12.07 16.63 13.16 17.34C13.34 19.39 15 21 17.06 21C19.23 21 21 19.21 21 17C21 14.79 19.23 13 17.06 13M6.94 19.86C5.38 19.86 4.13 18.58 4.13 17S5.39 14.14 6.94 14.14C8.5 14.14 9.75 15.42 9.75 17S8.5 19.86 6.94 19.86M17.06 19.86C15.5 19.86 14.25 18.58 14.25 17S15.5 14.14 17.06 14.14C18.62 14.14 19.88 15.42 19.88 17S18.61 19.86 17.06 19.86M22 10.5H2V12H22V10.5M15.53 2.63C15.31 2.14 14.75 1.88 14.22 2.05L12 2.79L9.77 2.05L9.72 2.04C9.19 1.89 8.63 2.17 8.43 2.68L6 9H18L15.56 2.68L15.53 2.63Z"
