@@ -28,10 +28,14 @@ import androidx.compose.material3.ShortNavigationBarDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
+import kotlin.math.roundToInt
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -100,52 +104,66 @@ internal fun PebbleNavBar(
         val widthPx = with(density) { maxWidth.toPx() }
         val slotWidth = if (slotCount > 0) widthPx / slotCount else widthPx
 
-        // Scrubbing: a drag along the bar moves the highlight with the finger and the tab under it
-        // opens on release, so a drag that crosses three tabs opens the one you stopped on.
+        // Scrubbing, the way Auris does it: the drag is measured as a distance travelled, not as a
+        // position on the bar. Mapping the finger to a slot meant a drag could only ever reach the
+        // tabs to one side of where it started — from the leftmost tab, dragging left did nothing at
+        // all. A relative drag moves the selection by whole steps whichever way it goes, and needs
+        // only about a third of a slot before it commits.
+        var dragPx by remember { mutableFloatStateOf(0f) }
+        var previewIndex by remember { mutableIntStateOf(-1) }
         var scrubbing by remember { mutableStateOf(false) }
-        var scrubX by remember { mutableStateOf(0f) }
-        var scrubIndex by remember { mutableIntStateOf(-1) }
+        val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
 
         Row(
             modifier =
                 Modifier
                     .fillMaxSize()
-                    .pointerInput(slotCount, widthPx) {
-                        if (slotCount <= 0) return@pointerInput
+                    .pointerInput(slotCount, slotWidth, selectedIndex, rtl) {
+                        if (slotCount <= 0 || slotWidth <= 0f) return@pointerInput
+                        val direction = if (rtl) -1f else 1f
                         detectHorizontalDragGestures(
-                            onDragStart = { offset ->
+                            onDragStart = {
+                                dragPx = 0f
+                                previewIndex = selectedIndex.coerceIn(0, slotCount - 1)
                                 scrubbing = true
-                                scrubX = offset.x.coerceIn(0f, widthPx)
-                                scrubIndex = (scrubX / slotWidth).toInt().coerceIn(0, slotCount - 1)
                                 haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                             },
-                            onHorizontalDrag = { change, dragAmount ->
+                            onHorizontalDrag = { change, delta ->
                                 change.consume()
-                                scrubX = (scrubX + dragAmount).coerceIn(0f, widthPx)
-                                val index = (scrubX / slotWidth).toInt().coerceIn(0, slotCount - 1)
-                                if (index != scrubIndex) {
-                                    scrubIndex = index
+                                dragPx += delta * direction
+                                val index =
+                                    (selectedIndex + (dragPx / slotWidth).roundToInt())
+                                        .coerceIn(0, slotCount - 1)
+                                if (index != previewIndex) {
+                                    previewIndex = index
                                     haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                 }
                             },
                             onDragEnd = {
+                                val ratio = dragPx / slotWidth
+                                val shift =
+                                    when {
+                                        ratio > SCRUB_THRESHOLD -> maxOf(1, ratio.roundToInt())
+                                        ratio < -SCRUB_THRESHOLD -> minOf(-1, ratio.roundToInt())
+                                        else -> 0
+                                    }
+                                val target = (selectedIndex + shift).coerceIn(0, slotCount - 1)
                                 scrubbing = false
-                                if (scrubIndex in 0 until slotCount) onScrubSelect(scrubIndex)
-                                scrubIndex = -1
+                                if (target != selectedIndex) onScrubSelect(target)
                             },
-                            onDragCancel = {
-                                scrubbing = false
-                                scrubIndex = -1
-                            },
+                            onDragCancel = { scrubbing = false },
                         )
                     },
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(2.dp),
         ) {
-            content(if (scrubbing) scrubIndex else selectedIndex)
+            content(if (scrubbing) previewIndex else selectedIndex)
         }
     }
 }
+
+/** How far a drag must travel, in slots, before it counts as a step rather than a wobble. */
+private const val SCRUB_THRESHOLD = 0.35f
 
 /**
  * One tab.
