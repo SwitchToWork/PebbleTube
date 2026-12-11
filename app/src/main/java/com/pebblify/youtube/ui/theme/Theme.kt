@@ -170,7 +170,7 @@ fun FlowTheme(
     fontFamily: FontFamily = FlowFontFamily,
     content: @Composable () -> Unit,
 ) {
-    val colorScheme =
+    val baseScheme =
         resolveFlowColorScheme(
             context = LocalContext.current,
             isSystemDark = isSystemInDarkTheme(),
@@ -181,6 +181,25 @@ fun FlowTheme(
             systemDarkThemeMode = systemDarkThemeMode,
             systemDarkThemeVariant = systemDarkThemeVariant,
         )
+
+    // The artwork's colour reaches Material's roles, not just Pebble's own palette.
+    //
+    // This is the part that was missing: the tint was being applied to the Pebble palette while
+    // every screen still read `MaterialTheme.colorScheme`, which stayed sage. The engine was
+    // running and painting a room nobody was standing in. Now the scheme itself is rebuilt from the
+    // tinted palette, so backgrounds, cards, chips, switches and ripples all move with the picture.
+    val artwork = ArtworkTheme.accent
+    val colorScheme =
+        if (artwork != null) {
+            PebblePalette
+                .tinted(
+                    dark = baseScheme.background.luminance() < 0.5f,
+                    pitchBlack = themeVariant == ThemeVariant.AMOLED,
+                    accent = artwork.colour,
+                ).toColorScheme()
+        } else {
+            baseScheme
+        }
 
     val extendedColors =
         ExtendedColors(
@@ -201,7 +220,6 @@ fun FlowTheme(
     // The artwork's own colour, when something is on screen to read it from. It tints the page the
     // way Auris tints a sleeve's page: the same Pebble palette, with the accent moved and a whisper
     // of it through the room.
-    val artwork = ArtworkTheme.accent
     val pebblePal =
         remember(colorScheme, themeMode, themeVariant, artwork) {
             if (artwork != null) {
