@@ -2,6 +2,13 @@ package com.pebblify.youtube.ui.components.layout.navigation
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -59,46 +66,69 @@ import com.pebblify.youtube.ui.pebble.pebble
 @Composable
 internal fun PebbleNavBar(
     modifier: Modifier = Modifier,
-    backdrop: com.pebblify.youtube.ui.components.backdrop.backdrops.LayerBackdrop? = null,
-    glassFrozen: () -> Boolean = { false },
+    selectedIndex: Int = -1,
+    slotCount: Int = 0,
     content: @Composable RowScope.() -> Unit,
 ) {
     val pal = pebble
     val shape = RoundedCornerShape(PebbleDim.pill)
-    Row(
-        modifier =
-            modifier
-                .fillMaxWidth()
-                .windowInsetsPadding(
-                    ShortNavigationBarDefaults.windowInsets.only(
-                        WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal,
+    val slab =
+        modifier
+            .fillMaxWidth()
+            .windowInsetsPadding(
+                ShortNavigationBarDefaults.windowInsets.only(
+                    WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal,
+                ),
+            )
+            .padding(horizontal = PebbleDim.gutter, vertical = 8.dp)
+            .height(66.dp)
+            .clip(shape)
+            .background(pal.card)
+            .border(1.dp, pal.hair, shape)
+            .padding(horizontal = 6.dp)
+
+    BoxWithConstraints(modifier = slab) {
+        // The selection is one pill that travels, not a fill that appears on the tab you touched and
+        // another that disappears behind it. A travelling pill is a single translation in the draw
+        // phase: the row is never re-measured, so nothing under the finger can shift or flash while
+        // it moves. Two colours changing at once is what read as jitter before.
+        if (slotCount > 0 && selectedIndex in 0 until slotCount) {
+            val density = LocalDensity.current
+            val widthPx = with(density) { maxWidth.toPx() } / slotCount
+            val travel by animateFloatAsState(
+                targetValue = selectedIndex.toFloat(),
+                animationSpec =
+                    spring(
+                        dampingRatio = Spring.DampingRatioNoBouncy,
+                        stiffness = Spring.StiffnessMediumLow,
                     ),
-                )
-                .padding(horizontal = PebbleDim.gutter, vertical = 8.dp)
-                .height(66.dp)
-                // The slab is a solid card.
-                //
-                // It was glass: the page recorded into a layer and blurred under it. On a feed that
-                // scrolls that is a full-screen copy and a blur every frame, and it is what made
-                // switching tabs stutter — the cost lands exactly when a screen is being composed.
-                // Pebble's bar reads the same either way: it is a slab with a hairline, and the
-                // picture behind it is a wash rather than anything you were looking at.
-                .clip(shape)
-                .background(pal.card)
-                .border(1.dp, pal.hair, shape)
-                .padding(horizontal = 6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(2.dp),
-        content = content,
-    )
+                label = "navTravel",
+            )
+            Box(
+                Modifier
+                    .width(with(density) { widthPx.toDp() })
+                    .fillMaxHeight()
+                    .graphicsLayer { translationX = travel * widthPx }
+                    .clip(shape)
+                    .background(pal.soft),
+            )
+        }
+        Row(
+            modifier = Modifier.fillMaxSize(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(2.dp),
+            content = content,
+        )
+    }
 }
 
 /**
  * One tab.
  *
- * The chosen tab widens a little to hold its name and takes the wash; the
- * others keep their glyph alone unless the listener asked for every label. The
- * width and the fill move together, so the row re-balances instead of jumping.
+ * Every tab keeps the same width, so the row is laid out once and never again: the
+ * chosen one is marked by the travelling pill behind it and by its ink, not by
+ * growing. A tab that widened would push its neighbours on every frame of the
+ * switch, which is the jitter this bar used to have.
  */
 @Composable
 internal fun RowScope.PebbleNavItem(
@@ -110,20 +140,18 @@ internal fun RowScope.PebbleNavItem(
     modifier: Modifier = Modifier,
 ) {
     val pal = pebble
-    // The chosen pill is the accent's wash laid on the glass; the others are the glass itself.
-    val fill by animateColorAsState(if (selected) pal.soft.copy(alpha = 0.92f) else Color.Transparent, label = "navFill")
-    val tint by animateColorAsState(if (selected) pal.accentDeep else pal.muted, label = "navTint")
-    // Not animated: a weight that springs re-measures the whole row on every frame of a tab
-    // change, which is the one moment the bar must not cost anything.
-    val stretch = if (selected && showsLabel) 1.4f else 1f
+    val tint by animateColorAsState(
+        targetValue = if (selected) pal.accentDeep else pal.muted,
+        animationSpec = tween(180),
+        label = "navTint",
+    )
 
     Box(
         modifier =
             modifier
-                .weight(stretch)
+                .weight(1f)
                 .height(54.dp)
                 .clip(RoundedCornerShape(PebbleDim.pill))
-                .background(fill)
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,

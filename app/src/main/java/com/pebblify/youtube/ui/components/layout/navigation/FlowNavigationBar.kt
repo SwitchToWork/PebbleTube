@@ -37,7 +37,20 @@ internal fun FlowNavigationBar(
 ) {
     val (barTabs, overflowTabs) = splitTabsForOverflow(tabs, MAX_BAR_TABS)
 
-    PebbleNavBar(modifier = modifier, backdrop = backdrop, glassFrozen = glassFrozen) {
+    // Where the travelling pill has to sit, in slots: the More slot comes last when it is shown.
+    val slotCount = barTabs.size + if (overflowTabs.isNotEmpty()) 1 else 0
+    val selectedIndex =
+        when {
+            selectedTab != null && selectedTab in barTabs -> barTabs.indexOf(selectedTab)
+            selectedTab != null && selectedTab in overflowTabs -> barTabs.size
+            else -> -1
+        }
+
+    PebbleNavBar(
+        modifier = modifier,
+        selectedIndex = selectedIndex,
+        slotCount = slotCount,
+    ) {
         barTabs.forEach { tab ->
             val selected = tab == selectedTab
             PebbleNavItem(
