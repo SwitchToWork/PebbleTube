@@ -57,16 +57,16 @@ jobs:
         if: success()
         run: |
           mkdir -p dist
-          cp app/build/outputs/apk/github/nightly/app-github-universal-nightly.apk dist/Pebblify.apk
+          cp app/build/outputs/apk/github/nightly/app-github-universal-nightly.apk dist/PebbleTube.apk
           ls -la dist
-          sha256sum dist/Pebblify.apk
+          sha256sum dist/PebbleTube.apk
 
       - name: Upload APK
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: Pebblify
-          path: dist/Pebblify.apk
+          name: PebbleTube
+          path: dist/PebbleTube.apk
           if-no-files-found: error
           retention-days: 30
 
