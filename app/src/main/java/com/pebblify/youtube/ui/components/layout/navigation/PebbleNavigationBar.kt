@@ -225,7 +225,7 @@ internal fun RowScope.PebbleNavItem(
 
 /** The "More" slot: a tab that opens the ones the bar had no room for. */
 @Composable
-internal fun RowScope.PebbleNavMoreItem(
+internal fun PebbleNavMoreItem(
     name: String,
     selected: Boolean,
     onClick: () -> Unit,
@@ -238,8 +238,7 @@ internal fun RowScope.PebbleNavMoreItem(
     Box(
         modifier =
             modifier
-                .weight(1f)
-                .height(54.dp)
+                .fillMaxSize()
                 .clip(RoundedCornerShape(PebbleDim.pill))
                 .background(if (active) pal.soft else pal.card.copy(alpha = 0f))
                 .clickable(
