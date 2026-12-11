@@ -6,8 +6,12 @@
     android:viewportWidth="108" android:viewportHeight="108">
     <path android:pathData="M34,32 L74,32 C80.63,32 86,37.37 86,44 L86,64 C86,70.63 80.63,76 74,76 L34,76 C27.37,76 22,70.63 22,64 L22,44 C22,37.37 27.37,32 34,32 Z">
         <aapt:attr name="android:fillColor">
-            <gradient android:type="linear" android:startX="20" android:startY="24"
-                android:endX="88" android:endY="84"><item android:offset="0" android:color="#FF6A5A"/><item android:offset="1" android:color="#C81E12"/></gradient>
+            <gradient android:type="linear" android:startX="26" android:startY="30"
+                android:endX="82" android:endY="78">
+                <item android:offset="0" android:color="#EA988C"/>
+                <item android:offset="0.55" android:color="#E2705F"/>
+                <item android:offset="1" android:color="#8C453B"/>
+            </gradient>
         </aapt:attr>
     </path>
     <path android:pathData="M34,32 L74,32 C80.63,32 86,37.37 86,44 L86,64 C86,70.63 80.63,76 74,76 L34,76 C27.37,76 22,70.63 22,64 L22,44 C22,37.37 27.37,32 34,32 Z" android:strokeWidth="2.2" android:strokeColor="#40FFFFFF" />

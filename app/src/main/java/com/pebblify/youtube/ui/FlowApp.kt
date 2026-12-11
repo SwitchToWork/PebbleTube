@@ -82,6 +82,7 @@ import com.pebblify.youtube.ui.screens.update.UpdateLaunchEffect
 import com.pebblify.youtube.ui.pebble.PebbleDim
 import com.pebblify.youtube.ui.pebble.pebbleBackdropSource
 import com.pebblify.youtube.ui.pebble.rememberPebbleBackdrop
+import com.pebblify.youtube.ui.pebble.ArtworkTheme
 import com.pebblify.youtube.ui.pebble.pebble
 import com.pebblify.youtube.ui.theme.ThemeMode
 import com.pebblify.youtube.ui.theme.ThemeVariant
@@ -289,6 +290,12 @@ fun FlowApp(
         )
 
         val activeVideo = playerUiState.cachedVideo
+        // The page follows whatever is playing: its thumbnail is read for a colour on a background
+        // thread, and the theme tints from it. Nothing on screen is repainted until it arrives, so a
+        // missing or grey thumbnail simply leaves the app on its own sage.
+        LaunchedEffect(activeVideo?.thumbnailUrl) {
+            ArtworkTheme.follow(activeVideo?.thumbnailUrl, context)
+        }
 
         FlowPlayerSessionEffects(
             playerSheetState = playerSheetState,

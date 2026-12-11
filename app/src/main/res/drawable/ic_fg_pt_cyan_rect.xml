@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PebbleTube icon: Cyan, rect. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:pathData="M34,32 L74,32 C80.63,32 86,37.37 86,44 L86,64 C86,70.63 80.63,76 74,76 L34,76 C27.37,76 22,70.63 22,64 L22,44 C22,37.37 27.37,32 34,32 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="26" android:startY="30"
+                android:endX="82" android:endY="78">
+                <item android:offset="0" android:color="#97D5E1"/>
+                <item android:offset="0.55" android:color="#6FC4D6"/>
+                <item android:offset="1" android:color="#457A85"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M34,32 L74,32 C80.63,32 86,37.37 86,44 L86,64 C86,70.63 80.63,76 74,76 L34,76 C27.37,76 22,70.63 22,64 L22,44 C22,37.37 27.37,32 34,32 Z" android:strokeWidth="2.2" android:strokeColor="#40FFFFFF" />
+    <path android:fillColor="#FFFFFF" android:pathData="M46,64.5 L46,42.5 Q46,39 48.9,41 L62.9,50.7 Q67,53.5 62.9,56.3 L48.9,66 Q46,68 46,64.5 Z" />
+</vector>

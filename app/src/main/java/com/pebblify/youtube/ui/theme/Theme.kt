@@ -18,6 +18,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
+import com.pebblify.youtube.ui.pebble.ArtworkTheme
 import com.pebblify.youtube.ui.pebble.PebblePalette
 import com.pebblify.youtube.ui.pebble.ProvidePebblePal
 
@@ -197,8 +198,19 @@ fun FlowTheme(
     // becomes a second opinion about what colour the page is. A palette that is not Pebble's own
     // (Material You, a custom theme, one of the catalogue's older entries) still gets a Pebble
     // palette, read back out of the scheme it resolved to — so Pebble components work everywhere.
+    // The artwork's own colour, when something is on screen to read it from. It tints the page the
+    // way Auris tints a sleeve's page: the same Pebble palette, with the accent moved and a whisper
+    // of it through the room.
+    val artwork = ArtworkTheme.accent
     val pebblePal =
-        remember(colorScheme, themeMode, themeVariant) {
+        remember(colorScheme, themeMode, themeVariant, artwork) {
+            if (artwork != null) {
+                return@remember PebblePalette.tinted(
+                    dark = colorScheme.background.luminance() < 0.5f,
+                    pitchBlack = themeVariant == ThemeVariant.AMOLED,
+                    accent = artwork.colour,
+                )
+            }
             val isPebblePalette =
                 themeMode == ThemeMode.SAGE || themeMode == ThemeMode.SYSTEM || themeMode == ThemeMode.OLED
             if (isPebblePalette) {
