@@ -134,10 +134,15 @@ private fun FlowTopBarTitle(
     title: String,
     subtitle: String?,
 ) {
+    // A page's name is set large, but the bar shares its width with up to four actions. A long name
+    // at that size is an ellipsis — "Subscriptio…" — so the type steps down by length instead: the
+    // name stays whole, and only the size gives way.
+    val titleStyle = FlowTopBarDefaults.titleStyleFor(title.length)
+
     if (subtitle == null) {
         Text(
             text = title,
-            style = FlowTopBarDefaults.titleStyle,
+            style = titleStyle,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -145,7 +150,7 @@ private fun FlowTopBarTitle(
         Column {
             Text(
                 text = title,
-                style = FlowTopBarDefaults.titleStyle,
+                style = titleStyle,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

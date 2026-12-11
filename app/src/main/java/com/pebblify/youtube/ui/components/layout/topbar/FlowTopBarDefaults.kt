@@ -9,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.pebblify.youtube.ui.pebble.PebbleType
 import com.pebblify.youtube.ui.pebble.pebble
 
@@ -52,6 +53,21 @@ object FlowTopBarDefaults {
      */
     val titleStyle: TextStyle
         @Composable get() = PebbleType.title.copy(color = pebble.ink)
+
+    /**
+     * [titleStyle], sized to fit the bar.
+     *
+     * Three steps: a short name gets the page-title size, a medium one a step down, a long one
+     * another step down. Measured by length rather than by layout because the bar is a single line
+     * and a name that ellipsises reads as a bug, while a name set smaller reads as a choice.
+     */
+    @Composable
+    fun titleStyleFor(length: Int) =
+        when {
+            length <= 10 -> titleStyle
+            length <= 14 -> titleStyle.copy(fontSize = 24.sp, lineHeight = 28.sp)
+            else -> titleStyle.copy(fontSize = 20.sp, lineHeight = 24.sp)
+        }
 
     /** The line above a title: a date, a count, where you are. */
     val subtitleStyle: TextStyle
