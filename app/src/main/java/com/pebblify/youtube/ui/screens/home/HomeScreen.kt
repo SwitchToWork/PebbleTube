@@ -180,7 +180,7 @@ fun HomeScreen(
                             // a page title and held to one line: a name that wraps to "PEBBLETU / BE"
                             // reads as a bug, and an ellipsis on a brand reads worse, so the size is
                             // what gives way.
-                            style = PebbleType.title.copy(fontSize = 21.sp, letterSpacing = 0.sp),
+                            style = PebbleType.title.copy(fontSize = 26.sp, letterSpacing = 0.sp),
                             maxLines = 1,
                             softWrap = false,
                             overflow = TextOverflow.Clip,
