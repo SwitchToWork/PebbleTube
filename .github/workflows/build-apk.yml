@@ -15,9 +15,11 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+# Only supersede pull-request runs. Cancelling a push run means a commit can end up with no build
+# at all, and a run that says "cancelled" reads like a failure when you are scanning the list.
 concurrency:
   group: build-apk-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: write
