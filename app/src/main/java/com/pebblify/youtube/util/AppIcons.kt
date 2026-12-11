@@ -16,7 +16,7 @@ object AppIcons {
     const val NAMESPACE = "com.pebblify.youtube"
 
     /** The alias enabled by default in the manifest. Used as a safe fallback. */
-    const val DEFAULT_SUFFIX = ".IconPtSage"
+    const val DEFAULT_SUFFIX = ".IconPtSageOval"
 
     /**
      * Every launcher alias, in manifest declaration order. A shipped alias is never removed or renamed:
@@ -24,12 +24,17 @@ object AppIcons {
      * pointing its alias at new art instead.
      */
     val ALL: List<LauncherIcon> =
-        listOf(,,,,,
-            LauncherIcon(".IconPtSage", R.string.icon_name_pt_sage, R.mipmap.ic_launcher_pt_sage),
-            LauncherIcon(".IconPtInk", R.string.icon_name_pt_ink, R.mipmap.ic_launcher_pt_ink),,,,
-            LauncherIcon(".IconPtInkDark", R.string.icon_name_pt_inkdark, R.mipmap.ic_launcher_pt_inkdark),,
-
-            // The set the app shipped with before PebbleTube's own, kept for anyone who picked one.,,,,,,,,,,,,,,,,,
+        listOf(
+            LauncherIcon(".IconPtSageOval", R.string.icon_name_pt_sage_oval, R.mipmap.ic_launcher_pt_sage_oval),
+            LauncherIcon(".IconPtSageRect", R.string.icon_name_pt_sage_rect, R.mipmap.ic_launcher_pt_sage_rect),
+            LauncherIcon(".IconPtBlackOval", R.string.icon_name_pt_black_oval, R.mipmap.ic_launcher_pt_black_oval),
+            LauncherIcon(".IconPtBlackRect", R.string.icon_name_pt_black_rect, R.mipmap.ic_launcher_pt_black_rect),
+            LauncherIcon(".IconPtWhiteOval", R.string.icon_name_pt_white_oval, R.mipmap.ic_launcher_pt_white_oval),
+            LauncherIcon(".IconPtWhiteRect", R.string.icon_name_pt_white_rect, R.mipmap.ic_launcher_pt_white_rect),
+            LauncherIcon(".IconPtRedOval", R.string.icon_name_pt_red_oval, R.mipmap.ic_launcher_pt_red_oval),
+            LauncherIcon(".IconPtRedRect", R.string.icon_name_pt_red_rect, R.mipmap.ic_launcher_pt_red_rect),
+            LauncherIcon(".IconPtMonoOval", R.string.icon_name_pt_mono_oval, R.mipmap.ic_launcher_pt_mono_oval),
+            LauncherIcon(".IconPtMonoRect", R.string.icon_name_pt_mono_rect, R.mipmap.ic_launcher_pt_mono_rect),
         )
 
     val ALL_SUFFIXES: List<String> = ALL.map { it.suffix }
