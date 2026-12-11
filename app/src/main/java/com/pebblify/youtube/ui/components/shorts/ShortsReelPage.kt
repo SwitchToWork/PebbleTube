@@ -143,6 +143,9 @@ internal fun ShortsReelPage(
                 useController = false
                 layoutParams = FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
                 setShowBuffering(PlayerView.SHOW_BUFFERING_NEVER)
+                // Crop rather than fit: a 9:16 reel on a 20:9 screen letterboxes into black bars at
+                // the top and bottom, which is what the Shorts screen was showing.
+                resizeMode = androidx.media3.ui.AspectRatioFrameLayout.RESIZE_MODE_ZOOM
                 setShutterBackgroundColor(android.graphics.Color.TRANSPARENT)
                 setBackgroundColor(android.graphics.Color.TRANSPARENT)
                 // Captions are drawn by Media3SubtitleOverlay, in the video player's caption style.

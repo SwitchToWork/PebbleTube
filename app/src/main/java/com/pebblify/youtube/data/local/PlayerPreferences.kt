@@ -1892,7 +1892,8 @@ class PlayerPreferences(
             .map { preferences ->
                 preferences[Keys.BOTTOM_NAV_SCROLL]
                     ?.let { stored -> runCatching { NavBarScroll.valueOf(stored) }.getOrNull() }
-                    ?: NavBarScroll.SHRINK
+                    // Out of the way while you read, back the moment you scroll the other way.
+                    ?: NavBarScroll.HIDE
             }.distinctUntilChanged()
 
     suspend fun setBottomNavScroll(scroll: NavBarScroll) {

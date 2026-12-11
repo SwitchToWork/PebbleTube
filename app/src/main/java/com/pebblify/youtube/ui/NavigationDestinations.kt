@@ -215,8 +215,13 @@ internal fun navigationBarShown(
     onInnerPages: Boolean,
 ): Boolean = currentTab.showsNavigationBar(onSearch) || (onInnerPages && currentTab == null && route in PAGES_WITH_NAVIGATION_BAR)
 
-/** Search is a tab, but it keeps the back-button layout of the other search screens, so no bar unless [onSearch] asks for it. */
-internal fun FlowTab?.showsNavigationBar(onSearch: Boolean = false): Boolean = this != null && (this != FlowTab.Search || onSearch)
+/**
+ * Which tabs carry the bar. Search keeps the back-button layout of the other search screens, so it
+ * has no bar unless [onSearch] asks for one; Shorts is a full-bleed reel and gives its height to the
+ * video, so it has none at all. Back, or any other tab, brings it straight back.
+ */
+internal fun FlowTab?.showsNavigationBar(onSearch: Boolean = false): Boolean =
+    this != null && this != FlowTab.Shorts && (this != FlowTab.Search || onSearch)
 
 internal fun youtubeChannelUrl(channelIdOrHandle: String): String? {
     val value = channelIdOrHandle.trim()
