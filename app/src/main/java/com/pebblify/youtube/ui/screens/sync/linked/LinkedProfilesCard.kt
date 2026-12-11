@@ -26,8 +26,8 @@ import com.pebblify.youtube.sync2.service.LocalProfile
 import com.pebblify.youtube.sync2.service.OtherProfile
 import com.pebblify.youtube.sync2.service.ProfileChoices
 import com.pebblify.youtube.ui.components.settings.SettingsNotice
-import com.pebblify.youtube.ui.components.shared.PebbleTubeNavRow
-import com.pebblify.youtube.ui.components.shared.PebbleSwitchRow
+import com.pebblify.youtube.ui.components.shared.FlowNavRow
+import com.pebblify.youtube.ui.components.shared.FlowSwitchRow
 import com.pebblify.youtube.ui.screens.sync.SyncRowGroup
 import com.pebblify.youtube.ui.screens.sync.SyncSection
 
@@ -63,7 +63,7 @@ internal fun LinkedProfilesCard(
         SyncRowGroup(count = choices.local.size + choices.others.size) { index, shape ->
             val profile = choices.local.getOrNull(index)
             if (profile != null) {
-                PebbleSwitchRow(
+                FlowSwitchRow(
                     title = profile.name,
                     checked = profile.link != null,
                     onCheckedChange = { on ->
@@ -81,7 +81,7 @@ internal fun LinkedProfilesCard(
                 )
             } else {
                 val other = choices.others[index - choices.local.size]
-                PebbleTubeNavRow(
+                FlowNavRow(
                     title = label(other),
                     onClick = { adding = other.link },
                     supportingText = stringResource(R.string.linked_profile_other),

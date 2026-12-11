@@ -32,8 +32,8 @@ import com.pebblify.youtube.ui.components.layout.navigation.LocalMediaNavigator
 import com.pebblify.youtube.ui.components.shared.ChannelAvatarStack
 import com.pebblify.youtube.ui.components.shared.ChannelOrganizeTarget
 import com.pebblify.youtube.ui.components.shared.CollaboratorsBottomSheet
-import com.pebblify.youtube.ui.components.shared.PebbleSubscribeButton
-import com.pebblify.youtube.ui.components.shared.PebbleSubscribeButtonSize
+import com.pebblify.youtube.ui.components.shared.FlowSubscribeButton
+import com.pebblify.youtube.ui.components.shared.FlowSubscribeButtonSize
 import com.pebblify.youtube.ui.components.shared.card.rememberCollaboratorChannelDisplayName
 import com.pebblify.youtube.ui.components.shared.rememberChannelOrganizeActions
 import com.pebblify.youtube.ui.components.shared.rememberDateDisplaySettings
@@ -257,8 +257,8 @@ internal fun VideoInfoSection(
 
             if (!isDeviceFile && collaborators.size > 1) {
                 // One button cannot name which channel it follows, so it opens the list that can (#1160).
-                PebbleSubscribeButton(
-                    size = PebbleSubscribeButtonSize.Compact,
+                FlowSubscribeButton(
+                    size = FlowSubscribeButtonSize.Compact,
                     isSubscribed = collaborators.any { it.channelId in subscribedCollaboratorIds },
                     onSubscribeClick = { showCollaborators = true },
                     onSubscribedClick = { showCollaborators = true },
@@ -276,8 +276,8 @@ internal fun VideoInfoSection(
                             },
                         isSubscribed = isSubscribed,
                     )
-                PebbleSubscribeButton(
-                    size = PebbleSubscribeButtonSize.Compact,
+                FlowSubscribeButton(
+                    size = FlowSubscribeButtonSize.Compact,
                     isSubscribed = isSubscribed,
                     isNotificationsEnabled = isNotificationsEnabled,
                     onSubscribeClick = onSubscribeClick,

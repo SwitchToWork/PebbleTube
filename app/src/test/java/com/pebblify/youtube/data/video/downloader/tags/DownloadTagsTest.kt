@@ -58,39 +58,39 @@ class DownloadTagsTest {
 
     @Test
     fun `field codec round trips everything except lyrics`() {
-        val fields = PebbleTagFields.encode(full)
+        val fields = FlowTagFields.encode(full)
         assertThat(fields).doesNotContainKey("lyrics")
-        assertThat(PebbleTagFields.decode(fields)).isEqualTo(full.copy(lyrics = null))
+        assertThat(FlowTagFields.decode(fields)).isEqualTo(full.copy(lyrics = null))
     }
 
     @Test
     fun `a broken chapters field still decodes the rest of the tags`() {
-        val fields = PebbleTagFields.encode(full) + ("chapters" to "{broken")
-        assertThat(PebbleTagFields.decode(fields)).isEqualTo(full.copy(lyrics = null, chapters = emptyList()))
+        val fields = FlowTagFields.encode(full) + ("chapters" to "{broken")
+        assertThat(FlowTagFields.decode(fields)).isEqualTo(full.copy(lyrics = null, chapters = emptyList()))
     }
 
     @Test
     fun `field codec omits absent values and needs id kind and title`() {
         val minimal = DownloadTags(kind = DownloadKind.MUSIC, videoId = "id", title = "t")
-        val fields = PebbleTagFields.encode(minimal)
+        val fields = FlowTagFields.encode(minimal)
         assertThat(fields.keys).containsExactly("schema", "kind", "videoId", "title")
-        assertThat(PebbleTagFields.decode(fields - "videoId")).isNull()
-        assertThat(PebbleTagFields.decode(fields - "title")).isNull()
-        assertThat(PebbleTagFields.decode(fields + ("kind" to "PODCAST"))).isNull()
+        assertThat(FlowTagFields.decode(fields - "videoId")).isNull()
+        assertThat(FlowTagFields.decode(fields - "title")).isNull()
+        assertThat(FlowTagFields.decode(fields + ("kind" to "PODCAST"))).isNull()
     }
 
     @Test
     fun `mdta keys are namespaced`() {
-        assertThat(PebbleTagFields.mdtaKey("videoId")).isEqualTo("com.pebblify.youtube.videoId")
-        assertThat(PebbleTagFields.fieldFromMdtaKey("com.pebblify.youtube.videoId")).isEqualTo("videoId")
-        assertThat(PebbleTagFields.fieldFromMdtaKey("com.android.capture.fps")).isNull()
+        assertThat(FlowTagFields.mdtaKey("videoId")).isEqualTo("com.pebblify.youtube.videoId")
+        assertThat(FlowTagFields.fieldFromMdtaKey("com.pebblify.youtube.videoId")).isEqualTo("videoId")
+        assertThat(FlowTagFields.fieldFromMdtaKey("com.android.capture.fps")).isNull()
     }
 
     @Test
     fun `truncate never splits a surrogate pair`() {
         val text = "ab🎵cd"
-        assertThat(PebbleTagFields.truncate(text, 3)).isEqualTo("ab")
-        assertThat(PebbleTagFields.truncate(text, 4)).isEqualTo("ab🎵")
-        assertThat(PebbleTagFields.truncate(text, 100)).isEqualTo(text)
+        assertThat(FlowTagFields.truncate(text, 3)).isEqualTo("ab")
+        assertThat(FlowTagFields.truncate(text, 4)).isEqualTo("ab🎵")
+        assertThat(FlowTagFields.truncate(text, 100)).isEqualTo(text)
     }
 }

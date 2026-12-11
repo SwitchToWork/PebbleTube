@@ -568,7 +568,7 @@
     <string name="new_update_available">Nouvelle mise à jour disponible</string>
     <string name="update_available_template">%1$s est maintenant disponible</string>
     <string name="release_notes">NOTES DE VERSION</string>
-    <string name="update_pebble">Mettre à jour PebbleTube</string>
+    <string name="update_flow">Mettre à jour PebbleTube</string>
     <string name="maybe_later">Plus tard</string>
     <!-- Navigation -->
     <string name="nav_home">Accueil</string>
@@ -948,7 +948,7 @@
     <string name="notifications_empty_body">Vous êtes à jour ! Les nouvelles publications de vos abonnements apparaîtront ici.</string>
     <!-- Settings Screen -->
     <string name="settings_title">Paramètres</string>
-    <string name="settings_pebble_engine_header">Moteur PebbleTube</string>
+    <string name="settings_flow_engine_header">Moteur PebbleTube</string>
     <string name="settings_active_learning">APPRENTISSAGE ACTIF</string>
     <string name="settings_reset_brain_title">Réinitialiser la personnalité de PebbleTube ?</string>
     <string name="settings_reset_brain_body">Cela efface votre profil Pebble Brain.\n\n• Les sujets appris sont oubliés.\n• Les traits de personnalité sont réinitialisés.\n• Les recommandations reviennent par défaut.\n\nCette action est irréversible.</string>
@@ -956,35 +956,35 @@
     <string name="settings_analyzing_interactions">Analyse de vos interactions en cours…</string>
     <string name="settings_view_analytics">Voir les statistiques</string>
     <!-- Deep Mode Mode -->
-    <string name="deep_pebble_mode_title">Mode Deep Mode</string>
-    <string name="deep_pebble_mode_subtitle">Mettre en pause l\'apprentissage et l\'historique de recherche</string>
-    <string name="deep_pebble_learning_paused">APPRENTISSAGE EN PAUSE</string>
-    <string name="deep_pebble_expires_in">Expire dans %s</string>
-    <string name="deep_pebble_expire_duration_title">Désactiver automatiquement après</string>
-    <string name="deep_pebble_expire_duration_subtitle">L\'apprentissage reprend automatiquement après %s</string>
-    <string name="deep_pebble_save_history_title">Enregistrer dans l\'historique de lecture</string>
-    <string name="deep_pebble_save_history_subtitle">Conserver l\'historique de lecture sans orienter les recommandations</string>
-    <string name="deep_pebble_scrobble_title">Scrobbler pendant Deep Mode</string>
+    <string name="deep_flow_mode_title">Mode Deep Mode</string>
+    <string name="deep_flow_mode_subtitle">Mettre en pause l\'apprentissage et l\'historique de recherche</string>
+    <string name="deep_flow_learning_paused">APPRENTISSAGE EN PAUSE</string>
+    <string name="deep_flow_expires_in">Expire dans %s</string>
+    <string name="deep_flow_expire_duration_title">Désactiver automatiquement après</string>
+    <string name="deep_flow_expire_duration_subtitle">L\'apprentissage reprend automatiquement après %s</string>
+    <string name="deep_flow_save_history_title">Enregistrer dans l\'historique de lecture</string>
+    <string name="deep_flow_save_history_subtitle">Conserver l\'historique de lecture sans orienter les recommandations</string>
+    <string name="deep_flow_scrobble_title">Scrobbler pendant Deep Mode</string>
     <string name="taste_learning_paused">Deep Mode est activé, l\'apprentissage est en pause</string>
-    <string name="deep_pebble_scrobble_subtitle">Continuer d\'envoyer les écoutes vers Last.fm, Libre.fm et ListenBrainz</string>
-    <string name="deep_pebble_on_search_title">Afficher dans la recherche</string>
-    <string name="deep_pebble_on_search_subtitle">Un interrupteur Deep Mode au-dessus des recherches récentes</string>
-    <string name="deep_pebble_long_press_hint">Maintenez appuyé sur le logo ou le nom PebbleTube sur l\'accueil pour basculer Deep Mode</string>
-    <string name="deep_pebble_dialog_title">Durée de la pause</string>
-    <string name="deep_pebble_dialog_body">Pendant combien de temps l\'apprentissage doit-il rester en pause ?</string>
-    <string name="deep_pebble_enabled_message">Deep Mode activé</string>
-    <string name="deep_pebble_disabled_message">Deep Mode désactivé</string>
-    <string name="deep_pebble_expired_message">Le minuteur Deep Mode est terminé</string>
-    <string name="deep_pebble_active_until_disabled">Deep Mode reste actif jusqu\'à ce que vous le désactiviez</string>
-    <string name="deep_pebble_duration_never">Jamais</string>
-    <string name="deep_pebble_duration_1h">1 heure</string>
-    <string name="deep_pebble_duration_2h">2 heures</string>
-    <string name="deep_pebble_duration_4h">4 heures</string>
-    <string name="deep_pebble_duration_6h">6 heures</string>
-    <string name="deep_pebble_duration_8h">8 heures</string>
-    <string name="deep_pebble_duration_12h">12 heures</string>
-    <string name="deep_pebble_duration_24h">24 heures</string>
-    <plurals name="deep_pebble_duration_hours">
+    <string name="deep_flow_scrobble_subtitle">Continuer d\'envoyer les écoutes vers Last.fm, Libre.fm et ListenBrainz</string>
+    <string name="deep_flow_on_search_title">Afficher dans la recherche</string>
+    <string name="deep_flow_on_search_subtitle">Un interrupteur Deep Mode au-dessus des recherches récentes</string>
+    <string name="deep_flow_long_press_hint">Maintenez appuyé sur le logo ou le nom PebbleTube sur l\'accueil pour basculer Deep Mode</string>
+    <string name="deep_flow_dialog_title">Durée de la pause</string>
+    <string name="deep_flow_dialog_body">Pendant combien de temps l\'apprentissage doit-il rester en pause ?</string>
+    <string name="deep_flow_enabled_message">Deep Mode activé</string>
+    <string name="deep_flow_disabled_message">Deep Mode désactivé</string>
+    <string name="deep_flow_expired_message">Le minuteur Deep Mode est terminé</string>
+    <string name="deep_flow_active_until_disabled">Deep Mode reste actif jusqu\'à ce que vous le désactiviez</string>
+    <string name="deep_flow_duration_never">Jamais</string>
+    <string name="deep_flow_duration_1h">1 heure</string>
+    <string name="deep_flow_duration_2h">2 heures</string>
+    <string name="deep_flow_duration_4h">4 heures</string>
+    <string name="deep_flow_duration_6h">6 heures</string>
+    <string name="deep_flow_duration_8h">8 heures</string>
+    <string name="deep_flow_duration_12h">12 heures</string>
+    <string name="deep_flow_duration_24h">24 heures</string>
+    <plurals name="deep_flow_duration_hours">
         <item quantity="one">%1$d heure</item>
         <item quantity="many">%1$d heures</item>
         <item quantity="other">%1$d heures</item>
@@ -1062,8 +1062,8 @@
     <string name="settings_item_export_data_subtitle">Sauvegarder vos données</string>
     <string name="settings_item_import_data">Importer les données</string>
     <string name="settings_item_import_data_subtitle">Restaurer depuis une sauvegarde ou importer depuis d\'autres applications</string>
-    <string name="settings_item_about_pebble">À propos de PebbleTube</string>
-    <string name="settings_item_about_pebble_subtitle">Version, licence, contributeurs</string>
+    <string name="settings_item_about_flow">À propos de PebbleTube</string>
+    <string name="settings_item_about_flow_subtitle">Version, licence, contributeurs</string>
     <string name="settings_item_support">Assistance et dons</string>
     <string name="settings_item_support_subtitle">Soutenir le développement de PebbleTube</string>
     <string name="settings_region_dialog_title">Sélectionner la région</string>
@@ -1148,9 +1148,9 @@
     <string name="app_icon_picker_subtitle">Choisissez un style d\'icône de lanceur. La modification s\'applique immédiatement et le lanceur s\'actualisera brièvement.</string>
     <string name="app_icon_picker_warning">La modification de l\'icône peut retirer temporairement PebbleTube de votre écran d\'accueil. Ajoutez-la de nouveau depuis le tiroir d\'applications si nécessaire.</string>
     <string name="app_icon_apply_toast">Icône mise à jour - votre lanceur va s\'actualiser</string>
-    <string name="icon_name_pebble_red">PebbleTube Rouge</string>
-    <string name="icon_name_pebble_light">PebbleTube Clair</string>
-    <string name="icon_name_pebble_play">PebbleTube Play</string>
+    <string name="icon_name_flow_red">PebbleTube Rouge</string>
+    <string name="icon_name_flow_light">PebbleTube Clair</string>
+    <string name="icon_name_flow_play">PebbleTube Play</string>
     <string name="icon_name_amoled">Sombre AMOLED</string>
     <string name="icon_name_monochrome">Monochrome</string>
     <string name="icon_name_ghost">Fantôme</string>
@@ -2213,12 +2213,12 @@
     </plurals>
     <!-- Import Data Screen -->
     <string name="import_data_title">Importer des données</string>
-    <string name="import_pebble_backup_success">Sauvegarde PebbleTube importée avec succès</string>
-    <string name="import_pebble_backup_failed_template">Échec de l\'importation de la sauvegarde PebbleTube : %1$s</string>
+    <string name="import_flow_backup_success">Sauvegarde PebbleTube importée avec succès</string>
+    <string name="import_flow_backup_failed_template">Échec de l\'importation de la sauvegarde PebbleTube : %1$s</string>
     <string name="import_newpipe_failed_template">Échec de l\'importation de la sauvegarde NewPipe : %1$s</string>
     <string name="import_youtube_failed_template">Échec de l\'importation de la sauvegarde YouTube : %1$s</string>
-    <string name="import_pebble_backup_item_title">Importer une sauvegarde PebbleTube</string>
-    <string name="import_pebble_backup_desc">Restaurez votre historique, vos paramètres et vos abonnements à partir d\'un fichier de sauvegarde PebbleTube.</string>
+    <string name="import_flow_backup_item_title">Importer une sauvegarde PebbleTube</string>
+    <string name="import_flow_backup_desc">Restaurez votre historique, vos paramètres et vos abonnements à partir d\'un fichier de sauvegarde PebbleTube.</string>
     <string name="import_from_newpipe">Importer depuis NewPipe</string>
     <string name="import_from_newpipe_desc">Importer les abonnements depuis un fichier d\'exportation NewPipe (JSON).</string>
     <string name="import_from_libretube">Importer depuis LibreTube</string>
@@ -2381,10 +2381,10 @@
     </plurals>
     <!-- Donations Screen -->
     <string name="support_donations_title">Assistance et dons</string>
-    <string name="support_pebble_dev_title">Soutenir le développement de PebbleTube</string>
-    <string name="support_pebble_dev_desc">Si PebbleTube vous est utile, vous pouvez soutenir le projet sur Open Collective, Patreon ou en cryptomonnaie ci-dessous. Merci !</string>
-    <string name="support_pebble_open_collective">Soutenir PebbleTube sur Open Collective</string>
-    <string name="support_pebble_patreon">Soutenir PebbleTube sur Patreon</string>
+    <string name="support_flow_dev_title">Soutenir le développement de PebbleTube</string>
+    <string name="support_flow_dev_desc">Si PebbleTube vous est utile, vous pouvez soutenir le projet sur Open Collective, Patreon ou en cryptomonnaie ci-dessous. Merci !</string>
+    <string name="support_flow_open_collective">Soutenir PebbleTube sur Open Collective</string>
+    <string name="support_flow_patreon">Soutenir PebbleTube sur Patreon</string>
     <string name="thank_you_support_message">Merci pour votre soutien ! ❤️</string>
     <string name="address_copied_toast">Adresse copiée dans le presse-papiers</string>
     <string name="donation_address_clip_label">Adresse de don</string>
@@ -2412,7 +2412,7 @@
     <string name="about_notices_summary">Listes de mots et code issus d\'autres projets</string>
     <string name="about_license_name">GNU GPL v3</string>
     <string name="about_changelog">Journal des modifications</string>
-    <string name="whats_new_in_pebble">Nouveautés de PebbleTube</string>
+    <string name="whats_new_in_flow">Nouveautés de PebbleTube</string>
     <string name="about_device_info">Informations sur l\'appareil</string>
     <string name="gnu_license_full_title">Licence publique générale GNU</string>
     <string name="loading_ellipsis">Chargement…</string>
@@ -2470,7 +2470,7 @@
     <string name="remove_selected_playlist_text">Elles seront retirées de cette playlist.</string>
     <string name="remove_selected_watch_later_text">Elles seront retirées de À regarder plus tard.</string>
     <!-- Onboarding -->
-    <string name="welcome_to_pebble">Bienvenue dans PebbleTube</string>
+    <string name="welcome_to_flow">Bienvenue dans PebbleTube</string>
     <string name="onboarding_subtitle">Indiquez-nous ce qui vous intéresse</string>
     <string name="onboarding_instructions">Sélectionnez au moins 3 sujets pour personnaliser votre expérience</string>
     <string name="onboarding_interests_title">Qu\'appréciez-vous ?</string>
@@ -2511,7 +2511,7 @@
     <string name="onboarding_step_interests">Centres d\'intérêt</string>
     <string name="onboarding_step_channels">Chaînes</string>
     <string name="onboarding_step_import">Importer</string>
-    <string name="onboarding_import_source_pebble">Sauvegarde PebbleTube</string>
+    <string name="onboarding_import_source_flow">Sauvegarde PebbleTube</string>
     <string name="onboarding_import_source_youtube">YouTube</string>
     <string name="onboarding_import_footnote">Tout ici est facultatif. Les paramètres proposent les mêmes importations.</string>
     <string name="onboarding_import_done">Importé</string>
@@ -2580,7 +2580,7 @@
     <string name="category_science_nature">Sciences et nature</string>
     <string name="category_news_current_events">Actualités et société</string>
     <!-- Pebble Personality Screen -->
-    <string name="pebble_control_center">Centre de contrôle PebbleTube</string>
+    <string name="flow_control_center">Centre de contrôle PebbleTube</string>
     <string name="action_refresh">Actualiser</string>
     <string name="loading_neural_matrix">Chargement de la matrice neuronale…</string>
     <string name="neural_interest_map_subtitle">Votre carte d\'intérêt neuronale</string>
@@ -2624,7 +2624,7 @@
     <string name="stats_topics">Sujets</string>
     <string name="empty_bubble_cloud_message">Regardez quelques vidéos pour remplir votre nébuleuse d\'intérêts !</string>
     <string name="export_profile_data">Exporter les données du profil</string>
-    <string name="pebble_neural_profile_export_subject">Exportation du profil neuronal PebbleTube</string>
+    <string name="flow_neural_profile_export_subject">Exportation du profil neuronal PebbleTube</string>
     <!-- Music Playlists Screen -->
     <string name="screen_title_music_library">Bibliothèque musicale</string>
     <string name="header_your_collection">Votre collection</string>
@@ -3067,7 +3067,7 @@
     <string name="download_menu_style_compact_desc">Titre modifiable, menus déroulants et nombre de threads</string>
     <string name="download_ask_every_time_title">Demander à chaque fois</string>
     <string name="download_ask_every_time_summary">Lorsqu\'elle est désactivée, Télécharger utilise votre qualité de téléchargement</string>
-    <string name="share_download_with_pebble">Télécharger avec PebbleTube</string>
+    <string name="share_download_with_flow">Télécharger avec PebbleTube</string>
     <string name="share_download_not_a_video">Seules les vidéos peuvent être téléchargées depuis un lien partagé</string>
     <string name="downloads_storage_card_title">Résumé du stockage</string>
     <string name="downloads_storage_card_summary">Afficher l\'espace utilisé et disponible en haut de Téléchargements</string>
@@ -3190,7 +3190,7 @@
     <string name="check_for_updates">Rechercher des mises à jour</string>
     <string name="check_for_updates_subtitle">Appuyez pour vérifier la disponibilité de la dernière version</string>
     <string name="checking_for_updates">Recherche de mises à jour…</string>
-    <string name="pebble_is_up_to_date">PebbleTube est à jour !</string>
+    <string name="flow_is_up_to_date">PebbleTube est à jour !</string>
     <string name="update_check_failed">Impossible de vérifier les mises à jour. Vérifiez votre connexion.</string>
     <!-- Export / Import Pebble Engine data (Settings + ImportDataScreen) -->
     <string name="export_engine_data">Exporter le profil du moteur</string>
@@ -3536,7 +3536,7 @@
     <string name="sync_error_peer_also_receive">L\'autre appareil est également réglé sur Recevoir. Passez-le sur Envoyer, puis réessayez.</string>
     <string name="sync_error_qr_expired">Ce code a expiré. Demandez à l\'autre appareil d\'en générer un nouveau. Si les codes expirent aussitôt, vérifiez que la date et l\'heure sont correctes sur les deux appareils.</string>
     <string name="sync_error_qr_wrong_version">Version de l\'application incompatible sur l\'autre appareil.</string>
-    <string name="sync_error_qr_not_pebble">Cela ne semble pas être des données de connexion PebbleTube valides.</string>
+    <string name="sync_error_qr_not_flow">Cela ne semble pas être des données de connexion PebbleTube valides.</string>
     <string name="sync_error_qr_bad_address">Il manque une adresse réseau valide dans les données de connexion.</string>
     <string name="sync_error_qr_not_local">Ce code pointe en dehors de votre réseau local ; PebbleTube ne s\'y connectera donc pas. Utilisez uniquement les codes affichés par vos propres appareils.</string>
     <string name="sync_error_no_peer">Aucun appareil ne s\'est connecté avant l\'expiration du code. Vérifiez que les deux appareils sont sur le même réseau Wi-Fi, puis réessayez.</string>
@@ -4019,7 +4019,7 @@
     <string name="no_match_found">Aucune correspondance trouvée</string>
     <string name="recognition_error">Échec de la reconnaissance</string>
     <string name="try_again">Réessayer</string>
-    <string name="search_in_pebble">Rechercher dans PebbleTube</string>
+    <string name="search_in_flow">Rechercher dans PebbleTube</string>
     <string name="recognition_search_history">Rechercher dans les morceaux reconnus</string>
     <string name="recognition_history_empty">Les morceaux reconnus s\'afficheront ici</string>
     <string name="recognition_clear_history">Effacer l\'historique ?</string>
@@ -4060,7 +4060,7 @@
     <string name="discord_error_not_initialized">Discord Rich Presence n\'a pas été initialisé.</string>
     <string name="discord_error_enable_before_connect">Activez Discord Rich Presence avant de connecter un compte.</string>
     <string name="discord_error_unavailable">Discord Rich Presence est indisponible dans cette version.</string>
-    <string name="discord_error_open_pebble">Ouvrez PebbleTube avant de connecter Discord.</string>
+    <string name="discord_error_open_flow">Ouvrez PebbleTube avant de connecter Discord.</string>
     <string name="discord_error_connection_in_progress">Une connexion Discord est déjà en cours.</string>
     <string name="discord_error_login_timeout">Délai de connexion à Discord dépassé.</string>
     <string name="discord_error_login_cancelled">La connexion à Discord a été annulée.</string>
@@ -4209,7 +4209,7 @@
     <string name="ui_navigate">Naviguer</string>
     <string name="ui_options">Options</string>
     <string name="ui_selected">Sélectionné</string>
-    <string name="ui_pebble_logo">Logo PebbleTube</string>
+    <string name="ui_flow_logo">Logo PebbleTube</string>
     <string name="ui_list_view">Affichage en liste</string>
     <string name="ui_grid_view">Affichage en grille</string>
     <string name="ui_back">Retour</string>
@@ -4954,7 +4954,7 @@
     <string name="settings_backup_tab_auto">Automatique</string>
     <string name="settings_backup_full">Sauvegarde complète</string>
     <string name="settings_backup_individual">Exportations individuelles</string>
-    <string name="settings_backup_restore_pebble">Restaurer depuis PebbleTube</string>
+    <string name="settings_backup_restore_flow">Restaurer depuis PebbleTube</string>
     <string name="settings_backup_source_youtube">YouTube et Google Takeout</string>
     <string name="settings_backup_source_newpipe">NewPipe</string>
     <string name="settings_backup_source_libretube">LibreTube</string>

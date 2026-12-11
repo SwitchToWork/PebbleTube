@@ -20,7 +20,7 @@ import com.pebblify.youtube.R
  * what "default" means.
  */
 @OptIn(ExperimentalTextApi::class)
-val PebbleFontFamily: FontFamily =
+val FlowFontFamily: FontFamily =
     FontFamily(
         listOf(400, 500, 600, 700, 800).map { weight ->
             Font(
@@ -186,4 +186,4 @@ val Typography.cardTitleSmall: TextStyle
     get() = titleSmall.copy(lineHeight = 18.sp)
 
 /** The type scale in the system font, for surfaces that cannot take the user's font (widgets). */
-val Typography: Typography = flowTypography(PebbleFontFamily)
+val Typography: Typography = flowTypography(FlowFontFamily)

@@ -9,7 +9,7 @@ import androidx.media3.common.util.UnstableApi
 import com.pebblify.youtube.R
 import com.pebblify.youtube.data.model.Comment
 import com.pebblify.youtube.data.model.Video
-import com.pebblify.youtube.ui.components.shared.PebbleNoteEditorDialog
+import com.pebblify.youtube.ui.components.shared.FlowNoteEditorDialog
 import com.pebblify.youtube.ui.screens.player.dialogs.PlayerBottomSheetsContainer
 import com.pebblify.youtube.ui.screens.player.dialogs.PlayerDialogsContainer
 import com.pebblify.youtube.ui.screens.player.dialogs.SbSubmitSegmentDialog
@@ -70,7 +70,7 @@ internal fun VideoPlayerDialogs(
     if (screenState.activeSheet == PlayerSheet.Note) {
         val note by playerViewModel.videoNote.collectAsStateWithLifecycle()
         val insertPositionMs = remember { screenState.currentPosition.takeUnless { video.isLive } }
-        PebbleNoteEditorDialog(
+        FlowNoteEditorDialog(
             initialText = note.orEmpty(),
             title = stringResource(R.string.note_video_title),
             onSave = { text -> playerViewModel.saveVideoNote(video.id, text) },

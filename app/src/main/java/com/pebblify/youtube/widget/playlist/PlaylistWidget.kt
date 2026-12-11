@@ -25,7 +25,7 @@ import com.pebblify.youtube.widget.core.image.WidgetImageLoader
 import com.pebblify.youtube.widget.core.image.WidgetImageSpec
 import com.pebblify.youtube.widget.core.image.preloadWidgetImages
 import com.pebblify.youtube.widget.core.image.rememberWidgetImages
-import com.pebblify.youtube.widget.core.theme.PebbleGlanceTheme
+import com.pebblify.youtube.widget.core.theme.FlowGlanceTheme
 import com.pebblify.youtube.widget.core.theme.bakedCornerRadiusPx
 import com.pebblify.youtube.widget.core.theme.dpToPx
 import com.pebblify.youtube.widget.core.theme.widgetColorsFlow
@@ -76,7 +76,7 @@ class PlaylistWidget : GlanceAppWidget() {
             val specs = remember(content) { rowImageSpecs(context, content?.items.orEmpty(), drawsList, cornerPx) }
             val images by rememberWidgetImages(context, specs, initialImages)
             val colors by colorsFlow.collectAsState(initialColors)
-            PebbleGlanceTheme(colors) {
+            FlowGlanceTheme(colors) {
                 PlaylistContent(content, cover, images, choose, refreshing)
             }
         }
@@ -98,7 +98,7 @@ class PlaylistWidget : GlanceAppWidget() {
                 source.content(id).first()
             }
         val colors = widgetColorsFlow(context).first()
-        provideContent { PebbleGlanceTheme(colors) { PlaylistContent(sample, cover = null, images = emptyMap(), choose = null) } }
+        provideContent { FlowGlanceTheme(colors) { PlaylistContent(sample, cover = null, images = emptyMap(), choose = null) } }
     }
 
     private fun rowImageSpecs(

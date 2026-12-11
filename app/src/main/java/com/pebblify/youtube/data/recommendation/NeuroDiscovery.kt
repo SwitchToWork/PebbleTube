@@ -7,7 +7,7 @@
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, version 3 of the License.
  *
- * This recommendation algorithm (PebbleNeuroEngine) is the intellectual property
+ * This recommendation algorithm (FlowNeuroEngine) is the intellectual property
  * of the Flow project. Any use of this code in other projects must
  * explicitly credit "Flow Android Client" and link back to the original repository.
  */
@@ -538,7 +538,7 @@ internal class NeuroDiscovery(
         now: Long = System.currentTimeMillis(),
         depth: Int = 0,
         channelEdges: Map<String, Double> = emptyMap(),
-        personaProvider: (UserBrain) -> PebblePersona,
+        personaProvider: (UserBrain) -> FlowPersona,
     ): List<DiscoveryQuery> {
         val persona = personaProvider(brain)
         val blocked = brain.blockedTopics
@@ -562,7 +562,7 @@ internal class NeuroDiscovery(
         // and depth walks each cluster's members like a tree on load-more.
         val maxClusters =
             when (persona) {
-                PebblePersona.SPECIALIST -> 3
+                FlowPersona.SPECIALIST -> 3
                 else -> NeuroScoring.MAX_CLUSTERS_PER_REFRESH
             }
         val selection = selectDiverseTopics(matureTopics, brain, now, depth, maxClusters, channelEdges)
@@ -934,7 +934,7 @@ internal class NeuroDiscovery(
         queries: MutableList<DiscoveryQuery>,
         selection: TopicSelection,
         brain: UserBrain,
-        persona: PebblePersona,
+        persona: FlowPersona,
         isMatureBrain: Boolean,
     ) {
         val primary = selection.primary.firstOrNull { isDiscoveryEligible(it, isMatureBrain) } ?: return
@@ -953,13 +953,13 @@ internal class NeuroDiscovery(
                 }
 
                 v.duration > 0.75 ||
-                    persona == PebblePersona.DEEP_DIVER ||
-                    persona == PebblePersona.SCHOLAR -> {
+                    persona == FlowPersona.DEEP_DIVER ||
+                    persona == FlowPersona.SCHOLAR -> {
                     longFormWords.random()
                 }
 
                 v.duration < 0.30 ||
-                    persona == PebblePersona.SKIMMER -> {
+                    persona == FlowPersona.SKIMMER -> {
                     shortFormWords.random()
                 }
 

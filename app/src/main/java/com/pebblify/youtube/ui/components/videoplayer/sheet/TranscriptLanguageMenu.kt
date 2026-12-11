@@ -21,7 +21,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
 import com.pebblify.youtube.player.state.SubtitleOption
-import com.pebblify.youtube.ui.components.shared.PebbleDropdownFilterChip
+import com.pebblify.youtube.ui.components.shared.FlowDropdownFilterChip
 
 /** Picks which caption track the transcript is read from, without touching the video's subtitles. */
 @Composable
@@ -36,7 +36,7 @@ internal fun TranscriptLanguageMenu(
     val selected = tracks.firstOrNull { it.url == selectedTrackUrl }
 
     Box {
-        PebbleDropdownFilterChip(
+        FlowDropdownFilterChip(
             label = selected?.label ?: stringResource(R.string.transcript_language),
             selected = selected != null,
             onClick = { expanded = true },

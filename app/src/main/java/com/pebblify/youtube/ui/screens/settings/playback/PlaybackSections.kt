@@ -25,9 +25,9 @@ import com.pebblify.youtube.ui.components.settings.nav
 import com.pebblify.youtube.ui.components.settings.slider
 import com.pebblify.youtube.ui.components.settings.switch
 import com.pebblify.youtube.ui.components.settings.toggleGroup
-import com.pebblify.youtube.ui.components.shared.PebbleTubeNavRow
-import com.pebblify.youtube.ui.components.shared.PebbleSwitchRow
-import com.pebblify.youtube.ui.components.shared.PebbleToggleOption
+import com.pebblify.youtube.ui.components.shared.FlowNavRow
+import com.pebblify.youtube.ui.components.shared.FlowSwitchRow
+import com.pebblify.youtube.ui.components.shared.FlowToggleOption
 import com.pebblify.youtube.ui.screens.settings.index.DestinationIndex
 import com.pebblify.youtube.ui.screens.settings.index.PlaybackCrossfadeIndex
 import com.pebblify.youtube.ui.screens.settings.index.PlaybackGesturesIndex
@@ -52,7 +52,7 @@ internal fun SettingsListScope.playbackSections(
         switch(PlaybackIndex.keepPlayingAfterSwipe, viewModel.keepPlayingAfterSwipe, viewModel::setKeepPlayingAfterSwipe)
         if (state.backgroundRestricted) {
             row("playback.background_restricted") { shape ->
-                PebbleTubeNavRow(
+                FlowNavRow(
                     title = stringResource(R.string.playback_background_restricted_title),
                     supportingText = stringResource(R.string.playback_background_restricted_subtitle),
                     leadingIcon = PebblifyIcons.BatteryAlert,
@@ -120,8 +120,8 @@ internal fun SettingsListScope.playbackSections(
                     summary = stringResource(R.string.player_settings_seek_indicator_summary),
                     options =
                         listOf(
-                            PebbleToggleOption(SeekIndicatorStyle.DOME, stringResource(R.string.player_settings_seek_indicator_dome)),
-                            PebbleToggleOption(SeekIndicatorStyle.PILL, stringResource(R.string.player_settings_seek_indicator_pill)),
+                            FlowToggleOption(SeekIndicatorStyle.DOME, stringResource(R.string.player_settings_seek_indicator_dome)),
+                            FlowToggleOption(SeekIndicatorStyle.PILL, stringResource(R.string.player_settings_seek_indicator_pill)),
                         ),
                     selected = selected,
                     onSelected = viewModel::setSeekIndicatorStyle,
@@ -296,8 +296,8 @@ private fun SettingsListScope.watchPageSection(
             summary = stringResource(R.string.content_settings_related_card_style_subtitle),
             options =
                 listOf(
-                    PebbleToggleOption(PlayerRelatedCardStyle.COMPACT, stringResource(R.string.content_settings_related_card_compact)),
-                    PebbleToggleOption(PlayerRelatedCardStyle.FULL_WIDTH, stringResource(R.string.content_settings_related_card_full_width)),
+                    FlowToggleOption(PlayerRelatedCardStyle.COMPACT, stringResource(R.string.content_settings_related_card_compact)),
+                    FlowToggleOption(PlayerRelatedCardStyle.FULL_WIDTH, stringResource(R.string.content_settings_related_card_full_width)),
                 ),
             selected = selected,
             onSelected = viewModel::setRelatedCardStyle,
@@ -311,10 +311,10 @@ private fun SettingsListScope.watchPageSection(
             summary = stringResource(R.string.content_settings_video_title_lines_subtitle),
             options =
                 listOf(
-                    PebbleToggleOption(1, stringResource(R.string.content_settings_title_lines_1)),
-                    PebbleToggleOption(2, stringResource(R.string.content_settings_title_lines_2)),
-                    PebbleToggleOption(3, stringResource(R.string.content_settings_title_lines_3)),
-                    PebbleToggleOption(UNLIMITED_TITLE_LINES, stringResource(R.string.content_settings_title_lines_unlimited)),
+                    FlowToggleOption(1, stringResource(R.string.content_settings_title_lines_1)),
+                    FlowToggleOption(2, stringResource(R.string.content_settings_title_lines_2)),
+                    FlowToggleOption(3, stringResource(R.string.content_settings_title_lines_3)),
+                    FlowToggleOption(UNLIMITED_TITLE_LINES, stringResource(R.string.content_settings_title_lines_unlimited)),
                 ),
             selected = selected,
             onSelected = viewModel::setTitleLines,
@@ -345,7 +345,7 @@ private fun SettingsListScope.shortsPlayerSection(
     openDialog: (PlaybackDialog) -> Unit,
 ) = group(key = "playback.shorts", header = R.string.settings_section_shorts_player) {
     row(PlaybackShortsIndex.disableShortsPlayer.key) { shape ->
-        PebbleSwitchRow(
+        FlowSwitchRow(
             title = stringResource(PlaybackShortsIndex.disableShortsPlayer.title),
             supportingText = stringResource(R.string.content_settings_disable_shorts_player_subtitle),
             checked = state.disableShortsPlayer || !state.shortsContent,

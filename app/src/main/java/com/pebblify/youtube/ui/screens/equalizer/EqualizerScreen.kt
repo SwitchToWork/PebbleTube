@@ -56,11 +56,11 @@ import com.pebblify.youtube.data.audio.eq.EqState
 import com.pebblify.youtube.ui.components.equalizer.EqBandEditor
 import com.pebblify.youtube.ui.components.layout.LocalFlowBottomInsets
 import com.pebblify.youtube.ui.components.layout.floatAboveBottomChrome
-import com.pebblify.youtube.ui.components.layout.topbar.PebbleGlobalActionsMode
-import com.pebblify.youtube.ui.components.layout.topbar.PebbleTubeTopBar
-import com.pebblify.youtube.ui.components.layout.topbar.PebbleTopBarMenuItem
-import com.pebblify.youtube.ui.components.layout.topbar.PebbleTopBarOverflow
-import com.pebblify.youtube.ui.components.shared.PebbleModalSheetDefaults
+import com.pebblify.youtube.ui.components.layout.topbar.FlowGlobalActionsMode
+import com.pebblify.youtube.ui.components.layout.topbar.FlowTopBar
+import com.pebblify.youtube.ui.components.layout.topbar.FlowTopBarMenuItem
+import com.pebblify.youtube.ui.components.layout.topbar.FlowTopBarOverflow
+import com.pebblify.youtube.ui.components.shared.FlowModalSheetDefaults
 import com.pebblify.youtube.ui.components.shared.rememberFlowPaneState
 import com.pebblify.youtube.ui.components.shared.rememberFlowSheetState
 import com.pebblify.youtube.utils.shareLink
@@ -120,41 +120,41 @@ fun EqualizerScreen(
         snackbarHost = { SnackbarHost(snackbar, Modifier.floatAboveBottomChrome(LocalFlowBottomInsets.current)) },
         topBar = {
             if (showPresets) {
-                PebbleTubeTopBar(
+                FlowTopBar(
                     title = stringResource(R.string.eq_presets),
                     onBack = { showPresets = false },
-                    globalActions = PebbleGlobalActionsMode.None,
+                    globalActions = FlowGlobalActionsMode.None,
                 )
             } else {
-                PebbleTubeTopBar(
+                FlowTopBar(
                     title = stringResource(R.string.equalizer),
                     onBack = onBack,
-                    globalActions = PebbleGlobalActionsMode.None,
+                    globalActions = FlowGlobalActionsMode.None,
                     actions = {
                         IconButton(onClick = viewModel::undo, enabled = canUndo) {
                             Icon(PebblifyIcons.Undo, contentDescription = undoLabel)
                         }
                         CompareButton(onBypass = viewModel::setBypass)
-                        PebbleTopBarOverflow(
+                        FlowTopBarOverflow(
                             items =
                                 listOf(
-                                    PebbleTopBarMenuItem(
+                                    FlowTopBarMenuItem(
                                         stringResource(R.string.eq_presets),
                                         { showPresets = true },
                                         icon = PebblifyIcons.Library,
                                     ),
-                                    PebbleTopBarMenuItem(
+                                    FlowTopBarMenuItem(
                                         stringResource(R.string.eq_import_file),
                                         { openFile.launch(IMPORT_TYPES) },
                                         icon = Icons.Filled.UploadFile,
                                     ),
-                                    PebbleTopBarMenuItem(
+                                    FlowTopBarMenuItem(
                                         stringResource(R.string.eq_paste_text),
                                         { dialog = EqDialog.Paste },
                                         icon = PebblifyIcons.ContentPaste,
                                     ),
-                                    PebbleTopBarMenuItem(exportTitle, { share(null) }, icon = Icons.Filled.IosShare),
-                                    PebbleTopBarMenuItem(
+                                    FlowTopBarMenuItem(exportTitle, { share(null) }, icon = Icons.Filled.IosShare),
+                                    FlowTopBarMenuItem(
                                         stringResource(R.string.reset),
                                         viewModel::resetCurve,
                                         icon = Icons.Filled.RestartAlt,
@@ -228,8 +228,8 @@ private fun BandSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberFlowSheetState(),
-        modifier = PebbleModalSheetDefaults.modifier,
-        contentWindowInsets = PebbleModalSheetDefaults.contentWindowInsets,
+        modifier = FlowModalSheetDefaults.modifier,
+        contentWindowInsets = FlowModalSheetDefaults.contentWindowInsets,
     ) {
         EqBandEditor(
             index = index,

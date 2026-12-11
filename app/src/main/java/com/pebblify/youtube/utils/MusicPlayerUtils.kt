@@ -1,7 +1,7 @@
 package com.pebblify.youtube.utils
 
 import android.util.Log
-import com.pebblify.youtube.PebbleApplication
+import com.pebblify.youtube.FlowApplication
 import com.pebblify.youtube.data.local.MusicAudioQuality
 import com.pebblify.youtube.data.local.PlayerPreferences
 import com.pebblify.youtube.data.music.moved.MovedSongs
@@ -65,13 +65,13 @@ object MusicPlayerUtils {
     )
 
     private suspend fun loadAudioSelectionPreferences(): AudioSelectionPreferences {
-        val playerPreferences = PlayerPreferences(PebbleApplication.appContext)
+        val playerPreferences = PlayerPreferences(FlowApplication.appContext)
         return AudioSelectionPreferences(
             preferredAudioLanguage = playerPreferences.preferredAudioLanguage.first(),
             musicAudioQuality =
                 playerPreferences.musicAudioQuality
                     .first()
-                    .resolve(onWifi = NetworkState.isOnWifi(PebbleApplication.appContext)),
+                    .resolve(onWifi = NetworkState.isOnWifi(FlowApplication.appContext)),
         )
     }
 

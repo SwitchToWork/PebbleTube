@@ -19,8 +19,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
-import com.pebblify.youtube.ui.components.shared.PebbleAlertDialog
-import com.pebblify.youtube.ui.components.shared.PebbleLoadingIndicator
+import com.pebblify.youtube.ui.components.shared.FlowAlertDialog
+import com.pebblify.youtube.ui.components.shared.FlowLoadingIndicator
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -42,13 +42,13 @@ internal fun NoticesDialog(onDismiss: () -> Unit) {
             }
     }
 
-    PebbleAlertDialog(
+    FlowAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.about_notices)) },
         text = {
             val loaded = notices
             if (loaded == null) {
-                Box(Modifier.fillMaxWidth().height(LoadingHeight), contentAlignment = Alignment.Center) { PebbleLoadingIndicator() }
+                Box(Modifier.fillMaxWidth().height(LoadingHeight), contentAlignment = Alignment.Center) { FlowLoadingIndicator() }
             } else {
                 SelectionContainer(Modifier.heightIn(max = ContentMaxHeight).verticalScroll(rememberScrollState())) {
                     Text(text = loaded, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

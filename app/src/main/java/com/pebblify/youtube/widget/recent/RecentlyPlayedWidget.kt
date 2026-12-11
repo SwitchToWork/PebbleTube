@@ -42,7 +42,7 @@ import com.pebblify.youtube.widget.core.component.WidgetRowThumb
 import com.pebblify.youtube.widget.core.image.WidgetImageSpec
 import com.pebblify.youtube.widget.core.image.preloadWidgetImages
 import com.pebblify.youtube.widget.core.image.rememberWidgetImages
-import com.pebblify.youtube.widget.core.theme.PebbleGlanceTheme
+import com.pebblify.youtube.widget.core.theme.FlowGlanceTheme
 import com.pebblify.youtube.widget.core.theme.WidgetDimens
 import com.pebblify.youtube.widget.core.theme.bakedCornerRadiusPx
 import com.pebblify.youtube.widget.core.theme.dpToPx
@@ -66,7 +66,7 @@ class RecentlyPlayedWidget : GlanceAppWidget() {
     ) {
         val entries = withContext(Dispatchers.IO) { widgetEntryPoint(context).recentlyPlayedSource().entries() }
         val colors = widgetColorsFlow(context).first()
-        provideContent { PebbleGlanceTheme(colors) { ContinueWatchingContent(entries.map { it.toItem(context, emptyMap()) }) } }
+        provideContent { FlowGlanceTheme(colors) { ContinueWatchingContent(entries.map { it.toItem(context, emptyMap()) }) } }
     }
 
     override suspend fun provideGlance(
@@ -83,7 +83,7 @@ class RecentlyPlayedWidget : GlanceAppWidget() {
         provideContent {
             val colors by colorsFlow.collectAsState(initialColors)
             val images by rememberWidgetImages(context, specs, preloaded)
-            PebbleGlanceTheme(colors) {
+            FlowGlanceTheme(colors) {
                 ContinueWatchingContent(entries.map { it.toItem(context, images) })
             }
         }

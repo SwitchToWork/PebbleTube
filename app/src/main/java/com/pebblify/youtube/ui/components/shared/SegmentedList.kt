@@ -19,7 +19,7 @@ import com.pebblify.youtube.ui.pebble.PebbleDim
  * Vertical gap between the rows of a segmented track list.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
-val PebbleSegmentedGap: Dp = ListItemDefaults.SegmentedGap
+val FlowSegmentedGap: Dp = ListItemDefaults.SegmentedGap
 
 /**
  * Shape of row [index] in a segmented list of [count] rows: the outer rows carry the group's

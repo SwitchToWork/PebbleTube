@@ -162,7 +162,7 @@ class SponsorBlockRepository
                             .addQueryParameter("endTime", endTime.toString())
                             .addQueryParameter("category", category)
                             .addQueryParameter("userID", userId)
-                            .addQueryParameter("userAgent", "PebbleYouTube/1.0")
+                            .addQueryParameter("userAgent", "FlowYouTube/1.0")
                             .addQueryParameter("UUID", uuid)
                             .addQueryParameter("duration", duration.toString())
                             .build()

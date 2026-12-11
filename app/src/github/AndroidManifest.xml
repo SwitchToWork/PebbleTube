@@ -8,7 +8,7 @@
         <activity
             android:name="com.pebblify.youtube.discord.DiscordLoginActivity"
             android:exported="false"
-            android:theme="@style/Theme.PebbleTube" />
+            android:theme="@style/Theme.Flow" />
 
         <receiver
             android:name="com.pebblify.youtube.updater.UpdateInstallReceiver"

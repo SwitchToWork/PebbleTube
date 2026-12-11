@@ -4,7 +4,7 @@ import android.util.Log
 import com.pebblify.youtube.data.local.HomeFeedCacheRepository
 import com.pebblify.youtube.data.model.Video
 import com.pebblify.youtube.data.recommendation.ChannelMemoryRepository
-import com.pebblify.youtube.data.recommendation.PebbleNeuroEngine
+import com.pebblify.youtube.data.recommendation.FlowNeuroEngine
 import com.pebblify.youtube.data.recommendation.GraphSeedInput
 import com.pebblify.youtube.data.recommendation.NeuroScoring
 import com.pebblify.youtube.data.recommendation.UserBrain
@@ -38,7 +38,7 @@ internal class HomeLoadMoreSources(
         userSubs: Set<String>,
         now: Long,
     ) {
-        val brain = PebbleNeuroEngine.getBrainSnapshot()
+        val brain = FlowNeuroEngine.getBrainSnapshot()
         val exclusions = session.feedExclusions()
         val candidates =
             runCatching { channelMemory.storedUploads(now) }
@@ -49,7 +49,7 @@ internal class HomeLoadMoreSources(
         if (candidates.isEmpty()) return
         val pick =
             channelMemoryPicks(
-                ranked = PebbleNeuroEngine.rank(candidates, userSubs),
+                ranked = FlowNeuroEngine.rank(candidates, userSubs),
                 onScreenIds = pageIds,
                 onScreenMemoryChannels = page.mapTo(HashSet()) { it.channelId },
                 room = 1,
@@ -90,8 +90,8 @@ internal class HomeLoadMoreSources(
                 .filter { it.source == HomeFeedCacheRepository.SOURCE_RELATED }
                 .mapTo(HashSet()) { it.video.id }
         val reserveVideos =
-            PebbleNeuroEngine.shareByInterest(
-                PebbleNeuroEngine.rank(
+            FlowNeuroEngine.shareByInterest(
+                FlowNeuroEngine.rank(
                     reserveRows
                         .map { it.video }
                         .filterValid()
@@ -136,7 +136,7 @@ internal class HomeLoadMoreSources(
     ): Int {
         val seedInputs = loadMoreSeedInputs()
         val longTermInputs = feedSources.longTermSeedInputs()
-        val seedIds = PebbleNeuroEngine.selectRelatedSeeds(seedInputs, LOAD_MORE_GRAPH_SEEDS, longTermInputs)
+        val seedIds = FlowNeuroEngine.selectRelatedSeeds(seedInputs, LOAD_MORE_GRAPH_SEEDS, longTermInputs)
         if (seedIds.isEmpty()) return 0
 
         val graphFetch = feedSources.fetchRelatedGraph(seedInputs + longTermInputs, seedIds, session::cacheFilters)
@@ -147,10 +147,10 @@ internal class HomeLoadMoreSources(
                 .filterRecentHomeSuggestionGraph(now)
         val graphMetadata = graphCandidates.associateBy { it.video.id }
         val graphRanked =
-            PebbleNeuroEngine.shareByInterest(
+            FlowNeuroEngine.shareByInterest(
                 demoteByFit(
                     applyGraphBoost(
-                        PebbleNeuroEngine.rank(
+                        FlowNeuroEngine.rank(
                             graphCandidates.map { it.video },
                             userSubs,
                             NeuroScoring.LANE_RELEVANCE_FLOOR,
@@ -208,7 +208,7 @@ internal class HomeLoadMoreSources(
         val fallbackInputs = loadMoreSeedInputs()
         val fallbackLongTerm = feedSources.longTermSeedInputs()
         val fallbackSeeds =
-            PebbleNeuroEngine.selectRelatedSeeds(fallbackInputs, LOAD_MORE_FALLBACK_SEEDS, fallbackLongTerm)
+            FlowNeuroEngine.selectRelatedSeeds(fallbackInputs, LOAD_MORE_FALLBACK_SEEDS, fallbackLongTerm)
         if (fallbackSeeds.isNotEmpty() && isCurrent()) {
             val fallbackFetch =
                 feedSources.fetchRelatedGraph(fallbackInputs + fallbackLongTerm, fallbackSeeds, session::cacheFilters)
@@ -219,10 +219,10 @@ internal class HomeLoadMoreSources(
                     .filterRecentHomeSuggestionGraph(now)
             val fallbackMetadata = fallbackCandidates.associateBy { it.video.id }
             val fallbackRanked =
-                PebbleNeuroEngine.shareByInterest(
+                FlowNeuroEngine.shareByInterest(
                     demoteByFit(
                         applyGraphBoost(
-                            PebbleNeuroEngine.rank(
+                            FlowNeuroEngine.rank(
                                 fallbackCandidates.map { it.video },
                                 userSubs,
                                 NeuroScoring.LANE_RELEVANCE_FLOOR,

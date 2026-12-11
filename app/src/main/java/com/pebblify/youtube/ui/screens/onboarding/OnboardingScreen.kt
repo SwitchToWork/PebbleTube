@@ -37,8 +37,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pebblify.youtube.R
 import com.pebblify.youtube.data.backup.BackupOperation
 import com.pebblify.youtube.data.backup.ImportKind
-import com.pebblify.youtube.ui.components.shared.PebbleConfirmDialog
-import com.pebblify.youtube.ui.components.shared.PebbleMaxContentWidth
+import com.pebblify.youtube.ui.components.shared.FlowConfirmDialog
+import com.pebblify.youtube.ui.components.shared.FlowMaxContentWidth
 import com.pebblify.youtube.ui.utils.LocalWindowSizeClass
 import com.pebblify.youtube.ui.utils.isExpandedWidth
 import kotlinx.coroutines.launch
@@ -60,7 +60,7 @@ fun OnboardingScreen(
     BackHandler(enabled = state.step.index > 0) { viewModel.back() }
 
     (importOperation as? BackupOperation.Confirming)?.let { confirming ->
-        PebbleConfirmDialog(
+        FlowConfirmDialog(
             title = stringResource(R.string.master_restore_confirm_title),
             text = confirming.message,
             confirmLabel = stringResource(R.string.master_restore_confirm),
@@ -129,7 +129,7 @@ fun OnboardingScreen(
                 val besideList = LocalWindowSizeClass.current.isExpandedWidth && state.step.showsProgress
                 Box(Modifier.fillMaxWidth(), contentAlignment = if (besideList) Alignment.CenterEnd else Alignment.Center) {
                     OnboardingBottomBar(
-                        modifier = Modifier.widthIn(max = PebbleMaxContentWidth),
+                        modifier = Modifier.widthIn(max = FlowMaxContentWidth),
                         state = state,
                         onBack = { viewModel.back() },
                         onNext = {

@@ -22,8 +22,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.innertube.pages.explore.ExploreDestination
-import com.pebblify.youtube.ui.components.shared.PebbleDropdownFilterChip
-import com.pebblify.youtube.ui.components.shared.PebbleFilterChip
+import com.pebblify.youtube.ui.components.shared.FlowDropdownFilterChip
+import com.pebblify.youtube.ui.components.shared.FlowFilterChip
 import com.pebblify.youtube.ui.screens.categories.CATEGORY_TABS
 import com.pebblify.youtube.ui.screens.categories.CategorySubTab
 
@@ -52,7 +52,7 @@ internal fun CategoryTabBar(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         items(CATEGORY_TABS, key = { it.destination.name }) { tab ->
-            PebbleFilterChip(
+            FlowFilterChip(
                 label = stringResource(tab.labelRes),
                 selected = selected == tab.destination,
                 onClick = { onSelect(tab.destination) },
@@ -80,7 +80,7 @@ internal fun CategorySubTabMenu(
     val current = subTabs.firstOrNull { it.title == selected } ?: subTabs.first()
 
     Box(modifier = modifier.padding(horizontal = RowHorizontalPadding)) {
-        PebbleDropdownFilterChip(
+        FlowDropdownFilterChip(
             label = current.title,
             selected = current.title != subTabs.first().title,
             onClick = { expanded = true },

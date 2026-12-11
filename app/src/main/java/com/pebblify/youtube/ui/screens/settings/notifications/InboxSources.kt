@@ -4,8 +4,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.pebblify.youtube.R
 import com.pebblify.youtube.data.local.InboxSource
-import com.pebblify.youtube.ui.components.shared.PebbleChoice
-import com.pebblify.youtube.ui.components.shared.PebbleChoiceDialog
+import com.pebblify.youtube.ui.components.shared.FlowChoice
+import com.pebblify.youtube.ui.components.shared.FlowChoiceDialog
 
 private fun InboxSource.labelRes(): Int =
     when (this) {
@@ -24,10 +24,10 @@ internal fun InboxSourceDialog(
     onSelect: (InboxSource) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    PebbleChoiceDialog(
+    FlowChoiceDialog(
         title = stringResource(R.string.notif_inbox_title),
         description = stringResource(R.string.notif_inbox_dialog_body),
-        options = InboxSource.entries.map { PebbleChoice(it, stringResource(it.labelRes())) },
+        options = InboxSource.entries.map { FlowChoice(it, stringResource(it.labelRes())) },
         selected = selected,
         onSelect = onSelect,
         onDismiss = onDismiss,

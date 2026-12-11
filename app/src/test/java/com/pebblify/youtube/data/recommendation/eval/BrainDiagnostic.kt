@@ -7,7 +7,7 @@
 
 package com.pebblify.youtube.data.recommendation.eval
 
-import com.pebblify.youtube.data.recommendation.PebblePersona
+import com.pebblify.youtube.data.recommendation.FlowPersona
 import com.pebblify.youtube.data.recommendation.NeuroClusters
 import com.pebblify.youtube.data.recommendation.NeuroDiscovery
 import com.pebblify.youtube.data.recommendation.NeuroMaintenance
@@ -104,7 +104,7 @@ internal object BrainDiagnostic {
         val brain = NeuroMaintenance.runIfNeeded(rawBrain, tokenizer)
         val discovery = NeuroDiscovery(NeuroTopicCatalog.TOPIC_CATEGORIES, tokenizer)
         val persona =
-            PebblePersona.entries.find { it.name == brain.lastPersona } ?: PebblePersona.EXPLORER
+            FlowPersona.entries.find { it.name == brain.lastPersona } ?: FlowPersona.EXPLORER
 
         // ── Clusters, exactly as production builds them ──
         val clusters =

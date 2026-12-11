@@ -19,8 +19,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
-import com.pebblify.youtube.ui.components.shared.PebbleActionButtonPair
-import com.pebblify.youtube.ui.components.shared.PebblePairAction
+import com.pebblify.youtube.ui.components.shared.FlowActionButtonPair
+import com.pebblify.youtube.ui.components.shared.FlowPairAction
 import com.pebblify.youtube.ui.screens.sync.SyncOption
 import com.pebblify.youtube.ui.screens.sync.SyncOptions
 import com.pebblify.youtube.ui.screens.sync.SyncSection
@@ -52,7 +52,7 @@ internal fun LinkedStart(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
-    val create = PebblePairAction(PebblifyIcons.AddLink, stringResource(R.string.linked_create_title), onCreate)
+    val create = FlowPairAction(PebblifyIcons.AddLink, stringResource(R.string.linked_create_title), onCreate)
     val join =
         SyncOption(
             Icons.Filled.QrCodeScanner,
@@ -68,7 +68,7 @@ internal fun LinkedStart(
             onShowCode,
         )
     val second = if (hostOnly) showCode else join
-    PebbleActionButtonPair(primary = create, secondary = PebblePairAction(second.icon, second.title, second.onClick))
+    FlowActionButtonPair(primary = create, secondary = FlowPairAction(second.icon, second.title, second.onClick))
     SyncSection(stringResource(R.string.linked_other_ways)) {
         SyncOptions(
             listOfNotNull(

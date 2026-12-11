@@ -32,8 +32,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
 import com.pebblify.youtube.ui.components.PlayingWaveform
-import com.pebblify.youtube.ui.components.shared.PebbleTubeNavRow
-import com.pebblify.youtube.ui.components.shared.PebbleSpinner
+import com.pebblify.youtube.ui.components.shared.FlowNavRow
+import com.pebblify.youtube.ui.components.shared.FlowSpinner
 import com.pebblify.youtube.ui.components.shared.deviceKindIcon
 import com.pebblify.youtube.ui.components.shared.quickactions.QuickActionRow
 import com.pebblify.youtube.ui.components.shared.quickactions.QuickActionsGroup
@@ -77,7 +77,7 @@ internal fun DeviceList(
                 listOfNotNull(
                     if (rows.foldOffline) {
                         QuickActionRow("offline") { shape ->
-                            PebbleTubeNavRow(
+                            FlowNavRow(
                                 title = stringResource(R.string.play_on_not_available),
                                 onClick = { showOffline = !showOffline },
                                 supportingText = if (showOffline) null else rows.offline.joinToString { it.name },
@@ -108,7 +108,7 @@ private fun DeviceRow(
 ) {
     val active = device.did == state.active
     val moving = device.did == state.movingTo
-    PebbleTubeNavRow(
+    FlowNavRow(
         title = deviceName(device),
         onClick = { if (!state.moving) onPick(device) },
         supportingContent = { DeviceStatus(device, moving, failed = device.did == state.failed, carded = device.did == state.carded) },
@@ -155,7 +155,7 @@ private fun DeviceTile(
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun MovingIndicator() {
-    PebbleSpinner(modifier = Modifier.size(TrailingSize))
+    FlowSpinner(modifier = Modifier.size(TrailingSize))
 }
 
 /**

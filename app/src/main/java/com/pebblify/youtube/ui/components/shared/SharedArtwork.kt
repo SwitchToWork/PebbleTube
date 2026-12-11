@@ -56,7 +56,7 @@ class SharedArtworkImages {
  */
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
-fun PebbleSharedTransitions(
+fun FlowSharedTransitions(
     enabled: Boolean,
     content: @Composable () -> Unit,
 ) {

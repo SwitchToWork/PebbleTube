@@ -71,7 +71,7 @@ internal fun ReplyThread(
                 val lines = row.lines
                 when (row) {
                     is CommentThreadRow.Reply -> {
-                        PebbleReplyItem(
+                        FlowReplyItem(
                             reply = row.comment,
                             onSeekMs = onSeekMs,
                             onAuthorClick = onAuthorClick,

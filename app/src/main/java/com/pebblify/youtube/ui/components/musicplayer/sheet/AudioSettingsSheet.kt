@@ -32,12 +32,12 @@ import com.pebblify.youtube.player.EnhancedMusicPlayerManager
 import com.pebblify.youtube.ui.components.equalizer.EqQuickPanel
 import com.pebblify.youtube.ui.components.equalizer.PanelRow
 import com.pebblify.youtube.ui.components.layout.navigation.LocalMediaNavigator
-import com.pebblify.youtube.ui.components.shared.PebbleModalSheetDefaults
-import com.pebblify.youtube.ui.components.shared.PebbleTubeNavRow
-import com.pebblify.youtube.ui.components.shared.PebbleRowGroup
-import com.pebblify.youtube.ui.components.shared.PebbleSectionHeader
-import com.pebblify.youtube.ui.components.shared.PebbleTubeSheetHeader
-import com.pebblify.youtube.ui.components.shared.PebbleSwitchRow
+import com.pebblify.youtube.ui.components.shared.FlowModalSheetDefaults
+import com.pebblify.youtube.ui.components.shared.FlowNavRow
+import com.pebblify.youtube.ui.components.shared.FlowRowGroup
+import com.pebblify.youtube.ui.components.shared.FlowSectionHeader
+import com.pebblify.youtube.ui.components.shared.FlowSheetHeader
+import com.pebblify.youtube.ui.components.shared.FlowSwitchRow
 import com.pebblify.youtube.ui.components.shared.MediaPlaybackSpeedPicker
 import com.pebblify.youtube.ui.components.shared.flowRowGroupShape
 import com.pebblify.youtube.ui.components.shared.rememberFlowSheetState
@@ -67,8 +67,8 @@ fun AudioSettingsSheet(onDismiss: () -> Unit) {
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberFlowSheetState(),
-        modifier = PebbleModalSheetDefaults.modifier,
-        contentWindowInsets = PebbleModalSheetDefaults.contentWindowInsets,
+        modifier = FlowModalSheetDefaults.modifier,
+        contentWindowInsets = FlowModalSheetDefaults.contentWindowInsets,
     ) {
         Column(
             modifier =
@@ -77,9 +77,9 @@ fun AudioSettingsSheet(onDismiss: () -> Unit) {
                     .verticalScroll(rememberScrollState())
                     .padding(bottom = 24.dp),
         ) {
-            PebbleTubeSheetHeader(title = stringResource(R.string.audio_settings_title), onClose = onDismiss, showDragHandle = false)
+            FlowSheetHeader(title = stringResource(R.string.audio_settings_title), onClose = onDismiss, showDragHandle = false)
 
-            PebbleSectionHeader(stringResource(R.string.equalizer))
+            FlowSectionHeader(stringResource(R.string.equalizer))
             EqQuickPanel(
                 onEdit = {
                     onDismiss()
@@ -87,8 +87,8 @@ fun AudioSettingsSheet(onDismiss: () -> Unit) {
                 },
             )
 
-            PebbleSectionHeader(stringResource(R.string.label_tempo_pitch))
-            PebbleRowGroup {
+            FlowSectionHeader(stringResource(R.string.label_tempo_pitch))
+            FlowRowGroup {
                 PanelRow(shape = flowRowGroupShape(0, TEMPO_ROWS)) {
                     MediaPlaybackSpeedPicker(
                         currentSpeed = speed,
@@ -113,7 +113,7 @@ fun AudioSettingsSheet(onDismiss: () -> Unit) {
                         steps = PITCH_STEPS,
                     )
                 }
-                PebbleTubeNavRow(
+                FlowNavRow(
                     title = stringResource(R.string.action_reset),
                     onClick = {
                         EnhancedMusicPlayerManager.setPlaybackSpeed(1f)
@@ -125,8 +125,8 @@ fun AudioSettingsSheet(onDismiss: () -> Unit) {
                 )
             }
 
-            PebbleRowGroup(modifier = Modifier.padding(top = 16.dp)) {
-                PebbleSwitchRow(
+            FlowRowGroup(modifier = Modifier.padding(top = 16.dp)) {
+                FlowSwitchRow(
                     title = stringResource(R.string.music_normalize_volume_title),
                     supportingText = stringResource(R.string.music_normalize_volume_desc),
                     checked = normalizationEnabled,
@@ -134,7 +134,7 @@ fun AudioSettingsSheet(onDismiss: () -> Unit) {
                     leadingIcon = PebblifyIcons.Equalizer,
                     shape = flowRowGroupShape(0, OUTPUT_ROWS),
                 )
-                PebbleSwitchRow(
+                FlowSwitchRow(
                     title = stringResource(R.string.music_audio_offload_title),
                     supportingText = stringResource(R.string.music_audio_offload_desc),
                     checked = offloadEnabled,

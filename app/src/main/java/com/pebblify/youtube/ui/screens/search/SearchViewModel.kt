@@ -30,7 +30,7 @@ import com.pebblify.youtube.data.paging.SearchResultItem
 import com.pebblify.youtube.data.paging.WatchedVideoLookup
 import com.pebblify.youtube.data.paging.watchedVideoIds
 import com.pebblify.youtube.data.paging.withoutHidden
-import com.pebblify.youtube.data.recommendation.PebbleNeuroEngine
+import com.pebblify.youtube.data.recommendation.FlowNeuroEngine
 import com.pebblify.youtube.data.search.SearchSuggestionsRepository
 import com.pebblify.youtube.data.shorts.ShortsContentFilter
 import com.pebblify.youtube.data.shorts.queue.ShortsQueueHandoff
@@ -76,7 +76,7 @@ class SearchViewModel
         private val shortsQueueHandoff: ShortsQueueHandoff,
         private val searchHistory: SearchHistoryRepository,
         private val videoStats: VideoStatsRecorder,
-        private val neuroEngine: PebbleNeuroEngine,
+        private val neuroEngine: FlowNeuroEngine,
         private val watchHistoryDao: WatchHistoryDao,
         private val preferences: PlayerPreferences,
         private val privacyGate: PrivacyGate,
@@ -161,7 +161,7 @@ class SearchViewModel
             if (normalized != lastSignaledQuery) {
                 lastSignaledQuery = normalized
                 viewModelScope.launch {
-                    runCatching { PebbleNeuroEngine.onSearchQuery(context, query) }
+                    runCatching { FlowNeuroEngine.onSearchQuery(context, query) }
                     videoStats.onSearch(query.takeIf { searchHistory.isSearchHistoryEnabled() })
                 }
             }

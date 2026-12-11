@@ -61,8 +61,8 @@ import com.pebblify.youtube.R
 import com.pebblify.youtube.data.music.model.MusicTrack
 import com.pebblify.youtube.data.recognition.RecognitionStatus
 import com.pebblify.youtube.ui.components.layout.LocalFlowBottomInsets
-import com.pebblify.youtube.ui.components.layout.topbar.PebbleTubeTopBar
-import com.pebblify.youtube.ui.components.shared.PebbleStateIcon
+import com.pebblify.youtube.ui.components.layout.topbar.FlowTopBar
+import com.pebblify.youtube.ui.components.shared.FlowStateIcon
 import com.pebblify.youtube.ui.components.shared.flowActionShape
 
 private val MicButtonSize = 200.dp
@@ -112,7 +112,7 @@ fun RecognitionScreen(
 
     Scaffold(
         topBar = {
-            PebbleTubeTopBar(
+            FlowTopBar(
                 title = stringResource(R.string.recognize_music),
                 onBack = onBackClick,
                 actions = {
@@ -273,7 +273,7 @@ private fun RecognitionMessage(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
-        PebbleStateIcon(icon = icon, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        FlowStateIcon(icon = icon, tint = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(
             text = title,
             style = MaterialTheme.typography.titleLargeEmphasized,

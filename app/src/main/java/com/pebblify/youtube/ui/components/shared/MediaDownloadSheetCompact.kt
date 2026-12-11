@@ -235,15 +235,15 @@ fun MediaDownloadSheetCompact(
             Spacer(Modifier.height(16.dp))
 
             if (hasVideo && hasAudio) {
-                PebbleConnectedToggleGroup(
+                FlowConnectedToggleGroup(
                     options =
                         listOf(
-                            PebbleToggleOption(
+                            FlowToggleOption(
                                 value = false,
                                 label = stringResource(R.string.video),
                                 icon = PebblifyIcons.Library,
                             ),
-                            PebbleToggleOption(
+                            FlowToggleOption(
                                 value = true,
                                 label = stringResource(R.string.download_audio),
                                 icon = PebblifyIcons.MusicNote,

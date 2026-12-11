@@ -46,9 +46,9 @@ import com.pebblify.youtube.ui.OnTabReselected
 import com.pebblify.youtube.ui.components.layout.flowBottomContentPadding
 import com.pebblify.youtube.ui.components.library.LibrarySelection
 import com.pebblify.youtube.ui.components.library.libraryGridLayoutFor
-import com.pebblify.youtube.ui.components.shared.PebbleEmptyState
-import com.pebblify.youtube.ui.components.shared.PebblePullToRefreshBox
-import com.pebblify.youtube.ui.components.shared.PebbleSegmentedGap
+import com.pebblify.youtube.ui.components.shared.FlowEmptyState
+import com.pebblify.youtube.ui.components.shared.FlowPullToRefreshBox
+import com.pebblify.youtube.ui.components.shared.FlowSegmentedGap
 import com.pebblify.youtube.ui.components.shared.MediaKind
 import com.pebblify.youtube.ui.components.shared.MediaThumbnailDefaults
 import com.pebblify.youtube.ui.components.shared.animateMediaGridItem
@@ -88,7 +88,7 @@ internal fun LocalMediaContent(
     val filters = state.selection.filters
     val gridState = rememberLazyGridState()
     if (scrollToTopRoute != null) OnTabReselected(scrollToTopRoute) { gridState.animateScrollToItem(0) }
-    PebblePullToRefreshBox(
+    FlowPullToRefreshBox(
         isRefreshing = isRefreshing,
         onRefresh = onRefresh,
         state = rememberPullToRefreshState(),
@@ -122,7 +122,7 @@ internal fun LocalMediaContent(
                                     if (index <
                                         state.folders.lastIndex
                                     ) {
-                                        PebbleSegmentedGap
+                                        FlowSegmentedGap
                                     } else {
                                         0.dp
                                     },
@@ -142,7 +142,7 @@ internal fun LocalMediaContent(
                         fullWidth("summary") { PlayAllRow(state.items, isVideos, rowInset(columns, showFolders), actions) }
                     } else if (state.totalCount == 0) {
                         fullWidth("empty") {
-                            PebbleEmptyState(
+                            FlowEmptyState(
                                 title =
                                     stringResource(
                                         R.string.local_media_empty_title,
@@ -155,7 +155,7 @@ internal fun LocalMediaContent(
                         }
                     } else {
                         fullWidth("no_results") {
-                            PebbleEmptyState(
+                            FlowEmptyState(
                                 title =
                                     stringResource(
                                         R.string.local_media_empty_title,

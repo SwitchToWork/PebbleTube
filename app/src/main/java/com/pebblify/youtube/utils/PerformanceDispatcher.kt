@@ -50,7 +50,7 @@ object PerformanceDispatcher {
             Thread({
                 Process.setThreadPriority(NETWORK_THREAD_NICE)
                 runnable.run()
-            }, "PebbleNetwork-${networkThreadCounter.incrementAndGet()}").apply {
+            }, "FlowNetwork-${networkThreadCounter.incrementAndGet()}").apply {
                 isDaemon = true
             }
         }

@@ -46,7 +46,7 @@ import com.pebblify.youtube.data.playlist.PlaylistImport
 import com.pebblify.youtube.data.playlist.PlaylistListOrder
 import com.pebblify.youtube.ui.components.layout.LocalFlowBottomInsets
 import com.pebblify.youtube.ui.components.layout.floatAboveBottomChrome
-import com.pebblify.youtube.ui.components.layout.topbar.PebbleTubeTopBar
+import com.pebblify.youtube.ui.components.layout.topbar.FlowTopBar
 import com.pebblify.youtube.ui.components.library.PlaylistCreationFabMenu
 import com.pebblify.youtube.ui.components.library.PlaylistCreationTarget
 import com.pebblify.youtube.ui.components.library.PlaylistLibraryFilterRow
@@ -163,7 +163,7 @@ fun PlaylistsScreen(
     Scaffold(
         contentWindowInsets = WindowInsets(0.dp),
         topBar = {
-            PebbleTubeTopBar(
+            FlowTopBar(
                 title =
                     stringResource(
                         when {

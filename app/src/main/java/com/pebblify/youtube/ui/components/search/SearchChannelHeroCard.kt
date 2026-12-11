@@ -40,8 +40,8 @@ import com.pebblify.youtube.data.model.Channel
 import com.pebblify.youtube.data.model.Video
 import com.pebblify.youtube.ui.components.shared.ChannelAvatarImage
 import com.pebblify.youtube.ui.components.shared.ChannelOrganizeActions
-import com.pebblify.youtube.ui.components.shared.PebbleSubscribeButton
-import com.pebblify.youtube.ui.components.shared.PebbleSubscribeButtonSize
+import com.pebblify.youtube.ui.components.shared.FlowSubscribeButton
+import com.pebblify.youtube.ui.components.shared.FlowSubscribeButtonSize
 import com.pebblify.youtube.ui.components.shared.MediaArtworkTint
 import com.pebblify.youtube.ui.components.shared.card.MediaVideoCard
 import com.pebblify.youtube.ui.components.shared.feedStripCardWidth
@@ -202,7 +202,7 @@ private fun ChannelActions(
         horizontalArrangement = Arrangement.spacedBy(ActionSpacing),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        PebbleSubscribeButton(
+        FlowSubscribeButton(
             isSubscribed = isSubscribed,
             onSubscribeClick = onSubscribeToggle,
             onUnsubscribeClick = onSubscribeToggle,
@@ -210,7 +210,7 @@ private fun ChannelActions(
             onNotificationChange = onNotificationChange,
             onAddNote = organize.onAddNote,
             onManageGroups = organize.onManageGroups,
-            size = PebbleSubscribeButtonSize.Wide,
+            size = FlowSubscribeButtonSize.Wide,
             tint = tint,
             modifier = if (isSubscribed) Modifier else Modifier.weight(1f),
         )

@@ -40,7 +40,7 @@ import com.pebblify.youtube.widget.core.component.WidgetRowThumb
 import com.pebblify.youtube.widget.core.image.WidgetImageSpec
 import com.pebblify.youtube.widget.core.image.preloadWidgetImages
 import com.pebblify.youtube.widget.core.image.rememberWidgetImages
-import com.pebblify.youtube.widget.core.theme.PebbleGlanceTheme
+import com.pebblify.youtube.widget.core.theme.FlowGlanceTheme
 import com.pebblify.youtube.widget.core.theme.WidgetDimens
 import com.pebblify.youtube.widget.core.theme.WidgetText
 import com.pebblify.youtube.widget.core.theme.bakedCornerRadiusPx
@@ -66,7 +66,7 @@ class DownloadsWidget : GlanceAppWidget() {
         val downloads = withContext(Dispatchers.IO) { widgetEntryPoint(context).downloadsSource().load() }
         val colors = widgetColorsFlow(context).first()
         provideContent {
-            PebbleGlanceTheme(colors) { DownloadsContent(downloads.items.map { it.toItem(context, emptyMap()) }, downloads.inProgress) }
+            FlowGlanceTheme(colors) { DownloadsContent(downloads.items.map { it.toItem(context, emptyMap()) }, downloads.inProgress) }
         }
     }
 
@@ -96,7 +96,7 @@ class DownloadsWidget : GlanceAppWidget() {
         provideContent {
             val colors by colorsFlow.collectAsState(initialColors)
             val images by rememberWidgetImages(context, specs, preloaded)
-            PebbleGlanceTheme(colors) {
+            FlowGlanceTheme(colors) {
                 DownloadsContent(downloads.items.map { it.toItem(context, images) }, downloads.inProgress)
             }
         }

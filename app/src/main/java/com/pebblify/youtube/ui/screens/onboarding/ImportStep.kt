@@ -41,7 +41,7 @@ import com.pebblify.youtube.R
 import com.pebblify.youtube.data.backup.BackupOperation
 import com.pebblify.youtube.data.backup.ImportKind
 import com.pebblify.youtube.data.backup.ImportSource
-import com.pebblify.youtube.ui.components.shared.PebbleProgressBanner
+import com.pebblify.youtube.ui.components.shared.FlowProgressBanner
 
 private val TileSpacing = 10.dp
 private val TilePadding = 16.dp
@@ -82,7 +82,7 @@ internal fun ImportStep(
             header()
             (importOperation as? BackupOperation.Running)?.let { running ->
                 item(key = "progress") {
-                    PebbleProgressBanner(
+                    FlowProgressBanner(
                         headline = running.headline,
                         current = running.current,
                         total = running.total,

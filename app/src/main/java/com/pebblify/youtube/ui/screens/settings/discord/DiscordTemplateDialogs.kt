@@ -21,7 +21,7 @@ import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
 import com.pebblify.youtube.discord.DiscordButtonSetting
 import com.pebblify.youtube.discord.DiscordCustomization
-import com.pebblify.youtube.ui.components.shared.PebbleAlertDialog
+import com.pebblify.youtube.ui.components.shared.FlowAlertDialog
 
 private const val TEMPLATE_MAX = 128
 private val FieldSpacing = 8.dp
@@ -42,7 +42,7 @@ internal fun DiscordTemplateDialog(
     onDismiss: () -> Unit,
 ) {
     var value by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(initial, TextRange(initial.length))) }
-    PebbleAlertDialog(
+    FlowAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = {
@@ -72,7 +72,7 @@ internal fun DiscordButtonDialog(
         mutableStateOf(TextFieldValue(initial.url, TextRange(initial.url.length)))
     }
     val linkValid = isValidButtonLink(link.text)
-    PebbleAlertDialog(
+    FlowAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = {

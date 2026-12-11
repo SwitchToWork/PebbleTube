@@ -50,7 +50,7 @@ import com.pebblify.youtube.ui.components.music.item.MusicCollectionCard
 import com.pebblify.youtube.ui.components.music.item.MusicItemDensity
 import com.pebblify.youtube.ui.components.music.item.MusicTrackItem
 import com.pebblify.youtube.ui.components.shared.ChartRankBadge
-import com.pebblify.youtube.ui.components.shared.PebbleFilterChip
+import com.pebblify.youtube.ui.components.shared.FlowFilterChip
 import com.pebblify.youtube.ui.components.shared.flowArtistShape
 import com.pebblify.youtube.ui.components.shared.flowGridCellWidth
 import com.pebblify.youtube.ui.components.shared.flowGridColumns
@@ -419,7 +419,7 @@ fun MusicHomeChipRow(
     ) {
         items(items = chips.distinctBy { it.title }, key = { it.title }) { chip ->
             val isSelected = selectedChipTitle == chip.title
-            PebbleFilterChip(
+            FlowFilterChip(
                 label = chip.title,
                 selected = isSelected,
                 onClick = { onChipToggle(if (isSelected) null else chip) },

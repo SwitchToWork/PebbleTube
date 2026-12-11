@@ -5,7 +5,7 @@ import com.pebblify.youtube.data.feed.FeedPrefetchQueue
 import com.pebblify.youtube.data.local.HomeFeedCacheRepository
 import com.pebblify.youtube.data.local.PlayerPreferences
 import com.pebblify.youtube.data.model.Video
-import com.pebblify.youtube.data.recommendation.PebbleNeuroEngine
+import com.pebblify.youtube.data.recommendation.FlowNeuroEngine
 import com.pebblify.youtube.data.recommendation.NeuroScoring
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async
@@ -54,8 +54,8 @@ internal class HomeLoadMorePages(
         try {
             val now = System.currentTimeMillis()
             val userSubs = session.subscriptionScope().boosted
-            val brain = PebbleNeuroEngine.getBrainSnapshot()
-            val taste = feedTasteProfile(brain, PebbleNeuroEngine.getPersona(brain))
+            val brain = FlowNeuroEngine.getBrainSnapshot()
+            val taste = feedTasteProfile(brain, FlowNeuroEngine.getPersona(brain))
             val currentIds =
                 uiState.value.videos
                     .map { it.id }
@@ -122,7 +122,7 @@ internal class HomeLoadMorePages(
             }
 
             if (session.currentQueryIndex >= session.discoveryQueries.size) {
-                session.discoveryQueries.addAll(unaskedQueries(PebbleNeuroEngine.generateDiscoveryQueries(), session.discoveryQueries))
+                session.discoveryQueries.addAll(unaskedQueries(FlowNeuroEngine.generateDiscoveryQueries(), session.discoveryQueries))
             }
 
             // The next page of a search already filling Home takes one of the two searches.
@@ -158,7 +158,7 @@ internal class HomeLoadMorePages(
             val rawVideos = searches.flatMap { it.second }
             if (!homePrefetchQueue.isCurrent(generation)) return PrefetchAttempt(LoadMoreOutcome.EXHAUSTED)
 
-            // Extract shorts for shelf — rank through PebbleNeuro
+            // Extract shorts for shelf — rank through FlowNeuro
             val moreShorts =
                 rawVideos
                     .extractShorts()
@@ -167,7 +167,7 @@ internal class HomeLoadMorePages(
                     .filterNot(session.feedExclusions()::hidesFromRecommendations)
             if (moreShorts.isNotEmpty() && playerPreferences.effectiveHomeShortsShelfEnabled.first()) {
                 val rankedMore =
-                    PebbleNeuroEngine
+                    FlowNeuroEngine
                         .rank(moreShorts, userSubs)
                         .recentlyShownLast { NeuroScoring.isRecentlySeen(brain.feedHistory[it], now) }
                 uiState.update { state ->
@@ -183,10 +183,10 @@ internal class HomeLoadMorePages(
                         .filterRecentHomeSuggestion(now)
                 if (newVideos.isEmpty()) return
                 val rankedDiscovery =
-                    PebbleNeuroEngine
+                    FlowNeuroEngine
                         .shareByInterest(
                             demoteByFit(
-                                PebbleNeuroEngine.rank(newVideos, userSubs, NeuroScoring.LANE_RELEVANCE_FLOOR, session.snapshotTrace),
+                                FlowNeuroEngine.rank(newVideos, userSubs, NeuroScoring.LANE_RELEVANCE_FLOOR, session.snapshotTrace),
                                 taste,
                             ),
                         ).let { spreadAcrossSearches(it, queries::get, it.size) }

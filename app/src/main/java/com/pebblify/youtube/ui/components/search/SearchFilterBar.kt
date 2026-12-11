@@ -17,7 +17,7 @@ import com.pebblify.youtube.data.local.SearchFilter
 import com.pebblify.youtube.data.local.UploadDate
 import com.pebblify.youtube.data.local.WatchState
 import com.pebblify.youtube.data.paging.supportsVideoFilters
-import com.pebblify.youtube.ui.components.shared.PebbleFilterChip
+import com.pebblify.youtube.ui.components.shared.FlowFilterChip
 
 /**
  * The type chips above the results, in the order YouTube shows them — Shorts second, so the one
@@ -47,7 +47,7 @@ fun SearchFilterBar(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         items(types, key = { it.name }) { type ->
-            PebbleFilterChip(
+            FlowFilterChip(
                 label = stringResource(type.labelRes()),
                 selected = filter.contentType == type,
                 onClick = { onFilterChange(filter.copy(contentType = type)) },
@@ -56,7 +56,7 @@ fun SearchFilterBar(
         if (videoFilters) {
             item(key = RECENT_KEY) {
                 val recent = filter.uploadDate == UploadDate.THIS_WEEK
-                PebbleFilterChip(
+                FlowFilterChip(
                     label = stringResource(R.string.search_filter_recently_uploaded),
                     selected = recent,
                     onClick = {
@@ -66,7 +66,7 @@ fun SearchFilterBar(
             }
             items(WATCH_CHIPS, key = { it.name }) { state ->
                 val selected = filter.watchState == state
-                PebbleFilterChip(
+                FlowFilterChip(
                     label = stringResource(state.labelRes()),
                     selected = selected,
                     onClick = { onFilterChange(filter.copy(watchState = if (selected) WatchState.ANY else state)) },

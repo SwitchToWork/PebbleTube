@@ -16,7 +16,7 @@ import com.pebblify.youtube.player.error.PlaybackErrorLog
 import com.pebblify.youtube.player.stream.ResetYouTubeSession
 import com.pebblify.youtube.ui.screens.settings.SettingsViewModel
 import com.pebblify.youtube.utils.DeviceInfo
-import com.pebblify.youtube.utils.PebbleDiagnostics
+import com.pebblify.youtube.utils.FlowDiagnostics
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -37,7 +37,7 @@ class DiagnosticsViewModel
         private val switcher: ProfileSwitcher,
         private val playbackErrors: PlaybackErrorLog,
     ) : SettingsViewModel() {
-        val device: DeviceInfo by lazy { PebbleDiagnostics.deviceInfo(context) }
+        val device: DeviceInfo by lazy { FlowDiagnostics.deviceInfo(context) }
 
         private val _session = MutableStateFlow<LogState>(LogState.Loading)
         private val _crashes = MutableStateFlow<LogState>(LogState.Loading)
@@ -54,9 +54,9 @@ class DiagnosticsViewModel
         init {
             viewModelScope.launch { _snapshotCount.value = snapshots.count() }
             viewModelScope.launch(Dispatchers.IO) {
-                sessionText = PebbleDiagnostics.readSessionLogs()
+                sessionText = FlowDiagnostics.readSessionLogs()
                 _session.value = parseLog(sessionText, ::logcatLevel)
-                _crashes.value = parseLog(PebbleDiagnostics.crashLogsOrNull(context), ::crashLevel)
+                _crashes.value = parseLog(FlowDiagnostics.crashLogsOrNull(context), ::crashLevel)
             }
         }
 
@@ -77,11 +77,11 @@ class DiagnosticsViewModel
             }
 
         suspend fun report(): String =
-            withContext(Dispatchers.IO) { PebbleDiagnostics.buildFullReport(context, sessionText, playbackErrors.recent()) }
+            withContext(Dispatchers.IO) { FlowDiagnostics.buildFullReport(context, sessionText, playbackErrors.recent()) }
 
         fun clearCrashes() =
             write {
-                withContext(Dispatchers.IO) { PebbleDiagnostics.clearCrashLogs(context) }
+                withContext(Dispatchers.IO) { FlowDiagnostics.clearCrashLogs(context) }
                 _crashes.value = LogState.Empty
             }
 

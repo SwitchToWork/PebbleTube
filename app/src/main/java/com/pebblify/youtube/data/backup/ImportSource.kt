@@ -15,9 +15,9 @@ enum class ImportSource(
     val kinds: List<ImportKind>,
 ) {
     FLOW(
-        R.string.settings_backup_restore_pebble,
-        R.string.onboarding_import_source_pebble,
-        R.drawable.ic_pebble_logo,
+        R.string.settings_backup_restore_flow,
+        R.string.onboarding_import_source_flow,
+        R.drawable.ic_flow_logo,
         listOf(ImportKind.FLOW_BACKUP, ImportKind.MASTER, ImportKind.ENGINE, ImportKind.MUSIC_BRAIN),
     ),
     YOUTUBE(

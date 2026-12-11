@@ -55,7 +55,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
 import com.pebblify.youtube.ui.components.PlayingWaveform
-import com.pebblify.youtube.ui.components.layout.navigation.PebbleTab
+import com.pebblify.youtube.ui.components.layout.navigation.FlowTab
 import com.pebblify.youtube.ui.components.layout.navigation.icon
 import com.pebblify.youtube.ui.components.music.common.LocalMusicNowPlayingAnimates
 import com.pebblify.youtube.ui.tv.navigation.TV_SETTINGS_ROUTE
@@ -74,7 +74,7 @@ import com.pebblify.youtube.ui.tv.navigation.TV_SETTINGS_ROUTE
  */
 @Composable
 fun TvNavRail(
-    tabs: List<PebbleTab>,
+    tabs: List<FlowTab>,
     selectedRoute: String?,
     onSelect: (String) -> Unit,
     onFocusChanged: (Boolean) -> Unit,
@@ -123,7 +123,7 @@ fun TvNavRail(
         Column {
             // Music keeps playing under the browse screens; its entry sits right under Music (after the last
             // tab when Music is hidden) and is the one stop away from the full player.
-            val nowPlayingAfter = tabs.lastOrNull { it == PebbleTab.Music } ?: tabs.lastOrNull()
+            val nowPlayingAfter = tabs.lastOrNull { it == FlowTab.Music } ?: tabs.lastOrNull()
             tabs.forEach { tab ->
                 val selected = tab.route == selectedRoute
                 TvRailItem(

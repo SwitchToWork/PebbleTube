@@ -23,7 +23,7 @@ import com.pebblify.youtube.innertube.pages.HomePage
 import com.pebblify.youtube.innertube.pages.MoodAndGenres
 import com.pebblify.youtube.ui.components.music.sheet.MusicCollectionActionItem
 import com.pebblify.youtube.ui.components.music.sheet.toCollectionActionItem
-import com.pebblify.youtube.ui.components.shared.PebbleFeedProgress
+import com.pebblify.youtube.ui.components.shared.FlowFeedProgress
 import com.pebblify.youtube.ui.screens.music.MusicUiState
 
 /**
@@ -332,7 +332,7 @@ fun LazyListScope.musicHomeFeed(
     if (uiState.homeContinuation != null) {
         item(key = "home_continuation", contentType = MusicShelfContentType.Continuation) {
             LaunchedEffect(Unit) { onLoadMore() }
-            if (uiState.isMoreLoading) PebbleFeedProgress() else Box(modifier = Modifier.height(0.dp))
+            if (uiState.isMoreLoading) FlowFeedProgress() else Box(modifier = Modifier.height(0.dp))
         }
     }
 }

@@ -41,11 +41,11 @@ import com.pebblify.youtube.data.notes.NoteKind
 import com.pebblify.youtube.data.notes.NoteMoments
 import com.pebblify.youtube.ui.components.layout.flowContentPadding
 import com.pebblify.youtube.ui.components.shared.ChannelAvatarImage
-import com.pebblify.youtube.ui.components.shared.PebbleConnectedToggleGroup
-import com.pebblify.youtube.ui.components.shared.PebbleEmptyState
-import com.pebblify.youtube.ui.components.shared.PebbleLoadingIndicator
-import com.pebblify.youtube.ui.components.shared.PebbleTubeSearchField
-import com.pebblify.youtube.ui.components.shared.PebbleToggleOption
+import com.pebblify.youtube.ui.components.shared.FlowConnectedToggleGroup
+import com.pebblify.youtube.ui.components.shared.FlowEmptyState
+import com.pebblify.youtube.ui.components.shared.FlowLoadingIndicator
+import com.pebblify.youtube.ui.components.shared.FlowSearchField
+import com.pebblify.youtube.ui.components.shared.FlowToggleOption
 import com.pebblify.youtube.ui.components.shared.MediaThumbnail
 import com.pebblify.youtube.utils.formatDurationMillis
 
@@ -75,7 +75,7 @@ internal fun NotesListPane(
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier.fillMaxSize()) {
-        PebbleTubeSearchField(
+        FlowSearchField(
             query = state.query,
             onQueryChange = onQueryChange,
             placeholder = stringResource(R.string.notes_search_placeholder),
@@ -86,12 +86,12 @@ internal fun NotesListPane(
             leadingIcon = { Icon(imageVector = PebblifyIcons.Search, contentDescription = null) },
             releaseFocusWithKeyboard = true,
         )
-        PebbleConnectedToggleGroup(
+        FlowConnectedToggleGroup(
             options =
                 listOf(
-                    PebbleToggleOption(NotesFilter.All, stringResource(R.string.notes_filter_all)),
-                    PebbleToggleOption(NotesFilter.Videos, stringResource(R.string.notes_filter_videos)),
-                    PebbleToggleOption(NotesFilter.Channels, stringResource(R.string.notes_filter_channels)),
+                    FlowToggleOption(NotesFilter.All, stringResource(R.string.notes_filter_all)),
+                    FlowToggleOption(NotesFilter.Videos, stringResource(R.string.notes_filter_videos)),
+                    FlowToggleOption(NotesFilter.Channels, stringResource(R.string.notes_filter_channels)),
                 ),
             selected = state.filter,
             onSelected = onFilterChange,
@@ -100,11 +100,11 @@ internal fun NotesListPane(
 
         when {
             state.all == null -> {
-                PebbleLoadingIndicator()
+                FlowLoadingIndicator()
             }
 
             state.all.isEmpty() -> {
-                PebbleEmptyState(
+                FlowEmptyState(
                     title = stringResource(R.string.notes_empty_title),
                     subtitle = stringResource(R.string.notes_empty_body),
                     icon = Icons.Filled.StickyNote2,
@@ -112,7 +112,7 @@ internal fun NotesListPane(
             }
 
             state.visible.isEmpty() -> {
-                PebbleEmptyState(
+                FlowEmptyState(
                     title = stringResource(R.string.notes_no_match_title),
                     subtitle = stringResource(R.string.notes_no_match_body),
                     icon = PebblifyIcons.Search,

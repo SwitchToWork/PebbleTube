@@ -27,7 +27,7 @@ import com.pebblify.youtube.R
 import com.pebblify.youtube.data.contentfilter.aislist.AiHiddenEntries
 import com.pebblify.youtube.data.contentfilter.aislist.AiHiddenEntry
 import com.pebblify.youtube.data.contentfilter.aislist.AiHideCounts
-import com.pebblify.youtube.ui.components.shared.PebbleAlertDialog
+import com.pebblify.youtube.ui.components.shared.FlowAlertDialog
 import java.text.NumberFormat
 import java.time.Instant
 import java.time.LocalDate
@@ -57,7 +57,7 @@ internal fun AiHiddenDialog(
     val since = counts.sinceMs
     val channels = if (channelsOn) entries.channels else emptyList()
     val artists = if (musicOn) entries.artists else emptyList()
-    PebbleAlertDialog(
+    FlowAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.ai_hidden_title)) },
         text = {

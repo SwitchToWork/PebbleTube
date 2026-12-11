@@ -47,7 +47,7 @@ import com.pebblify.youtube.ui.components.settings.SettingsPage
 import com.pebblify.youtube.ui.components.settings.SettingsTarget
 import com.pebblify.youtube.ui.components.settings.nav
 import com.pebblify.youtube.ui.components.settings.notice
-import com.pebblify.youtube.ui.components.shared.PebbleEmptyState
+import com.pebblify.youtube.ui.components.shared.FlowEmptyState
 import com.pebblify.youtube.ui.screens.settings.index.CustomThemeIndex
 import com.pebblify.youtube.ui.theme.CustomTheme
 import com.pebblify.youtube.ui.theme.ThemeCatalog
@@ -147,7 +147,7 @@ internal fun CustomThemesScreen(
         if (themes != null && list.isEmpty()) {
             item("custom_themes.empty") {
                 Box(Modifier.fillMaxWidth().height(EmptyStateHeight)) {
-                    PebbleEmptyState(
+                    FlowEmptyState(
                         title = stringResource(R.string.settings_custom_theme_empty),
                         subtitle = stringResource(R.string.settings_custom_theme_empty_body),
                         icon = PebblifyIcons.Palette,

@@ -50,15 +50,15 @@ import com.pebblify.youtube.R
 import com.pebblify.youtube.data.localmedia.LocalMediaItem
 import com.pebblify.youtube.data.localmedia.toMusicTrack
 import com.pebblify.youtube.data.localmedia.toVideo
-import com.pebblify.youtube.ui.components.layout.navigation.PebbleTab
-import com.pebblify.youtube.ui.components.layout.topbar.PebbleTubeTopBar
+import com.pebblify.youtube.ui.components.layout.navigation.FlowTab
+import com.pebblify.youtube.ui.components.layout.topbar.FlowTopBar
 import com.pebblify.youtube.ui.components.library.LibraryKindHeader
 import com.pebblify.youtube.ui.components.library.LibrarySelection
-import com.pebblify.youtube.ui.components.shared.PebbleErrorState
-import com.pebblify.youtube.ui.components.shared.PebbleLoadingIndicator
-import com.pebblify.youtube.ui.components.shared.PebbleSelectionAction
-import com.pebblify.youtube.ui.components.shared.PebbleSelectionToolbar
-import com.pebblify.youtube.ui.components.shared.PebbleSidePanes
+import com.pebblify.youtube.ui.components.shared.FlowErrorState
+import com.pebblify.youtube.ui.components.shared.FlowLoadingIndicator
+import com.pebblify.youtube.ui.components.shared.FlowSelectionAction
+import com.pebblify.youtube.ui.components.shared.FlowSelectionToolbar
+import com.pebblify.youtube.ui.components.shared.FlowSidePanes
 import com.pebblify.youtube.ui.components.shared.MediaKind
 import com.pebblify.youtube.ui.components.shared.dismissKeyboardOnPress
 import com.pebblify.youtube.ui.components.shared.flowGridColumns
@@ -285,11 +285,11 @@ fun LocalMediaScreen(
                         }
 
                         state.isLoading -> {
-                            PebbleLoadingIndicator()
+                            FlowLoadingIndicator()
                         }
 
                         state.failed -> {
-                            PebbleErrorState(error = stringResource(R.string.local_load_failed), onRetry = viewModel::refresh)
+                            FlowErrorState(error = stringResource(R.string.local_load_failed), onRetry = viewModel::refresh)
                         }
 
                         else -> {
@@ -311,11 +311,11 @@ fun LocalMediaScreen(
                                     isRefreshing = isRefreshing,
                                     onRefresh = viewModel::refresh,
                                     banner = banner,
-                                    scrollToTopRoute = if (onBackClick == null) PebbleTab.LocalMedia.route else null,
+                                    scrollToTopRoute = if (onBackClick == null) FlowTab.LocalMedia.route else null,
                                 )
                             }
                             if (twoPaneFolders) {
-                                PebbleSidePanes(
+                                FlowSidePanes(
                                     panes = panes,
                                     sidePaneWidth = FolderPaneWidth,
                                     sidePane = { LocalFolderList(state, isVideos, onOpenFolder = viewModel::openFolder) },
@@ -328,19 +328,19 @@ fun LocalMediaScreen(
                     }
                 }
             }
-            PebbleSelectionToolbar(
+            FlowSelectionToolbar(
                 visible = selectionMode && selectedIds.isNotEmpty(),
                 summary = pluralStringResource(R.plurals.selected_count_template, selectedIds.size, selectedIds.size),
                 actions =
                     listOf(
-                        PebbleSelectionAction(PebblifyIcons.Queue, stringResource(R.string.add_to_queue)) {
+                        FlowSelectionAction(PebblifyIcons.Queue, stringResource(R.string.add_to_queue)) {
                             state.items.filter { it.mediaId in selectedIds }.forEach(fileActions.onAddToQueue)
                             exitSelection()
                         },
-                        PebbleSelectionAction(PebblifyIcons.Share, stringResource(R.string.share)) {
+                        FlowSelectionAction(PebblifyIcons.Share, stringResource(R.string.share)) {
                             shareFiles(state.items.filter { it.mediaId in selectedIds })
                         },
-                        PebbleSelectionAction(PebblifyIcons.Trash, stringResource(R.string.action_delete)) {
+                        FlowSelectionAction(PebblifyIcons.Trash, stringResource(R.string.action_delete)) {
                             deleteFiles(state.items.filter { it.mediaId in selectedIds })
                         },
                     ),
@@ -365,7 +365,7 @@ private fun LocalMediaTopBar(
     onToggleGrid: () -> Unit,
     onOpenSettings: () -> Unit,
 ) {
-    PebbleTubeTopBar(
+    FlowTopBar(
         title = title,
         onBack = onBack,
         crowded = true,
@@ -374,7 +374,7 @@ private fun LocalMediaTopBar(
                 IconButton(
                     onClick = onSelectAll,
                 ) { Icon(Icons.Default.SelectAll, contentDescription = stringResource(R.string.select_all)) }
-                return@PebbleTubeTopBar
+                return@FlowTopBar
             }
             if (showGridToggle) {
                 IconButton(onClick = onToggleGrid) {

@@ -36,12 +36,12 @@ import com.pebblify.youtube.data.stats.RecapPeriod
 import com.pebblify.youtube.data.video.DownloadedVideo
 import com.pebblify.youtube.ui.OnTabReselected
 import com.pebblify.youtube.ui.components.layout.flowBottomContentPadding
-import com.pebblify.youtube.ui.components.layout.navigation.PebbleTab
-import com.pebblify.youtube.ui.components.layout.topbar.PebbleTubeTopBar
+import com.pebblify.youtube.ui.components.layout.navigation.FlowTab
+import com.pebblify.youtube.ui.components.layout.topbar.FlowTopBar
 import com.pebblify.youtube.ui.components.library.LibraryNavigationRow
 import com.pebblify.youtube.ui.components.library.LibrarySection
-import com.pebblify.youtube.ui.components.shared.PebbleEmptyState
-import com.pebblify.youtube.ui.components.shared.PebbleMaxContentWidth
+import com.pebblify.youtube.ui.components.shared.FlowEmptyState
+import com.pebblify.youtube.ui.components.shared.FlowMaxContentWidth
 import com.pebblify.youtube.ui.components.shared.MediaKind
 import com.pebblify.youtube.ui.components.stats.RecapEntryCard
 import java.time.format.TextStyle
@@ -82,7 +82,7 @@ fun LibraryScreen(
     val hiddenSections by viewModel.hiddenSections.collectAsStateWithLifecycle()
     val locale = LocalConfiguration.current.locales[0]
     val listState = rememberLazyListState()
-    OnTabReselected(PebbleTab.Library.route) { listState.animateScrollToItem(0) }
+    OnTabReselected(FlowTab.Library.route) { listState.animateScrollToItem(0) }
     val openSection: (LibrarySection) -> Unit = { section ->
         when (section) {
             LibrarySection.HISTORY -> onNavigateToHistory()
@@ -102,7 +102,7 @@ fun LibraryScreen(
 
     Scaffold(
         contentWindowInsets = WindowInsets(0.dp),
-        topBar = { PebbleTubeTopBar(title = stringResource(R.string.library)) },
+        topBar = { FlowTopBar(title = stringResource(R.string.library)) },
     ) { padding ->
         LazyColumn(
             state = listState,
@@ -141,7 +141,7 @@ fun LibraryScreen(
             val settingsSections = visibleSettingsSections(hidden, notesEnabled = notesCount != null)
             if (shelfPreviewsEnabled && isLibraryEmpty) {
                 item(key = "library-empty", contentType = "empty") {
-                    PebbleEmptyState(
+                    FlowEmptyState(
                         title = stringResource(R.string.library_empty_title),
                         subtitle = stringResource(R.string.library_empty_body),
                         icon = PebblifyIcons.Library,
@@ -171,7 +171,7 @@ fun LibraryScreen(
             val emptyLibraryDownloads = shelfPreviewsEnabled && isLibraryEmpty && LibrarySection.DOWNLOADS in contentSections
             if (emptyLibraryDownloads || settingsSections.isNotEmpty()) {
                 item(key = "settings-data", contentType = "navigation-section") {
-                    Column(modifier = Modifier.widthIn(max = PebbleMaxContentWidth).padding(horizontal = 16.dp)) {
+                    Column(modifier = Modifier.widthIn(max = FlowMaxContentWidth).padding(horizontal = 16.dp)) {
                         LibrarySectionHeader(stringResource(R.string.library_settings_data_header))
                         if (emptyLibraryDownloads) {
                             LibraryNavigationRow(

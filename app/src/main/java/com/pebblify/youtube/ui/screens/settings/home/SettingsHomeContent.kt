@@ -7,7 +7,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
 import com.pebblify.youtube.BuildConfig
 import com.pebblify.youtube.R
-import com.pebblify.youtube.data.recommendation.PebblePersona
+import com.pebblify.youtube.data.recommendation.FlowPersona
 import com.pebblify.youtube.ui.components.settings.SettingsDestination
 import com.pebblify.youtube.ui.components.settings.SettingsGroupScope
 import com.pebblify.youtube.ui.components.settings.SettingsListScope
@@ -15,8 +15,8 @@ import com.pebblify.youtube.ui.components.settings.SettingsTarget
 import com.pebblify.youtube.ui.components.settings.nav
 import com.pebblify.youtube.ui.components.settings.switch
 import com.pebblify.youtube.ui.components.shared.DeepFlowState
-import com.pebblify.youtube.ui.components.shared.PebbleTubeNavRow
-import com.pebblify.youtube.ui.components.shared.PebbleSwitchRow
+import com.pebblify.youtube.ui.components.shared.FlowNavRow
+import com.pebblify.youtube.ui.components.shared.FlowSwitchRow
 import com.pebblify.youtube.ui.components.shared.deepFlowStatus
 import com.pebblify.youtube.ui.screens.settings.index.DestinationIndex
 import com.pebblify.youtube.ui.screens.settings.index.HomeIndex
@@ -24,7 +24,7 @@ import com.pebblify.youtube.ui.screens.settings.index.HomeIndex
 @Immutable
 internal data class SettingsHomeState(
     val selected: SettingsDestination?,
-    val persona: PebblePersona?,
+    val persona: FlowPersona?,
     val deepFlow: DeepFlowState,
     /** Shown on the update row while a check the user started is running; null when idle. */
     val updateCheckingLabel: String?,
@@ -68,12 +68,12 @@ internal fun SettingsListScope.homeContent(
         )
 
     // TV Home has no logo to long-press.
-    val deepFlowHint = R.string.deep_pebble_long_press_hint.takeUnless { onTv }
-    group(key = "home.engine", header = R.string.settings_pebble_engine_header, footer = deepFlowHint) {
+    val deepFlowHint = R.string.deep_flow_long_press_hint.takeUnless { onTv }
+    group(key = "home.engine", header = R.string.settings_flow_engine_header, footer = deepFlowHint) {
         row(HomeIndex.deepFlow.key) { shape ->
-            PebbleSwitchRow(
+            FlowSwitchRow(
                 title = stringResource(HomeIndex.deepFlow.title),
-                supportingText = deepFlowStatus(state.deepFlow) ?: stringResource(R.string.deep_pebble_mode_subtitle),
+                supportingText = deepFlowStatus(state.deepFlow) ?: stringResource(R.string.deep_flow_mode_subtitle),
                 checked = state.deepFlow.active,
                 onCheckedChange = actions.onDeepFlowChange,
                 leadingIcon = HomeRowIcons.DeepFlow,
@@ -81,7 +81,7 @@ internal fun SettingsListScope.homeContent(
             )
         }
         row(HomeIndex.deepFlowDuration.key) { shape ->
-            PebbleTubeNavRow(
+            FlowNavRow(
                 title = stringResource(HomeIndex.deepFlowDuration.title),
                 supportingText = deepFlowDurationLabel(state.deepFlow.expireHours),
                 onClick = actions.onDurationClick,

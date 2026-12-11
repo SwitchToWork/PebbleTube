@@ -23,7 +23,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
 import com.pebblify.youtube.data.music.model.MusicTrack
-import com.pebblify.youtube.ui.components.shared.PebbleTubeSwitch
+import com.pebblify.youtube.ui.components.shared.FlowSwitch
 
 /**
  * The endless-radio switch and its suggestions under the queue. While [picked] is set the queue is in select mode:
@@ -68,7 +68,7 @@ internal fun LazyListScope.queueRadioSection(
                     color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.weight(1f),
                 )
-                PebbleTubeSwitch(
+                FlowSwitch(
                     checked = endlessRadioEnabled,
                     onCheckedChange = actions.onToggleEndlessRadio,
                 )

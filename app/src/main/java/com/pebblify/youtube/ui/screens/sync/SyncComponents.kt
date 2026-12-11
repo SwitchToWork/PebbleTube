@@ -29,9 +29,9 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.pebblify.youtube.ui.components.shared.PebbleTubeNavRow
-import com.pebblify.youtube.ui.components.shared.PebbleSectionHeader
-import com.pebblify.youtube.ui.components.shared.PebbleSegmentedGap
+import com.pebblify.youtube.ui.components.shared.FlowNavRow
+import com.pebblify.youtube.ui.components.shared.FlowSectionHeader
+import com.pebblify.youtube.ui.components.shared.FlowSegmentedGap
 import com.pebblify.youtube.ui.components.shared.flowSegmentShape
 
 // The sync flow's building blocks. Every step is a header, a body of the same segmented rows the
@@ -88,7 +88,7 @@ internal fun SyncSection(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
-        PebbleSectionHeader(text = title, modifier = Modifier.offset(x = SectionLabelShift))
+        FlowSectionHeader(text = title, modifier = Modifier.offset(x = SectionLabelShift))
         content()
     }
 }
@@ -100,7 +100,7 @@ internal fun SyncRowGroup(
     modifier: Modifier = Modifier,
     row: @Composable (index: Int, shape: Shape) -> Unit,
 ) {
-    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(PebbleSegmentedGap)) {
+    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(FlowSegmentedGap)) {
         repeat(count) { index -> row(index, flowSegmentShape(index = index, count = count)) }
     }
 }
@@ -118,7 +118,7 @@ internal class SyncOption(
 internal fun SyncOptions(options: List<SyncOption>) {
     SyncRowGroup(count = options.size) { index, shape ->
         val option = options[index]
-        PebbleTubeNavRow(
+        FlowNavRow(
             title = option.title,
             supportingText = option.body,
             leadingIcon = option.icon,
@@ -128,7 +128,7 @@ internal fun SyncOptions(options: List<SyncOption>) {
     }
 }
 
-// The same padding and icon size as the PebbleNavRows it sits among.
+// The same padding and icon size as the FlowNavRows it sits among.
 private val InfoItemPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp)
 private val InfoItemIconSize = 22.dp
 

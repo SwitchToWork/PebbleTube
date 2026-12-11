@@ -33,8 +33,8 @@ import com.pebblify.youtube.ui.components.settings.SettingsTarget
 import com.pebblify.youtube.ui.components.settings.nav
 import com.pebblify.youtube.ui.components.settings.switch
 import com.pebblify.youtube.ui.components.settings.toggleGroup
-import com.pebblify.youtube.ui.components.shared.PebbleAlertDialog
-import com.pebblify.youtube.ui.components.shared.PebbleToggleOption
+import com.pebblify.youtube.ui.components.shared.FlowAlertDialog
+import com.pebblify.youtube.ui.components.shared.FlowToggleOption
 import com.pebblify.youtube.ui.screens.settings.appearance.themeVariantLabel
 import com.pebblify.youtube.ui.screens.settings.index.DestinationIndex
 import com.pebblify.youtube.ui.screens.settings.index.ThemeIndex
@@ -67,7 +67,7 @@ internal fun ThemeScreen(
     var slotDialog by rememberSaveable { mutableStateOf<SystemSlot?>(null) }
 
     val styleOptions =
-        ThemeVariant.entries.map { PebbleToggleOption(it, stringResource(themeVariantLabel(it))) }
+        ThemeVariant.entries.map { FlowToggleOption(it, stringResource(themeVariantLabel(it))) }
     val darkStyleOptions = styleOptions.filter { it.value != ThemeVariant.LIGHT }
     val activeCustomName = settings.customThemes.firstOrNull { it.id == settings.activeCustomId }?.name
     val lightSlotName = themeName(settings.systemLightMode, activeCustomName)
@@ -202,7 +202,7 @@ private fun ThemePaletteDialog(
     items: List<ThemeCardItem>,
     onDismiss: () -> Unit,
 ) {
-    PebbleAlertDialog(
+    FlowAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = {

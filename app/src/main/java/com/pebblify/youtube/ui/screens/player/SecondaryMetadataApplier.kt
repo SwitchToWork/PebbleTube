@@ -4,7 +4,7 @@ import android.content.Context
 import android.util.Log
 import com.pebblify.youtube.data.local.PlayerPreferences
 import com.pebblify.youtube.data.model.Video
-import com.pebblify.youtube.data.recommendation.PebbleNeuroEngine
+import com.pebblify.youtube.data.recommendation.FlowNeuroEngine
 import com.pebblify.youtube.player.EnhancedPlayerManager
 import com.pebblify.youtube.player.GlobalPlayerState
 import com.pebblify.youtube.ui.screens.player.state.VideoPlayerUiState
@@ -189,7 +189,7 @@ internal class SecondaryMetadataApplier(
     ) {
         scope.launch(ioDispatcher) {
             try {
-                PebbleNeuroEngine.noteRelated(context, videoId, videos)
+                FlowNeuroEngine.noteRelated(context, videoId, videos)
             } catch (e: Exception) {
                 Log.e(TAG, "Failed to note related videos", e)
             }

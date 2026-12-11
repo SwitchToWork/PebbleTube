@@ -7,7 +7,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import com.pebblify.youtube.data.model.Video
 import com.pebblify.youtube.data.music.model.toVideo
-import com.pebblify.youtube.ui.components.layout.navigation.PebbleTab
+import com.pebblify.youtube.ui.components.layout.navigation.FlowTab
 import com.pebblify.youtube.ui.components.shared.MediaKind
 import com.pebblify.youtube.ui.screens.music.ArtistItemsScreen
 import com.pebblify.youtube.ui.screens.music.ArtistRoute
@@ -27,18 +27,18 @@ internal fun NavGraphBuilder.tvMusicRoutes(
     onPlayVideo: (Video) -> Unit,
     onSelectRoot: (String) -> Unit,
 ) {
-    composable(PebbleTab.Music.route) {
+    composable(FlowTab.Music.route) {
         TvScreenFrame {
             EnhancedMusicScreen(
                 onSongClick = musicPlayerViewModel::loadAndPlayTrack,
                 onVideoClick = { track -> onPlayVideo(track.toVideo()) },
                 onArtistClick = { navController.navigate(TvRoutes.musicArtist(it)) },
-                onSearchClick = { onSelectRoot(PebbleTab.Search.route) },
+                onSearchClick = { onSelectRoot(FlowTab.Search.route) },
                 onAlbumClick = { navController.navigate(TvRoutes.musicCollection(it)) },
                 onMoodsClick = { item -> navController.navigate(item?.let(TvRoutes::musicBrowse) ?: TvRoutes.MOODS) },
                 onPlaylistClick = { navController.navigate(TvRoutes.musicCollection(it)) },
                 onAllPlaylistsClick = { navController.navigate(TvRoutes.playlists(MediaKind.Music)) },
-                onAllSubscriptionsClick = { onSelectRoot(PebbleTab.Subscriptions.route) },
+                onAllSubscriptionsClick = { onSelectRoot(FlowTab.Subscriptions.route) },
                 showRecognize = false,
             )
         }

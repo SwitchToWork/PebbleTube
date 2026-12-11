@@ -34,7 +34,7 @@ import com.pebblify.youtube.widget.core.component.coverSizeFor
 import com.pebblify.youtube.widget.core.image.WidgetImageSpec
 import com.pebblify.youtube.widget.core.image.preloadWidgetImages
 import com.pebblify.youtube.widget.core.image.rememberWidgetImages
-import com.pebblify.youtube.widget.core.theme.PebbleGlanceTheme
+import com.pebblify.youtube.widget.core.theme.FlowGlanceTheme
 import com.pebblify.youtube.widget.core.theme.WidgetDimens
 import com.pebblify.youtube.widget.core.theme.bakedCornerRadiusPx
 import com.pebblify.youtube.widget.core.theme.dpToPx
@@ -58,7 +58,7 @@ class OnRepeatWidget : GlanceAppWidget() {
     ) {
         val tracks = withContext(Dispatchers.IO) { widgetEntryPoint(context).onRepeatSource().tracks() }
         val colors = widgetColorsFlow(context).first()
-        provideContent { PebbleGlanceTheme(colors) { OnRepeatContent(tracks.map { it.toItem(context, emptyMap()) }) } }
+        provideContent { FlowGlanceTheme(colors) { OnRepeatContent(tracks.map { it.toItem(context, emptyMap()) }) } }
     }
 
     override suspend fun provideGlance(
@@ -80,7 +80,7 @@ class OnRepeatWidget : GlanceAppWidget() {
         provideContent {
             val colors by colorsFlow.collectAsState(initialColors)
             val images by rememberWidgetImages(context, specs, preloaded)
-            PebbleGlanceTheme(colors) {
+            FlowGlanceTheme(colors) {
                 OnRepeatContent(tracks.map { it.toItem(context, images) })
             }
         }

@@ -15,9 +15,9 @@ import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
 import com.pebblify.youtube.data.backup.ImportKind
 import com.pebblify.youtube.data.backup.ImportSource
-import com.pebblify.youtube.ui.components.shared.PebbleTubeNavRow
-import com.pebblify.youtube.ui.components.shared.PebbleRowGroup
-import com.pebblify.youtube.ui.components.shared.PebbleTubeSheetHeader
+import com.pebblify.youtube.ui.components.shared.FlowNavRow
+import com.pebblify.youtube.ui.components.shared.FlowRowGroup
+import com.pebblify.youtube.ui.components.shared.FlowSheetHeader
 import com.pebblify.youtube.ui.components.shared.flowRowGroupShape
 import com.pebblify.youtube.ui.components.shared.rememberFlowSheetState
 
@@ -37,14 +37,14 @@ internal fun ImportSourceSheet(
         sheetState = rememberFlowSheetState(),
         containerColor = MaterialTheme.colorScheme.surface,
     ) {
-        PebbleTubeSheetHeader(
+        FlowSheetHeader(
             title = stringResource(source.titleRes),
             onClose = onDismiss,
             showDragHandle = false,
         )
-        PebbleRowGroup(Modifier.verticalScroll(rememberScrollState()).padding(bottom = SheetBottomPadding)) {
+        FlowRowGroup(Modifier.verticalScroll(rememberScrollState()).padding(bottom = SheetBottomPadding)) {
             source.kinds.forEachIndexed { index, kind ->
-                PebbleTubeNavRow(
+                FlowNavRow(
                     title = stringResource(kind.titleRes),
                     // Outside Default, say that a master backup reaches every profile it holds, not just this one.
                     supportingText =

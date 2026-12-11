@@ -13,7 +13,7 @@ import com.pebblify.youtube.ui.components.settings.SettingsPage
 import com.pebblify.youtube.ui.components.settings.nav
 import com.pebblify.youtube.ui.components.settings.notice
 import com.pebblify.youtube.ui.screens.settings.index.WidgetsIndex
-import com.pebblify.youtube.widget.core.PebbleWidgets
+import com.pebblify.youtube.widget.core.FlowWidgets
 import kotlinx.coroutines.launch
 
 /** Every Flow widget, each one tap from the launcher's own add-widget dialog. */
@@ -36,7 +36,7 @@ internal fun WidgetsSettingsScreen(
     ) {
         if (!canPin) notice("widgets.unsupported", text = { unsupported })
         group(key = "widgets.add", header = R.string.settings_widgets_add_header, footer = R.string.settings_widgets_footer) {
-            PebbleWidgets.catalog.forEach { widget ->
+            FlowWidgets.catalog.forEach { widget ->
                 nav(
                     WidgetsIndex.entryFor(widget),
                     onClick = {

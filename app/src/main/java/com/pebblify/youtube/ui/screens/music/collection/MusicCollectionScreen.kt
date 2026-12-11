@@ -33,15 +33,15 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pebblify.youtube.R
 import com.pebblify.youtube.data.music.model.MusicTrack
 import com.pebblify.youtube.data.music.model.PlaylistDetails
-import com.pebblify.youtube.ui.components.layout.topbar.PebbleTubeTopBar
+import com.pebblify.youtube.ui.components.layout.topbar.FlowTopBar
 import com.pebblify.youtube.ui.components.music.common.rememberMusicCollectionColorScheme
 import com.pebblify.youtube.ui.components.music.sheet.LocalMusicMenus
 import com.pebblify.youtube.ui.components.music.sheet.musicCollectionShareUrl
 import com.pebblify.youtube.ui.components.music.sheet.toCollectionActionItem
-import com.pebblify.youtube.ui.components.shared.PebbleErrorState
-import com.pebblify.youtube.ui.components.shared.PebbleSelectionToolbar
-import com.pebblify.youtube.ui.components.shared.PebbleSidePanes
-import com.pebblify.youtube.ui.components.shared.PebbleSortChip
+import com.pebblify.youtube.ui.components.shared.FlowErrorState
+import com.pebblify.youtube.ui.components.shared.FlowSelectionToolbar
+import com.pebblify.youtube.ui.components.shared.FlowSidePanes
+import com.pebblify.youtube.ui.components.shared.FlowSortChip
 import com.pebblify.youtube.ui.components.shared.quickactions.sharedQuickActionsViewModel
 import com.pebblify.youtube.ui.components.shared.rememberFlowPaneState
 import com.pebblify.youtube.ui.components.shared.rememberShareLinksWithoutText
@@ -93,7 +93,7 @@ fun MusicCollectionScreen(
 
         state.isLoading -> {
             Scaffold(
-                topBar = { PebbleTubeTopBar(title = "", onBack = callbacks.onBackClick) },
+                topBar = { FlowTopBar(title = "", onBack = callbacks.onBackClick) },
                 contentWindowInsets = WindowInsets(0.dp),
                 containerColor = androidx.compose.ui.graphics.Color.Transparent,
             ) { padding ->
@@ -103,11 +103,11 @@ fun MusicCollectionScreen(
 
         else -> {
             Scaffold(
-                topBar = { PebbleTubeTopBar(title = "", onBack = callbacks.onBackClick) },
+                topBar = { FlowTopBar(title = "", onBack = callbacks.onBackClick) },
                 contentWindowInsets = WindowInsets(0.dp),
                 containerColor = androidx.compose.ui.graphics.Color.Transparent,
             ) { padding ->
-                PebbleErrorState(
+                FlowErrorState(
                     error = stringResource(R.string.error_failed_to_load_playlist),
                     onRetry = viewModel::retry,
                     modifier = Modifier.padding(padding),
@@ -264,7 +264,7 @@ private fun CollectionContent(
                 ),
         )
     val sortChip: @Composable () -> Unit = {
-        PebbleSortChip(
+        FlowSortChip(
             options = MusicSortOrder.availableFor(state.kind, state.addedAt.isNotEmpty(), details.tracks.any { it.album.isNotBlank() }),
             selected = sortOrder,
             default = MusicSortOrder.COLLECTION,
@@ -346,7 +346,7 @@ private fun CollectionContent(
                         onReachedEnd = { if (state.showsSuggestions && !isSearching) viewModel.requestSuggestions() },
                     )
                 }
-                PebbleSidePanes(
+                FlowSidePanes(
                     panes = panes,
                     sidePaneWidth = HeaderPaneWidth,
                     sidePane = { MusicCollectionHeaderPane(headerState, headerActions) },
@@ -369,7 +369,7 @@ private fun CollectionContent(
                         }
                     },
                 )
-                PebbleSelectionToolbar(
+                FlowSelectionToolbar(
                     visible = selected != null && selected.isNotEmpty(),
                     summary = pluralStringResource(R.plurals.selected_count_template, selected?.size ?: 0, selected?.size ?: 0),
                     actions =

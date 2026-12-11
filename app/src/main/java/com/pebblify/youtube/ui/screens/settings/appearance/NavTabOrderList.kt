@@ -35,9 +35,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
 import com.pebblify.youtube.data.local.DEFAULT_NAV_TAB_ORDER
-import com.pebblify.youtube.ui.components.layout.navigation.PebbleTab
+import com.pebblify.youtube.ui.components.layout.navigation.FlowTab
 import com.pebblify.youtube.ui.components.layout.navigation.icon
-import com.pebblify.youtube.ui.components.shared.PebbleReorderButtons
+import com.pebblify.youtube.ui.components.shared.FlowReorderButtons
 import com.pebblify.youtube.ui.components.shared.LocalDpadNavigation
 import com.pebblify.youtube.ui.components.shared.ReorderHandle
 import sh.calvin.reorderable.ReorderableColumn
@@ -52,14 +52,14 @@ private val RowIconSpacing = 12.dp
 @Composable
 internal fun NavTabOrderList(
     order: List<Int>,
-    enabledTabs: Set<PebbleTab>,
-    defaultTab: PebbleTab,
+    enabledTabs: Set<FlowTab>,
+    defaultTab: FlowTab,
     onOrderChanged: (List<Int>) -> Unit,
-    onDefaultSelected: (PebbleTab) -> Unit,
+    onDefaultSelected: (FlowTab) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val haptic = LocalHapticFeedback.current
-    val persistedTabs = remember(order) { (order + DEFAULT_NAV_TAB_ORDER).distinct().mapNotNull(PebbleTab::fromId) }
+    val persistedTabs = remember(order) { (order + DEFAULT_NAV_TAB_ORDER).distinct().mapNotNull(FlowTab::fromId) }
     // Held locally so a drop shows its result at once instead of snapping back until DataStore emits.
     var tabs by remember(persistedTabs) { mutableStateOf(persistedTabs) }
 
@@ -70,7 +70,7 @@ internal fun NavTabOrderList(
         if (from == to || to !in tabs.indices) return false
         val updated = tabs.toMutableList().apply { add(to, removeAt(from)) }
         tabs = updated
-        onOrderChanged(updated.map(PebbleTab::id))
+        onOrderChanged(updated.map(FlowTab::id))
         return true
     }
 
@@ -122,7 +122,7 @@ internal fun NavTabOrderList(
                                 modifier = Modifier.weight(1f),
                             )
                             if (LocalDpadNavigation.current) {
-                                PebbleReorderButtons(
+                                FlowReorderButtons(
                                     onMoveUp = if (index > 0) ({ move(index, index - 1) }) else null,
                                     onMoveDown = if (index < tabs.lastIndex) ({ move(index, index + 1) }) else null,
                                 )

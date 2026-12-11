@@ -21,7 +21,7 @@ import com.pebblify.youtube.R
 import com.pebblify.youtube.data.contentfilter.aislist.AiReportCheck
 import com.pebblify.youtube.data.contentfilter.aislist.AiVerdict
 import com.pebblify.youtube.data.model.Video
-import com.pebblify.youtube.ui.components.shared.PebbleLoadingIndicator
+import com.pebblify.youtube.ui.components.shared.FlowLoadingIndicator
 
 private val PagePadding = 16.dp
 private val PageSpacing = 12.dp
@@ -49,7 +49,7 @@ internal fun AiReportPage(
         when (val current = check) {
             null -> {
                 Text(stringResource(R.string.ai_report_looking_up), style = MaterialTheme.typography.bodyMedium)
-                PebbleLoadingIndicator(modifier = Modifier.fillMaxWidth().height(LoadingHeight))
+                FlowLoadingIndicator(modifier = Modifier.fillMaxWidth().height(LoadingHeight))
             }
 
             is AiReportCheck.Ready -> {

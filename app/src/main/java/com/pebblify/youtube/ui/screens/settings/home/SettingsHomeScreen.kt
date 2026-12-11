@@ -34,10 +34,10 @@ import com.pebblify.youtube.ui.components.settings.SettingEntry
 import com.pebblify.youtube.ui.components.settings.SettingsDestination
 import com.pebblify.youtube.ui.components.settings.SettingsPage
 import com.pebblify.youtube.ui.components.settings.SettingsTarget
-import com.pebblify.youtube.ui.components.shared.PebbleAlertDialog
-import com.pebblify.youtube.ui.components.shared.PebbleChoice
-import com.pebblify.youtube.ui.components.shared.PebbleChoiceDialog
-import com.pebblify.youtube.ui.components.shared.PebbleTubeSearchField
+import com.pebblify.youtube.ui.components.shared.FlowAlertDialog
+import com.pebblify.youtube.ui.components.shared.FlowChoice
+import com.pebblify.youtube.ui.components.shared.FlowChoiceDialog
+import com.pebblify.youtube.ui.components.shared.FlowSearchField
 import com.pebblify.youtube.ui.screens.settings.index.SettingsSearch
 
 private val SearchFieldBottomPadding = 8.dp
@@ -98,7 +98,7 @@ internal fun SettingsHomeScreen(
         highlight = highlight,
         snackbarHostState = snackbarHostState,
         header = {
-            PebbleTubeSearchField(
+            FlowSearchField(
                 query = query,
                 onQueryChange = viewModel::updateQuery,
                 placeholder = stringResource(R.string.ui_search_settings),
@@ -139,11 +139,11 @@ internal fun SettingsHomeScreen(
     }
 
     if (showDurationDialog) {
-        PebbleChoiceDialog(
-            title = stringResource(R.string.deep_pebble_dialog_title),
-            description = stringResource(R.string.deep_pebble_dialog_body),
+        FlowChoiceDialog(
+            title = stringResource(R.string.deep_flow_dialog_title),
+            description = stringResource(R.string.deep_flow_dialog_body),
             icon = PebblifyIcons.Clock,
-            options = DeepFlowDurations.map { PebbleChoice(it, deepFlowDurationLabel(it)) },
+            options = DeepFlowDurations.map { FlowChoice(it, deepFlowDurationLabel(it)) },
             selected = deepFlow.expireHours,
             onSelect = viewModel::setDeepFlowExpireHours,
             onDismiss = { showDurationDialog = false },
@@ -164,7 +164,7 @@ private fun UpdateCheckFeedback(
     snackbarHostState: SnackbarHostState,
     onConsumed: () -> Unit,
 ) {
-    val upToDate = stringResource(R.string.pebble_is_up_to_date)
+    val upToDate = stringResource(R.string.flow_is_up_to_date)
     val failed = stringResource(R.string.update_check_failed)
     LaunchedEffect(state) {
         val message =

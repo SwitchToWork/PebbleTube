@@ -28,9 +28,9 @@ import com.pebblify.youtube.ui.components.settings.SettingsDestination
 import com.pebblify.youtube.ui.components.settings.SettingsListScope
 import com.pebblify.youtube.ui.components.settings.nav
 import com.pebblify.youtube.ui.components.settings.notice
-import com.pebblify.youtube.ui.components.shared.PebbleLoadingIndicator
-import com.pebblify.youtube.ui.components.shared.PebbleTubeNavRow
-import com.pebblify.youtube.ui.components.shared.PebbleSwitchRow
+import com.pebblify.youtube.ui.components.shared.FlowLoadingIndicator
+import com.pebblify.youtube.ui.components.shared.FlowNavRow
+import com.pebblify.youtube.ui.components.shared.FlowSwitchRow
 import com.pebblify.youtube.ui.screens.settings.index.DestinationIndex
 import com.pebblify.youtube.ui.screens.settings.index.IntegrationsIndex
 
@@ -48,7 +48,7 @@ internal fun SettingsListScope.discordSection(
         footer = R.string.discord_presence_description,
     ) {
         row(IntegrationsIndex.discord.key) { shape ->
-            PebbleSwitchRow(
+            FlowSwitchRow(
                 title = stringResource(IntegrationsIndex.discord.title),
                 supportingText = stringResource(R.string.discord_presence_enable_description),
                 checked = state.isEnabled,
@@ -64,7 +64,7 @@ internal fun SettingsListScope.discordSection(
         nav(DestinationIndex.entry(SettingsDestination.DISCORD_PRESENCE), onClick = onCustomize, icon = PebblifyIcons.Sliders)
         if (state.summary == DiscordSettingsSummary.ERROR && state.isAvailable) {
             row("integrations.discord.retry") { shape ->
-                PebbleTubeNavRow(
+                FlowNavRow(
                     title = stringResource(R.string.discord_presence_retry),
                     supportingText = state.errorMessage,
                     leadingIcon = PebblifyIcons.Refresh,
@@ -110,7 +110,7 @@ private fun DiscordAccountRow(
         trailingContent = {
             when {
                 pending -> {
-                    PebbleLoadingIndicator()
+                    FlowLoadingIndicator()
                 }
 
                 state.accountName != null -> {

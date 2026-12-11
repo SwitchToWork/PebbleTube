@@ -28,7 +28,7 @@ import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
 
 @Composable
-internal fun PebbleFeedFooter(
+internal fun FlowFeedFooter(
     videoCount: Int,
     onRefresh: () -> Unit,
     modifier: Modifier = Modifier,

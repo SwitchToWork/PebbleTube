@@ -12,8 +12,8 @@ import com.pebblify.youtube.ui.components.shared.LocalLoadingAnimation
 import com.pebblify.youtube.ui.components.shared.LocalMarqueeEnabled
 import com.pebblify.youtube.ui.components.shared.LocalSkeletonGradientEnabled
 import com.pebblify.youtube.ui.theme.CustomTheme
-import com.pebblify.youtube.ui.theme.PebbleFontFamily
-import com.pebblify.youtube.ui.theme.PebbleTheme
+import com.pebblify.youtube.ui.theme.FlowFontFamily
+import com.pebblify.youtube.ui.theme.FlowTheme
 import com.pebblify.youtube.ui.theme.ThemeMode
 import com.pebblify.youtube.ui.theme.ThemeVariant
 import kotlinx.coroutines.flow.Flow
@@ -28,7 +28,7 @@ data class ThemeSettings(
     val systemLightThemeMode: ThemeMode = ThemeMode.DARK,
     val systemDarkThemeMode: ThemeMode = ThemeMode.DARK,
     val systemDarkThemeVariant: ThemeVariant = ThemeVariant.DARK,
-    val fontFamily: FontFamily = PebbleFontFamily,
+    val fontFamily: FontFamily = FlowFontFamily,
     val skeletonGradient: Boolean = false,
     val loadingAnimation: LoadingAnimation = LoadingAnimation.PULSE,
     val marqueeEnabled: Boolean = true,
@@ -46,10 +46,10 @@ fun LocalDataManager.themeSettings(fonts: AppFontPreferences): Flow<ThemeSetting
         .combine(classicLoadingIndicator) { settings, classic -> settings.copy(classicLoadingIndicator = classic) }
 
 @Composable
-fun PebbleTheme(
+fun FlowTheme(
     settings: ThemeSettings,
     content: @Composable () -> Unit,
-) = PebbleTheme(
+) = FlowTheme(
     themeMode = settings.themeMode,
     themeVariant = settings.themeVariant,
     customTheme = settings.customTheme,

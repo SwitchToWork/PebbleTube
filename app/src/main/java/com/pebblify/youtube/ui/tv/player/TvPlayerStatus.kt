@@ -14,8 +14,8 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
-import com.pebblify.youtube.ui.components.shared.PebbleErrorState
-import com.pebblify.youtube.ui.components.shared.PebbleLoadingIndicator
+import com.pebblify.youtube.ui.components.shared.FlowErrorState
+import com.pebblify.youtube.ui.components.shared.FlowLoadingIndicator
 
 private val ErrorMaxWidth = 560.dp
 
@@ -34,14 +34,14 @@ internal fun TvPlayerStatus(
     errorFocusRequester: FocusRequester,
     modifier: Modifier = Modifier,
 ) {
-    if (loading) PebbleLoadingIndicator(modifier = modifier)
+    if (loading) FlowLoadingIndicator(modifier = modifier)
     if (error != null) {
         Surface(
             modifier = modifier.widthIn(max = ErrorMaxWidth).focusRequester(errorFocusRequester),
             shape = MaterialTheme.shapes.extraLarge,
             color = MaterialTheme.colorScheme.surfaceContainerHigh,
         ) {
-            PebbleErrorState(
+            FlowErrorState(
                 error = error,
                 onRetry = onRetry,
                 secondaryAction =

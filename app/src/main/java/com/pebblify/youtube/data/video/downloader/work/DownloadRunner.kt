@@ -29,7 +29,7 @@ import com.pebblify.youtube.data.video.storage.DownloadFiles
 import com.pebblify.youtube.data.video.storage.DownloadPlacement
 import com.pebblify.youtube.data.video.storage.PlacedFile
 import com.pebblify.youtube.player.stream.ResolvedCaption
-import com.pebblify.youtube.utils.PebbleCrashHandler
+import com.pebblify.youtube.utils.FlowCrashHandler
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
@@ -86,7 +86,7 @@ class DownloadRunner
             waits.stoppedForNetwork = false
             notifier.show(videoId, stored.tags.title, DownloadPhase.Transferring(0L, 0L))
             val trace = DownloadTrace(videoId)
-            PebbleCrashHandler.recordPhase("download", "start $videoId")
+            FlowCrashHandler.recordPhase("download", "start $videoId")
             var outcome = "stopped"
             var threads = 0
             try {
@@ -128,7 +128,7 @@ class DownloadRunner
             } finally {
                 withContext(NonCancellable) {
                     Log.i(TRACE_TAG, trace.line(outcome, settingsOf(threads)))
-                    PebbleCrashHandler.recordPhase("download", "end $videoId $outcome")
+                    FlowCrashHandler.recordPhase("download", "end $videoId $outcome")
                 }
             }
         }
@@ -196,7 +196,7 @@ class DownloadRunner
             val output = staging.output(extension)
             val runJob = currentCoroutineContext().job
             val remuxStarted = trace.now()
-            PebbleCrashHandler.recordPhase("download", "remux ${request.videoId}")
+            FlowCrashHandler.recordPhase("download", "remux ${request.videoId}")
             val remuxed =
                 withContext(Dispatchers.IO) {
                     remuxer.remux(

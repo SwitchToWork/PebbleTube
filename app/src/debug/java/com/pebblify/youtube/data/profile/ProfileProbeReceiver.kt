@@ -19,7 +19,7 @@ import com.pebblify.youtube.data.local.ViewHistory
 import com.pebblify.youtube.data.model.Video
 import com.pebblify.youtube.data.notes.NoteKind
 import com.pebblify.youtube.data.notes.NotesRepository
-import com.pebblify.youtube.data.recommendation.PebbleNeuroEngine
+import com.pebblify.youtube.data.recommendation.FlowNeuroEngine
 import com.pebblify.youtube.data.recommendation.InteractionType
 import com.pebblify.youtube.notification.UpcomingReminder
 import com.pebblify.youtube.notification.UpcomingVideoReminderWorker
@@ -59,7 +59,7 @@ internal interface ProfileProbeEntryPoint {
 
     fun preferences(): PlayerPreferences
 
-    fun engine(): PebbleNeuroEngine
+    fun engine(): FlowNeuroEngine
 }
 
 class ProfileProbeReceiver : BroadcastReceiver() {

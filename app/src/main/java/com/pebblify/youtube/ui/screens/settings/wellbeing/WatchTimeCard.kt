@@ -33,7 +33,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
-import com.pebblify.youtube.ui.components.shared.PebbleLoadingIndicator
+import com.pebblify.youtube.ui.components.shared.FlowLoadingIndicator
 import com.pebblify.youtube.ui.components.stats.spentTimeLabel
 import java.time.LocalDate
 import java.time.format.TextStyle
@@ -76,7 +76,7 @@ internal fun WatchTimeCard(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             if (summary == null) {
-                Box(Modifier.fillMaxWidth().height(ChartHeight), contentAlignment = Alignment.Center) { PebbleLoadingIndicator() }
+                Box(Modifier.fillMaxWidth().height(ChartHeight), contentAlignment = Alignment.Center) { FlowLoadingIndicator() }
                 return@Column
             }
             Text(

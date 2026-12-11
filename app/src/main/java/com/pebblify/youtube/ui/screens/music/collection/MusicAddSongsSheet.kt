@@ -30,9 +30,9 @@ import com.pebblify.youtube.R
 import com.pebblify.youtube.data.music.model.MusicTrack
 import com.pebblify.youtube.ui.components.music.item.MusicItemDensity
 import com.pebblify.youtube.ui.components.music.item.MusicTrackItem
-import com.pebblify.youtube.ui.components.shared.PebbleTubeSearchField
-import com.pebblify.youtube.ui.components.shared.PebbleSegmentedGap
-import com.pebblify.youtube.ui.components.shared.PebbleSpinner
+import com.pebblify.youtube.ui.components.shared.FlowSearchField
+import com.pebblify.youtube.ui.components.shared.FlowSegmentedGap
+import com.pebblify.youtube.ui.components.shared.FlowSpinner
 import com.pebblify.youtube.ui.components.shared.flowSegmentShape
 import com.pebblify.youtube.ui.theme.Dimensions
 
@@ -58,7 +58,7 @@ internal fun MusicAddSongsSheet(
             style = MaterialTheme.typography.titleLarge,
             modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp),
         )
-        PebbleTubeSearchField(
+        FlowSearchField(
             query = search.query,
             onQueryChange = onQueryChange,
             placeholder = stringResource(R.string.ui_search_songs_to_add),
@@ -70,7 +70,7 @@ internal fun MusicAddSongsSheet(
         Box(modifier = Modifier.fillMaxWidth().heightIn(min = ResultsMinHeight), contentAlignment = Alignment.TopCenter) {
             when {
                 search.isSearching && search.results.isEmpty() -> {
-                    PebbleSpinner(modifier = Modifier.padding(top = 32.dp))
+                    FlowSpinner(modifier = Modifier.padding(top = 32.dp))
                 }
 
                 search.query.isNotBlank() && search.results.isEmpty() -> {
@@ -83,7 +83,7 @@ internal fun MusicAddSongsSheet(
                 }
 
                 else -> {
-                    LazyColumn(verticalArrangement = Arrangement.spacedBy(PebbleSegmentedGap)) {
+                    LazyColumn(verticalArrangement = Arrangement.spacedBy(FlowSegmentedGap)) {
                         itemsIndexed(search.results, key = { index, track -> "${track.videoId}#$index" }) { index, track ->
                             val added = track.videoId in inPlaylist
                             val tint = if (added) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant

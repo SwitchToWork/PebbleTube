@@ -5,7 +5,7 @@ import com.google.common.truth.Truth.assertThat
 import com.pebblify.youtube.data.local.HomeFeedCacheRepository
 import com.pebblify.youtube.data.local.ViewHistory
 import com.pebblify.youtube.data.model.Video
-import com.pebblify.youtube.data.recommendation.PebbleNeuroEngine
+import com.pebblify.youtube.data.recommendation.FlowNeuroEngine
 import com.pebblify.youtube.data.recommendation.InteractionType
 import com.pebblify.youtube.data.repository.YouTubeRepository
 import com.pebblify.youtube.data.stats.ViewFormat
@@ -54,8 +54,8 @@ class WatchSessionTrackerTest {
     @Before
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
-        mockkObject(PebbleNeuroEngine.Companion)
-        every { PebbleNeuroEngine.onVideoInteractionAsync(any(), any(), any(), any()) } just Runs
+        mockkObject(FlowNeuroEngine.Companion)
+        every { FlowNeuroEngine.onVideoInteractionAsync(any(), any(), any(), any()) } just Runs
         coEvery { repository.getRelatedCandidates(any()) } returns emptyList()
     }
 
@@ -211,7 +211,7 @@ class WatchSessionTrackerTest {
                     any(),
                 )
             }
-            verify(exactly = 0) { PebbleNeuroEngine.onVideoInteractionAsync(any(), any(), any(), any()) }
+            verify(exactly = 0) { FlowNeuroEngine.onVideoInteractionAsync(any(), any(), any(), any()) }
         }
 
     @Test
@@ -225,7 +225,7 @@ class WatchSessionTrackerTest {
             advanceUntilIdle()
 
             verify(exactly = 1) {
-                PebbleNeuroEngine.onVideoInteractionAsync(any(), match { it.id == "v1" }, InteractionType.WATCHED, any())
+                FlowNeuroEngine.onVideoInteractionAsync(any(), match { it.id == "v1" }, InteractionType.WATCHED, any())
             }
         }
 
@@ -244,7 +244,7 @@ class WatchSessionTrackerTest {
             coVerify(exactly = 0) {
                 viewHistory.savePlaybackPosition("v1", 40_000L, any(), any(), any(), any(), any(), any(), any(), any())
             }
-            verify(exactly = 0) { PebbleNeuroEngine.onVideoInteractionAsync(any(), any(), any(), any()) }
+            verify(exactly = 0) { FlowNeuroEngine.onVideoInteractionAsync(any(), any(), any(), any()) }
         }
 
     @Test
@@ -262,7 +262,7 @@ class WatchSessionTrackerTest {
             coVerify(exactly = 1) {
                 viewHistory.savePlaybackPosition("v1", 40_000L, any(), any(), any(), any(), any(), any(), any(), any())
             }
-            verify(exactly = 1) { PebbleNeuroEngine.onVideoInteractionAsync(any(), match { it.id == "v1" }, any(), any()) }
+            verify(exactly = 1) { FlowNeuroEngine.onVideoInteractionAsync(any(), match { it.id == "v1" }, any(), any()) }
         }
 
     @Test
@@ -279,7 +279,7 @@ class WatchSessionTrackerTest {
             coVerify(exactly = 1) {
                 viewHistory.savePlaybackPosition("v1", 5_000L, any(), any(), any(), any(), any(), any(), any(), any())
             }
-            verify(exactly = 0) { PebbleNeuroEngine.onVideoInteractionAsync(any(), match { it.id == "v1" }, any(), any()) }
+            verify(exactly = 0) { FlowNeuroEngine.onVideoInteractionAsync(any(), match { it.id == "v1" }, any(), any()) }
         }
 
     @Test
@@ -293,7 +293,7 @@ class WatchSessionTrackerTest {
             advanceUntilIdle()
 
             verify(exactly = 1) {
-                PebbleNeuroEngine.onVideoInteractionAsync(any(), match { it.id == "v1" }, any(), any())
+                FlowNeuroEngine.onVideoInteractionAsync(any(), match { it.id == "v1" }, any(), any())
             }
         }
 
@@ -308,7 +308,7 @@ class WatchSessionTrackerTest {
             advanceUntilIdle()
 
             verify(exactly = 1) {
-                PebbleNeuroEngine.onVideoInteractionAsync(any(), match { it.description == "rich" }, any(), any())
+                FlowNeuroEngine.onVideoInteractionAsync(any(), match { it.description == "rich" }, any(), any())
             }
         }
 
@@ -325,7 +325,7 @@ class WatchSessionTrackerTest {
             advanceUntilIdle()
 
             verify(exactly = 1) {
-                PebbleNeuroEngine.onVideoInteractionAsync(
+                FlowNeuroEngine.onVideoInteractionAsync(
                     any(),
                     match { it.id == "v1" && it.description == "rich" && it.tags == listOf("guitar playalong") },
                     InteractionType.WATCHED,

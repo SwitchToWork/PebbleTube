@@ -9,13 +9,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.pebblify.youtube.ui.components.shared.PebbleSheetPresenter
+import com.pebblify.youtube.ui.components.shared.FlowSheetPresenter
 
 /**
  * Opens the shared media sheets (quick actions, Save, the music menus) as a [TvSidePanelSurface] in
  * a dialog window, which keeps D-pad focus inside it and lays it over whatever screen opened it.
  */
-internal object TvSheetPresenter : PebbleSheetPresenter {
+internal object TvSheetPresenter : FlowSheetPresenter {
     @Composable
     override fun Present(
         onDismiss: () -> Unit,

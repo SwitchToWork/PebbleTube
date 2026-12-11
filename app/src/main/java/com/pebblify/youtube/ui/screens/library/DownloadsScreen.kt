@@ -59,7 +59,7 @@ import com.pebblify.youtube.data.music.DownloadedTrack
 import com.pebblify.youtube.data.video.DownloadedVideo
 import com.pebblify.youtube.data.video.storage.StorageAccess
 import com.pebblify.youtube.ui.components.layout.LocalFlowSnackbarHostState
-import com.pebblify.youtube.ui.components.layout.topbar.PebbleTubeTopBar
+import com.pebblify.youtube.ui.components.layout.topbar.FlowTopBar
 import com.pebblify.youtube.ui.components.library.ActiveDownloadActions
 import com.pebblify.youtube.ui.components.library.DownloadCollectionsShelf
 import com.pebblify.youtube.ui.components.library.DownloadsRecoveryCard
@@ -70,10 +70,10 @@ import com.pebblify.youtube.ui.components.library.MusicDownloadsList
 import com.pebblify.youtube.ui.components.library.RemoveDownloadCollectionDialog
 import com.pebblify.youtube.ui.components.library.VideosDownloadsList
 import com.pebblify.youtube.ui.components.library.libraryHeaderIsOneRow
-import com.pebblify.youtube.ui.components.shared.PebbleAlertDialog
-import com.pebblify.youtube.ui.components.shared.PebbleSelectionAction
-import com.pebblify.youtube.ui.components.shared.PebbleSelectionToolbar
-import com.pebblify.youtube.ui.components.shared.PebbleSortChip
+import com.pebblify.youtube.ui.components.shared.FlowAlertDialog
+import com.pebblify.youtube.ui.components.shared.FlowSelectionAction
+import com.pebblify.youtube.ui.components.shared.FlowSelectionToolbar
+import com.pebblify.youtube.ui.components.shared.FlowSortChip
 import com.pebblify.youtube.ui.components.shared.MediaKind
 import com.pebblify.youtube.ui.components.shared.dismissKeyboardOnPress
 import com.pebblify.youtube.ui.components.shared.flowGridColumns
@@ -174,7 +174,7 @@ fun DownloadsScreen(
             onCancelAll = { removeIncompleteOf = selectedKind },
         )
     val sortChip: @Composable () -> Unit = {
-        PebbleSortChip(
+        FlowSortChip(
             options = DownloadSort.entries,
             selected = uiState.sort,
             default = DownloadSort.NEWEST,
@@ -202,7 +202,7 @@ fun DownloadsScreen(
         modifier = modifier.fillMaxSize(),
         contentWindowInsets = WindowInsets(0.dp),
         topBar = {
-            PebbleTubeTopBar(
+            FlowTopBar(
                 title =
                     if (selectionMode) {
                         pluralStringResource(R.plurals.selected_count_template, selectedIds.size, selectedIds.size)
@@ -317,12 +317,12 @@ fun DownloadsScreen(
                     }
                 }
             }
-            PebbleSelectionToolbar(
+            FlowSelectionToolbar(
                 visible = selectionMode && selectedIds.isNotEmpty(),
                 summary = pluralStringResource(R.plurals.selected_count_template, selectedIds.size, selectedIds.size),
                 actions =
                     listOf(
-                        PebbleSelectionAction(PebblifyIcons.Trash, stringResource(R.string.action_delete)) {
+                        FlowSelectionAction(PebblifyIcons.Trash, stringResource(R.string.action_delete)) {
                             delete(PendingDeletion(selectedIds, title = null))
                         },
                     ),
@@ -359,7 +359,7 @@ fun DownloadsScreen(
 
     removeIncompleteOf?.let { kind ->
         val count = if (kind == MediaKind.Videos) uiState.incompleteVideoDownloads.size else uiState.incompleteMusicDownloads.size
-        PebbleAlertDialog(
+        FlowAlertDialog(
             onDismissRequest = { removeIncompleteOf = null },
             title = { Text(stringResource(R.string.remove_incomplete_downloads)) },
             text = { Text(pluralStringResource(R.plurals.remove_incomplete_downloads_message, count, count)) },

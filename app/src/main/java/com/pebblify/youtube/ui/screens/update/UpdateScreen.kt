@@ -62,11 +62,11 @@ import com.pebblify.youtube.R
 import com.pebblify.youtube.data.update.AppRelease
 import com.pebblify.youtube.data.update.AppVersions
 import com.pebblify.youtube.data.update.UpdateFailure
-import com.pebblify.youtube.ui.components.layout.topbar.PebbleTubeTopBar
-import com.pebblify.youtube.ui.components.shared.PebbleEmptyState
-import com.pebblify.youtube.ui.components.shared.PebbleLoadingIndicator
-import com.pebblify.youtube.ui.components.shared.PebbleLogo
-import com.pebblify.youtube.ui.components.shared.PebbleMaxContentWidth
+import com.pebblify.youtube.ui.components.layout.topbar.FlowTopBar
+import com.pebblify.youtube.ui.components.shared.FlowEmptyState
+import com.pebblify.youtube.ui.components.shared.FlowLoadingIndicator
+import com.pebblify.youtube.ui.components.shared.FlowLogo
+import com.pebblify.youtube.ui.components.shared.FlowMaxContentWidth
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
@@ -97,7 +97,7 @@ fun UpdateScreen(
         containerColor = androidx.compose.ui.graphics.Color.Transparent,
         contentWindowInsets = WindowInsets(0.dp),
         topBar = {
-            PebbleTubeTopBar(
+            FlowTopBar(
                 title = "",
                 onBack = onClose,
                 actions = {
@@ -138,16 +138,16 @@ fun UpdateScreen(
         Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
             when {
                 state.loading -> {
-                    PebbleLoadingIndicator()
+                    FlowLoadingIndicator()
                 }
 
                 release == null -> {
-                    PebbleEmptyState(title = stringResource(R.string.pebble_is_up_to_date), icon = Icons.Filled.Verified)
+                    FlowEmptyState(title = stringResource(R.string.flow_is_up_to_date), icon = Icons.Filled.Verified)
                 }
 
                 else -> {
                     LazyColumn(
-                        modifier = Modifier.widthIn(max = PebbleMaxContentWidth).fillMaxWidth(),
+                        modifier = Modifier.widthIn(max = FlowMaxContentWidth).fillMaxWidth(),
                         contentPadding = ContentPadding,
                     ) {
                         item(key = "header") { ReleaseHeader(release) }
@@ -170,7 +170,7 @@ private fun ReleaseHeader(release: AppRelease) {
             color = MaterialTheme.colorScheme.primaryContainer,
             modifier = Modifier.size(HeroSize),
         ) {
-            Box(contentAlignment = Alignment.Center) { PebbleLogo(Modifier.width(HeroLogoWidth)) }
+            Box(contentAlignment = Alignment.Center) { FlowLogo(Modifier.width(HeroLogoWidth)) }
         }
         Text(
             text = stringResource(R.string.update_title, release.version),

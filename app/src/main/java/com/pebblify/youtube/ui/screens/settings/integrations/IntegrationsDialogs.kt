@@ -45,10 +45,10 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pebblify.youtube.R
 import com.pebblify.youtube.data.local.SponsorBlockSkipButtonStyle
-import com.pebblify.youtube.ui.components.shared.PebbleAlertDialog
-import com.pebblify.youtube.ui.components.shared.PebbleChoice
-import com.pebblify.youtube.ui.components.shared.PebbleChoiceDialog
-import com.pebblify.youtube.ui.components.shared.PebbleColorPickerDialog
+import com.pebblify.youtube.ui.components.shared.FlowAlertDialog
+import com.pebblify.youtube.ui.components.shared.FlowChoice
+import com.pebblify.youtube.ui.components.shared.FlowChoiceDialog
+import com.pebblify.youtube.ui.components.shared.FlowColorPickerDialog
 import com.pebblify.youtube.ui.theme.SponsorBlockSegmentPresets
 import com.pebblify.youtube.ui.theme.defaultSponsorBlockColor
 import com.pebblify.youtube.utils.sponsorCategoryLabelRes
@@ -83,11 +83,11 @@ internal fun IntegrationsDialogs(
 ) {
     when (dialog) {
         IntegrationsDialog.SKIP_BUTTON_STYLE -> {
-            PebbleChoiceDialog(
+            FlowChoiceDialog(
                 title = stringResource(R.string.sb_skip_style_title),
                 options =
                     SponsorBlockSkipButtonStyle.entries.map {
-                        PebbleChoice(it, stringResource(skipButtonStyleLabel(it)), stringResource(skipButtonStyleDetail(it)))
+                        FlowChoice(it, stringResource(skipButtonStyleLabel(it)), stringResource(skipButtonStyleDetail(it)))
                     },
                 selected = skipButtonStyle,
                 onSelect = viewModel::setSkipButtonStyle,
@@ -97,7 +97,7 @@ internal fun IntegrationsDialogs(
 
         IntegrationsDialog.USER_ID -> {
             var input by rememberSaveable { mutableStateOf(userId.orEmpty()) }
-            PebbleAlertDialog(
+            FlowAlertDialog(
                 onDismissRequest = onDismiss,
                 title = { Text(stringResource(R.string.sb_user_id_dialog_title)) },
                 text = {
@@ -122,7 +122,7 @@ internal fun IntegrationsDialogs(
         }
 
         IntegrationsDialog.DISCORD_RISK -> {
-            PebbleAlertDialog(
+            FlowAlertDialog(
                 onDismissRequest = onDismiss,
                 title = { Text(stringResource(R.string.discord_presence_risk_dialog_title)) },
                 text = { Text(stringResource(R.string.discord_presence_risk_dialog_body)) },
@@ -183,7 +183,7 @@ internal fun SegmentColourDialog(
     var pickingCustom by rememberSaveable { mutableStateOf(false) }
     if (pickingCustom) {
         val shown = current?.let(::Color) ?: defaultSponsorBlockColor(category)
-        PebbleColorPickerDialog(
+        FlowColorPickerDialog(
             title = label,
             initialArgb = shown.toArgb().toLong() and ARGB_MASK,
             allowAlpha = false,
@@ -196,7 +196,7 @@ internal fun SegmentColourDialog(
         return
     }
     val customColour = current?.takeIf { argb -> SponsorBlockSegmentPresets.none { it.toArgb() == argb } }
-    PebbleAlertDialog(
+    FlowAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.sb_color_picker_title)) },
         text = {

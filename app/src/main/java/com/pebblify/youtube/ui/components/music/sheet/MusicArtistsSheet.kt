@@ -17,7 +17,7 @@ import com.pebblify.youtube.data.newmusic.MusicArtistLookup
 import com.pebblify.youtube.player.EnhancedMusicPlayerManager
 import com.pebblify.youtube.ui.components.layout.navigation.LocalMediaNavigator
 import com.pebblify.youtube.ui.components.shared.ChannelAvatarStack
-import com.pebblify.youtube.ui.components.shared.PebbleTubeNavRow
+import com.pebblify.youtube.ui.components.shared.FlowNavRow
 import com.pebblify.youtube.ui.components.shared.quickactions.QuickActionRow
 import com.pebblify.youtube.ui.components.shared.quickactions.QuickActionsDefaults
 import com.pebblify.youtube.ui.components.shared.quickactions.QuickActionsGroup
@@ -95,7 +95,7 @@ private fun artistRow(
     val navigator = LocalMediaNavigator.current
     val ringColor = MaterialTheme.colorScheme.surfaceContainerHigh
     return QuickActionRow(artist.id.orEmpty()) { shape ->
-        PebbleTubeNavRow(
+        FlowNavRow(
             title = artist.name,
             onClick = {
                 navigator.openArtist(artist.id.orEmpty())

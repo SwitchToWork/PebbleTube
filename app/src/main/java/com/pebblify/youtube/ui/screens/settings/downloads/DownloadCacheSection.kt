@@ -46,9 +46,9 @@ import com.pebblify.youtube.data.local.MediaCacheSizes
 import com.pebblify.youtube.data.repository.MediaCacheType
 import com.pebblify.youtube.data.repository.MediaCacheUsage
 import com.pebblify.youtube.ui.components.settings.SettingsListScope
-import com.pebblify.youtube.ui.components.shared.PebbleChoice
-import com.pebblify.youtube.ui.components.shared.PebbleChoiceDialog
-import com.pebblify.youtube.ui.components.shared.PebbleTubeNavRow
+import com.pebblify.youtube.ui.components.shared.FlowChoice
+import com.pebblify.youtube.ui.components.shared.FlowChoiceDialog
+import com.pebblify.youtube.ui.components.shared.FlowNavRow
 import com.pebblify.youtube.ui.screens.settings.index.DownloadsIndex
 
 private val UsageSpacing = 8.dp
@@ -122,15 +122,15 @@ internal fun DownloadCacheLimitDialog(
         return
     }
     val customChoice =
-        PebbleChoice(
+        FlowChoice(
             CUSTOM_CHOICE,
             stringResource(R.string.cache_size_custom),
             custom?.let { cacheSizeText(it) },
         )
-    PebbleChoiceDialog(
+    FlowChoiceDialog(
         title = title,
         description = stringResource(R.string.cache_size_applies_on_restart),
-        options = presets.map { PebbleChoice(it, cacheSizeText(it, artwork)) } + listOfNotNull(customChoice.takeUnless { artwork }),
+        options = presets.map { FlowChoice(it, cacheSizeText(it, artwork)) } + listOfNotNull(customChoice.takeUnless { artwork }),
         selected = if (custom != null && !artwork) CUSTOM_CHOICE else selected,
         onSelect = { if (it == CUSTOM_CHOICE) typingCustom = true else viewModel.setLimit(type, it) },
         onDismiss = { if (!typingCustom) onDismiss() },
@@ -255,7 +255,7 @@ private fun CacheRow(
         TextButton(onClick = { viewModel.clear(type) }) { Text(stringResource(R.string.clear)) }
     }
     if (onClick != null) {
-        PebbleTubeNavRow(
+        FlowNavRow(
             title = stringResource(type.title()),
             supportingText = summary,
             onClick = onClick,

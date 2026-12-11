@@ -36,7 +36,7 @@ import com.pebblify.youtube.ui.components.settings.nav
 import com.pebblify.youtube.ui.components.settings.slider
 import com.pebblify.youtube.ui.components.settings.switch
 import com.pebblify.youtube.ui.components.settings.toggleGroup
-import com.pebblify.youtube.ui.components.shared.PebbleToggleOption
+import com.pebblify.youtube.ui.components.shared.FlowToggleOption
 import com.pebblify.youtube.ui.components.shared.labelRes
 import com.pebblify.youtube.ui.screens.settings.index.PlayerAppearanceIndex
 import kotlin.math.roundToInt
@@ -108,52 +108,52 @@ internal fun PlayerAppearanceScreen(
             DEFAULT_FULLSCREEN_SEEKBAR_PADDING_DP,
             MAX_FULLSCREEN_SEEKBAR_PADDING_DP,
         )
-    val portraitOptions = PortraitSeekbarModes.map { PebbleToggleOption(it, stringResource(seekbarModeLabel(it))) }
-    val fullscreenOptions = FullscreenSeekbarModes.map { PebbleToggleOption(it, stringResource(seekbarModeLabel(it))) }
+    val portraitOptions = PortraitSeekbarModes.map { FlowToggleOption(it, stringResource(seekbarModeLabel(it))) }
+    val fullscreenOptions = FullscreenSeekbarModes.map { FlowToggleOption(it, stringResource(seekbarModeLabel(it))) }
     val idleProgressOptions =
         listOf(
-            PebbleToggleOption(IdleProgressBar.ON_VIDEO, stringResource(R.string.player_appearance_idle_progress_on_video)),
-            PebbleToggleOption(IdleProgressBar.BELOW_VIDEO, stringResource(R.string.player_appearance_idle_progress_below)),
-            PebbleToggleOption(IdleProgressBar.OFF, stringResource(R.string.player_appearance_idle_progress_off)),
+            FlowToggleOption(IdleProgressBar.ON_VIDEO, stringResource(R.string.player_appearance_idle_progress_on_video)),
+            FlowToggleOption(IdleProgressBar.BELOW_VIDEO, stringResource(R.string.player_appearance_idle_progress_below)),
+            FlowToggleOption(IdleProgressBar.OFF, stringResource(R.string.player_appearance_idle_progress_off)),
         )
     val scrubOptions =
         listOf(
-            PebbleToggleOption(ScrubPreviewStyle.STRIP, stringResource(R.string.player_appearance_scrub_preview_strip)),
-            PebbleToggleOption(ScrubPreviewStyle.FRAME, stringResource(R.string.player_appearance_scrub_preview_frame)),
+            FlowToggleOption(ScrubPreviewStyle.STRIP, stringResource(R.string.player_appearance_scrub_preview_strip)),
+            FlowToggleOption(ScrubPreviewStyle.FRAME, stringResource(R.string.player_appearance_scrub_preview_frame)),
         )
     val coverTapOptions =
         listOf(
-            PebbleToggleOption(MusicCoverTap.FULLSCREEN, stringResource(R.string.player_appearance_cover_tap_fullscreen)),
-            PebbleToggleOption(MusicCoverTap.IMMERSIVE, stringResource(R.string.player_appearance_cover_tap_immersive)),
-            PebbleToggleOption(MusicCoverTap.NOTHING, stringResource(R.string.player_appearance_cover_tap_nothing)),
+            FlowToggleOption(MusicCoverTap.FULLSCREEN, stringResource(R.string.player_appearance_cover_tap_fullscreen)),
+            FlowToggleOption(MusicCoverTap.IMMERSIVE, stringResource(R.string.player_appearance_cover_tap_immersive)),
+            FlowToggleOption(MusicCoverTap.NOTHING, stringResource(R.string.player_appearance_cover_tap_nothing)),
         )
     val lyricsBackdropOptions =
         listOf(
-            PebbleToggleOption(LyricsBackdrop.HIDE_ART, stringResource(R.string.player_appearance_lyrics_backdrop_hide)),
-            PebbleToggleOption(LyricsBackdrop.DIM_ART, stringResource(R.string.player_appearance_lyrics_backdrop_dim)),
+            FlowToggleOption(LyricsBackdrop.HIDE_ART, stringResource(R.string.player_appearance_lyrics_backdrop_hide)),
+            FlowToggleOption(LyricsBackdrop.DIM_ART, stringResource(R.string.player_appearance_lyrics_backdrop_dim)),
         )
     val buttonStyleOptions =
         listOf(
-            PebbleToggleOption(MusicButtonStyle.MODERN, stringResource(R.string.player_appearance_button_style_modern)),
-            PebbleToggleOption(MusicButtonStyle.CLASSIC, stringResource(R.string.player_appearance_button_style_classic)),
-            PebbleToggleOption(MusicButtonStyle.VINTAGE, stringResource(R.string.player_appearance_button_style_vintage)),
+            FlowToggleOption(MusicButtonStyle.MODERN, stringResource(R.string.player_appearance_button_style_modern)),
+            FlowToggleOption(MusicButtonStyle.CLASSIC, stringResource(R.string.player_appearance_button_style_classic)),
+            FlowToggleOption(MusicButtonStyle.VINTAGE, stringResource(R.string.player_appearance_button_style_vintage)),
         )
-    val shortsOptions = ShortsPlayerUiMode.entries.map { PebbleToggleOption(it, stringResource(shortsUiModeLabel(it))) }
+    val shortsOptions = ShortsPlayerUiMode.entries.map { FlowToggleOption(it, stringResource(shortsUiModeLabel(it))) }
     val plainControlOptions =
         listOf(
-            PebbleToggleOption(
+            FlowToggleOption(
                 MusicPlainControlColors.MONOCHROME,
                 stringResource(R.string.player_appearance_plain_control_colors_monochrome),
             ),
-            PebbleToggleOption(MusicPlainControlColors.APP_THEME, stringResource(R.string.player_appearance_plain_control_colors_app)),
+            FlowToggleOption(MusicPlainControlColors.APP_THEME, stringResource(R.string.player_appearance_plain_control_colors_app)),
         )
     val ambientMotionOptions =
         listOf(
-            PebbleToggleOption(false, stringResource(R.string.player_settings_ambient_motion_smooth)),
-            PebbleToggleOption(true, stringResource(R.string.player_settings_ambient_motion_responsive)),
+            FlowToggleOption(false, stringResource(R.string.player_settings_ambient_motion_smooth)),
+            FlowToggleOption(true, stringResource(R.string.player_settings_ambient_motion_responsive)),
         )
-    val sidePanelOptions = FullscreenSidePanelWidth.entries.map { PebbleToggleOption(it, stringResource(sidePanelWidthLabel(it))) }
-    val miniPlayerOptions = MiniPlayerSize.entries.map { PebbleToggleOption(it, stringResource(miniPlayerSizeLabel(it))) }
+    val sidePanelOptions = FullscreenSidePanelWidth.entries.map { FlowToggleOption(it, stringResource(sidePanelWidthLabel(it))) }
+    val miniPlayerOptions = MiniPlayerSize.entries.map { FlowToggleOption(it, stringResource(miniPlayerSizeLabel(it))) }
     val portraitSummary = stringResource(R.string.player_fullscreen_seekbar_width_subtitle, portraitPadding)
     val fullscreenSummary = stringResource(R.string.player_fullscreen_seekbar_width_subtitle, fullscreenPadding)
     val sliderLabel = stringResource(sliderStyleLabel(sliderStyle))

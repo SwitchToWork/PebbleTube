@@ -36,8 +36,8 @@ import com.pebblify.youtube.data.music.DownloadedTrack
 import com.pebblify.youtube.data.video.DownloadProgressUpdate
 import com.pebblify.youtube.data.video.DownloadedVideo
 import com.pebblify.youtube.ui.components.layout.flowBottomContentPadding
-import com.pebblify.youtube.ui.components.shared.PebbleEmptyState
-import com.pebblify.youtube.ui.components.shared.PebblePullToRefreshBox
+import com.pebblify.youtube.ui.components.shared.FlowEmptyState
+import com.pebblify.youtube.ui.components.shared.FlowPullToRefreshBox
 import com.pebblify.youtube.ui.components.shared.MediaKind
 import com.pebblify.youtube.ui.components.shared.animateMediaGridItem
 
@@ -98,7 +98,7 @@ internal fun VideosDownloadsList(
     onHomeClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    PebblePullToRefreshBox(
+    FlowPullToRefreshBox(
         isRefreshing = isRefreshing,
         onRefresh = onRefresh,
         state = rememberPullToRefreshState(),
@@ -106,7 +106,7 @@ internal fun VideosDownloadsList(
     ) {
         if (totalCount == 0 && incomplete.isEmpty()) {
             DownloadsEmptyState(kind = MediaKind.Videos, onHomeClick = onHomeClick)
-            return@PebblePullToRefreshBox
+            return@FlowPullToRefreshBox
         }
         BoxWithConstraints(Modifier.fillMaxSize()) {
             val grid = remember(maxWidth) { libraryGridLayoutFor(maxWidth) }
@@ -177,7 +177,7 @@ internal fun MusicDownloadsList(
     onHomeClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    PebblePullToRefreshBox(
+    FlowPullToRefreshBox(
         isRefreshing = isRefreshing,
         onRefresh = onRefresh,
         state = rememberPullToRefreshState(),
@@ -185,7 +185,7 @@ internal fun MusicDownloadsList(
     ) {
         if (totalCount == 0 && incomplete.isEmpty()) {
             DownloadsEmptyState(kind = MediaKind.Music, onHomeClick = onHomeClick)
-            return@PebblePullToRefreshBox
+            return@FlowPullToRefreshBox
         }
         LazyVerticalGrid(
             columns = GridCells.Fixed(columns),
@@ -287,7 +287,7 @@ private fun DownloadsSectionHeader(
 
 @Composable
 private fun NoResults(query: String) {
-    PebbleEmptyState(
+    FlowEmptyState(
         title = stringResource(R.string.downloads_no_results, query.trim()),
         icon = Icons.Filled.SearchOff,
         modifier = Modifier.padding(top = 48.dp),

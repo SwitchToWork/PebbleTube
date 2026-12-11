@@ -196,7 +196,7 @@
     <string name="tap_to_close">Sulgemiseks klõpsa</string>
     <string name="new_update_available">Saadaval on rakenduse uuendus</string>
     <string name="update_available_template">%1$s on nüüd saadaval</string>
-    <string name="update_pebble">Uuenda rakendust PebbleTube</string>
+    <string name="update_flow">Uuenda rakendust PebbleTube</string>
     <string name="maybe_later">Võib-olla hiljem</string>
     <string name="select_artist">Vali esitaja</string>
     <string name="copy_description">Kopeeri kirjeldus</string>
@@ -298,7 +298,7 @@
     <string name="settings_item_diagnostics">Diagnostika</string>
     <string name="no_groups_yet">Gruppe veel pole. Oma sisuvoo filtreerimiseks loo mõni.</string>
     <string name="settings_title">Seadistused</string>
-    <string name="settings_pebble_engine_header">PebbleTube sisumootor</string>
+    <string name="settings_flow_engine_header">PebbleTube sisumootor</string>
     <string name="settings_active_learning">AKTIIVÕPE</string>
     <string name="settings_reset_brain_title">Kas lähtestad PebbleTube isiksuse?</string>
     <string name="settings_reset_brain_body">Järgnevaga kustutad täielikult su „Pebble Brain“ huvide profiili.\n\n• Kõik õpitud teemad ununevad.\n• Isiksuseomadused taastuvad neutraalsele tasemele.\n• Soovitused taastuvad vaikimisi valikuteks.\n\nSeda toimingut ei saa tagasi võtta.</string>
@@ -704,35 +704,35 @@
     </plurals>
     <string name="notifications_clear_confirm">Tühjenda kõik</string>
     <string name="notifications_empty_body">Olete kõik kinni! Siin kuvatakse teie tellimuste uued värskendused.</string>
-    <string name="deep_pebble_mode_title">Sügav PebbleTube režiim</string>
-    <string name="deep_pebble_mode_subtitle">Peata õppimise ja otsinguajaloo salvestamine</string>
-    <string name="deep_pebble_learning_paused">ÕPPIMINE PEATETUD</string>
-    <string name="deep_pebble_expires_in">Aegub %s pärast</string>
-    <string name="deep_pebble_expire_duration_title">Automaatne keelamine pärast</string>
-    <string name="deep_pebble_expire_duration_subtitle">Õppimine jätkub automaatselt pärast %s</string>
-    <string name="deep_pebble_save_history_title">Salvestage vaatamisajaloo vaatamiseks</string>
-    <string name="deep_pebble_save_history_subtitle">Hoidke vaatamiste ajalugu ilma soovitusi õpetamata</string>
-    <string name="deep_pebble_scrobble_title">Scrobble Deep Mode ajal</string>
+    <string name="deep_flow_mode_title">Sügav PebbleTube režiim</string>
+    <string name="deep_flow_mode_subtitle">Peata õppimise ja otsinguajaloo salvestamine</string>
+    <string name="deep_flow_learning_paused">ÕPPIMINE PEATETUD</string>
+    <string name="deep_flow_expires_in">Aegub %s pärast</string>
+    <string name="deep_flow_expire_duration_title">Automaatne keelamine pärast</string>
+    <string name="deep_flow_expire_duration_subtitle">Õppimine jätkub automaatselt pärast %s</string>
+    <string name="deep_flow_save_history_title">Salvestage vaatamisajaloo vaatamiseks</string>
+    <string name="deep_flow_save_history_subtitle">Hoidke vaatamiste ajalugu ilma soovitusi õpetamata</string>
+    <string name="deep_flow_scrobble_title">Scrobble Deep Mode ajal</string>
     <string name="taste_learning_paused">Deep Mode on sisse lülitatud, õppimine on peatatud</string>
-    <string name="deep_pebble_scrobble_subtitle">Jätkake kuulamiste saatmist saidile Last.fm, Libre.fm ja ListenBrainz</string>
-    <string name="deep_pebble_on_search_title">Näita otsingus</string>
-    <string name="deep_pebble_on_search_subtitle">Deep Mode lüliti viimaste otsingute kohal</string>
-    <string name="deep_pebble_long_press_hint">Deep Mode vahetamiseks vajutage pikalt PebbleTube logo või nime avalehel</string>
-    <string name="deep_pebble_dialog_title">Pausi kestus</string>
-    <string name="deep_pebble_dialog_body">Kui kaua peaks õppimine seisma jääma?</string>
-    <string name="deep_pebble_enabled_message">Sügav PebbleTube on lubatud</string>
-    <string name="deep_pebble_disabled_message">Sügav PebbleTube on keelatud</string>
-    <string name="deep_pebble_expired_message">Deep Mode taimer lõppes</string>
-    <string name="deep_pebble_active_until_disabled">Deep Mode jääb aktiivseks, kuni selle välja lülitate</string>
-    <string name="deep_pebble_duration_never">Mitte kunagi</string>
-    <string name="deep_pebble_duration_1h">1 tund</string>
-    <string name="deep_pebble_duration_2h">2 tundi</string>
-    <string name="deep_pebble_duration_4h">4 tundi</string>
-    <string name="deep_pebble_duration_6h">6 tundi</string>
-    <string name="deep_pebble_duration_8h">8 tundi</string>
-    <string name="deep_pebble_duration_12h">12 tundi</string>
-    <string name="deep_pebble_duration_24h">24 tundi</string>
-    <plurals name="deep_pebble_duration_hours">
+    <string name="deep_flow_scrobble_subtitle">Jätkake kuulamiste saatmist saidile Last.fm, Libre.fm ja ListenBrainz</string>
+    <string name="deep_flow_on_search_title">Näita otsingus</string>
+    <string name="deep_flow_on_search_subtitle">Deep Mode lüliti viimaste otsingute kohal</string>
+    <string name="deep_flow_long_press_hint">Deep Mode vahetamiseks vajutage pikalt PebbleTube logo või nime avalehel</string>
+    <string name="deep_flow_dialog_title">Pausi kestus</string>
+    <string name="deep_flow_dialog_body">Kui kaua peaks õppimine seisma jääma?</string>
+    <string name="deep_flow_enabled_message">Sügav PebbleTube on lubatud</string>
+    <string name="deep_flow_disabled_message">Sügav PebbleTube on keelatud</string>
+    <string name="deep_flow_expired_message">Deep Mode taimer lõppes</string>
+    <string name="deep_flow_active_until_disabled">Deep Mode jääb aktiivseks, kuni selle välja lülitate</string>
+    <string name="deep_flow_duration_never">Mitte kunagi</string>
+    <string name="deep_flow_duration_1h">1 tund</string>
+    <string name="deep_flow_duration_2h">2 tundi</string>
+    <string name="deep_flow_duration_4h">4 tundi</string>
+    <string name="deep_flow_duration_6h">6 tundi</string>
+    <string name="deep_flow_duration_8h">8 tundi</string>
+    <string name="deep_flow_duration_12h">12 tundi</string>
+    <string name="deep_flow_duration_24h">24 tundi</string>
+    <plurals name="deep_flow_duration_hours">
         <item quantity="one">%1$d tund</item>
         <item quantity="other">%1$d tundi</item>
     </plurals>
@@ -795,8 +795,8 @@
     <string name="settings_item_export_data_subtitle">Varundage oma andmed</string>
     <string name="settings_item_import_data">Impordi andmed</string>
     <string name="settings_item_import_data_subtitle">Taastage varukoopiast või importige teistest rakendustest</string>
-    <string name="settings_item_about_pebble">Umbes PebbleTube</string>
-    <string name="settings_item_about_pebble_subtitle">Versioon, litsents, kaasautorid</string>
+    <string name="settings_item_about_flow">Umbes PebbleTube</string>
+    <string name="settings_item_about_flow_subtitle">Versioon, litsents, kaasautorid</string>
     <string name="settings_item_support">Toetus ja annetused</string>
     <string name="settings_item_support_subtitle">Aidake toetada PebbleTube arendamist</string>
     <string name="settings_region_dialog_title">Valige piirkond</string>
@@ -878,9 +878,9 @@
     <string name="app_icon_picker_subtitle">Valige käivitiikooni stiil. Muudatus jõustub kohe ja käivitajat värskendatakse korraks.</string>
     <string name="app_icon_picker_warning">Ikooni muutmine võib PebbleTube hetkeks teie avaekraanilt eemaldada. Vajadusel lisage see rakenduste sahtlist tagasi.</string>
     <string name="app_icon_apply_toast">Ikoon on värskendatud – teie käivitaja värskendatakse</string>
-    <string name="icon_name_pebble_red">PebbleTube Punane</string>
-    <string name="icon_name_pebble_light">PebbleTube tuli</string>
-    <string name="icon_name_pebble_play">PebbleTube Mängi</string>
+    <string name="icon_name_flow_red">PebbleTube Punane</string>
+    <string name="icon_name_flow_light">PebbleTube tuli</string>
+    <string name="icon_name_flow_play">PebbleTube Mängi</string>
     <string name="icon_name_amoled">AMOLED tume</string>
     <string name="icon_name_monochrome">Ühevärviline</string>
     <string name="icon_name_ghost">Kummitus</string>
@@ -1670,12 +1670,12 @@
         <item quantity="other">%1$d päeva</item>
     </plurals>
     <string name="import_data_title">Impordi andmed</string>
-    <string name="import_pebble_backup_success">PebbleTube varukoopia importimine õnnestus</string>
-    <string name="import_pebble_backup_failed_template">PebbleTube varukoopia importimine ebaõnnestus: %1$s</string>
+    <string name="import_flow_backup_success">PebbleTube varukoopia importimine õnnestus</string>
+    <string name="import_flow_backup_failed_template">PebbleTube varukoopia importimine ebaõnnestus: %1$s</string>
     <string name="import_newpipe_failed_template">NewPipe\'i varukoopia importimine ebaõnnestus: %1$s</string>
     <string name="import_youtube_failed_template">YouTube varukoopia importimine ebaõnnestus: %1$s</string>
-    <string name="import_pebble_backup_item_title">Importige PebbleTube varukoopia</string>
-    <string name="import_pebble_backup_desc">Taastage oma ajalugu, seaded ja tellimused PebbleTube varukoopiafailist.</string>
+    <string name="import_flow_backup_item_title">Importige PebbleTube varukoopia</string>
+    <string name="import_flow_backup_desc">Taastage oma ajalugu, seaded ja tellimused PebbleTube varukoopiafailist.</string>
     <string name="import_from_newpipe">Import NewPipe\'ist</string>
     <string name="import_from_newpipe_desc">Importige tellimusi NewPipe\'i ekspordifailist (JSON).</string>
     <string name="import_from_libretube">Importige LibreTube\'ist</string>
@@ -1819,10 +1819,10 @@
         <item quantity="other">%1$d lõime</item>
     </plurals>
     <string name="support_donations_title">Toetus ja annetused</string>
-    <string name="support_pebble_dev_title">Toetage PebbleTube arendust</string>
-    <string name="support_pebble_dev_desc">Kui PebbleTube on teile kasulik, saate seda toetada Open Collective, Patreon või alloleva krüptoga. Aitäh!</string>
-    <string name="support_pebble_open_collective">Toetage PebbleTube mudelil Open Collective</string>
-    <string name="support_pebble_patreon">Toetage PebbleTube mudelil Patreon</string>
+    <string name="support_flow_dev_title">Toetage PebbleTube arendust</string>
+    <string name="support_flow_dev_desc">Kui PebbleTube on teile kasulik, saate seda toetada Open Collective, Patreon või alloleva krüptoga. Aitäh!</string>
+    <string name="support_flow_open_collective">Toetage PebbleTube mudelil Open Collective</string>
+    <string name="support_flow_patreon">Toetage PebbleTube mudelil Patreon</string>
     <string name="thank_you_support_message">Täname teid toetuse eest! ❤️</string>
     <string name="address_copied_toast">Aadress kopeeriti lõikelauale</string>
     <string name="donation_address_clip_label">Annetusaadress</string>
@@ -1846,7 +1846,7 @@
     <string name="about_notices_summary">Sõnaloendid ja kood teistest projektidest</string>
     <string name="about_license_name">GNU GPL v3</string>
     <string name="about_changelog">Muudatuste logi</string>
-    <string name="whats_new_in_pebble">Mis on PebbleTube uut?</string>
+    <string name="whats_new_in_flow">Mis on PebbleTube uut?</string>
     <string name="about_device_info">Seadme teave</string>
     <string name="gnu_license_full_title">GNU üldine avalik litsents</string>
     <string name="loading_ellipsis">Laadimine...</string>
@@ -1901,7 +1901,7 @@
     </plurals>
     <string name="remove_selected_playlist_text">Nad eemaldatakse sellest esitusloendist.</string>
     <string name="remove_selected_watch_later_text">Need eemaldatakse hiljem Watchist.</string>
-    <string name="welcome_to_pebble">Tere tulemast PebbleTube-i</string>
+    <string name="welcome_to_flow">Tere tulemast PebbleTube-i</string>
     <string name="onboarding_subtitle">Rääkige meile, mis teid huvitab</string>
     <string name="onboarding_instructions">Valige oma kogemuse isikupärastamiseks vähemalt 3 teemat</string>
     <string name="onboarding_interests_title">Mida sa naudid?</string>
@@ -1940,7 +1940,7 @@
     <string name="onboarding_step_interests">Huvid</string>
     <string name="onboarding_step_channels">Kanalid</string>
     <string name="onboarding_step_import">Import</string>
-    <string name="onboarding_import_source_pebble">PebbleTube varukoopia</string>
+    <string name="onboarding_import_source_flow">PebbleTube varukoopia</string>
     <string name="onboarding_import_source_youtube">YouTube</string>
     <string name="onboarding_import_footnote">Kõik siin on valikuline. Seadetes on samad impordid.</string>
     <string name="onboarding_import_done">Imporditud</string>
@@ -2002,7 +2002,7 @@
     <string name="category_creative">Loominguline</string>
     <string name="category_science_nature">Teadus ja loodus</string>
     <string name="category_news_current_events">Uudised ja aktuaalsed sündmused</string>
-    <string name="pebble_control_center">PebbleTube juhtimiskeskus</string>
+    <string name="flow_control_center">PebbleTube juhtimiskeskus</string>
     <string name="action_refresh">Värskenda</string>
     <string name="loading_neural_matrix">Närvimaatriksi laadimine...</string>
     <string name="neural_interest_map_subtitle">Teie närvihuvikaart</string>
@@ -2046,7 +2046,7 @@
     <string name="stats_topics">Teemad</string>
     <string name="empty_bubble_cloud_message">Vaadake mõnda videot, et asustada oma huvide udukogu!</string>
     <string name="export_profile_data">Ekspordi profiiliandmed</string>
-    <string name="pebble_neural_profile_export_subject">PebbleTube närviprofiili eksport</string>
+    <string name="flow_neural_profile_export_subject">PebbleTube närviprofiili eksport</string>
     <string name="screen_title_music_library">Muusikakogu</string>
     <string name="header_your_collection">Teie kollektsioon</string>
     <string name="subtitle_liked_music">Sulle meeldivad laulud</string>
@@ -2434,7 +2434,7 @@
     <string name="download_menu_style_compact_desc">Redigeeritav pealkiri, rippmenüüd ja lõimede arv</string>
     <string name="download_ask_every_time_title">Küsi iga kord</string>
     <string name="download_ask_every_time_summary">Kui see on välja lülitatud, kasutab allalaadimine teie allalaadimise kvaliteeti</string>
-    <string name="share_download_with_pebble">Laadige alla rakendusega PebbleTube</string>
+    <string name="share_download_with_flow">Laadige alla rakendusega PebbleTube</string>
     <string name="share_download_not_a_video">Jagatud lingilt saab alla laadida ainult videoid</string>
     <string name="downloads_storage_card_title">Säilitamise kokkuvõte</string>
     <string name="downloads_storage_card_summary">Näidake kasutatud ja vaba ruumi allalaadimiste ülaosas</string>
@@ -2537,7 +2537,7 @@
     <string name="check_for_updates">Kontrollige värskendusi</string>
     <string name="check_for_updates_subtitle">Puudutage uusima versiooni kontrollimiseks</string>
     <string name="checking_for_updates">Värskenduste otsimine…</string>
-    <string name="pebble_is_up_to_date">PebbleTube on ajakohane!</string>
+    <string name="flow_is_up_to_date">PebbleTube on ajakohane!</string>
     <string name="update_check_failed">Värskendusi ei saanud otsida. Kontrollige ühendust.</string>
     <string name="export_engine_data">Ekspordi mootori profiil</string>
     <string name="export_engine_data_subtitle">Varundage oma tehisintellekti isiksuse ja õppeandmed</string>
@@ -2804,7 +2804,7 @@
     <string name="sync_error_peer_also_receive">Teine seade on samuti seatud vastuvõtmisele. Määrake valikuks Saada ja proovige uuesti.</string>
     <string name="sync_error_qr_expired">See kood on aegunud. Paluge teisel seadmel luua uus. Kui koodid aeguvad kohe, kontrollige, kas kuupäev ja kellaaeg on mõlemas seadmes õiged.</string>
     <string name="sync_error_qr_wrong_version">Teises seadmes ühildumatu rakenduse versioon.</string>
-    <string name="sync_error_qr_not_pebble">See ei tundu kehtivate PebbleTube ühenduse andmetena.</string>
+    <string name="sync_error_qr_not_flow">See ei tundu kehtivate PebbleTube ühenduse andmetena.</string>
     <string name="sync_error_qr_bad_address">Ühenduse andmetel puudub kehtiv võrguaadress.</string>
     <string name="sync_error_qr_not_local">See kood osutab väljapoole teie kohalikku võrku, nii et PebbleTube ei loo sellega ühendust. Kasutage ainult teie enda seadmete kuvatavaid koode.</string>
     <string name="sync_error_no_peer">Enne koodi aegumist pole seadet ühendatud. Kontrollige, kas mõlemad seadmed on samas WiFi-võrgus, seejärel proovige uuesti.</string>
@@ -3217,7 +3217,7 @@
     <string name="no_match_found">Ühtegi vastet ei leitud</string>
     <string name="recognition_error">Äratundmine ebaõnnestus</string>
     <string name="try_again">Proovi uuesti</string>
-    <string name="search_in_pebble">Otsige PebbleTube</string>
+    <string name="search_in_flow">Otsige PebbleTube</string>
     <string name="recognition_search_history">Otsige tunnustatud laule</string>
     <string name="recognition_history_empty">Siin ilmuvad tunnustatud laulud</string>
     <string name="recognition_clear_history">Kas kustutada ajalugu?</string>
@@ -3255,7 +3255,7 @@
     <string name="discord_error_not_initialized">Discord Rich Presence ei ole lähtestatud.</string>
     <string name="discord_error_enable_before_connect">Enne konto ühendamist lubage Discord Rich Presence.</string>
     <string name="discord_error_unavailable">Discord Rich Presence pole selles järgus saadaval.</string>
-    <string name="discord_error_open_pebble">Enne Discordi ühendamist avage PebbleTube.</string>
+    <string name="discord_error_open_flow">Enne Discordi ühendamist avage PebbleTube.</string>
     <string name="discord_error_connection_in_progress">Discord-ühendus on juba pooleli.</string>
     <string name="discord_error_login_timeout">Discord-sisselogimine aegus.</string>
     <string name="discord_error_login_cancelled">Discord ühendus katkestati.</string>
@@ -3394,7 +3394,7 @@
     <string name="ui_navigate">Navigeerige</string>
     <string name="ui_options">Valikud</string>
     <string name="ui_selected">Valitud</string>
-    <string name="ui_pebble_logo">PebbleTube logo</string>
+    <string name="ui_flow_logo">PebbleTube logo</string>
     <string name="ui_list_view">Loendivaade</string>
     <string name="ui_grid_view">Võrgustikvaade</string>
     <string name="ui_back">Tagasi</string>
@@ -3952,7 +3952,7 @@
     <string name="settings_backup_tab_auto">Automaatne</string>
     <string name="settings_backup_full">Täielik varukoopia</string>
     <string name="settings_backup_individual">Individuaalne eksport</string>
-    <string name="settings_backup_restore_pebble">Taastamine PebbleTube-st</string>
+    <string name="settings_backup_restore_flow">Taastamine PebbleTube-st</string>
     <string name="settings_backup_source_youtube">YouTube ja Google Takeout</string>
     <string name="settings_backup_source_newpipe">NewPipe</string>
     <string name="settings_backup_source_libretube">LibreTube</string>

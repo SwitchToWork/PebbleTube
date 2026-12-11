@@ -31,8 +31,8 @@ import com.pebblify.youtube.ui.components.FEED_MAX_AUTO_COLUMNS
 import com.pebblify.youtube.ui.components.FeedCardMinWidth
 import com.pebblify.youtube.ui.components.layout.flowBottomContentPadding
 import com.pebblify.youtube.ui.components.rememberFeedGridLayout
-import com.pebblify.youtube.ui.components.shared.PebbleNewItemsButton
-import com.pebblify.youtube.ui.components.shared.PebblePullToRefreshBox
+import com.pebblify.youtube.ui.components.shared.FlowNewItemsButton
+import com.pebblify.youtube.ui.components.shared.FlowPullToRefreshBox
 import com.pebblify.youtube.ui.components.shared.MediaShortsShelf
 import com.pebblify.youtube.ui.components.shared.card.MediaVideoCard
 import com.pebblify.youtube.ui.components.shared.dpadFocusGroup
@@ -80,7 +80,7 @@ internal fun SubscriptionsFeedContent(
         }
     }
 
-    PebblePullToRefreshBox(
+    FlowPullToRefreshBox(
         isRefreshing = state.isLoading,
         onRefresh = onRefresh,
         state = pullRefreshState,
@@ -176,7 +176,7 @@ internal fun SubscriptionsFeedContent(
                 }
             }
             if (onShowNewVideos != null) {
-                PebbleNewItemsButton(
+                FlowNewItemsButton(
                     visible = state.hasHeldVideos,
                     label = stringResource(R.string.home_new_videos),
                     onClick = {

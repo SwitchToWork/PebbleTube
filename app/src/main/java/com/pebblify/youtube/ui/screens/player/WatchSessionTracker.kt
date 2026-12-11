@@ -7,7 +7,7 @@ import com.pebblify.youtube.data.local.CachedHomeVideo
 import com.pebblify.youtube.data.local.HomeFeedCacheRepository
 import com.pebblify.youtube.data.local.ViewHistory
 import com.pebblify.youtube.data.model.Video
-import com.pebblify.youtube.data.recommendation.PebbleNeuroEngine
+import com.pebblify.youtube.data.recommendation.FlowNeuroEngine
 import com.pebblify.youtube.data.recommendation.InteractionType
 import com.pebblify.youtube.data.repository.YouTubeRepository
 import com.pebblify.youtube.data.stats.VideoStatsRecorder
@@ -344,7 +344,7 @@ internal class WatchSessionTracker(
         lastReportedVideoId = video.id
 
         // Engine-scope dispatch: survives ViewModel teardown.
-        PebbleNeuroEngine.onVideoInteractionAsync(
+        FlowNeuroEngine.onVideoInteractionAsync(
             context,
             video,
             signal.type,

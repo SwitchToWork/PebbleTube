@@ -23,7 +23,7 @@ import com.pebblify.youtube.data.local.LocalDataManager
 import com.pebblify.youtube.data.local.PlayerPreferences
 import com.pebblify.youtube.data.profile.ActiveProfile
 import com.pebblify.youtube.data.profile.ProfileSlices
-import com.pebblify.youtube.utils.PebbleCrashHandler
+import com.pebblify.youtube.utils.FlowCrashHandler
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
@@ -131,7 +131,7 @@ class AutoBackupWorker(
             val dependencies = EntryPointAccessors.fromApplication(appContext, AutoBackupEntryPoint::class.java)
             val backupRepo = dependencies.backupRepository()
 
-            PebbleCrashHandler.recordPhase("backup", "auto $type start")
+            FlowCrashHandler.recordPhase("backup", "auto $type start")
             val result =
                 when (type) {
                     LocalDataManager.AutoBackupType.APP_DATA -> {
@@ -147,7 +147,7 @@ class AutoBackupWorker(
                     }
                 }
 
-            PebbleCrashHandler.recordPhase("backup", "auto $type ${if (result.isSuccess) "done" else "failed"}")
+            FlowCrashHandler.recordPhase("backup", "auto $type ${if (result.isSuccess) "done" else "failed"}")
             return@withContext if (result.isSuccess) {
                 ldm.setAutoBackupLastRun(System.currentTimeMillis())
                 showNotification(appContext, success = true)

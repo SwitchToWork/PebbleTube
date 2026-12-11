@@ -75,7 +75,7 @@ class CommentUiTest {
     ) {
         rule.setContent {
             MaterialTheme {
-                PebbleCommentItem(
+                FlowCommentItem(
                     comment = comment,
                     onSeekMs = onSeekMs,
                     onLoadReplies = {},

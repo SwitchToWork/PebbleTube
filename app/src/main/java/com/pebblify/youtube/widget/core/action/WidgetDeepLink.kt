@@ -20,7 +20,7 @@ import com.pebblify.youtube.widget.config.WidgetConfigActivity
 object WidgetDeepLink {
     const val EXTRA_WIDGET_ROUTE = "widget_route"
 
-    // Navigation routes that already exist in PebbleNavigation.
+    // Navigation routes that already exist in FlowNavigation.
     const val ROUTE_SEARCH = "search"
     const val ROUTE_DOWNLOADS = "downloads"
     const val ROUTE_HISTORY = "history"
@@ -35,7 +35,7 @@ object WidgetDeepLink {
     /** Expands the full music player over whatever screen the app opens on. */
     fun openMusicPlayer(context: Context): Intent = base(context, "music_player").putExtra("open_music_player", true)
 
-    /** Navigates to an existing PebbleNavigation route (search, downloads, history, …). */
+    /** Navigates to an existing FlowNavigation route (search, downloads, history, …). */
     fun openRoute(
         context: Context,
         route: String,

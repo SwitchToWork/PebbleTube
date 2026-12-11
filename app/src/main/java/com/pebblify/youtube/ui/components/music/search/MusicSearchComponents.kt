@@ -41,8 +41,8 @@ import com.pebblify.youtube.R
 import com.pebblify.youtube.innertube.YouTube.SearchFilter
 import com.pebblify.youtube.innertube.pages.SearchSummary
 import com.pebblify.youtube.innertube.pages.SearchSummaryKind
-import com.pebblify.youtube.ui.components.shared.PebbleFilterChip
-import com.pebblify.youtube.ui.components.shared.PebbleTubeSearchField
+import com.pebblify.youtube.ui.components.shared.FlowFilterChip
+import com.pebblify.youtube.ui.components.shared.FlowSearchField
 import com.pebblify.youtube.ui.theme.Dimensions
 
 /**
@@ -76,7 +76,7 @@ fun MusicSearchBar(
                 )
             }
 
-            PebbleTubeSearchField(
+            FlowSearchField(
                 query = query,
                 onQueryChange = onQueryChange,
                 placeholder = stringResource(R.string.search_music_placeholder),
@@ -120,7 +120,7 @@ fun SearchFilterChips(
     ) {
         items(filters, key = { it.value }) { filter ->
             val selected = activeFilter == filter
-            PebbleFilterChip(
+            FlowFilterChip(
                 label = filter.label(),
                 selected = selected,
                 onClick = { onFilterClick(if (selected) null else filter) },

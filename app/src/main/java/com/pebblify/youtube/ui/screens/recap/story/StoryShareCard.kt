@@ -32,7 +32,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.pebblify.youtube.R
 import com.pebblify.youtube.data.stats.RecapSummary
-import com.pebblify.youtube.ui.components.shared.PebbleMorphingPortrait
+import com.pebblify.youtube.ui.components.shared.FlowMorphingPortrait
 import com.pebblify.youtube.ui.components.stats.spentTimeLabel
 import com.pebblify.youtube.ui.screens.recap.labels
 import com.pebblify.youtube.ui.screens.recap.readable
@@ -84,9 +84,9 @@ internal fun StoryShareCard(
             )
             Text(periodLabel, style = MaterialTheme.typography.headlineMedium, color = ink, fontWeight = FontWeight.Black)
             Row(verticalAlignment = Alignment.CenterVertically) {
-                channel?.let { PebbleMorphingPortrait(it.imageUrl, it.name, PortraitSize, tint.raised, tint.onContainer) }
+                channel?.let { FlowMorphingPortrait(it.imageUrl, it.name, PortraitSize, tint.raised, tint.onContainer) }
                 artist?.let {
-                    PebbleMorphingPortrait(
+                    FlowMorphingPortrait(
                         imageUrl = it.imageUrl,
                         fallback = it.name,
                         diameter = PortraitSize,

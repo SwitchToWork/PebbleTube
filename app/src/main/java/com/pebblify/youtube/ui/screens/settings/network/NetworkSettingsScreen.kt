@@ -49,7 +49,7 @@ import com.pebblify.youtube.ui.components.settings.nav
 import com.pebblify.youtube.ui.components.settings.notice
 import com.pebblify.youtube.ui.components.settings.switch
 import com.pebblify.youtube.ui.components.settings.toggleGroup
-import com.pebblify.youtube.ui.components.shared.PebbleToggleOption
+import com.pebblify.youtube.ui.components.shared.FlowToggleOption
 import com.pebblify.youtube.ui.screens.settings.index.NetworkIndex
 import kotlinx.coroutines.launch
 
@@ -74,8 +74,8 @@ internal fun NetworkSettingsScreen(
     var passwordVisible by rememberSaveable { mutableStateOf(false) }
     val types =
         listOf(
-            PebbleToggleOption(AppProxyType.HTTP, stringResource(R.string.proxy_type_http)),
-            PebbleToggleOption(AppProxyType.SOCKS5, stringResource(R.string.proxy_type_socks5)),
+            FlowToggleOption(AppProxyType.HTTP, stringResource(R.string.proxy_type_http)),
+            FlowToggleOption(AppProxyType.SOCKS5, stringResource(R.string.proxy_type_socks5)),
         )
     val hostError = stringResource(R.string.proxy_settings_invalid_host)
     val portError = stringResource(R.string.proxy_settings_invalid_port)

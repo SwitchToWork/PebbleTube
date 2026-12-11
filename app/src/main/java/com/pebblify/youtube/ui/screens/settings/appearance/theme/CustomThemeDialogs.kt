@@ -19,10 +19,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
-import com.pebblify.youtube.ui.components.shared.PebbleAlertDialog
-import com.pebblify.youtube.ui.components.shared.PebbleChoice
-import com.pebblify.youtube.ui.components.shared.PebbleChoiceDialog
-import com.pebblify.youtube.ui.components.shared.PebbleTubeNavRow
+import com.pebblify.youtube.ui.components.shared.FlowAlertDialog
+import com.pebblify.youtube.ui.components.shared.FlowChoice
+import com.pebblify.youtube.ui.components.shared.FlowChoiceDialog
+import com.pebblify.youtube.ui.components.shared.FlowNavRow
 import com.pebblify.youtube.ui.theme.CustomTheme
 import com.pebblify.youtube.ui.theme.ThemeCatalog
 import com.pebblify.youtube.ui.theme.ThemeCatalogEntry
@@ -48,7 +48,7 @@ internal fun ThemeNameDialog(
     var pickingBase by rememberSaveable { mutableStateOf(false) }
     val trimmed = name.trim()
 
-    PebbleAlertDialog(
+    FlowAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = {
@@ -61,7 +61,7 @@ internal fun ThemeNameDialog(
                     modifier = Modifier.fillMaxWidth(),
                 )
                 if (palettes != null) {
-                    PebbleTubeNavRow(
+                    FlowNavRow(
                         title = stringResource(R.string.settings_custom_theme_start_from),
                         supportingText = stringResource(ThemeCatalog.nameRes(base)),
                         leadingIcon = PebblifyIcons.Palette,
@@ -78,9 +78,9 @@ internal fun ThemeNameDialog(
     )
 
     if (pickingBase && palettes != null) {
-        PebbleChoiceDialog(
+        FlowChoiceDialog(
             title = stringResource(R.string.settings_custom_theme_start_from),
-            options = palettes.map { PebbleChoice(it.mode, stringResource(it.nameRes), stringResource(it.descriptionRes)) },
+            options = palettes.map { FlowChoice(it.mode, stringResource(it.nameRes), stringResource(it.descriptionRes)) },
             selected = base,
             onSelect = { base = it },
             onDismiss = { pickingBase = false },
@@ -94,7 +94,7 @@ internal fun DeleteThemeDialog(
     onConfirm: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    PebbleAlertDialog(
+    FlowAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.settings_custom_theme_delete_title, name)) },
         text = { Text(stringResource(R.string.settings_custom_theme_delete_body)) },

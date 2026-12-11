@@ -56,10 +56,10 @@ import com.pebblify.youtube.data.shorts.queue.ShortsQueueSource
 import com.pebblify.youtube.ui.OnTabReselected
 import com.pebblify.youtube.ui.components.layout.LocalFlowBottomInsets
 import com.pebblify.youtube.ui.components.layout.floatAboveBottomChrome
-import com.pebblify.youtube.ui.components.layout.navigation.PebbleTab
-import com.pebblify.youtube.ui.components.layout.topbar.PebbleScrollAwayLayout
-import com.pebblify.youtube.ui.components.layout.topbar.PebbleSearchTopBar
-import com.pebblify.youtube.ui.components.layout.topbar.PebbleTubeTopBar
+import com.pebblify.youtube.ui.components.layout.navigation.FlowTab
+import com.pebblify.youtube.ui.components.layout.topbar.FlowScrollAwayLayout
+import com.pebblify.youtube.ui.components.layout.topbar.FlowSearchTopBar
+import com.pebblify.youtube.ui.components.layout.topbar.FlowTopBar
 import com.pebblify.youtube.ui.components.layout.topbar.rememberFlowScrollAwayState
 import com.pebblify.youtube.ui.utils.reachUnderStatusBar
 import kotlinx.coroutines.launch
@@ -88,7 +88,7 @@ fun SubscriptionsScreen(
     val postsListState = rememberLazyListState()
     val headerState = rememberFlowScrollAwayState()
     val headerSpec = MaterialTheme.motionScheme.fastSpatialSpec<Float>()
-    OnTabReselected(PebbleTab.Subscriptions.route) { headerState.show(headerSpec) }
+    OnTabReselected(FlowTab.Subscriptions.route) { headerState.show(headerSpec) }
     var showPosts by rememberSaveable { mutableStateOf(false) }
 
     var isManagingSubs by rememberSaveable { mutableStateOf(false) }
@@ -140,7 +140,7 @@ fun SubscriptionsScreen(
         modifier = Modifier.reachUnderStatusBar(),
         topBar = {
             if (isManagingSubs) {
-                PebbleSearchTopBar(
+                FlowSearchTopBar(
                     modifier = Modifier.windowInsetsPadding(WindowInsets.statusBars),
                     query = searchQuery,
                     onQueryChange = { searchQuery = it },
@@ -235,11 +235,11 @@ fun SubscriptionsScreen(
                         },
                     )
                 } else {
-                    PebbleScrollAwayLayout(
+                    FlowScrollAwayLayout(
                         state = headerState,
                         hideOnScroll = topBarHideOnScroll,
                         header = {
-                            PebbleTubeTopBar(
+                            FlowTopBar(
                                 title = stringResource(R.string.top_bar_subscriptions_title),
                                 crowded = true,
                                 actions = {

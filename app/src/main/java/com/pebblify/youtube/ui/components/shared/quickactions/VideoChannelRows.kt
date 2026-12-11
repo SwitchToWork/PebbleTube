@@ -19,9 +19,9 @@ import com.pebblify.youtube.data.model.VideoCollaborator
 import com.pebblify.youtube.ui.components.layout.navigation.LocalMediaNavigator
 import com.pebblify.youtube.ui.components.shared.ChannelAvatarStack
 import com.pebblify.youtube.ui.components.shared.ChannelOrganizeTarget
-import com.pebblify.youtube.ui.components.shared.PebbleTubeNavRow
-import com.pebblify.youtube.ui.components.shared.PebbleSubscribeButton
-import com.pebblify.youtube.ui.components.shared.PebbleSubscribeButtonSize
+import com.pebblify.youtube.ui.components.shared.FlowNavRow
+import com.pebblify.youtube.ui.components.shared.FlowSubscribeButton
+import com.pebblify.youtube.ui.components.shared.FlowSubscribeButtonSize
 import com.pebblify.youtube.ui.components.shared.card.channelAvatarUrls
 import com.pebblify.youtube.ui.components.shared.card.rememberCollaboratorChannelDisplayName
 import com.pebblify.youtube.ui.components.shared.rememberChannelOrganizeActions
@@ -55,7 +55,7 @@ internal fun channelRow(
     }
 
     return QuickActionRow("channel") { shape ->
-        PebbleTubeNavRow(
+        FlowNavRow(
             title = channelLabel,
             onClick = {
                 if (isCollaboration) {
@@ -94,13 +94,13 @@ internal fun channelRow(
                                 isSubscribed = isSubscribed,
                                 beforeOpen = onDismiss,
                             )
-                        PebbleSubscribeButton(
+                        FlowSubscribeButton(
                             isSubscribed = isSubscribed,
                             onSubscribeClick = toggle,
                             onUnsubscribeClick = toggle,
                             isNotificationsEnabled = video.channelId in notifyingChannelIds,
                             onNotificationChange = { bell.setNotifications(video.channelId, it) },
-                            size = PebbleSubscribeButtonSize.Compact,
+                            size = FlowSubscribeButtonSize.Compact,
                             showSubscribedLabel = false,
                             onAddNote = organize.onAddNote,
                             onManageGroups = organize.onManageGroups,
@@ -126,7 +126,7 @@ internal fun blockChannelRows(
     val ringColor = MaterialTheme.colorScheme.surfaceContainerHigh
     return collaborators.filter { it.channelId.isNotBlank() }.map { collaborator ->
         QuickActionRow("block:${collaborator.channelId}") { shape ->
-            PebbleTubeNavRow(
+            FlowNavRow(
                 title = collaborator.name.ifBlank { fallbackName },
                 supportingText = collaborator.subscriberCountText.takeIf { it.isNotBlank() },
                 onClick = {

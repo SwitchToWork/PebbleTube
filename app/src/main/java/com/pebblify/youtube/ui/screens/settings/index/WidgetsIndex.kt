@@ -3,11 +3,11 @@ package com.pebblify.youtube.ui.screens.settings.index
 import com.pebblify.youtube.R
 import com.pebblify.youtube.ui.components.settings.SettingEntry
 import com.pebblify.youtube.ui.components.settings.SettingsDestination
-import com.pebblify.youtube.widget.core.PebbleWidgetEntry
-import com.pebblify.youtube.widget.core.PebbleWidgets
+import com.pebblify.youtube.widget.core.FlowWidgetEntry
+import com.pebblify.youtube.widget.core.FlowWidgets
 
 internal object WidgetsIndex {
-    fun entryFor(widget: PebbleWidgetEntry) =
+    fun entryFor(widget: FlowWidgetEntry) =
         SettingEntry(
             key = "widgets.${widget.id}",
             title = widget.label,
@@ -17,5 +17,5 @@ internal object WidgetsIndex {
             destination = SettingsDestination.WIDGETS,
         )
 
-    val all = PebbleWidgets.catalog.map(::entryFor)
+    val all = FlowWidgets.catalog.map(::entryFor)
 }

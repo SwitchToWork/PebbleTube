@@ -55,8 +55,8 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import com.pebblify.youtube.R
-import com.pebblify.youtube.ui.components.shared.PebbleActionButton
-import com.pebblify.youtube.ui.components.shared.PebbleMaxContentWidth
+import com.pebblify.youtube.ui.components.shared.FlowActionButton
+import com.pebblify.youtube.ui.components.shared.FlowMaxContentWidth
 import com.pebblify.youtube.ui.components.shared.flowActionShape
 import kotlinx.coroutines.launch
 import java.time.format.DateTimeFormatter
@@ -69,7 +69,7 @@ private val Spacing = 12.dp
 private val CardPadding = 16.dp
 private val LabelWidth = 88.dp
 private val BarPadding = 20.dp
-private const val CLIP_LABEL = "PebbleTube crash report"
+private const val CLIP_LABEL = "Flow crash report"
 private const val BROWSER_PROBE = "https://"
 
 // A github.com link can be caught by the GitHub app; crash issues that skipped the form arrive as a bare title (#2055).
@@ -122,7 +122,7 @@ fun CrashReportScreen(
                 Row(
                     modifier =
                         Modifier
-                            .widthIn(max = PebbleMaxContentWidth)
+                            .widthIn(max = FlowMaxContentWidth)
                             .fillMaxWidth()
                             .navigationBarsPadding()
                             .padding(BarPadding),
@@ -145,7 +145,7 @@ fun CrashReportScreen(
                         )
                         Text(stringResource(R.string.crash_report), style = MaterialTheme.typography.titleMedium, maxLines = 1)
                     }
-                    PebbleActionButton(
+                    FlowActionButton(
                         text = stringResource(R.string.crash_continue),
                         onClick = onContinue,
                         modifier = Modifier.weight(1f),
@@ -156,7 +156,7 @@ fun CrashReportScreen(
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
             LazyColumn(
-                modifier = Modifier.widthIn(max = PebbleMaxContentWidth).fillMaxWidth(),
+                modifier = Modifier.widthIn(max = FlowMaxContentWidth).fillMaxWidth(),
                 contentPadding = PagePadding,
                 verticalArrangement = Arrangement.spacedBy(Spacing),
             ) {

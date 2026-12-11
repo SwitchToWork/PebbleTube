@@ -16,8 +16,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
 import com.pebblify.youtube.ui.components.layout.flowBottomContentPadding
-import com.pebblify.youtube.ui.components.shared.PebbleTubeNavRow
-import com.pebblify.youtube.ui.components.shared.PebbleSegmentedGap
+import com.pebblify.youtube.ui.components.shared.FlowNavRow
+import com.pebblify.youtube.ui.components.shared.FlowSegmentedGap
 import com.pebblify.youtube.ui.components.shared.flowRowGroupShape
 
 /** A folder on the settings row kit: its name, how many files and how much space, selected when open. */
@@ -38,7 +38,7 @@ internal fun LocalFolderRow(
             folder.items.size,
             folder.items.size,
         )
-    PebbleTubeNavRow(
+    FlowNavRow(
         title = folder.name,
         supportingText = "$files $separator ${Formatter.formatShortFileSize(context, folder.sizeBytes)}",
         leadingIcon = PebblifyIcons.Folder,
@@ -57,7 +57,7 @@ internal fun LocalFolderList(
 ) {
     LazyColumn(
         contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 8.dp, bottom = flowBottomContentPadding()),
-        verticalArrangement = Arrangement.spacedBy(PebbleSegmentedGap),
+        verticalArrangement = Arrangement.spacedBy(FlowSegmentedGap),
     ) {
         itemsIndexed(state.folders, key = { _, folder -> folder.id }) { index, folder ->
             LocalFolderRow(

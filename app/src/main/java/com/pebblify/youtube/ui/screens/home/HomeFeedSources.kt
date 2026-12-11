@@ -6,7 +6,7 @@ import com.pebblify.youtube.data.local.LikedVideosRepository
 import com.pebblify.youtube.data.local.PlaylistRepository
 import com.pebblify.youtube.data.local.ViewHistory
 import com.pebblify.youtube.data.model.Video
-import com.pebblify.youtube.data.recommendation.PebbleNeuroEngine
+import com.pebblify.youtube.data.recommendation.FlowNeuroEngine
 import com.pebblify.youtube.data.recommendation.GraphSeedInput
 import com.pebblify.youtube.data.recommendation.GraphSeedSelector
 import com.pebblify.youtube.data.recommendation.GraphSeedSource
@@ -52,7 +52,7 @@ class HomeFeedSources
         private val viewHistory: ViewHistory,
         private val likedVideosRepository: LikedVideosRepository,
         private val playlistRepository: PlaylistRepository,
-        private val neuroEngine: PebbleNeuroEngine,
+        private val neuroEngine: FlowNeuroEngine,
     ) {
         private data class CachedRelated(
             val videos: List<Video>,

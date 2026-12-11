@@ -15,7 +15,7 @@ import com.pebblify.youtube.data.local.ViewHistory
 import com.pebblify.youtube.data.local.WatchProgressStore
 import com.pebblify.youtube.data.model.Video
 import com.pebblify.youtube.data.recommendation.ChannelMemoryRepository
-import com.pebblify.youtube.data.recommendation.PebbleNeuroEngine
+import com.pebblify.youtube.data.recommendation.FlowNeuroEngine
 import com.pebblify.youtube.data.recommendation.NeighbourChannelsRepository
 import com.pebblify.youtube.data.recommendation.featuresAnyChannel
 import com.pebblify.youtube.data.repository.YouTubeRepository
@@ -27,7 +27,7 @@ import com.pebblify.youtube.ui.screens.home.chips.ChipFeedContext
 import com.pebblify.youtube.ui.screens.home.chips.HomeChip
 import com.pebblify.youtube.ui.screens.home.chips.HomeChipFeeds
 import com.pebblify.youtube.ui.screens.home.chips.HomeChipsState
-import com.pebblify.youtube.utils.PebbleCrashHandler
+import com.pebblify.youtube.utils.FlowCrashHandler
 import com.pebblify.youtube.utils.PerformanceDispatcher
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
@@ -187,7 +187,7 @@ class HomeViewModel
         private val feedSizeGauge = { _uiState.value.videos.size }
 
         init {
-            PebbleCrashHandler.recordPhase("home", "HomeViewModel init")
+            FlowCrashHandler.recordPhase("home", "HomeViewModel init")
             memoryGauges.register(HOME_FEED_GAUGE, feedSizeGauge)
             viewModelScope.launch(PerformanceDispatcher.networkIO) { enricher.enrichLandedChannels() }
             chipFeeds.attach(
@@ -266,7 +266,7 @@ class HomeViewModel
             }
 
             viewModelScope.launch {
-                PebbleNeuroEngine.initialize(context)
+                FlowNeuroEngine.initialize(context)
             }
 
             viewModelScope.launch {
@@ -464,7 +464,7 @@ class HomeViewModel
             val knownIds = _uiState.value.shorts.mapTo(HashSet()) { it.id }
             val ids = feedImpressionIds(visibleIds, knownIds)
             if (ids.isEmpty()) return
-            viewModelScope.launch { PebbleNeuroEngine.recordFeedImpressions(ids) }
+            viewModelScope.launch { FlowNeuroEngine.recordFeedImpressions(ids) }
         }
 
         // Viewport impressions: count only items actually scrolled into view.
@@ -473,7 +473,7 @@ class HomeViewModel
             val knownIds = _uiState.value.videos.mapTo(HashSet()) { it.id }
             val ids = feedImpressionIds(visibleKeys, knownIds)
             if (ids.isEmpty()) return
-            viewModelScope.launch { PebbleNeuroEngine.recordFeedImpressions(ids) }
+            viewModelScope.launch { FlowNeuroEngine.recordFeedImpressions(ids) }
             val state = _uiState.value
             val neighbourChannelIds =
                 ids

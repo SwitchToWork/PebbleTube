@@ -71,7 +71,7 @@ internal fun DownloadSheetFrame(
 ) {
     if (slot == null) {
         QuickActionsSheet(onDismiss = onDismiss, expandFully = true) { sheet ->
-            PebbleTubeSheetHeader(title = title, onClose = sheet::close, showDragHandle = false, dividerAlpha = null)
+            FlowSheetHeader(title = title, onClose = sheet::close, showDragHandle = false, dividerAlpha = null)
             content(sheet)
             footer(sheet)
         }
@@ -91,7 +91,7 @@ internal fun DownloadSheetFrame(
                 onDismiss = { latestOnDismiss() },
             )
         }
-    PebbleBottomSheet(
+    FlowBottomSheet(
         onDismiss = { handOff?.invoke() ?: latestOnDismiss() },
         modifier = if (slot.asSidePanel) Modifier.fillMaxSize() else Modifier,
         state = sheetState,
@@ -103,7 +103,7 @@ internal fun DownloadSheetFrame(
         containerColor = pebble.card,
         onProgressChange = slot.onProgressChange,
         header = { dragModifier ->
-            PebbleTubeSheetHeader(
+            FlowSheetHeader(
                 inSidePane = slot.asSidePanel,
                 title = title,
                 onClose = controller::close,

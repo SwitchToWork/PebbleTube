@@ -24,7 +24,7 @@ import com.pebblify.youtube.R
 import com.pebblify.youtube.data.profile.Profile
 import com.pebblify.youtube.data.profile.ProfileSwitchGate
 import com.pebblify.youtube.data.profile.displayName
-import com.pebblify.youtube.ui.components.shared.PebbleSpinner
+import com.pebblify.youtube.ui.components.shared.FlowSpinner
 
 private val SwitchingAvatarSize = 96.dp
 private val ContentSpacing = 24.dp
@@ -53,7 +53,7 @@ fun ProfileSwitchingScreen(profile: Profile?) {
                     textAlign = TextAlign.Center,
                 )
             }
-            PebbleSpinner()
+            FlowSpinner()
         }
     }
 }

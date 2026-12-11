@@ -19,9 +19,9 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
-import com.pebblify.youtube.ui.components.shared.PebbleAlertDialog
-import com.pebblify.youtube.ui.components.shared.PebbleConnectedToggleGroup
-import com.pebblify.youtube.ui.components.shared.PebbleToggleOption
+import com.pebblify.youtube.ui.components.shared.FlowAlertDialog
+import com.pebblify.youtube.ui.components.shared.FlowConnectedToggleGroup
+import com.pebblify.youtube.ui.components.shared.FlowToggleOption
 
 private val FieldSpacing = 12.dp
 
@@ -39,7 +39,7 @@ internal fun DownloadCacheCustomSizeDialog(
     val megabytes = CacheSizeInput.parse(text, unit)
     val invalid = text.isNotBlank() && megabytes == null
 
-    PebbleAlertDialog(
+    FlowAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = {
@@ -59,8 +59,8 @@ internal fun DownloadCacheCustomSizeDialog(
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Done),
                     modifier = Modifier.fillMaxWidth(),
                 )
-                PebbleConnectedToggleGroup(
-                    options = CacheSizeUnit.entries.map { PebbleToggleOption(it, stringResource(it.label())) },
+                FlowConnectedToggleGroup(
+                    options = CacheSizeUnit.entries.map { FlowToggleOption(it, stringResource(it.label())) },
                     selected = unit,
                     onSelected = { unit = it },
                 )

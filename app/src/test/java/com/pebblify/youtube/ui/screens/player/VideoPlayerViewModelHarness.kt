@@ -16,7 +16,7 @@ import com.pebblify.youtube.data.local.entity.WatchHistoryEntity
 import com.pebblify.youtube.data.localmedia.LocalSubtitles
 import com.pebblify.youtube.data.model.Video
 import com.pebblify.youtube.data.music.model.MusicTrack
-import com.pebblify.youtube.data.recommendation.PebbleNeuroEngine
+import com.pebblify.youtube.data.recommendation.FlowNeuroEngine
 import com.pebblify.youtube.data.repository.LiveChatRepository
 import com.pebblify.youtube.data.repository.SponsorBlockRepository
 import com.pebblify.youtube.data.repository.YouTubeRepository
@@ -143,9 +143,9 @@ internal class VideoPlayerViewModelHarness(
         mockkObject(PlayerDiagnostics)
         every { PlayerDiagnostics.logWarning(any(), any()) } just Runs
 
-        mockkObject(PebbleNeuroEngine.Companion)
-        coEvery { PebbleNeuroEngine.onVideoInteraction(any<Context>(), any(), any(), any()) } returns null
-        every { PebbleNeuroEngine.onVideoInteractionAsync(any(), any(), any(), any()) } just Runs
+        mockkObject(FlowNeuroEngine.Companion)
+        coEvery { FlowNeuroEngine.onVideoInteraction(any<Context>(), any(), any(), any()) } returns null
+        every { FlowNeuroEngine.onVideoInteractionAsync(any(), any(), any(), any()) } just Runs
 
         every { context.applicationContext } returns context
         every { context.getString(any()) } answers { "res:${firstArg<Int>()}" }

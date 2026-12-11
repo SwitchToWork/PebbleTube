@@ -35,7 +35,7 @@ import com.pebblify.youtube.sync2.live.LiveMessage
 import com.pebblify.youtube.ui.components.musicplayer.common.rememberSplitTransport
 import com.pebblify.youtube.ui.components.musicplayer.controls.ExpressivePlayerSlider
 import com.pebblify.youtube.ui.components.musicplayer.controls.expressiveSliderSpec
-import com.pebblify.youtube.ui.components.shared.PebbleEmptyState
+import com.pebblify.youtube.ui.components.shared.FlowEmptyState
 import com.pebblify.youtube.ui.components.shared.MediaPlaybackControls
 import com.pebblify.youtube.ui.components.shared.deviceKindIcon
 
@@ -177,7 +177,7 @@ internal fun PlayOnNothingCard(modifier: Modifier = Modifier) {
         shape = MaterialTheme.shapes.extraLarge,
         modifier = modifier,
     ) {
-        PebbleEmptyState(
+        FlowEmptyState(
             title = stringResource(R.string.play_on_nothing),
             subtitle = stringResource(R.string.play_on_nothing_hint),
             icon = Icons.Filled.SpeakerGroup,

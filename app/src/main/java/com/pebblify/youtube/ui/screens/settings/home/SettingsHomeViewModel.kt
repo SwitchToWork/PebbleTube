@@ -11,8 +11,8 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import com.pebblify.youtube.BuildConfig
 import com.pebblify.youtube.data.local.PlayerPreferences
-import com.pebblify.youtube.data.recommendation.PebbleNeuroEngine
-import com.pebblify.youtube.data.recommendation.PebblePersona
+import com.pebblify.youtube.data.recommendation.FlowNeuroEngine
+import com.pebblify.youtube.data.recommendation.FlowPersona
 import com.pebblify.youtube.data.update.AppRelease
 import com.pebblify.youtube.data.update.UpdateRepository
 import com.pebblify.youtube.player.DeepFlowManager
@@ -73,8 +73,8 @@ class SettingsHomeViewModel
                 state.copy(showOnSearch = onSearch)
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), DeepFlowState())
 
-        private val _persona = MutableStateFlow<PebblePersona?>(null)
-        val persona: StateFlow<PebblePersona?> = _persona.asStateFlow()
+        private val _persona = MutableStateFlow<FlowPersona?>(null)
+        val persona: StateFlow<FlowPersona?> = _persona.asStateFlow()
 
         private val _updateCheck = MutableStateFlow<UpdateCheckState>(UpdateCheckState.Idle)
         val updateCheck: StateFlow<UpdateCheckState> = _updateCheck.asStateFlow()
@@ -86,7 +86,7 @@ class SettingsHomeViewModel
         /** Re-reads the persona; the engine exposes no stream, so the list refreshes it when shown. */
         fun refreshPersona() {
             viewModelScope.launch {
-                _persona.value = runCatching { PebbleNeuroEngine.getPersona(PebbleNeuroEngine.getBrainSnapshot()) }.getOrNull()
+                _persona.value = runCatching { FlowNeuroEngine.getPersona(FlowNeuroEngine.getBrainSnapshot()) }.getOrNull()
             }
         }
 

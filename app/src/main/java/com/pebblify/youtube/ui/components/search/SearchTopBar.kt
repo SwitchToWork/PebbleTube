@@ -25,7 +25,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
-import com.pebblify.youtube.ui.components.shared.PebbleTubeSearchField
+import com.pebblify.youtube.ui.components.shared.FlowSearchField
 
 /**
  * The Search tab's bar, laid out the way YouTube lays its own out: the back affordance and the mic
@@ -61,7 +61,7 @@ fun SearchTopBar(
             )
         }
 
-        PebbleTubeSearchField(
+        FlowSearchField(
             state = textFieldState,
             placeholder = stringResource(R.string.search_videos_channels_placeholder),
             modifier = Modifier.weight(1f),

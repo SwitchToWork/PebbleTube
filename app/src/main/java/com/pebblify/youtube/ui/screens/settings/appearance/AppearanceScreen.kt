@@ -43,9 +43,9 @@ import com.pebblify.youtube.ui.components.settings.choice
 import com.pebblify.youtube.ui.components.settings.nav
 import com.pebblify.youtube.ui.components.settings.switch
 import com.pebblify.youtube.ui.components.settings.toggleGroup
-import com.pebblify.youtube.ui.components.shared.PebbleChoice
-import com.pebblify.youtube.ui.components.shared.PebbleChoiceDialog
-import com.pebblify.youtube.ui.components.shared.PebbleToggleOption
+import com.pebblify.youtube.ui.components.shared.FlowChoice
+import com.pebblify.youtube.ui.components.shared.FlowChoiceDialog
+import com.pebblify.youtube.ui.components.shared.FlowToggleOption
 import com.pebblify.youtube.ui.screens.settings.index.AppearanceIndex
 import com.pebblify.youtube.ui.screens.settings.index.DestinationIndex
 import com.pebblify.youtube.ui.screens.settings.index.NewSettingsPolicy
@@ -107,8 +107,8 @@ internal fun AppearanceScreen(
     val interfaceSummary = stringResource(interfaceModeLabel(interfaceMode))
     val viewModeOptions =
         listOf(
-            PebbleToggleOption(HomeViewMode.GRID, stringResource(R.string.content_settings_layout_grid), PebblifyIcons.Grid),
-            PebbleToggleOption(
+            FlowToggleOption(HomeViewMode.GRID, stringResource(R.string.content_settings_layout_grid), PebblifyIcons.Grid),
+            FlowToggleOption(
                 HomeViewMode.LIST,
                 stringResource(R.string.content_settings_layout_list),
                 Icons.AutoMirrored.Filled.ViewList,
@@ -116,20 +116,20 @@ internal fun AppearanceScreen(
         )
     val columnOptions =
         HomeFeedColumns.entries.map { columns ->
-            PebbleToggleOption(
+            FlowToggleOption(
                 columns,
                 columns.fixedCount?.toString() ?: stringResource(R.string.content_settings_home_columns_auto),
             )
         }
     val cardStyleOptions =
         listOf(
-            PebbleToggleOption(VideoCardStyle.ROUNDED, stringResource(R.string.settings_video_card_style_rounded)),
-            PebbleToggleOption(VideoCardStyle.FULL_WIDTH, stringResource(R.string.settings_video_card_style_full_width)),
+            FlowToggleOption(VideoCardStyle.ROUNDED, stringResource(R.string.settings_video_card_style_rounded)),
+            FlowToggleOption(VideoCardStyle.FULL_WIDTH, stringResource(R.string.settings_video_card_style_full_width)),
         )
     val artworkOptions =
         listOf(
-            PebbleToggleOption(GridItemSize.BIG, stringResource(R.string.content_settings_grid_big_title)),
-            PebbleToggleOption(GridItemSize.SMALL, stringResource(R.string.content_settings_grid_small_title)),
+            FlowToggleOption(GridItemSize.BIG, stringResource(R.string.content_settings_grid_big_title)),
+            FlowToggleOption(GridItemSize.SMALL, stringResource(R.string.content_settings_grid_small_title)),
         )
 
     SettingsPage(
@@ -257,9 +257,9 @@ internal fun AppearanceScreen(
 
     if (showNewSettingsDialog) {
         val hours by viewModel.newSettingsHours.collectAsStateWithLifecycle()
-        PebbleChoiceDialog(
+        FlowChoiceDialog(
             title = stringResource(R.string.settings_highlight_new_days_title),
-            options = NewSettingsPolicy.HOUR_OPTIONS.map { PebbleChoice(it, newSettingsWindowLabel(it)) },
+            options = NewSettingsPolicy.HOUR_OPTIONS.map { FlowChoice(it, newSettingsWindowLabel(it)) },
             selected = hours,
             onSelect = viewModel::setNewSettingsHours,
             onDismiss = { showNewSettingsDialog = false },
@@ -268,9 +268,9 @@ internal fun AppearanceScreen(
 
     if (showLoadingAnimationDialog) {
         val animation by viewModel.loadingAnimation.collectAsStateWithLifecycle()
-        PebbleChoiceDialog(
+        FlowChoiceDialog(
             title = stringResource(R.string.settings_loading_animation_title),
-            options = LoadingAnimation.entries.map { PebbleChoice(it, stringResource(loadingAnimationLabel(it))) },
+            options = LoadingAnimation.entries.map { FlowChoice(it, stringResource(loadingAnimationLabel(it))) },
             selected = animation,
             onSelect = viewModel::setLoadingAnimation,
             onDismiss = { showLoadingAnimationDialog = false },
@@ -278,11 +278,11 @@ internal fun AppearanceScreen(
     }
 
     if (showInterfaceDialog) {
-        PebbleChoiceDialog(
+        FlowChoiceDialog(
             title = stringResource(R.string.interface_mode_title),
             options =
                 AppUiMode.entries.map { mode ->
-                    PebbleChoice(mode, stringResource(interfaceModeLabel(mode)), stringResource(interfaceModeSummary(mode)))
+                    FlowChoice(mode, stringResource(interfaceModeLabel(mode)), stringResource(interfaceModeSummary(mode)))
                 },
             selected = interfaceMode,
             onSelect = viewModel::setInterfaceMode,

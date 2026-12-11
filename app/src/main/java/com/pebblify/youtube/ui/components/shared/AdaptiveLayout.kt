@@ -16,7 +16,7 @@ import com.pebblify.youtube.ui.utils.isExpandedWidth
 import com.pebblify.youtube.ui.utils.isMediumWidth
 
 /** Widest a single column of rows grows, so it stays readable on a tablet or an unfolded foldable. */
-val PebbleMaxContentWidth: Dp = 720.dp
+val FlowMaxContentWidth: Dp = 720.dp
 
 private val MinLaneItemWidth = 240.dp
 private val MinHeroArtworkSize = 180.dp

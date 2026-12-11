@@ -32,8 +32,8 @@ import com.pebblify.youtube.R
 import com.pebblify.youtube.data.localmedia.LocalMediaIds
 import com.pebblify.youtube.data.model.Video
 import com.pebblify.youtube.player.EnhancedPlayerManager
-import com.pebblify.youtube.ui.components.shared.PebbleBottomSheet
-import com.pebblify.youtube.ui.components.shared.PebbleFilterChip
+import com.pebblify.youtube.ui.components.shared.FlowBottomSheet
+import com.pebblify.youtube.ui.components.shared.FlowFilterChip
 import com.pebblify.youtube.ui.components.shared.MediaThumbnail
 import com.pebblify.youtube.ui.components.shared.defaultSheetExpandedHeight
 import com.pebblify.youtube.ui.components.shared.rememberFlowBottomSheetState
@@ -92,7 +92,7 @@ internal fun AudioControlCard(
     val panelHeight = defaultSheetExpandedHeight() * PANEL_HEIGHT_FRACTION
     val leaveFor: (String) -> Unit = { ref -> sheetState.dismiss { onNavigateToChannel(ref) } }
 
-    PebbleBottomSheet(onDismiss = onDismiss, state = sheetState) {
+    FlowBottomSheet(onDismiss = onDismiss, state = sheetState) {
         Column(
             modifier =
                 Modifier
@@ -114,7 +114,7 @@ internal fun AudioControlCard(
                 horizontalArrangement = Arrangement.spacedBy(ChipSpacing),
             ) {
                 panels.forEach { option ->
-                    PebbleFilterChip(
+                    FlowFilterChip(
                         label = stringResource(option.label),
                         selected = panel == option,
                         onClick = { panel = if (panel == option) null else option },

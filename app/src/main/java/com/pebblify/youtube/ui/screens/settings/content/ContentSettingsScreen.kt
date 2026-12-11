@@ -20,9 +20,9 @@ import com.pebblify.youtube.ui.components.settings.SettingsTarget
 import com.pebblify.youtube.ui.components.settings.choice
 import com.pebblify.youtube.ui.components.settings.nav
 import com.pebblify.youtube.ui.components.settings.switch
-import com.pebblify.youtube.ui.components.shared.PebbleChoice
-import com.pebblify.youtube.ui.components.shared.PebbleChoiceDialog
-import com.pebblify.youtube.ui.components.shared.PebbleSwitchRow
+import com.pebblify.youtube.ui.components.shared.FlowChoice
+import com.pebblify.youtube.ui.components.shared.FlowChoiceDialog
+import com.pebblify.youtube.ui.components.shared.FlowSwitchRow
 import com.pebblify.youtube.ui.screens.settings.index.ContentIndex
 import com.pebblify.youtube.ui.screens.settings.index.DestinationIndex
 
@@ -98,7 +98,7 @@ internal fun ContentSettingsScreen(
             switch(ContentIndex.subsCollaborations, viewModel.subsCollaborations, viewModel::setSubsCollaborations)
             switch(ContentIndex.subsPostsChip, viewModel.subsPostsChip, viewModel::setSubsPostsChip)
             row(ContentIndex.subsAllChip.key) { shape ->
-                PebbleSwitchRow(
+                FlowSwitchRow(
                     title = stringResource(ContentIndex.subsAllChip.title),
                     supportingText = stringResource(R.string.content_settings_subs_all_chip_subtitle),
                     checked = subsAllChip || !subsHasGroupChip,
@@ -121,7 +121,7 @@ internal fun ContentSettingsScreen(
         group(key = "content.shorts", header = R.string.content_settings_header_shorts) {
             switch(ContentIndex.shortsContent, viewModel.shortsContent, viewModel::setShortsContent)
             row(ContentIndex.channelShortsTab.key) { shape ->
-                PebbleSwitchRow(
+                FlowSwitchRow(
                     title = stringResource(ContentIndex.channelShortsTab.title),
                     supportingText = stringResource(R.string.content_settings_channel_shorts_tab_subtitle),
                     checked = channelShortsTab || shortsContent,
@@ -131,7 +131,7 @@ internal fun ContentSettingsScreen(
                 )
             }
             row(ContentIndex.searchShorts.key) { shape ->
-                PebbleSwitchRow(
+                FlowSwitchRow(
                     title = stringResource(ContentIndex.searchShorts.title),
                     supportingText = stringResource(R.string.content_settings_search_shorts_subtitle),
                     checked = searchShorts || shortsContent,
@@ -183,7 +183,7 @@ internal fun ContentSettingsScreen(
 
     if (showThresholdDialog) {
         val threshold by viewModel.watchedThreshold.collectAsStateWithLifecycle()
-        PebbleChoiceDialog(
+        FlowChoiceDialog(
             title = stringResource(R.string.content_settings_watched_threshold_title),
             description = stringResource(R.string.content_settings_watched_threshold_dialog_body),
             options =
@@ -192,7 +192,7 @@ internal fun ContentSettingsScreen(
                     WatchedThreshold.PERCENT_99,
                     WatchedThreshold.PERCENT_95,
                     WatchedThreshold.PERCENT_90,
-                ).map { PebbleChoice(it, watchedThresholdLabel(it)) },
+                ).map { FlowChoice(it, watchedThresholdLabel(it)) },
             selected = threshold,
             onSelect = viewModel::setWatchedThreshold,
             onDismiss = { showThresholdDialog = false },
@@ -201,10 +201,10 @@ internal fun ContentSettingsScreen(
 
     if (showFeedAutoplayDialog) {
         val mode by viewModel.feedAutoplay.collectAsStateWithLifecycle()
-        PebbleChoiceDialog(
+        FlowChoiceDialog(
             title = stringResource(R.string.content_settings_feed_autoplay_title),
             description = stringResource(R.string.content_settings_feed_autoplay_dialog_body),
-            options = FeedAutoplay.entries.map { PebbleChoice(it, feedAutoplayLabel(it)) },
+            options = FeedAutoplay.entries.map { FlowChoice(it, feedAutoplayLabel(it)) },
             selected = mode,
             onSelect = viewModel::setFeedAutoplay,
             onDismiss = { showFeedAutoplayDialog = false },
@@ -213,9 +213,9 @@ internal fun ContentSettingsScreen(
 
     if (showExploreStartDialog) {
         val start by viewModel.exploreStart.collectAsStateWithLifecycle()
-        PebbleChoiceDialog(
+        FlowChoiceDialog(
             title = stringResource(R.string.content_settings_explore_start_title),
-            options = ExploreStartCategory.entries.map { PebbleChoice(it, exploreStartLabel(it)) },
+            options = ExploreStartCategory.entries.map { FlowChoice(it, exploreStartLabel(it)) },
             selected = start,
             onSelect = viewModel::setExploreStart,
             onDismiss = { showExploreStartDialog = false },
@@ -224,10 +224,10 @@ internal fun ContentSettingsScreen(
 
     if (showSharedLinksDialog) {
         val action by viewModel.sharedLinkAction.collectAsStateWithLifecycle()
-        PebbleChoiceDialog(
+        FlowChoiceDialog(
             title = stringResource(R.string.content_settings_shared_links_title),
             description = stringResource(R.string.content_settings_shared_links_dialog_body),
-            options = SharedLinkAction.entries.map { PebbleChoice(it, sharedLinkActionLabel(it)) },
+            options = SharedLinkAction.entries.map { FlowChoice(it, sharedLinkActionLabel(it)) },
             selected = action,
             onSelect = viewModel::setSharedLinkAction,
             onDismiss = { showSharedLinksDialog = false },

@@ -4,7 +4,7 @@ import android.content.Context
 import com.google.common.truth.Truth.assertThat
 import com.pebblify.youtube.data.local.PlayerPreferences
 import com.pebblify.youtube.data.model.Video
-import com.pebblify.youtube.data.recommendation.PebbleNeuroEngine
+import com.pebblify.youtube.data.recommendation.FlowNeuroEngine
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.just
@@ -247,14 +247,14 @@ class VideoMetadataMappingTest {
         runTest {
             source.serveChannel(channel)
             val context = mockk<Context>()
-            mockkObject(PebbleNeuroEngine.Companion)
+            mockkObject(FlowNeuroEngine.Companion)
             try {
-                coEvery { PebbleNeuroEngine.onChannelTagsLearned(any(), any(), any(), any()) } just runs
+                coEvery { FlowNeuroEngine.onChannelTagsLearned(any(), any(), any(), any()) } just runs
 
                 repository.learnChannelTags(context, "UCuAXFkgsw1L7xaCfnd5JJOw")
 
                 coVerify(exactly = 1) {
-                    PebbleNeuroEngine.onChannelTagsLearned(
+                    FlowNeuroEngine.onChannelTagsLearned(
                         context,
                         "UCuAXFkgsw1L7xaCfnd5JJOw",
                         listOf("rick astley", "pop", "80s"),
@@ -262,7 +262,7 @@ class VideoMetadataMappingTest {
                     )
                 }
             } finally {
-                unmockkObject(PebbleNeuroEngine.Companion)
+                unmockkObject(FlowNeuroEngine.Companion)
             }
         }
 
@@ -270,16 +270,16 @@ class VideoMetadataMappingTest {
     fun `a channel with no tags and no description teaches nothing`() =
         runTest {
             source.serveChannel(channel.copy(tags = emptyList(), description = " "))
-            mockkObject(PebbleNeuroEngine.Companion)
+            mockkObject(FlowNeuroEngine.Companion)
             try {
-                coEvery { PebbleNeuroEngine.onChannelTagsLearned(any(), any(), any(), any()) } just runs
+                coEvery { FlowNeuroEngine.onChannelTagsLearned(any(), any(), any(), any()) } just runs
 
                 repository.learnChannelTags(mockk(), "UCuAXFkgsw1L7xaCfnd5JJOw")
                 repository.learnChannelTags(mockk(), "UCunknown")
 
-                coVerify(exactly = 0) { PebbleNeuroEngine.onChannelTagsLearned(any(), any(), any(), any()) }
+                coVerify(exactly = 0) { FlowNeuroEngine.onChannelTagsLearned(any(), any(), any(), any()) }
             } finally {
-                unmockkObject(PebbleNeuroEngine.Companion)
+                unmockkObject(FlowNeuroEngine.Companion)
             }
         }
 }

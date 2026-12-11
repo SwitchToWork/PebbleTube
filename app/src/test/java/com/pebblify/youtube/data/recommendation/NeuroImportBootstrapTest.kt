@@ -13,12 +13,12 @@ import org.junit.Test
  * every later interaction.
  */
 class NeuroImportBootstrapTest {
-    private fun engineWith(brain: UserBrain): PebbleNeuroEngine {
+    private fun engineWith(brain: UserBrain): FlowNeuroEngine {
         val storage: NeuroStorage =
             mockk(relaxed = true) {
                 coEvery { load() } returns brain
             }
-        return PebbleNeuroEngine(mockk(relaxed = true), storage, mockk<NeuroContentStore>(relaxed = true))
+        return FlowNeuroEngine(mockk(relaxed = true), storage, mockk<NeuroContentStore>(relaxed = true))
     }
 
     private fun video(index: Int) =
@@ -78,7 +78,7 @@ class NeuroImportBootstrapTest {
 
             val brain = engine.getBrainSnapshot()
             assertThat(brain.totalInteractions)
-                .isEqualTo(3 + PebbleNeuroEngine.HISTORY_BOOTSTRAP_MAX_INTERACTIONS)
+                .isEqualTo(3 + FlowNeuroEngine.HISTORY_BOOTSTRAP_MAX_INTERACTIONS)
             assertThat(brain.globalVector.topics).isNotEmpty()
         }
 

@@ -48,7 +48,7 @@ import com.pebblify.youtube.data.model.Video
 import com.pebblify.youtube.data.music.model.MusicTrack
 import com.pebblify.youtube.player.queue.QueuePageSource
 import com.pebblify.youtube.ui.TabScrollEventBus
-import com.pebblify.youtube.ui.components.layout.PebbleBottomInsets
+import com.pebblify.youtube.ui.components.layout.FlowBottomInsets
 import com.pebblify.youtube.ui.components.layout.LocalFlowBottomInsets
 import com.pebblify.youtube.ui.components.settings.SettingsTarget
 import com.pebblify.youtube.ui.components.shared.MediaMiniBarDefaults
@@ -101,7 +101,7 @@ fun TvShell(
     // Phone pages pad their ends by these insets, so they scroll clear of the floating mini player here too.
     val bottomInsets =
         remember(dimens) {
-            PebbleBottomInsets(
+            FlowBottomInsets(
                 systemInset = mutableStateOf(0.dp),
                 barHeight = mutableStateOf(0.dp),
                 barShown = mutableStateOf(false),

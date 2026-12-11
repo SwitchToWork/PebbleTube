@@ -20,7 +20,7 @@ import com.pebblify.youtube.ui.components.shared.DownloadSheetButton
 import com.pebblify.youtube.ui.components.shared.DownloadSheetFrame
 import com.pebblify.youtube.ui.components.shared.DownloadSheetPadding
 import com.pebblify.youtube.ui.components.shared.DownloadTileGrid
-import com.pebblify.youtube.ui.components.shared.PebbleSectionHeader
+import com.pebblify.youtube.ui.components.shared.FlowSectionHeader
 import com.pebblify.youtube.ui.components.shared.resolutionBadge
 
 private val VideoChoices =
@@ -59,7 +59,7 @@ internal fun PlaylistDownloadSheet(
             )
         },
     ) {
-        PebbleSectionHeader(text = stringResource(R.string.video))
+        FlowSectionHeader(text = stringResource(R.string.video))
         DownloadTileGrid(items = VideoChoices, columns = COLUMNS) { quality, modifier ->
             DownloadChoiceTile(
                 title = videoChoiceTitle(quality),
@@ -70,7 +70,7 @@ internal fun PlaylistDownloadSheet(
                 modifier = modifier,
             )
         }
-        PebbleSectionHeader(text = stringResource(R.string.download_audio))
+        FlowSectionHeader(text = stringResource(R.string.download_audio))
         DownloadTileGrid(items = AudioChoices, columns = COLUMNS) { quality, modifier ->
             DownloadChoiceTile(
                 title = stringResource(R.string.ui_audio_only),

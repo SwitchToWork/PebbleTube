@@ -33,7 +33,7 @@ import com.pebblify.youtube.data.local.UploadDate
 import com.pebblify.youtube.data.local.WatchState
 import com.pebblify.youtube.data.model.Channel
 import com.pebblify.youtube.ui.components.shared.FeedPagingFooter
-import com.pebblify.youtube.ui.components.shared.PebbleSuggestionRow
+import com.pebblify.youtube.ui.components.shared.FlowSuggestionRow
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -255,7 +255,7 @@ class SearchComponentsTest {
         var submitted = false
         var filled = false
         show {
-            PebbleSuggestionRow(
+            FlowSuggestionRow(
                 text = "sam sulek bulking",
                 leadingIcon = PebblifyIcons.RefreshClockwise,
                 onClick = { submitted = true },

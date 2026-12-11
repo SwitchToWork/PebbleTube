@@ -41,7 +41,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
 import com.pebblify.youtube.ui.pebble.pebble
-import com.pebblify.youtube.ui.components.shared.PebbleLoadingIndicator
+import com.pebblify.youtube.ui.components.shared.FlowLoadingIndicator
 import com.pebblify.youtube.ui.components.shared.pressScale
 import com.pebblify.youtube.ui.theme.PlayerScrimAffordance
 import com.pebblify.youtube.ui.theme.PlayerScrimContent
@@ -165,7 +165,7 @@ internal fun PlayerTransportControls(
                     label = "transportIcon",
                 ) { icon ->
                     if (icon == TransportIcon.Buffering) {
-                        PebbleLoadingIndicator(modifier = Modifier.size(BufferingIndicatorSlot))
+                        FlowLoadingIndicator(modifier = Modifier.size(BufferingIndicatorSlot))
                     } else {
                         Icon(
                             imageVector =

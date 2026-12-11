@@ -40,11 +40,11 @@ import com.pebblify.youtube.R
 import com.pebblify.youtube.data.local.entity.RecognitionHistoryEntity
 import com.pebblify.youtube.data.music.model.MusicTrack
 import com.pebblify.youtube.ui.components.layout.flowBottomContentPadding
-import com.pebblify.youtube.ui.components.layout.topbar.PebbleTubeTopBar
+import com.pebblify.youtube.ui.components.layout.topbar.FlowTopBar
 import com.pebblify.youtube.ui.components.music.common.MusicThumbnail
-import com.pebblify.youtube.ui.components.shared.PebbleAlertDialog
-import com.pebblify.youtube.ui.components.shared.PebbleEmptyState
-import com.pebblify.youtube.ui.components.shared.PebbleTubeSearchField
+import com.pebblify.youtube.ui.components.shared.FlowAlertDialog
+import com.pebblify.youtube.ui.components.shared.FlowEmptyState
+import com.pebblify.youtube.ui.components.shared.FlowSearchField
 
 private val HistoryArtworkSize = 56.dp
 
@@ -61,7 +61,7 @@ fun RecognitionHistoryScreen(
     var showClearDialog by remember { mutableStateOf(false) }
 
     if (showClearDialog) {
-        PebbleAlertDialog(
+        FlowAlertDialog(
             onDismissRequest = { showClearDialog = false },
             title = { Text(stringResource(R.string.recognition_clear_history)) },
             text = { Text(stringResource(R.string.recognition_clear_history_body)) },
@@ -81,7 +81,7 @@ fun RecognitionHistoryScreen(
 
     Scaffold(
         topBar = {
-            PebbleTubeTopBar(
+            FlowTopBar(
                 title = stringResource(R.string.recognition_history),
                 onBack = onBackClick,
                 actions = {
@@ -102,7 +102,7 @@ fun RecognitionHistoryScreen(
                     .fillMaxSize()
                     .padding(padding),
         ) {
-            PebbleTubeSearchField(
+            FlowSearchField(
                 query = query,
                 onQueryChange = viewModel::onQueryChange,
                 placeholder = stringResource(R.string.recognition_search_history),
@@ -119,7 +119,7 @@ fun RecognitionHistoryScreen(
             )
 
             if (history.isEmpty()) {
-                PebbleEmptyState(
+                FlowEmptyState(
                     title = stringResource(R.string.recognition_history_empty),
                     icon = PebblifyIcons.RefreshClockwise,
                 )

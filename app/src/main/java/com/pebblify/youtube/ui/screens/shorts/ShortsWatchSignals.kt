@@ -4,7 +4,7 @@ import android.util.Log
 import com.pebblify.youtube.data.model.ShortVideo
 import com.pebblify.youtube.data.model.Video
 import com.pebblify.youtube.data.model.toVideo
-import com.pebblify.youtube.data.recommendation.PebbleNeuroEngine
+import com.pebblify.youtube.data.recommendation.FlowNeuroEngine
 import com.pebblify.youtube.data.recommendation.InteractionType
 import com.pebblify.youtube.data.shorts.ShortWatchClassifier
 import com.pebblify.youtube.data.shorts.ShortsWatchHistory
@@ -57,9 +57,9 @@ internal class ShortsWatchSignals(
             )
             signal ?: return@launch
             runCatching {
-                PebbleNeuroEngine.onVideoInteraction(video.copy(isShort = true), signal.interaction, percentWatched = signal.percent)
-                PebbleNeuroEngine.recordSeenShorts(listOf(video.id))
-            }.onFailure { e -> Log.w(TAG, "Failed to record abandoned short in PebbleNeuro", e) }
+                FlowNeuroEngine.onVideoInteraction(video.copy(isShort = true), signal.interaction, percentWatched = signal.percent)
+                FlowNeuroEngine.recordSeenShorts(listOf(video.id))
+            }.onFailure { e -> Log.w(TAG, "Failed to record abandoned short in FlowNeuro", e) }
         }
     }
 
@@ -75,9 +75,9 @@ internal class ShortsWatchSignals(
             watchHistory.save(short, signal.position, signal.safeDuration)
 
             runCatching {
-                PebbleNeuroEngine.onVideoInteraction(video.copy(isShort = true), signal.interaction, percentWatched = signal.percent)
-                PebbleNeuroEngine.recordSeenShorts(listOf(video.id))
-            }.onFailure { e -> Log.w(TAG, "Failed to record watched short in PebbleNeuro", e) }
+                FlowNeuroEngine.onVideoInteraction(video.copy(isShort = true), signal.interaction, percentWatched = signal.percent)
+                FlowNeuroEngine.recordSeenShorts(listOf(video.id))
+            }.onFailure { e -> Log.w(TAG, "Failed to record watched short in FlowNeuro", e) }
         }
     }
 

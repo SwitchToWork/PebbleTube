@@ -42,7 +42,7 @@ import com.pebblify.youtube.widget.core.action.WidgetDeepLink
 import com.pebblify.youtube.widget.core.image.ShapeDecor
 import com.pebblify.youtube.widget.core.image.WidgetImageLoader
 import com.pebblify.youtube.widget.core.image.WidgetShape
-import com.pebblify.youtube.widget.core.theme.PebbleGlanceTheme
+import com.pebblify.youtube.widget.core.theme.FlowGlanceTheme
 import com.pebblify.youtube.widget.core.theme.WidgetDimens
 import com.pebblify.youtube.widget.core.theme.WidgetText
 import com.pebblify.youtube.widget.core.theme.dpToPx
@@ -72,7 +72,7 @@ class WeekWidget : GlanceAppWidget() {
         val initialColors = colorsFlow.first()
         provideContent {
             val colors by colorsFlow.collectAsState(initialColors)
-            PebbleGlanceTheme(colors) { WeekContent(week, portrait) }
+            FlowGlanceTheme(colors) { WeekContent(week, portrait) }
         }
     }
 
@@ -82,7 +82,7 @@ class WeekWidget : GlanceAppWidget() {
     ) {
         val week = withContext(Dispatchers.IO) { widgetEntryPoint(context).weekSource().load() }
         val colors = widgetColorsFlow(context).first()
-        provideContent { PebbleGlanceTheme(colors) { WeekContent(week, portrait = null) } }
+        provideContent { FlowGlanceTheme(colors) { WeekContent(week, portrait = null) } }
     }
 
     internal companion object {

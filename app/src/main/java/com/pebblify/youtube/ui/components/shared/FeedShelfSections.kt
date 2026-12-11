@@ -108,7 +108,7 @@ fun FeedShelfSections(
     val renderable = remember(sections, slots) { sections.filter { it.hasRenderableItems(slots) } }
     if (renderable.isEmpty()) {
         if (isLoading) {
-            PebbleLoadingIndicator(modifier = Modifier.padding(top = topInset))
+            FlowLoadingIndicator(modifier = Modifier.padding(top = topInset))
         }
         return
     }

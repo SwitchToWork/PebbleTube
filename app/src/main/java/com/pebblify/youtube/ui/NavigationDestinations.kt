@@ -5,7 +5,7 @@ import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavController
 import com.pebblify.youtube.data.shorts.queue.ShortsQueueSource
 import com.pebblify.youtube.ui.components.layout.navigation.DOWNLOADS_ROUTE
-import com.pebblify.youtube.ui.components.layout.navigation.PebbleTab
+import com.pebblify.youtube.ui.components.layout.navigation.FlowTab
 import com.pebblify.youtube.ui.components.layout.navigation.LOCAL_MEDIA_ROUTE
 import com.pebblify.youtube.ui.screens.search.SEARCH_ROUTE_PATTERN
 import java.net.URI
@@ -15,42 +15,42 @@ import java.net.URLEncoder
 internal fun flowTabForDestination(
     route: String?,
     shortsSourceArg: String?,
-): PebbleTab? =
+): FlowTab? =
     when (route) {
         null -> null
-        SHORTS_ROUTE_PATTERN -> PebbleTab.Shorts.takeIf { ShortsQueueSource.decode(shortsSourceArg) == ShortsQueueSource.Feed }
-        SEARCH_ROUTE_PATTERN -> PebbleTab.Search
-        else -> PebbleTab.entries.firstOrNull { it.route == route }
+        SHORTS_ROUTE_PATTERN -> FlowTab.Shorts.takeIf { ShortsQueueSource.decode(shortsSourceArg) == ShortsQueueSource.Feed }
+        SEARCH_ROUTE_PATTERN -> FlowTab.Search
+        else -> FlowTab.entries.firstOrNull { it.route == route }
     }
 
-internal fun NavBackStackEntry.flowTab(): PebbleTab? = flowTabForDestination(destination.route, arguments?.getString(SHORTS_ROUTE_ARG))
+internal fun NavBackStackEntry.flowTab(): FlowTab? = flowTabForDestination(destination.route, arguments?.getString(SHORTS_ROUTE_ARG))
 
 /** The tab a route handed in from outside the graph (a widget, a shortcut) names, if any. */
 internal fun flowTabForRoute(
     route: String,
     downloadsTab: Boolean,
     localMediaTab: Boolean = false,
-): PebbleTab? =
-    PebbleTab.entries.firstOrNull { it.route == route }
-        ?: PebbleTab.Downloads.takeIf { route == DOWNLOADS_ROUTE && downloadsTab }
-        ?: PebbleTab.LocalMedia.takeIf { route == LOCAL_MEDIA_ROUTE && localMediaTab }
+): FlowTab? =
+    FlowTab.entries.firstOrNull { it.route == route }
+        ?: FlowTab.Downloads.takeIf { route == DOWNLOADS_ROUTE && downloadsTab }
+        ?: FlowTab.LocalMedia.takeIf { route == LOCAL_MEDIA_ROUTE && localMediaTab }
 
 /** Downloads as its tab when the bar has one, else as a page over the current screen. */
 internal fun NavController.openDownloads(
-    tabs: List<PebbleTab>,
+    tabs: List<FlowTab>,
     startRoute: String,
-) = openTabOrPage(PebbleTab.Downloads, DOWNLOADS_ROUTE, tabs, startRoute)
+) = openTabOrPage(FlowTab.Downloads, DOWNLOADS_ROUTE, tabs, startRoute)
 
 /** Local media as its tab when the bar has one, else as a page over the current screen. */
 internal fun NavController.openLocalMedia(
-    tabs: List<PebbleTab>,
+    tabs: List<FlowTab>,
     startRoute: String,
-) = openTabOrPage(PebbleTab.LocalMedia, LOCAL_MEDIA_ROUTE, tabs, startRoute)
+) = openTabOrPage(FlowTab.LocalMedia, LOCAL_MEDIA_ROUTE, tabs, startRoute)
 
 private fun NavController.openTabOrPage(
-    tab: PebbleTab,
+    tab: FlowTab,
     pageRoute: String,
-    tabs: List<PebbleTab>,
+    tabs: List<FlowTab>,
     startRoute: String,
 ) {
     if (tab in tabs) {
@@ -65,7 +65,7 @@ internal const val OPEN_MUSIC_SUBSCRIPTIONS = "open_music_subscriptions"
 
 /** Switches tabs the way the bar does: one copy per tab, each keeping its own saved state. */
 internal fun NavController.navigateToTab(
-    tab: PebbleTab,
+    tab: FlowTab,
     startRoute: String,
 ) {
     navigate(tab.route) {
@@ -96,14 +96,14 @@ internal enum class TabTap {
  * was turned on is part of its saved stack, so switching to it would restore that page.
  */
 internal fun tabTapAction(
-    tapped: PebbleTab,
-    currentTab: PebbleTab?,
-    ownerTab: PebbleTab,
+    tapped: FlowTab,
+    currentTab: FlowTab?,
+    ownerTab: FlowTab,
     searchIsTab: Boolean,
-    startTab: PebbleTab,
+    startTab: FlowTab,
 ): TabTap =
     when {
-        currentTab == PebbleTab.Search && tapped != PebbleTab.Search && (!searchIsTab || tapped == startTab) -> TabTap.LEAVE_SEARCH
+        currentTab == FlowTab.Search && tapped != FlowTab.Search && (!searchIsTab || tapped == startTab) -> TabTap.LEAVE_SEARCH
         currentTab == tapped -> TabTap.SCROLL_TO_TOP
         currentTab == null && tapped == ownerTab -> TabTap.POP_TO_ROOT
         else -> TabTap.SWITCH
@@ -114,27 +114,27 @@ internal fun tabTapAction(
  * each entry's [flowTab]. A tab brought back keeps the pages opened over it, so the screen on top is not enough.
  */
 internal fun ownerTab(
-    stackTabs: List<PebbleTab?>,
-    visibleTabs: List<PebbleTab>,
-): PebbleTab? = stackTabs.asReversed().firstNotNullOfOrNull { tab -> tab?.takeIf { it in visibleTabs } }
+    stackTabs: List<FlowTab?>,
+    visibleTabs: List<FlowTab>,
+): FlowTab? = stackTabs.asReversed().firstNotNullOfOrNull { tab -> tab?.takeIf { it in visibleTabs } }
 
 /** The bar item to light: a tab only on its own first screen, never on a page opened over it. */
 internal fun highlightedTab(
-    currentTab: PebbleTab?,
-    visibleTabs: List<PebbleTab>,
-): PebbleTab? = currentTab?.takeIf { it in visibleTabs }
+    currentTab: FlowTab?,
+    visibleTabs: List<FlowTab>,
+): FlowTab? = currentTab?.takeIf { it in visibleTabs }
 
 /** What a bar or rail tap does from the screen showing [currentTab], with [ownerTab] the tab whose pages are showing. */
 internal fun NavController.tabTapHandler(
-    currentTab: PebbleTab?,
-    ownerTab: PebbleTab,
-    tabs: List<PebbleTab>,
-    startTab: PebbleTab,
+    currentTab: FlowTab?,
+    ownerTab: FlowTab,
+    tabs: List<FlowTab>,
+    startTab: FlowTab,
     currentRoute: MutableState<String>,
-    navTransitions: PebbleNavTransitions,
-): (PebbleTab) -> Unit =
+    navTransitions: FlowNavTransitions,
+): (FlowTab) -> Unit =
     { tab ->
-        val action = tabTapAction(tab, currentTab, ownerTab, searchIsTab = PebbleTab.Search in tabs, startTab = startTab)
+        val action = tabTapAction(tab, currentTab, ownerTab, searchIsTab = FlowTab.Search in tabs, startTab = startTab)
         if (action == TabTap.SCROLL_TO_TOP) {
             TabScrollEventBus.emitScrollToTop(tab.route)
         } else {
@@ -147,14 +147,14 @@ internal fun NavController.tabTapHandler(
 /** Carries out a [TabTap] that changes the screen; [ownerTab] is the tab whose pages are showing. */
 internal fun NavController.tapTab(
     action: TabTap,
-    tab: PebbleTab,
-    ownerTab: PebbleTab,
+    tab: FlowTab,
+    ownerTab: FlowTab,
     startRoute: String,
 ) {
     when (action) {
         TabTap.LEAVE_SEARCH -> {
             closeSearch()
-            if (currentBackStackEntry?.flowTab() == PebbleTab.Search || tab != ownerTab) navigateToTab(tab, startRoute)
+            if (currentBackStackEntry?.flowTab() == FlowTab.Search || tab != ownerTab) navigateToTab(tab, startRoute)
         }
 
         TabTap.POP_TO_ROOT -> {
@@ -173,14 +173,14 @@ internal fun NavController.tapTab(
 
 /** Closes the Search pages on top without keeping them; Search as the opening screen has nothing under it and stays. */
 internal fun NavController.closeSearch() {
-    while (currentBackStackEntry?.flowTab() == PebbleTab.Search && previousBackStackEntry != null) popBackStack()
+    while (currentBackStackEntry?.flowTab() == FlowTab.Search && previousBackStackEntry != null) popBackStack()
 }
 
 /** The first visible tab that is not [leaving]: where a video from the Shorts tab plays, and where back leads from Search as the opening tab. */
 internal fun exitTab(
-    tabs: List<PebbleTab>,
-    leaving: PebbleTab,
-): PebbleTab = tabs.firstOrNull { it != leaving } ?: PebbleTab.Home
+    tabs: List<FlowTab>,
+    leaving: FlowTab,
+): FlowTab = tabs.firstOrNull { it != leaving } ?: FlowTab.Home
 
 /**
  * The pages inside a tab that keep the bar when the user asks for it: content people browse. Settings,
@@ -209,7 +209,7 @@ internal val PAGES_WITH_NAVIGATION_BAR: Set<String> =
 
 /** Whether the bar shows on the screen at [route]: every tab's first screen, Search when [onSearch], listed pages when [onInnerPages]. */
 internal fun navigationBarShown(
-    currentTab: PebbleTab?,
+    currentTab: FlowTab?,
     route: String?,
     onSearch: Boolean,
     onInnerPages: Boolean,
@@ -220,8 +220,8 @@ internal fun navigationBarShown(
  * has no bar unless [onSearch] asks for one; Shorts is a full-bleed reel and gives its height to the
  * video, so it has none at all. Back, or any other tab, brings it straight back.
  */
-internal fun PebbleTab?.showsNavigationBar(onSearch: Boolean = false): Boolean =
-    this != null && this != PebbleTab.Shorts && (this != PebbleTab.Search || onSearch)
+internal fun FlowTab?.showsNavigationBar(onSearch: Boolean = false): Boolean =
+    this != null && this != FlowTab.Shorts && (this != FlowTab.Search || onSearch)
 
 internal fun youtubeChannelUrl(channelIdOrHandle: String): String? {
     val value = channelIdOrHandle.trim()

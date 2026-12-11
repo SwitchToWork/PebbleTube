@@ -24,8 +24,8 @@ import com.pebblify.youtube.player.EnhancedPlayerState
 import com.pebblify.youtube.player.QualityOption
 import com.pebblify.youtube.ui.components.equalizer.EqQuickPanel
 import com.pebblify.youtube.ui.components.layout.navigation.LocalMediaNavigator
-import com.pebblify.youtube.ui.components.shared.PebbleBottomSheet
-import com.pebblify.youtube.ui.components.shared.PebbleTubeSheetHeader
+import com.pebblify.youtube.ui.components.shared.FlowBottomSheet
+import com.pebblify.youtube.ui.components.shared.FlowSheetHeader
 import com.pebblify.youtube.ui.components.shared.defaultSheetExpandedHeight
 import com.pebblify.youtube.ui.components.shared.rememberFlowBottomSheetState
 import com.pebblify.youtube.ui.components.videoplayer.subtitle.SubtitleCustomizer
@@ -117,7 +117,7 @@ fun SettingsMenuDialog(
         currentPage = initialPage
     }
 
-    PebbleBottomSheet(
+    FlowBottomSheet(
         onDismiss = onDismiss,
         modifier = modifier,
         state = sheetState,
@@ -130,7 +130,7 @@ fun SettingsMenuDialog(
         onBack = backPage?.let { page -> { currentPage = page } },
         onProgressChange = onSheetProgressChange,
         header = { dragModifier ->
-            PebbleTubeSheetHeader(
+            FlowSheetHeader(
                 inSidePane = !enableVerticalDismiss,
                 title = currentTitle,
                 onClose = { sheetState.dismiss() },

@@ -22,7 +22,7 @@ import com.pebblify.youtube.ui.components.music.header.MusicSectionAction
 import com.pebblify.youtube.ui.components.music.header.MusicSectionHeader
 import com.pebblify.youtube.ui.components.music.item.MusicItemDensity
 import com.pebblify.youtube.ui.components.music.item.MusicTrackItem
-import com.pebblify.youtube.ui.components.shared.PebbleSpinner
+import com.pebblify.youtube.ui.components.shared.FlowSpinner
 import com.pebblify.youtube.ui.components.shared.flowSegmentShape
 import com.pebblify.youtube.ui.theme.Dimensions
 
@@ -47,7 +47,7 @@ internal fun LazyListScope.collectionSuggestions(suggestions: CollectionSuggesti
     }
     if (state.isLoading) {
         item(key = "suggestions-loading", contentType = "loading") {
-            Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { PebbleSpinner() }
+            Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { FlowSpinner() }
         }
         return
     }

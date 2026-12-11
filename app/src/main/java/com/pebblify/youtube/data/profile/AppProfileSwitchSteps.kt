@@ -7,7 +7,7 @@ import android.os.SystemClock
 import android.window.SplashScreen
 import dagger.hilt.android.qualifiers.ApplicationContext
 import com.pebblify.youtube.data.backup.BackupCoordinator
-import com.pebblify.youtube.data.recommendation.PebbleNeuroEngine
+import com.pebblify.youtube.data.recommendation.FlowNeuroEngine
 import com.pebblify.youtube.data.recommendation.music.MusicBrainEngine
 import com.pebblify.youtube.data.scrobble.Scrobbler
 import com.pebblify.youtube.data.stats.VideoStatsRecorder
@@ -36,7 +36,7 @@ class AppProfileSwitchSteps
         private val musicResumeTracker: MusicResumeTracker,
         private val scrobbler: Scrobbler,
         private val musicBrainEngine: MusicBrainEngine,
-        private val neuroEngine: PebbleNeuroEngine,
+        private val neuroEngine: FlowNeuroEngine,
         private val videoStats: VideoStatsRecorder,
         private val sync: dagger.Lazy<SyncManager>,
         private val linked: dagger.Lazy<LinkedSync>,

@@ -47,12 +47,12 @@ import com.pebblify.youtube.ui.components.library.PlaylistHeaderPane
 import com.pebblify.youtube.ui.components.library.PlaylistSearchBar
 import com.pebblify.youtube.ui.components.library.PlaylistSortChip
 import com.pebblify.youtube.ui.components.library.PlaylistSortOrder
-import com.pebblify.youtube.ui.components.shared.PebbleErrorState
-import com.pebblify.youtube.ui.components.shared.PebbleGoneState
-import com.pebblify.youtube.ui.components.shared.PebbleLoadingIndicator
-import com.pebblify.youtube.ui.components.shared.PebbleSelectionAction
-import com.pebblify.youtube.ui.components.shared.PebbleSelectionToolbar
-import com.pebblify.youtube.ui.components.shared.PebbleSidePanes
+import com.pebblify.youtube.ui.components.shared.FlowErrorState
+import com.pebblify.youtube.ui.components.shared.FlowGoneState
+import com.pebblify.youtube.ui.components.shared.FlowLoadingIndicator
+import com.pebblify.youtube.ui.components.shared.FlowSelectionAction
+import com.pebblify.youtube.ui.components.shared.FlowSelectionToolbar
+import com.pebblify.youtube.ui.components.shared.FlowSidePanes
 import com.pebblify.youtube.ui.components.shared.quickactions.sharedQuickActionsViewModel
 import com.pebblify.youtube.ui.components.shared.rememberFlowPaneState
 import com.pebblify.youtube.ui.components.shared.rememberShareLinksWithoutText
@@ -260,15 +260,15 @@ fun PlaylistDetailScreen(
         Box(Modifier.fillMaxSize().padding(padding)) {
             when {
                 uiState.isLoading -> {
-                    PebbleLoadingIndicator()
+                    FlowLoadingIndicator()
                 }
 
                 uiState.isGone -> {
-                    PebbleGoneState(message = uiState.errorMessage.orEmpty(), icon = PebblifyIcons.PlaylistRemove, onBack = onNavigateBack)
+                    FlowGoneState(message = uiState.errorMessage.orEmpty(), icon = PebblifyIcons.PlaylistRemove, onBack = onNavigateBack)
                 }
 
                 uiState.errorMessage != null -> {
-                    PebbleErrorState(error = uiState.errorMessage.orEmpty(), onRetry = viewModel::retry)
+                    FlowErrorState(error = uiState.errorMessage.orEmpty(), onRetry = viewModel::retry)
                 }
 
                 else -> {
@@ -312,7 +312,7 @@ fun PlaylistDetailScreen(
                             header = header,
                         )
                     }
-                    PebbleSidePanes(
+                    FlowSidePanes(
                         panes = panes,
                         sidePaneWidth = HeaderPaneWidth,
                         sidePane = {
@@ -333,16 +333,16 @@ fun PlaylistDetailScreen(
                     )
                 }
             }
-            PebbleSelectionToolbar(
+            FlowSelectionToolbar(
                 visible = selectionMode && selectedIds.isNotEmpty(),
                 summary = pluralStringResource(R.plurals.selected_count_template, selectedIds.size, selectedIds.size),
                 actions =
                     listOfNotNull(
-                        PebbleSelectionAction(PebblifyIcons.Download, stringResource(R.string.download)) {
+                        FlowSelectionAction(PebblifyIcons.Download, stringResource(R.string.download)) {
                             leftOut?.let(viewModel::downloadAllExcept) ?: viewModel.downloadVideos(selectedIds)
                             exitSelection()
                         },
-                        PebbleSelectionAction(PebblifyIcons.Trash, stringResource(R.string.remove)) {
+                        FlowSelectionAction(PebblifyIcons.Trash, stringResource(R.string.remove)) {
                             dialog = PlaylistDialog.RemoveSelected(selectedIds)
                         }.takeIf { canModify },
                     ),

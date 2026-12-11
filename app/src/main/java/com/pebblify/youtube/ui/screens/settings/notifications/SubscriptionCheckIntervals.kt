@@ -3,8 +3,8 @@ package com.pebblify.youtube.ui.screens.settings.notifications
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.pebblify.youtube.R
-import com.pebblify.youtube.ui.components.shared.PebbleChoice
-import com.pebblify.youtube.ui.components.shared.PebbleChoiceDialog
+import com.pebblify.youtube.ui.components.shared.FlowChoice
+import com.pebblify.youtube.ui.components.shared.FlowChoiceDialog
 
 private val IntervalOptions =
     listOf(
@@ -31,10 +31,10 @@ internal fun SubscriptionCheckIntervalDialog(
     onSelect: (Int) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    PebbleChoiceDialog(
+    FlowChoiceDialog(
         title = stringResource(R.string.notif_check_interval_dialog_title),
         description = stringResource(R.string.notif_check_interval_dialog_body),
-        options = IntervalOptions.map { (minutes, label) -> PebbleChoice(minutes, stringResource(label)) },
+        options = IntervalOptions.map { (minutes, label) -> FlowChoice(minutes, stringResource(label)) },
         selected = selected,
         onSelect = onSelect,
         onDismiss = onDismiss,

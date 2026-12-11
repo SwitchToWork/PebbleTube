@@ -11,7 +11,7 @@ import com.pebblify.youtube.data.music.model.MusicArtist
 import com.pebblify.youtube.data.music.model.MusicTrack
 import com.pebblify.youtube.data.music.model.toMusicTrack
 import com.pebblify.youtube.data.music.model.toVideo
-import com.pebblify.youtube.ui.components.layout.navigation.PebbleTab
+import com.pebblify.youtube.ui.components.layout.navigation.FlowTab
 import com.pebblify.youtube.ui.components.layout.navigation.MediaNavigator
 import com.pebblify.youtube.ui.screens.music.EnhancedMusicScreen
 import com.pebblify.youtube.ui.screens.music.MusicViewModel
@@ -57,8 +57,8 @@ internal fun NavGraphBuilder.musicRoutes(
                 navController.navigate("playlists?kind=${com.pebblify.youtube.ui.components.shared.MediaKind.Music.name}")
             },
             onAllSubscriptionsClick = {
-                currentRoute.value = PebbleTab.Subscriptions.route
-                navController.navigateToTab(PebbleTab.Subscriptions, defaultStartRoute)
+                currentRoute.value = FlowTab.Subscriptions.route
+                navController.navigateToTab(FlowTab.Subscriptions, defaultStartRoute)
                 navController.currentBackStackEntry?.savedStateHandle?.set(OPEN_MUSIC_SUBSCRIPTIONS, true)
             },
             onMoodsClick = { item ->

@@ -64,7 +64,7 @@ enum class ImportKind(
     val mimeTypes: Array<String>,
     val takesSeveralFiles: Boolean = false,
 ) {
-    FLOW_BACKUP(R.string.import_pebble_backup_item_title, R.string.import_pebble_backup_desc, arrayOf(JSON)),
+    FLOW_BACKUP(R.string.import_flow_backup_item_title, R.string.import_flow_backup_desc, arrayOf(JSON)),
     MASTER(R.string.import_master_backup_title, R.string.import_master_backup_desc, arrayOf(ZIP, BINARY)),
     ENGINE(R.string.import_engine_data, R.string.import_engine_data_desc, arrayOf(JSON)),
     MUSIC_BRAIN(R.string.import_music_brain_title, R.string.import_music_brain_desc, arrayOf(JSON)),

@@ -4,7 +4,7 @@ import com.pebblify.youtube.data.engagement.VideoEngagementUseCase
 import com.pebblify.youtube.data.local.PlaylistRepository
 import com.pebblify.youtube.data.model.ShortVideo
 import com.pebblify.youtube.data.model.toVideo
-import com.pebblify.youtube.data.recommendation.PebbleNeuroEngine
+import com.pebblify.youtube.data.recommendation.FlowNeuroEngine
 import com.pebblify.youtube.data.recommendation.InteractionType
 import com.pebblify.youtube.utils.PerformanceDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -92,7 +92,7 @@ internal class ShortsEngagementState(
             } else {
                 playlistRepository.addToSavedShorts(video)
                 runCatching {
-                    PebbleNeuroEngine.onVideoInteraction(video.copy(isShort = true), InteractionType.SAVED)
+                    FlowNeuroEngine.onVideoInteraction(video.copy(isShort = true), InteractionType.SAVED)
                 }
             }
         }

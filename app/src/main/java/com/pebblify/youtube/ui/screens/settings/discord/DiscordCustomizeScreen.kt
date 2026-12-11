@@ -30,9 +30,9 @@ import com.pebblify.youtube.ui.components.settings.SettingsPage
 import com.pebblify.youtube.ui.components.settings.choice
 import com.pebblify.youtube.ui.components.settings.nav
 import com.pebblify.youtube.ui.components.settings.switch
-import com.pebblify.youtube.ui.components.shared.PebbleChoice
-import com.pebblify.youtube.ui.components.shared.PebbleChoiceDialog
-import com.pebblify.youtube.ui.components.shared.PebbleTubeNavRow
+import com.pebblify.youtube.ui.components.shared.FlowChoice
+import com.pebblify.youtube.ui.components.shared.FlowChoiceDialog
+import com.pebblify.youtube.ui.components.shared.FlowNavRow
 import com.pebblify.youtube.ui.screens.settings.index.DiscordPresenceIndex
 
 /** One line of the status a template can replace, with the text Flow sends when it is left empty. */
@@ -122,12 +122,12 @@ internal fun DiscordCustomizeScreen(
     }
 
     if (typeDialog) {
-        PebbleChoiceDialog(
+        FlowChoiceDialog(
             title = stringResource(R.string.discord_activity_type),
             options =
                 DiscordActivityChoice.entries.map { choice ->
                     val detail = if (choice == DiscordActivityChoice.AUTO) stringResource(R.string.discord_activity_auto_detail) else null
-                    PebbleChoice(choice, stringResource(activityLabel(choice)), detail)
+                    FlowChoice(choice, stringResource(activityLabel(choice)), detail)
                 },
             selected = custom.activityType,
             onSelect = { choice -> viewModel.update { it.copy(activityType = choice) } },
@@ -181,7 +181,7 @@ private fun SettingsGroupScope.buttonRows(
     )
     if (setting.enabled) {
         row("${entry.key}.edit") { shape ->
-            PebbleTubeNavRow(
+            FlowNavRow(
                 title = stringResource(R.string.discord_button_edit),
                 supportingText = setting.url.ifBlank { notSet },
                 onClick = onEdit,

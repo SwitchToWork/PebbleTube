@@ -23,7 +23,7 @@ import com.pebblify.youtube.data.music.model.MusicTrack
 import com.pebblify.youtube.data.video.DownloadedVideo
 import com.pebblify.youtube.ui.components.layout.flowBottomContentPadding
 import com.pebblify.youtube.ui.components.library.LibrarySection
-import com.pebblify.youtube.ui.components.shared.PebbleEmptyState
+import com.pebblify.youtube.ui.components.shared.FlowEmptyState
 import com.pebblify.youtube.ui.components.shared.MediaKind
 import com.pebblify.youtube.ui.screens.library.LibraryViewModel
 import com.pebblify.youtube.ui.screens.library.libraryShelves
@@ -66,7 +66,7 @@ fun TvLibraryScreen(
             val hidden = hiddenSections ?: return@LazyColumn
             if (isLibraryEmpty) {
                 item(key = "library-empty", contentType = "empty") {
-                    PebbleEmptyState(
+                    FlowEmptyState(
                         title = stringResource(R.string.library_empty_title),
                         subtitle = stringResource(R.string.library_empty_body),
                         icon = PebblifyIcons.Library,

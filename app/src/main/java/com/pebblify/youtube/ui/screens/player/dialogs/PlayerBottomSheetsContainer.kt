@@ -21,10 +21,10 @@ import com.pebblify.youtube.player.EnhancedPlayerManager
 import com.pebblify.youtube.player.EnhancedPlayerState
 import com.pebblify.youtube.player.SleepTimerManager
 import com.pebblify.youtube.ui.components.shared.CommentSortFilter
-import com.pebblify.youtube.ui.components.shared.PebbleAlertDialog
-import com.pebblify.youtube.ui.components.shared.PebbleCommentsBottomSheet
+import com.pebblify.youtube.ui.components.shared.FlowAlertDialog
+import com.pebblify.youtube.ui.components.shared.FlowCommentsBottomSheet
 import com.pebblify.youtube.ui.components.shared.oldestCommentsNote
-import com.pebblify.youtube.ui.components.videoplayer.sheet.PebbleLiveChatBottomSheet
+import com.pebblify.youtube.ui.components.videoplayer.sheet.FlowLiveChatBottomSheet
 import com.pebblify.youtube.ui.screens.player.VideoPlayerViewModel
 import com.pebblify.youtube.ui.screens.player.state.PlayerCommentsUiState
 import com.pebblify.youtube.ui.screens.player.state.PlayerScreenState
@@ -76,7 +76,7 @@ internal fun PlayerBottomSheetsContainer(
 
     // Comments Bottom Sheet
     if (screenState.activeSheet == PlayerSheet.Comments() && commentsEnabled && !hostedInSidePanel) {
-        PebbleCommentsBottomSheet(
+        FlowCommentsBottomSheet(
             comments = visibleComments,
             isLoading = commentsUiState.isLoading,
             selectedFilter = screenState.commentSortFilter,
@@ -108,7 +108,7 @@ internal fun PlayerBottomSheetsContainer(
     }
 
     if (screenState.activeSheet == PlayerSheet.LiveChat() && uiState.isLiveChatAvailable && !hostedInSidePanel) {
-        PebbleLiveChatBottomSheet(
+        FlowLiveChatBottomSheet(
             messages = uiState.liveChatMessages,
             isLoading = uiState.isLiveChatLoading,
             expandedHeight = mediaSheetExpandedHeight,
@@ -211,7 +211,7 @@ private fun ShortsSuggestionDialog(
     onPlayAsShort: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    PebbleAlertDialog(
+    FlowAlertDialog(
         onDismissRequest = onDismiss,
         icon = { Icon(PebblifyIcons.Tv, null) },
         title = {

@@ -27,8 +27,8 @@ import com.pebblify.youtube.data.model.Video
 import com.pebblify.youtube.ui.components.layout.flowBottomContentPadding
 import com.pebblify.youtube.ui.components.library.PlaylistVideoRow
 import com.pebblify.youtube.ui.components.library.libraryListThumbnailWidth
-import com.pebblify.youtube.ui.components.shared.PebbleEmptyState
-import com.pebblify.youtube.ui.components.shared.PebbleLoadingIndicator
+import com.pebblify.youtube.ui.components.shared.FlowEmptyState
+import com.pebblify.youtube.ui.components.shared.FlowLoadingIndicator
 import com.pebblify.youtube.ui.components.shared.animateMediaListItem
 import com.pebblify.youtube.ui.components.shared.reorderHandleDrag
 import com.pebblify.youtube.ui.components.shared.reorderLift
@@ -86,7 +86,7 @@ internal fun PlaylistDetailList(
             if (header != null) item(key = "playlist-header", contentType = "header") { header() }
             if (videos.isEmpty() && mode.searchQuery.isNotBlank()) {
                 item(key = "playlist-no-results", contentType = "empty") {
-                    PebbleEmptyState(
+                    FlowEmptyState(
                         title = stringResource(R.string.playlist_search_no_results, mode.searchQuery.trim()),
                         icon = Icons.Filled.SearchOff,
                     )
@@ -95,7 +95,7 @@ internal fun PlaylistDetailList(
                 item(key = "playlist-empty", contentType = "empty") {
                     when {
                         mode.isLikes -> {
-                            PebbleEmptyState(
+                            FlowEmptyState(
                                 title = stringResource(R.string.liked_videos_empty_title),
                                 subtitle = stringResource(R.string.liked_videos_empty_body),
                                 icon = Icons.Filled.ThumbUp,
@@ -103,7 +103,7 @@ internal fun PlaylistDetailList(
                         }
 
                         mode.isWatchLater -> {
-                            PebbleEmptyState(
+                            FlowEmptyState(
                                 title = stringResource(R.string.no_videos_saved),
                                 subtitle = stringResource(R.string.no_videos_saved_body),
                                 icon = PebblifyIcons.Clock,
@@ -111,7 +111,7 @@ internal fun PlaylistDetailList(
                         }
 
                         else -> {
-                            PebbleEmptyState(
+                            FlowEmptyState(
                                 title = stringResource(R.string.playlist_empty_title),
                                 subtitle = stringResource(R.string.playlist_empty_desc),
                                 icon = PebblifyIcons.Playlist,
@@ -156,7 +156,7 @@ internal fun PlaylistDetailList(
             }
             if (hasMorePages) {
                 item(key = "playlist-loading-more", contentType = "loading") {
-                    PebbleLoadingIndicator(modifier = Modifier.padding(vertical = 24.dp))
+                    FlowLoadingIndicator(modifier = Modifier.padding(vertical = 24.dp))
                 }
             }
         }

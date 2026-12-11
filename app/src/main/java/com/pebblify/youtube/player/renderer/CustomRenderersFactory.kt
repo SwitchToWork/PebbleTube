@@ -14,7 +14,7 @@ import androidx.media3.exoplayer.text.TextRenderer
 import androidx.media3.exoplayer.video.MediaCodecVideoRenderer
 import androidx.media3.exoplayer.video.VideoRendererEventListener
 import com.pebblify.youtube.player.config.PlayerConfig
-import com.pebblify.youtube.player.renderer.subtitle.PebbleSubtitleDecoderFactory
+import com.pebblify.youtube.player.renderer.subtitle.FlowSubtitleDecoderFactory
 import com.pebblify.youtube.player.subtitle.SubtitleDelay
 import java.util.ArrayList
 
@@ -29,7 +29,7 @@ open class CustomRenderersFactory(
     private val subtitleDelay: SubtitleDelay = SubtitleDelay(),
     private val speedHold: SpeedHold = SpeedHold(),
 ) : DefaultRenderersFactory(context) {
-    private val subtitleDecoderFactory = PebbleSubtitleDecoderFactory(subtitleDelay)
+    private val subtitleDecoderFactory = FlowSubtitleDecoderFactory(subtitleDelay)
 
     override fun buildAudioSink(
         context: Context,
@@ -61,7 +61,7 @@ open class CustomRenderersFactory(
         // override is the reason setEnableMediaCodecVideoRendererDurationToProgressUs on the factory
         // does nothing for us, so the flag is applied here instead.
         out.add(
-            PebbleVideoRenderer(
+            FlowVideoRenderer(
                 MediaCodecVideoRenderer
                     .Builder(context)
                     .setCodecAdapterFactory(codecAdapterFactory)

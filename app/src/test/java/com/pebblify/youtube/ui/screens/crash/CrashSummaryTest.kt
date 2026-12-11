@@ -1,17 +1,17 @@
 package com.pebblify.youtube.ui.screens.crash
 
 import com.google.common.truth.Truth.assertThat
-import com.pebblify.youtube.utils.PebbleCrashBreadcrumb
-import com.pebblify.youtube.utils.PebbleCrashReportFormatter
-import com.pebblify.youtube.utils.PebbleCrashReportSnapshot
+import com.pebblify.youtube.utils.FlowCrashBreadcrumb
+import com.pebblify.youtube.utils.FlowCrashReportFormatter
+import com.pebblify.youtube.utils.FlowCrashReportSnapshot
 import org.junit.Test
 import java.net.URLDecoder
 import java.time.LocalDateTime
 
 class CrashSummaryTest {
     private val report =
-        PebbleCrashReportFormatter.build(
-            PebbleCrashReportSnapshot(
+        FlowCrashReportFormatter.build(
+            FlowCrashReportSnapshot(
                 timestampMs = 0,
                 threadName = "main",
                 threadId = 2,
@@ -81,8 +81,8 @@ class CrashSummaryTest {
     @Test
     fun `a wrapped cause names the title, as with a saved state too large to send (1338)`() {
         val wrapped =
-            PebbleCrashReportFormatter.build(
-                PebbleCrashReportSnapshot(
+            FlowCrashReportFormatter.build(
+                FlowCrashReportSnapshot(
                     timestampMs = 0,
                     threadName = "main",
                     threadId = 2,
@@ -110,8 +110,8 @@ class CrashSummaryTest {
     @Test
     fun `a crash Android wraps twice is named and logged by its innermost cause (1871)`() {
         val wrapped =
-            PebbleCrashReportFormatter.build(
-                PebbleCrashReportSnapshot(
+            FlowCrashReportFormatter.build(
+                FlowCrashReportSnapshot(
                     timestampMs = 0,
                     threadName = "main",
                     threadId = 2,
@@ -153,8 +153,8 @@ class CrashSummaryTest {
     fun `a long outer trace never pushes the cause out of the logs field`() {
         val outer = (1..40).joinToString("\n") { "\tat some.Outer.frame$it(Outer.kt:$it)" }
         val report =
-            PebbleCrashReportFormatter.build(
-                PebbleCrashReportSnapshot(
+            FlowCrashReportFormatter.build(
+                FlowCrashReportSnapshot(
                     timestampMs = 0,
                     threadName = "main",
                     threadId = 2,
@@ -175,8 +175,8 @@ class CrashSummaryTest {
     }
 
     private fun releaseCrash(stackTrace: String) =
-        PebbleCrashReportFormatter.build(
-            PebbleCrashReportSnapshot(
+        FlowCrashReportFormatter.build(
+            FlowCrashReportSnapshot(
                 timestampMs = 0,
                 threadName = "main",
                 threadId = 2,
@@ -259,8 +259,8 @@ class CrashSummaryTest {
     @Test
     fun `the link carries the thread, the heap and the last steps for a memory crash (2258)`() {
         val oom =
-            PebbleCrashReportFormatter.build(
-                PebbleCrashReportSnapshot(
+            FlowCrashReportFormatter.build(
+                FlowCrashReportSnapshot(
                     timestampMs = 0,
                     threadName = "arch_disk_io_2",
                     threadId = 40,
@@ -271,7 +271,7 @@ class CrashSummaryTest {
                             "\tat androidx.room.util.DBUtil.performBlocking(DBUtil.kt:30)",
                     deviceInfo = "  App Version: 3.0.5 (20)",
                     memoryInfo = "  Used heap: 255 MB\n  Max heap: 256 MB",
-                    breadcrumbs = (1..7).map { PebbleCrashBreadcrumb(it * 1_000L, "download", "step $it", heapMb = 200L + it) },
+                    breadcrumbs = (1..7).map { FlowCrashBreadcrumb(it * 1_000L, "download", "step $it", heapMb = 200L + it) },
                 ),
             )
 
@@ -287,10 +287,10 @@ class CrashSummaryTest {
 
     private fun memoryCrash(
         memoryInfo: String,
-        breadcrumbs: List<PebbleCrashBreadcrumb>,
+        breadcrumbs: List<FlowCrashBreadcrumb>,
     ): String =
-        PebbleCrashReportFormatter.build(
-            PebbleCrashReportSnapshot(
+        FlowCrashReportFormatter.build(
+            FlowCrashReportSnapshot(
                 timestampMs = 0,
                 threadName = "main",
                 threadId = 2,
@@ -318,8 +318,8 @@ class CrashSummaryTest {
     @Test
     fun `an older heap sample leads the steps when the last five have none (2542)`() {
         val crumbs =
-            listOf(PebbleCrashBreadcrumb(500L, "heap", "heap 86/128 MB, watch 1, bufferMb 6", heapMb = 86L)) +
-                (1..6).map { PebbleCrashBreadcrumb(1_000L * it, "home", "step $it", heapMb = 90L + it) }
+            listOf(FlowCrashBreadcrumb(500L, "heap", "heap 86/128 MB, watch 1, bufferMb 6", heapMb = 86L)) +
+                (1..6).map { FlowCrashBreadcrumb(1_000L * it, "home", "step $it", heapMb = 90L + it) }
 
         val steps = parseCrashSummary(memoryCrash("  Used heap: 126 MB\n  Max heap: 128 MB", crumbs)).lastSteps
 
@@ -341,8 +341,8 @@ class CrashSummaryTest {
     fun `the holdings line reaches the link and the newest step survives a long context`() {
         val holdings = "  Holdings: bufferMb 31, home 120, innertube 2, progressRows 15000, sabrKb 18000, watch 1"
         val crumbs =
-            listOf(PebbleCrashBreadcrumb(500L, "heap", "heap 110/128 MB, " + "x".repeat(200), heapMb = 110L)) +
-                (1..6).map { PebbleCrashBreadcrumb(1_000L * it, "video-item", "load abc step $it " + "y".repeat(120), heapMb = 110L + it) }
+            listOf(FlowCrashBreadcrumb(500L, "heap", "heap 110/128 MB, " + "x".repeat(200), heapMb = 110L)) +
+                (1..6).map { FlowCrashBreadcrumb(1_000L * it, "video-item", "load abc step $it " + "y".repeat(120), heapMb = 110L + it) }
 
         val context = context(memoryCrash("  Used heap: 126 MB\n  Max heap: 128 MB\n$holdings", crumbs))
 

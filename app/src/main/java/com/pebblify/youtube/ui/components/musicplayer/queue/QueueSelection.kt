@@ -30,7 +30,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
 import com.pebblify.youtube.data.music.model.MusicTrack
-import com.pebblify.youtube.ui.components.shared.PebbleSelectionAction
+import com.pebblify.youtube.ui.components.shared.FlowSelectionAction
 
 /** Which queue rows are picked, by their [queueKeys]; null while the queue isn't in select mode. */
 @Stable
@@ -168,10 +168,10 @@ internal fun queueSelectionActions(
     onAddToPlaylist: () -> Unit,
     onDownload: () -> Unit,
     onRemove: () -> Unit,
-): List<PebbleSelectionAction> =
+): List<FlowSelectionAction> =
     listOf(
-        PebbleSelectionAction(PebblifyIcons.Queue, stringResource(R.string.play_next), onClick = onPlayNext),
-        PebbleSelectionAction(PebblifyIcons.PlaylistAdd, stringResource(R.string.add_to_playlist), onClick = onAddToPlaylist),
-        PebbleSelectionAction(PebblifyIcons.Download, stringResource(R.string.download), onClick = onDownload),
-        PebbleSelectionAction(Icons.Rounded.RemoveCircleOutline, stringResource(R.string.remove_from_queue), onClick = onRemove),
+        FlowSelectionAction(PebblifyIcons.Queue, stringResource(R.string.play_next), onClick = onPlayNext),
+        FlowSelectionAction(PebblifyIcons.PlaylistAdd, stringResource(R.string.add_to_playlist), onClick = onAddToPlaylist),
+        FlowSelectionAction(PebblifyIcons.Download, stringResource(R.string.download), onClick = onDownload),
+        FlowSelectionAction(Icons.Rounded.RemoveCircleOutline, stringResource(R.string.remove_from_queue), onClick = onRemove),
     )

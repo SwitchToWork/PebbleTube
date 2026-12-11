@@ -26,8 +26,8 @@ import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
 import com.pebblify.youtube.data.model.PlaylistInfo
 import com.pebblify.youtube.data.playlist.PlaylistListOrder
-import com.pebblify.youtube.ui.components.shared.PebbleFilterChip
-import com.pebblify.youtube.ui.components.shared.PebbleSortChip
+import com.pebblify.youtube.ui.components.shared.FlowFilterChip
+import com.pebblify.youtube.ui.components.shared.FlowSortChip
 import com.pebblify.youtube.ui.components.shared.MediaKind
 
 private val FilterRowPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
@@ -71,7 +71,7 @@ internal fun PlaylistLibraryFilterRow(
             items = if (showKinds) MediaKind.entries else emptyList(),
             key = { it.name },
         ) { kind ->
-            PebbleFilterChip(
+            FlowFilterChip(
                 label = stringResource(kind.labelRes),
                 selected = selectedKind == kind,
                 onClick = { onKindSelected(kind) },
@@ -80,7 +80,7 @@ internal fun PlaylistLibraryFilterRow(
 
         item(key = "ownership-filter") {
             Box {
-                PebbleFilterChip(
+                FlowFilterChip(
                     label = selectedOwnership.label(),
                     selected = selectedOwnership != PlaylistOwnershipFilter.All,
                     onClick = { ownershipExpanded = true },
@@ -115,7 +115,7 @@ internal fun PlaylistLibraryFilterRow(
         }
 
         item(key = "order") {
-            PebbleSortChip(
+            FlowSortChip(
                 options = PlaylistListOrder.entries,
                 selected = selectedOrder,
                 default = PlaylistListOrder.NEWEST,

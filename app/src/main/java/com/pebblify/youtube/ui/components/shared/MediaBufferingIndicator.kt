@@ -23,6 +23,6 @@ fun MediaBufferingIndicator(
         exit = fadeOut(MaterialTheme.motionScheme.defaultEffectsSpec()),
         modifier = modifier,
     ) {
-        PebbleLoadingIndicator(modifier = Modifier.size(BufferingIndicatorSize))
+        FlowLoadingIndicator(modifier = Modifier.size(BufferingIndicatorSize))
     }
 }

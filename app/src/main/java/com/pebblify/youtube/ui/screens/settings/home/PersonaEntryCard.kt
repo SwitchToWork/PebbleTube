@@ -22,8 +22,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
-import com.pebblify.youtube.data.recommendation.PebblePersona
-import com.pebblify.youtube.ui.components.shared.PebbleSpinner
+import com.pebblify.youtube.data.recommendation.FlowPersona
+import com.pebblify.youtube.ui.components.shared.FlowSpinner
 import com.pebblify.youtube.ui.screens.settings.taste.PersonaEmblem
 
 private val CardPadding = 16.dp
@@ -34,7 +34,7 @@ private val EmblemSize = 56.dp
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun PersonaEntryCard(
-    persona: PebblePersona?,
+    persona: FlowPersona?,
     selected: Boolean,
     onOpen: () -> Unit,
     modifier: Modifier = Modifier,
@@ -54,7 +54,7 @@ internal fun PersonaEntryCard(
             if (persona != null) {
                 PersonaEmblem(persona, Modifier.size(EmblemSize))
             } else {
-                PebbleSpinner(Modifier.size(EmblemSize))
+                FlowSpinner(Modifier.size(EmblemSize))
             }
             Column(Modifier.weight(1f)) {
                 Text(

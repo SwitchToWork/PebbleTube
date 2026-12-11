@@ -35,8 +35,8 @@ import com.pebblify.youtube.data.stats.RankedItem
 import com.pebblify.youtube.data.stats.RecapPeriod
 import com.pebblify.youtube.data.stats.RecapSummary
 import com.pebblify.youtube.data.stats.ViewFormat
-import com.pebblify.youtube.ui.components.shared.PebbleMorphingPortrait
-import com.pebblify.youtube.ui.components.shared.PebblePopIn
+import com.pebblify.youtube.ui.components.shared.FlowMorphingPortrait
+import com.pebblify.youtube.ui.components.shared.FlowPopIn
 import com.pebblify.youtube.ui.components.stats.StatCalendar
 import com.pebblify.youtube.ui.components.stats.StatClock
 import com.pebblify.youtube.ui.components.stats.StatLegendItem
@@ -99,7 +99,7 @@ internal fun StoryPageContent(
             }
 
             is StoryPage.TopChannel -> {
-                PebbleMorphingPortrait(page.channel.imageUrl, page.channel.name, HeroPortrait, tint.accent, tint.container)
+                FlowMorphingPortrait(page.channel.imageUrl, page.channel.name, HeroPortrait, tint.accent, tint.container)
                 Eyebrow(stringResource(R.string.recap_story_top_channel), tint)
                 Headline(page.channel.name)
                 val watched = spentTimeLabel(page.channel.durationMs)
@@ -134,7 +134,7 @@ internal fun StoryPageContent(
             }
 
             is StoryPage.TopArtist -> {
-                PebbleMorphingPortrait(page.artist.imageUrl, page.artist.name, HeroPortrait, tint.accent, tint.container)
+                FlowMorphingPortrait(page.artist.imageUrl, page.artist.name, HeroPortrait, tint.accent, tint.container)
                 Eyebrow(stringResource(R.string.recap_story_artist), tint)
                 Headline(page.artist.name)
                 Body(stringResource(R.string.recap_story_artist_body, playsLabel(page.artist), page.sharePercent))
@@ -177,7 +177,7 @@ private fun StatPill(
     tint: StoryTint,
     index: Int,
 ) {
-    PebblePopIn(index) {
+    FlowPopIn(index) {
         Surface(shape = MaterialTheme.shapes.extraLarge, color = tint.raised, contentColor = tint.onContainer) {
             Column(
                 modifier = Modifier.padding(horizontal = PillPaddingH, vertical = PillPaddingV),
@@ -199,7 +199,7 @@ private fun FaceRow(
     Row(horizontalArrangement = Arrangement.spacedBy(SmallSpacing), verticalAlignment = Alignment.Top) {
         items.forEachIndexed { index, item ->
             Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.widthIn(max = SmallPortrait * 1.6f)) {
-                PebbleMorphingPortrait(item.imageUrl, item.name, SmallPortrait, tint.accent, tint.container, delayIndex = index + 2)
+                FlowMorphingPortrait(item.imageUrl, item.name, SmallPortrait, tint.accent, tint.container, delayIndex = index + 2)
                 Text(item.name, style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
@@ -213,7 +213,7 @@ private fun RepeatArtwork(
     tint: StoryTint,
 ) {
     Box(Modifier.widthIn(max = StoryMaxWidth).fillMaxWidth()) {
-        PebblePopIn(0) {
+        FlowPopIn(0) {
             AsyncImage(
                 model = video.imageUrl,
                 contentDescription = null,
@@ -221,7 +221,7 @@ private fun RepeatArtwork(
                 modifier = Modifier.fillMaxWidth().aspectRatio(VIDEO_ASPECT).clip(MaterialTheme.shapes.extraLarge),
             )
         }
-        PebblePopIn(3, Modifier.align(Alignment.TopEnd).offset(x = SmallSpacing, y = -SmallSpacing)) {
+        FlowPopIn(3, Modifier.align(Alignment.TopEnd).offset(x = SmallSpacing, y = -SmallSpacing)) {
             Surface(
                 shape = MaterialShapes.SoftBurst.toShape(),
                 color = tint.accent,
@@ -250,7 +250,7 @@ private fun Topics(
         verticalArrangement = Arrangement.spacedBy(SmallSpacing),
     ) {
         topics.take(STORY_LIST + 2).forEachIndexed { index, topic ->
-            PebblePopIn(index) {
+            FlowPopIn(index) {
                 Surface(
                     shape = MaterialTheme.shapes.extraLarge,
                     color = if (index == 0) tint.accent else tint.raised,
@@ -318,7 +318,7 @@ private fun NewToYou(
     ) {
         (channels + artists).take(NEW_FACES).forEachIndexed { index, item ->
             Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.widthIn(max = SmallPortrait * 1.6f)) {
-                PebbleMorphingPortrait(item.imageUrl, item.name, SmallPortrait, tint.accent, tint.container, delayIndex = index)
+                FlowMorphingPortrait(item.imageUrl, item.name, SmallPortrait, tint.accent, tint.container, delayIndex = index)
                 Text(item.name, style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
@@ -370,7 +370,7 @@ private fun ArtworkList(
 ) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(SmallSpacing)) {
         items.forEachIndexed { index, item ->
-            PebblePopIn(index) {
+            FlowPopIn(index) {
                 Surface(shape = MaterialTheme.shapes.large, color = tint.raised, contentColor = tint.onContainer) {
                     Row(
                         Modifier.fillMaxWidth().padding(SmallSpacing),

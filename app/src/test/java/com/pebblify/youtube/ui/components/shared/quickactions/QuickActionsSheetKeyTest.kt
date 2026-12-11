@@ -18,7 +18,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performKeyPress
 import androidx.compose.ui.test.requestFocus
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.pebblify.youtube.ui.components.shared.PebbleSheetPresenter
+import com.pebblify.youtube.ui.components.shared.FlowSheetPresenter
 import com.pebblify.youtube.ui.components.shared.LocalFlowSheetPresenter
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -36,7 +36,7 @@ class QuickActionsSheetKeyTest {
     private var clicks = 0
 
     /** The sheet in the test's own window, where keys and focus work as they do in a dialog's. */
-    private object InPlace : PebbleSheetPresenter {
+    private object InPlace : FlowSheetPresenter {
         @Composable
         override fun Present(
             onDismiss: () -> Unit,

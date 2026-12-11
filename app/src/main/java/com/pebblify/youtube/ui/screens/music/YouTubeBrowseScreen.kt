@@ -30,14 +30,14 @@ import com.pebblify.youtube.innertube.models.PlaylistItem
 import com.pebblify.youtube.innertube.models.SongItem
 import com.pebblify.youtube.ui.components.currentGridThumbnailHeight
 import com.pebblify.youtube.ui.components.layout.flowBottomContentPadding
-import com.pebblify.youtube.ui.components.layout.topbar.PebbleTubeTopBar
+import com.pebblify.youtube.ui.components.layout.topbar.FlowTopBar
 import com.pebblify.youtube.ui.components.music.item.MusicCollectionCard
 import com.pebblify.youtube.ui.components.music.item.MusicItemDensity
 import com.pebblify.youtube.ui.components.music.item.MusicTrackItem
 import com.pebblify.youtube.ui.components.music.section.MusicShelf
 import com.pebblify.youtube.ui.components.music.section.MusicTrackShelf
-import com.pebblify.youtube.ui.components.shared.PebbleEmptyState
-import com.pebblify.youtube.ui.components.shared.PebbleErrorState
+import com.pebblify.youtube.ui.components.shared.FlowEmptyState
+import com.pebblify.youtube.ui.components.shared.FlowErrorState
 import com.pebblify.youtube.ui.components.shared.ShimmerGridItem
 import com.pebblify.youtube.ui.components.shared.ShimmerHost
 import com.pebblify.youtube.ui.components.shared.ShimmerSectionTitle
@@ -63,7 +63,7 @@ fun YouTubeBrowseScreen(
 
     Scaffold(
         topBar = {
-            PebbleTubeTopBar(
+            FlowTopBar(
                 title = uiState.title ?: stringResource(R.string.title_browse),
                 onBack = onBackClick,
             )
@@ -105,14 +105,14 @@ fun YouTubeBrowseScreen(
                 }
 
                 uiState.error != null -> {
-                    PebbleErrorState(
+                    FlowErrorState(
                         error = uiState.error ?: stringResource(R.string.unknown_error),
                         onRetry = { viewModel.retry() },
                     )
                 }
 
                 uiState.sections.isEmpty() -> {
-                    PebbleEmptyState(title = stringResource(R.string.empty_browse_content))
+                    FlowEmptyState(title = stringResource(R.string.empty_browse_content))
                 }
 
                 else -> {

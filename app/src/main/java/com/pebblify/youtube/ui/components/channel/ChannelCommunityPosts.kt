@@ -19,8 +19,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
 import com.pebblify.youtube.innertube.pages.renderer.CommunityPost
-import com.pebblify.youtube.ui.components.shared.PebbleFeedProgress
-import com.pebblify.youtube.ui.components.shared.PebbleLoadingIndicator
+import com.pebblify.youtube.ui.components.shared.FlowFeedProgress
+import com.pebblify.youtube.ui.components.shared.FlowLoadingIndicator
 import com.pebblify.youtube.ui.components.shared.MediaPostCard
 import com.pebblify.youtube.ui.screens.channel.ChannelRequestErrorState
 
@@ -48,7 +48,7 @@ internal fun ChannelCommunityPosts(
         when {
             isLoading && posts.isEmpty() -> {
                 item(key = "posts_loading") {
-                    PebbleLoadingIndicator(modifier = Modifier.fillParentMaxSize())
+                    FlowLoadingIndicator(modifier = Modifier.fillParentMaxSize())
                 }
             }
 
@@ -103,7 +103,7 @@ internal fun ChannelCommunityPosts(
                     item(key = "posts_load_more") {
                         LaunchedEffect(posts.size) { onLoadMore() }
                         if (isLoadingMore) {
-                            PebbleFeedProgress()
+                            FlowFeedProgress()
                         } else {
                             Spacer(Modifier.height(16.dp))
                         }

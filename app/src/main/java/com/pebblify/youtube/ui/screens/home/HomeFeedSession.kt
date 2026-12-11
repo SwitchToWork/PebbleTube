@@ -5,7 +5,7 @@ import com.pebblify.youtube.data.local.PlayerPreferences
 import com.pebblify.youtube.data.local.SubscriptionRepository
 import com.pebblify.youtube.data.model.Video
 import com.pebblify.youtube.data.recommendation.FeedExclusions
-import com.pebblify.youtube.data.recommendation.PebbleNeuroEngine
+import com.pebblify.youtube.data.recommendation.FlowNeuroEngine
 import com.pebblify.youtube.data.recommendation.RankTrace
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
@@ -58,7 +58,7 @@ internal class HomeFeedSession(
         )
 
     suspend fun feedExclusions(): FeedExclusions =
-        runCatching { PebbleNeuroEngine.feedExclusions() }
+        runCatching { FlowNeuroEngine.feedExclusions() }
             .getOrDefault(FeedExclusions.NONE)
             .hidingChannels(subscriptionScope().hidden)
 

@@ -43,8 +43,8 @@ import com.pebblify.youtube.ui.components.PlayingWaveform
 import com.pebblify.youtube.ui.components.layout.navigation.LocalMediaNavigator
 import com.pebblify.youtube.ui.components.shared.ChannelAvatarImage
 import com.pebblify.youtube.ui.components.shared.ChannelOrganizeTarget
-import com.pebblify.youtube.ui.components.shared.PebbleSubscribeButton
-import com.pebblify.youtube.ui.components.shared.PebbleSubscribeButtonSize
+import com.pebblify.youtube.ui.components.shared.FlowSubscribeButton
+import com.pebblify.youtube.ui.components.shared.FlowSubscribeButtonSize
 import com.pebblify.youtube.ui.components.shared.rememberChannelOrganizeActions
 import com.pebblify.youtube.ui.components.shared.videoMetadataLine
 import com.pebblify.youtube.ui.theme.PlayerScrimContent
@@ -123,13 +123,13 @@ internal fun ShortsMetadataOverlay(
                                 },
                             isSubscribed = isSubscribed,
                         )
-                    PebbleSubscribeButton(
+                    FlowSubscribeButton(
                         isSubscribed = isSubscribed,
                         onSubscribeClick = onSubscribeToggle,
                         onUnsubscribeClick = onSubscribeToggle,
                         isNotificationsEnabled = isNotificationsEnabled,
                         onNotificationChange = onNotificationChange,
-                        size = PebbleSubscribeButtonSize.Compact,
+                        size = FlowSubscribeButtonSize.Compact,
                         showSubscribedLabel = false,
                         onAddNote = organize.onAddNote,
                         onManageGroups = organize.onManageGroups,

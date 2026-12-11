@@ -25,8 +25,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
-import com.pebblify.youtube.ui.components.shared.PebbleConnectedToggleGroup
-import com.pebblify.youtube.ui.components.shared.PebbleToggleOption
+import com.pebblify.youtube.ui.components.shared.FlowConnectedToggleGroup
+import com.pebblify.youtube.ui.components.shared.FlowToggleOption
 
 /** What the side pane beside the wide player shows. */
 internal enum class PlayerSidePaneTab { UP_NEXT, LYRICS }
@@ -56,15 +56,15 @@ internal fun PlayerSidePane(
                 modifier = Modifier.fillMaxWidth().padding(start = 12.dp, top = 12.dp, end = 4.dp, bottom = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                PebbleConnectedToggleGroup(
+                FlowConnectedToggleGroup(
                     options =
                         listOf(
-                            PebbleToggleOption(
+                            FlowToggleOption(
                                 PlayerSidePaneTab.UP_NEXT,
                                 stringResource(R.string.music_player_tab_up_next),
                                 PebblifyIcons.Queue,
                             ),
-                            PebbleToggleOption(
+                            FlowToggleOption(
                                 PlayerSidePaneTab.LYRICS,
                                 stringResource(R.string.music_player_tab_lyrics),
                                 PebblifyIcons.Lyrics,

@@ -30,7 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pebblify.youtube.R
 import com.pebblify.youtube.sync2.live.ConsentAnswer
-import com.pebblify.youtube.ui.components.shared.PebbleTubeSheetHeader
+import com.pebblify.youtube.ui.components.shared.FlowSheetHeader
 import com.pebblify.youtube.ui.components.shared.quickactions.QuickActionsSheet
 
 private val SheetPadding = 16.dp
@@ -130,7 +130,7 @@ internal fun PlayOnContent(
     val failed by viewModel.failed.collectAsStateWithLifecycle()
     // Reads the players while the sheet shows, on each change rather than on a timer.
     LaunchedEffect(viewModel) { viewModel.watch() }
-    PebbleTubeSheetHeader(
+    FlowSheetHeader(
         title = stringResource(R.string.play_on_title),
         onClose = null,
         showDragHandle = false,

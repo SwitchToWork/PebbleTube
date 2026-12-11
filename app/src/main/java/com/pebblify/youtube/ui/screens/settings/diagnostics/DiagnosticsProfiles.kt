@@ -22,7 +22,7 @@ import com.pebblify.youtube.data.profile.ProfileRegistryState
 import com.pebblify.youtube.data.profile.displayName
 import com.pebblify.youtube.ui.components.profiles.ProfileAvatar
 import com.pebblify.youtube.ui.components.settings.SettingsListScope
-import com.pebblify.youtube.ui.components.shared.PebbleTubeNavRow
+import com.pebblify.youtube.ui.components.shared.FlowNavRow
 
 /** Debug builds only, until the Profiles screens arrive: add, switch to and delete profiles. Kept out of settings search. */
 internal fun SettingsListScope.debugProfiles(
@@ -39,7 +39,7 @@ internal fun SettingsListScope.debugProfiles(
         state.profiles.forEach { profile ->
             val running = profile.id == runningId
             row("diagnostics.profiles.${profile.id}") { shape ->
-                PebbleTubeNavRow(
+                FlowNavRow(
                     title = profile.displayName(LocalContext.current),
                     supportingText =
                         stringResource(
@@ -65,7 +65,7 @@ internal fun SettingsListScope.debugProfiles(
         }
         if (state.profiles.size < ProfileRegistry.MAX_PROFILES) {
             row("diagnostics.profiles.add") { shape ->
-                PebbleTubeNavRow(
+                FlowNavRow(
                     title = stringResource(R.string.diagnostics_profile_add),
                     onClick = onAdd,
                     leadingIcon = Icons.Filled.PersonAdd,
@@ -75,7 +75,7 @@ internal fun SettingsListScope.debugProfiles(
             }
             row("diagnostics.profiles.photo") { shape ->
                 val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> uri?.let(onPhoto) }
-                PebbleTubeNavRow(
+                FlowNavRow(
                     title = stringResource(R.string.diagnostics_profile_photo),
                     onClick = { picker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
                     leadingIcon = PebblifyIcons.AddAPhoto,
@@ -84,7 +84,7 @@ internal fun SettingsListScope.debugProfiles(
                 )
             }
             row("diagnostics.profiles.add_copy") { shape ->
-                PebbleTubeNavRow(
+                FlowNavRow(
                     title = stringResource(R.string.diagnostics_profile_add_copy),
                     supportingText = stringResource(R.string.diagnostics_profile_add_copy_summary),
                     onClick = onAddCopy,

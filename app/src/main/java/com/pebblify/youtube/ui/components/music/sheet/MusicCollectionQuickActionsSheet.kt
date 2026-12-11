@@ -22,7 +22,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pebblify.youtube.R
 import com.pebblify.youtube.ui.components.layout.navigation.LocalMediaNavigator
 import com.pebblify.youtube.ui.components.shared.ArtworkThumbnail
-import com.pebblify.youtube.ui.components.shared.PebbleTubeNavRow
+import com.pebblify.youtube.ui.components.shared.FlowNavRow
 import com.pebblify.youtube.ui.components.shared.quickactions.QuickActionRow
 import com.pebblify.youtube.ui.components.shared.quickactions.QuickActionsDefaults
 import com.pebblify.youtube.ui.components.shared.quickactions.QuickActionsGroup
@@ -96,7 +96,7 @@ fun MusicCollectionQuickActionsSheet(
             rows =
                 listOf(
                     QuickActionRow("library") { shape ->
-                        PebbleTubeNavRow(
+                        FlowNavRow(
                             title = if (isSaved) savedLabel else stringResource(R.string.add_to_library),
                             leadingIcon = if (isSaved) PebblifyIcons.Bookmark else PebblifyIcons.Bookmark,
                             onClick = { viewModel.toggleSaved(item, announce) },
@@ -110,7 +110,7 @@ fun MusicCollectionQuickActionsSheet(
                         sheet.close()
                     },
                     QuickActionRow("open") { shape ->
-                        PebbleTubeNavRow(
+                        FlowNavRow(
                             title = stringResource(R.string.open),
                             leadingIcon = Icons.AutoMirrored.Filled.OpenInNew,
                             onClick = {

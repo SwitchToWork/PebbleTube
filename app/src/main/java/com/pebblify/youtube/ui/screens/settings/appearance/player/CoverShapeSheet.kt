@@ -44,7 +44,7 @@ import com.pebblify.youtube.R
 import com.pebblify.youtube.data.local.CoverShape
 import com.pebblify.youtube.ui.components.musicplayer.mini.coverPolygon
 import com.pebblify.youtube.ui.components.musicplayer.mini.coverShapeLabel
-import com.pebblify.youtube.ui.components.shared.PebbleTubeSheetHeader
+import com.pebblify.youtube.ui.components.shared.FlowSheetHeader
 import com.pebblify.youtube.ui.components.shared.rememberFlowSheetState
 
 private val ShapeSize = 52.dp
@@ -70,7 +70,7 @@ internal fun CoverShapeSheet(
         sheetState = rememberFlowSheetState(),
         containerColor = MaterialTheme.colorScheme.surface,
     ) {
-        PebbleTubeSheetHeader(title = title, subtitle = subtitle, onClose = onDismiss, showDragHandle = false)
+        FlowSheetHeader(title = title, subtitle = subtitle, onClose = onDismiss, showDragHandle = false)
         LazyVerticalGrid(
             columns = GridCells.Adaptive(CellMinWidth),
             contentPadding =

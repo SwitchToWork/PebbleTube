@@ -2,11 +2,6 @@ package com.pebblify.youtube.ui.components.layout.navigation
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -20,7 +15,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsetsSides
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -161,15 +155,12 @@ internal fun PebbleNavBar(
                         )
                     },
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(SLOT_GAP),
+            horizontalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             content(if (scrubbing) previewIndex else selectedIndex)
         }
     }
 }
-
-/** The gap between tabs. The travelling pill is sized and offset from this, so it must be one value. */
-private val SLOT_GAP = 2.dp
 
 /** How far a drag must travel, in slots, before it counts as a step rather than a wobble. */
 private const val SCRUB_THRESHOLD = 0.35f

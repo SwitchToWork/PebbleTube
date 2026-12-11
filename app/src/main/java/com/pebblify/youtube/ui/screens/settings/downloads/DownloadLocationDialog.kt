@@ -19,9 +19,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.pebblify.youtube.R
-import com.pebblify.youtube.ui.components.shared.PebbleAlertDialog
-import com.pebblify.youtube.ui.components.shared.PebbleTubeNavRow
-import com.pebblify.youtube.ui.components.shared.PebbleSelectionRow
+import com.pebblify.youtube.ui.components.shared.FlowAlertDialog
+import com.pebblify.youtube.ui.components.shared.FlowNavRow
+import com.pebblify.youtube.ui.components.shared.FlowSelectionRow
 
 /**
  * Where a kind of download is saved: the default folder, a preset, a folder picked with the system
@@ -57,7 +57,7 @@ internal fun DownloadLocationDialog(
         }
     val selected = current?.takeUnless { it == defaultPath }
 
-    PebbleAlertDialog(
+    FlowAlertDialog(
         onDismissRequest = onDismiss,
         title = {
             Text(
@@ -70,7 +70,7 @@ internal fun DownloadLocationDialog(
             Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                 Text(stringResource(R.string.location_dialog_subtitle))
                 presets.forEach { (path, label, supporting) ->
-                    PebbleSelectionRow(
+                    FlowSelectionRow(
                         title = label,
                         supportingText = supporting,
                         selected = selected == path,
@@ -82,7 +82,7 @@ internal fun DownloadLocationDialog(
                     )
                 }
                 onBrowse?.let { browse ->
-                    PebbleTubeNavRow(
+                    FlowNavRow(
                         title = stringResource(R.string.location_custom_saf_label),
                         supportingText = stringResource(R.string.location_custom_saf_desc),
                         leadingIcon = PebblifyIcons.CreateNewFolder,
@@ -90,7 +90,7 @@ internal fun DownloadLocationDialog(
                         onClick = browse,
                     )
                 }
-                PebbleTubeNavRow(
+                FlowNavRow(
                     title = stringResource(R.string.location_custom_manual_label),
                     supportingText = stringResource(R.string.location_custom_manual_desc),
                     leadingIcon = PebblifyIcons.Edit,
@@ -110,7 +110,7 @@ private fun ManualPathDialog(
     onDismiss: () -> Unit,
 ) {
     var path by rememberSaveable { mutableStateOf(initial) }
-    PebbleAlertDialog(
+    FlowAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.location_manual_dialog_title)) },
         text = {

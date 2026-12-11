@@ -27,7 +27,7 @@ import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.data.model.Channel
 import com.pebblify.youtube.ui.components.shared.ChannelAvatarImage
 import com.pebblify.youtube.ui.components.shared.ChannelGroupBadge
-import com.pebblify.youtube.ui.components.shared.PebbleSubscribeButton
+import com.pebblify.youtube.ui.components.shared.FlowSubscribeButton
 import com.pebblify.youtube.ui.components.shared.rememberChannelOrganizeActions
 import com.pebblify.youtube.ui.components.shared.toOrganizeTarget
 
@@ -112,7 +112,7 @@ internal fun SubscriptionManagerItem(
 
         Spacer(modifier = Modifier.width(TitleActionSpacing))
 
-        PebbleSubscribeButton(
+        FlowSubscribeButton(
             isSubscribed = true,
             onSubscribeClick = {},
             isNotificationsEnabled = isNotificationsEnabled,

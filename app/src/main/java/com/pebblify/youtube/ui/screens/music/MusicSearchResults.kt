@@ -29,7 +29,7 @@ import com.pebblify.youtube.ui.components.music.item.MusicCollectionRow
 import com.pebblify.youtube.ui.components.music.item.MusicVideoCard
 import com.pebblify.youtube.ui.components.music.search.searchSummaryTitle
 import com.pebblify.youtube.ui.components.music.section.MusicShelf
-import com.pebblify.youtube.ui.components.shared.PebbleFeedProgress
+import com.pebblify.youtube.ui.components.shared.FlowFeedProgress
 import com.pebblify.youtube.ui.theme.Dimensions
 
 private val VideoGridMinCellWidth = 160.dp
@@ -150,7 +150,7 @@ internal fun MusicSearchVideoGrid(
             item(key = "continuation", span = { GridItemSpan(maxLineSpan) }) {
                 LaunchedEffect(Unit) { actions.onLoadMore() }
                 if (isMoreLoading) {
-                    PebbleFeedProgress()
+                    FlowFeedProgress()
                 }
             }
         }
@@ -218,7 +218,7 @@ private fun LazyListScope.continuationItem(
     item(key = "continuation") {
         LaunchedEffect(Unit) { onLoadMore() }
         if (isMoreLoading) {
-            PebbleFeedProgress()
+            FlowFeedProgress()
         }
     }
 }

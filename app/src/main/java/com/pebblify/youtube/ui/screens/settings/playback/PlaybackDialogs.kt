@@ -24,8 +24,8 @@ import com.pebblify.youtube.player.crossfade.CrossfadePolicy
 import com.pebblify.youtube.player.crossfade.PauseFadePolicy
 import com.pebblify.youtube.player.crossfade.TrackGapPolicy
 import com.pebblify.youtube.player.stream.CaptionTrackResolver
-import com.pebblify.youtube.ui.components.shared.PebbleChoice
-import com.pebblify.youtube.ui.components.shared.PebbleChoiceDialog
+import com.pebblify.youtube.ui.components.shared.FlowChoice
+import com.pebblify.youtube.ui.components.shared.FlowChoiceDialog
 import com.pebblify.youtube.utils.LanguageCatalog
 import com.pebblify.youtube.utils.formatMultiplierLabel
 import java.text.NumberFormat
@@ -44,10 +44,10 @@ internal fun PlaybackDialogs(
     when (dialog) {
         PlaybackDialog.AUTOPLAY_COUNTDOWN -> {
             val seconds by viewModel.autoplayCountdown.collectAsStateWithLifecycle()
-            PebbleChoiceDialog(
+            FlowChoiceDialog(
                 title = stringResource(R.string.player_settings_autoplay_countdown_title),
                 description = stringResource(R.string.player_settings_autoplay_countdown_dialog_body),
-                options = AutoplayCountdownOptions.map { PebbleChoice(it, countdownLabel(it)) },
+                options = AutoplayCountdownOptions.map { FlowChoice(it, countdownLabel(it)) },
                 selected = seconds,
                 onSelect = viewModel::setAutoplayCountdown,
                 onDismiss = onDismiss,
@@ -56,9 +56,9 @@ internal fun PlaybackDialogs(
 
         PlaybackDialog.LONG_PRESS_SPEED -> {
             val speed by viewModel.longPressSpeed.collectAsStateWithLifecycle()
-            PebbleChoiceDialog(
+            FlowChoiceDialog(
                 title = stringResource(R.string.player_appearance_long_press_speed_title),
-                options = LongPressSpeedOptions.map { PebbleChoice(it, longPressSpeedLabel(it)) },
+                options = LongPressSpeedOptions.map { FlowChoice(it, longPressSpeedLabel(it)) },
                 selected = if (speed <= 0f) 0f else speed,
                 onSelect = viewModel::setLongPressSpeed,
                 onDismiss = onDismiss,
@@ -67,10 +67,10 @@ internal fun PlaybackDialogs(
 
         PlaybackDialog.DOUBLE_TAP_SEEK -> {
             val seconds by viewModel.doubleTapSeek.collectAsStateWithLifecycle()
-            PebbleChoiceDialog(
+            FlowChoiceDialog(
                 title = stringResource(R.string.player_settings_double_tap_seek_dialog_title),
                 description = stringResource(R.string.player_settings_double_tap_seek_dialog_body),
-                options = DoubleTapSeekOptions.map { PebbleChoice(it, doubleTapSeekLabel(it)) },
+                options = DoubleTapSeekOptions.map { FlowChoice(it, doubleTapSeekLabel(it)) },
                 selected = seconds,
                 onSelect = viewModel::setDoubleTapSeek,
                 onDismiss = onDismiss,
@@ -79,10 +79,10 @@ internal fun PlaybackDialogs(
 
         PlaybackDialog.SPEED_SWIPE_SIDE -> {
             val side by viewModel.speedSwipeSide.collectAsStateWithLifecycle()
-            PebbleChoiceDialog(
+            FlowChoiceDialog(
                 title = stringResource(R.string.player_settings_speed_swipe),
                 description = stringResource(R.string.player_settings_speed_swipe_dialog_body),
-                options = SpeedSwipeSide.entries.map { PebbleChoice(it, speedSwipeSideLabel(it)) },
+                options = SpeedSwipeSide.entries.map { FlowChoice(it, speedSwipeSideLabel(it)) },
                 selected = side,
                 onSelect = viewModel::setSpeedSwipeSide,
                 onDismiss = onDismiss,
@@ -91,9 +91,9 @@ internal fun PlaybackDialogs(
 
         PlaybackDialog.AUDIO_BAR_TAP -> {
             val tap by viewModel.audioBarTap.collectAsStateWithLifecycle()
-            PebbleChoiceDialog(
+            FlowChoiceDialog(
                 title = stringResource(R.string.player_settings_audio_bar_tap_title),
-                options = AudioBarTap.entries.map { PebbleChoice(it, audioBarTapLabel(it), audioBarTapDetail(it)) },
+                options = AudioBarTap.entries.map { FlowChoice(it, audioBarTapLabel(it), audioBarTapDetail(it)) },
                 selected = tap,
                 onSelect = viewModel::setAudioBarTap,
                 onDismiss = onDismiss,
@@ -102,10 +102,10 @@ internal fun PlaybackDialogs(
 
         PlaybackDialog.SPEED_SWIPE_STEP -> {
             val step by viewModel.speedSwipeStep.collectAsStateWithLifecycle()
-            PebbleChoiceDialog(
+            FlowChoiceDialog(
                 title = stringResource(R.string.player_settings_speed_swipe_step),
                 description = stringResource(R.string.player_settings_speed_swipe_step_dialog_body),
-                options = SPEED_SWIPE_STEPS.map { PebbleChoice(it, formatMultiplierLabel(it)) },
+                options = SPEED_SWIPE_STEPS.map { FlowChoice(it, formatMultiplierLabel(it)) },
                 selected = step,
                 onSelect = viewModel::setSpeedSwipeStep,
                 onDismiss = onDismiss,
@@ -125,12 +125,12 @@ internal fun PlaybackDialogs(
 
         PlaybackDialog.AUDIO_LANGUAGE -> {
             val code by viewModel.audioLanguage.collectAsStateWithLifecycle()
-            PebbleChoiceDialog(
+            FlowChoiceDialog(
                 title = stringResource(R.string.player_settings_audio_language_dialog_title),
                 description = stringResource(R.string.player_settings_audio_language_dialog_body),
                 options =
                     listOf(
-                        PebbleChoice(
+                        FlowChoice(
                             PlaybackSettingsViewModel.ORIGINAL_AUDIO,
                             stringResource(R.string.player_settings_audio_original),
                             stringResource(R.string.player_settings_audio_original_desc),
@@ -144,12 +144,12 @@ internal fun PlaybackDialogs(
 
         PlaybackDialog.SUBTITLE_LANGUAGE -> {
             val code by viewModel.subtitleLanguage.collectAsStateWithLifecycle()
-            PebbleChoiceDialog(
+            FlowChoiceDialog(
                 title = stringResource(R.string.player_settings_subtitle_language_dialog_title),
                 description = stringResource(R.string.player_settings_subtitle_language_dialog_body),
                 options =
                     listOf(
-                        PebbleChoice(
+                        FlowChoice(
                             CaptionTrackResolver.NO_PREFERRED_LANGUAGE,
                             stringResource(R.string.player_settings_subtitle_language_none),
                             stringResource(R.string.player_settings_subtitle_language_none_desc),
@@ -175,9 +175,9 @@ internal fun PlaybackDialogs(
 
         PlaybackDialog.CROSSFADE_DURATION -> {
             val ms by viewModel.crossfadeMs.collectAsStateWithLifecycle()
-            PebbleChoiceDialog(
+            FlowChoiceDialog(
                 title = stringResource(R.string.settings_crossfade_duration_title),
-                options = CrossfadePolicy.DURATIONS_MS.map { PebbleChoice(it, crossfadeDurationLabel(it)) },
+                options = CrossfadePolicy.DURATIONS_MS.map { FlowChoice(it, crossfadeDurationLabel(it)) },
                 selected = ms.toLong(),
                 onSelect = viewModel::setCrossfadeMs,
                 onDismiss = onDismiss,
@@ -187,9 +187,9 @@ internal fun PlaybackDialogs(
 
         PlaybackDialog.CROSSFADE_CURVE -> {
             val curve by viewModel.crossfadeCurve.collectAsStateWithLifecycle()
-            PebbleChoiceDialog(
+            FlowChoiceDialog(
                 title = stringResource(R.string.settings_crossfade_curve_title),
-                options = CrossfadeCurve.entries.map { PebbleChoice(it, crossfadeCurveLabel(it), crossfadeCurveDetail(it)) },
+                options = CrossfadeCurve.entries.map { FlowChoice(it, crossfadeCurveLabel(it), crossfadeCurveDetail(it)) },
                 selected = curve,
                 onSelect = viewModel::setCrossfadeCurve,
                 onDismiss = onDismiss,
@@ -200,9 +200,9 @@ internal fun PlaybackDialogs(
 
         PlaybackDialog.PAUSE_FADE_DURATION -> {
             val ms by viewModel.pauseFadeMs.collectAsStateWithLifecycle()
-            PebbleChoiceDialog(
+            FlowChoiceDialog(
                 title = stringResource(R.string.settings_pause_fade_duration_title),
-                options = PauseFadePolicy.DURATIONS_MS.map { PebbleChoice(it, pauseFadeDurationLabel(it)) },
+                options = PauseFadePolicy.DURATIONS_MS.map { FlowChoice(it, pauseFadeDurationLabel(it)) },
                 selected = ms.toLong(),
                 onSelect = viewModel::setPauseFadeMs,
                 onDismiss = onDismiss,
@@ -212,9 +212,9 @@ internal fun PlaybackDialogs(
 
         PlaybackDialog.TRACK_GAP -> {
             val ms by viewModel.trackGapMs.collectAsStateWithLifecycle()
-            PebbleChoiceDialog(
+            FlowChoiceDialog(
                 title = stringResource(R.string.settings_track_gap_title),
-                options = TrackGapPolicy.DURATIONS_MS.map { PebbleChoice(it, trackGapLabel(it)) },
+                options = TrackGapPolicy.DURATIONS_MS.map { FlowChoice(it, trackGapLabel(it)) },
                 selected = ms.toLong(),
                 onSelect = viewModel::setTrackGapMs,
                 onDismiss = onDismiss,
@@ -270,13 +270,13 @@ private fun crossfadeCurveDetail(curve: CrossfadeCurve): String =
     )
 
 @Composable
-private fun languageChoices(): List<PebbleChoice<String>> =
+private fun languageChoices(): List<FlowChoice<String>> =
     remember {
         LanguageCatalog.codes
             .map { code ->
                 val localized = LanguageCatalog.displayName(code)
                 val native = LanguageCatalog.nativeName(code)
-                PebbleChoice(code, localized, native.takeIf { it != localized })
+                FlowChoice(code, localized, native.takeIf { it != localized })
             }.sortedBy { it.label }
     }
 
@@ -292,14 +292,14 @@ private fun ShortsModeDialog(
     val mode by viewModel.shortsPlaybackMode.collectAsStateWithLifecycle()
     val seconds by viewModel.shortsAutoScrollSeconds.collectAsStateWithLifecycle()
     var draft by remember(seconds) { mutableFloatStateOf(seconds.toFloat()) }
-    PebbleChoiceDialog(
+    FlowChoiceDialog(
         title = stringResource(R.string.player_settings_shorts_playback_mode_dialog_title),
         description = stringResource(R.string.player_settings_shorts_playback_mode_dialog_body),
         options =
             listOf(
-                PebbleChoice(ShortsPlaybackModes.LOOP, stringResource(R.string.player_settings_shorts_playback_mode_loop)),
-                PebbleChoice(ShortsPlaybackModes.AUTO_NEXT, stringResource(R.string.player_settings_shorts_playback_mode_auto_next)),
-                PebbleChoice(ShortsPlaybackModes.AUTO_INTERVAL, stringResource(R.string.player_settings_shorts_playback_mode_auto_interval)),
+                FlowChoice(ShortsPlaybackModes.LOOP, stringResource(R.string.player_settings_shorts_playback_mode_loop)),
+                FlowChoice(ShortsPlaybackModes.AUTO_NEXT, stringResource(R.string.player_settings_shorts_playback_mode_auto_next)),
+                FlowChoice(ShortsPlaybackModes.AUTO_INTERVAL, stringResource(R.string.player_settings_shorts_playback_mode_auto_interval)),
             ),
         selected = mode,
         onSelect = viewModel::setShortsPlaybackMode,

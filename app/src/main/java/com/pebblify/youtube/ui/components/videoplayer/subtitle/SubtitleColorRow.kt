@@ -27,8 +27,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
-import com.pebblify.youtube.ui.components.shared.PebbleColorSwatch
-import com.pebblify.youtube.ui.components.shared.PebbleColorSwatchDefaults
+import com.pebblify.youtube.ui.components.shared.FlowColorSwatch
+import com.pebblify.youtube.ui.components.shared.FlowColorSwatchDefaults
 
 /**
  * A labelled row of colour swatches ending in a custom one. The custom swatch wears the chosen
@@ -51,7 +51,7 @@ internal fun SubtitleColorRow(
         Text(label, style = MaterialTheme.typography.labelLarge)
         LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             items(swatches) { color ->
-                PebbleColorSwatch(
+                FlowColorSwatch(
                     color = color.copy(alpha = alpha),
                     selected = !isOff && sameRgb(selected, color),
                     onClick = { onSelect(color) },
@@ -59,7 +59,7 @@ internal fun SubtitleColorRow(
             }
             item {
                 if (isCustom) {
-                    PebbleColorSwatch(color = selected.copy(alpha = alpha), selected = true, onClick = onCustom)
+                    FlowColorSwatch(color = selected.copy(alpha = alpha), selected = true, onClick = onCustom)
                 } else {
                     CustomSwatch(onClick = onCustom)
                 }
@@ -73,10 +73,10 @@ private fun CustomSwatch(onClick: () -> Unit) {
     Box(
         modifier =
             Modifier
-                .size(PebbleColorSwatchDefaults.Size)
+                .size(FlowColorSwatchDefaults.Size)
                 .clip(CircleShape)
                 .background(MaterialTheme.colorScheme.surfaceContainerHighest)
-                .border(PebbleColorSwatchDefaults.BorderWidth, MaterialTheme.colorScheme.outlineVariant, CircleShape)
+                .border(FlowColorSwatchDefaults.BorderWidth, MaterialTheme.colorScheme.outlineVariant, CircleShape)
                 .selectable(selected = false, role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
@@ -84,7 +84,7 @@ private fun CustomSwatch(onClick: () -> Unit) {
             imageVector = PebblifyIcons.Palette,
             contentDescription = stringResource(R.string.subtitle_custom_color),
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.size(PebbleColorSwatchDefaults.IconSize),
+            modifier = Modifier.size(FlowColorSwatchDefaults.IconSize),
         )
     }
 }

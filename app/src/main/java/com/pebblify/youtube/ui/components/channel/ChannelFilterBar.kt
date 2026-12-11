@@ -42,9 +42,9 @@ import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
 import com.pebblify.youtube.data.local.WatchState
 import com.pebblify.youtube.innertube.pages.channel.ChannelFilterGroup
-import com.pebblify.youtube.ui.components.shared.PebbleDropdownFilterChip
-import com.pebblify.youtube.ui.components.shared.PebbleFilterChip
-import com.pebblify.youtube.ui.components.shared.PebbleTubeSearchField
+import com.pebblify.youtube.ui.components.shared.FlowDropdownFilterChip
+import com.pebblify.youtube.ui.components.shared.FlowFilterChip
+import com.pebblify.youtube.ui.components.shared.FlowSearchField
 
 /**
  * A tab's filter bar. YouTube ships two controls here and they are not interchangeable: a sort menu
@@ -73,7 +73,7 @@ internal fun ChannelFilterBar(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (searchActive && showListControls) {
-            PebbleTubeSearchField(
+            FlowSearchField(
                 query = searchQuery,
                 onQueryChange = onSearchQueryChange,
                 placeholder = stringResource(R.string.channel_search_hint),
@@ -129,7 +129,7 @@ internal fun ChannelFilterBar(
                         )
                     } else {
                         val option = group.options[optionIndex]
-                        PebbleFilterChip(
+                        FlowFilterChip(
                             label = option.label,
                             selected = optionIndex == chosen,
                             onClick = { onFilterSelected(groupIndex, optionIndex) },
@@ -139,7 +139,7 @@ internal fun ChannelFilterBar(
                 if (watchState != null) {
                     items(items = WATCH_CHIPS, key = { (state, _) -> "watch_${state.name.lowercase()}" }) { (state, label) ->
                         val chosen = watchState == state
-                        PebbleFilterChip(
+                        FlowFilterChip(
                             label = stringResource(label),
                             selected = chosen,
                             onClick = { onWatchStateChange(if (chosen) WatchState.ANY else state) },
@@ -176,7 +176,7 @@ private fun ChannelFilterDropdown(
             .orEmpty()
 
     Box {
-        PebbleDropdownFilterChip(
+        FlowDropdownFilterChip(
             label = label,
             selected = selectedIndex >= 0,
             onClick = { expanded = true },

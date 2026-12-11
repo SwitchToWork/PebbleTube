@@ -1,7 +1,7 @@
 package com.pebblify.youtube.data.music.moved
 
 import android.util.Log
-import com.pebblify.youtube.PebbleApplication
+import com.pebblify.youtube.FlowApplication
 import com.pebblify.youtube.innertube.YouTube
 import com.pebblify.youtube.innertube.models.SongItem
 import com.pebblify.youtube.innertube.models.response.PlayerResponse
@@ -19,7 +19,7 @@ internal object MovedSongs {
     private const val TAG = "MovedSongs"
 
     private val asked: MutableSet<String> = ConcurrentHashMap.newKeySet()
-    private val aliases by lazy { MovedSongAliases(PebbleApplication.appContext) }
+    private val aliases by lazy { MovedSongAliases(FlowApplication.appContext) }
 
     /** The new id saved for [oldId] within the last [MovedSongAlias.MAX_AGE_MS]. */
     suspend fun knownTarget(

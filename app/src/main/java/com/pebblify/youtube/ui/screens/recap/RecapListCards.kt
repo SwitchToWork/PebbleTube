@@ -23,7 +23,7 @@ import com.pebblify.youtube.data.stats.RankedKind
 import com.pebblify.youtube.data.stats.VideoRecap
 import com.pebblify.youtube.data.stats.ViewFormat
 import com.pebblify.youtube.ui.components.layout.navigation.LocalMediaNavigator
-import com.pebblify.youtube.ui.components.shared.PebbleSegmentedGap
+import com.pebblify.youtube.ui.components.shared.FlowSegmentedGap
 import com.pebblify.youtube.ui.components.shared.flowArtistShape
 import com.pebblify.youtube.ui.components.shared.flowRowGroupShape
 import com.pebblify.youtube.ui.components.stats.StatBigNumber
@@ -63,7 +63,7 @@ private fun RankedRows(
     value: @Composable (RankedItem) -> String,
 ) {
     val navigator = LocalMediaNavigator.current
-    Column(verticalArrangement = Arrangement.spacedBy(PebbleSegmentedGap)) {
+    Column(verticalArrangement = Arrangement.spacedBy(FlowSegmentedGap)) {
         items.forEachIndexed { index, item ->
             val link = item.link()
             StatRankRow(

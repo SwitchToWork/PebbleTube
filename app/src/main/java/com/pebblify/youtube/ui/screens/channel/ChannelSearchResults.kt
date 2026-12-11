@@ -25,8 +25,8 @@ import com.pebblify.youtube.data.model.Video
 import com.pebblify.youtube.ui.components.PlaylistCard
 import com.pebblify.youtube.ui.components.PlaylistCardLayout
 import com.pebblify.youtube.ui.components.rememberFeedGridLayout
-import com.pebblify.youtube.ui.components.shared.PebbleEmptyState
-import com.pebblify.youtube.ui.components.shared.PebbleLoadingIndicator
+import com.pebblify.youtube.ui.components.shared.FlowEmptyState
+import com.pebblify.youtube.ui.components.shared.FlowLoadingIndicator
 import com.pebblify.youtube.ui.components.shared.card.MediaVideoCard
 import com.pebblify.youtube.ui.components.shared.rememberFeedGridPlan
 
@@ -50,7 +50,7 @@ internal fun ChannelSearchResults(
                         .fillMaxSize()
                         .padding(top = topInset),
                 contentAlignment = Alignment.Center,
-            ) { PebbleLoadingIndicator() }
+            ) { FlowLoadingIndicator() }
         }
 
         uiState.searchErrorLog != null -> {
@@ -77,7 +77,7 @@ internal fun ChannelSearchResults(
                         .padding(top = topInset),
                 contentAlignment = Alignment.Center,
             ) {
-                PebbleEmptyState(title = stringResource(R.string.channel_search_no_results, uiState.searchQuery))
+                FlowEmptyState(title = stringResource(R.string.channel_search_no_results, uiState.searchQuery))
             }
         }
 

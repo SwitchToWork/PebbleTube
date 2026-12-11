@@ -3,7 +3,7 @@ package com.pebblify.youtube.data.local
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import com.pebblify.youtube.ui.theme.CustomTheme
-import com.pebblify.youtube.ui.theme.PebblePalettes
+import com.pebblify.youtube.ui.theme.FlowPalettes
 import com.pebblify.youtube.ui.theme.PaletteColors
 import com.pebblify.youtube.ui.theme.ThemeVariant
 import com.pebblify.youtube.ui.theme.mixColors
@@ -207,7 +207,7 @@ internal fun legacyCustomTheme(
     name: String,
 ): CustomTheme {
     fun palette(variant: ThemeVariant): PaletteColors {
-        val fallback = PebblePalettes.default.colorsFor(variant)
+        val fallback = FlowPalettes.default.colorsFor(variant)
         val roles = stored[variant].orEmpty()
 
         fun role(

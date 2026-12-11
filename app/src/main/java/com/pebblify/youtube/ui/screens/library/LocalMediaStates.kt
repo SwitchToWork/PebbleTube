@@ -26,7 +26,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
-import com.pebblify.youtube.ui.components.shared.PebbleEmptyState
+import com.pebblify.youtube.ui.components.shared.FlowEmptyState
 
 private const val ACTION_WIDTH_FRACTION = 0.6f
 
@@ -38,7 +38,7 @@ internal fun LocalMediaPermissionState(
     onGrant: () -> Unit,
     onOpenSettings: () -> Unit,
 ) {
-    PebbleEmptyState(
+    FlowEmptyState(
         title = stringResource(R.string.local_media_permission_title),
         subtitle = stringResource(if (canAsk) R.string.local_media_permission_body else R.string.local_permission_denied_body),
         icon = PebblifyIcons.Library,

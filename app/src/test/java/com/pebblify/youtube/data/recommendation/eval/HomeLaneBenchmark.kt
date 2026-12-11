@@ -9,7 +9,7 @@ package com.pebblify.youtube.data.recommendation.eval
 
 import com.pebblify.youtube.data.model.Video
 import com.pebblify.youtube.data.recommendation.FeedExclusions
-import com.pebblify.youtube.data.recommendation.PebbleNeuroEngine
+import com.pebblify.youtube.data.recommendation.FlowNeuroEngine
 import com.pebblify.youtube.data.recommendation.GraphSeedInput
 import com.pebblify.youtube.data.recommendation.GraphSeedSelector
 import com.pebblify.youtube.data.recommendation.GraphSeedSource
@@ -138,7 +138,7 @@ internal object HomeLaneBenchmark {
         return (guitar + comedy).sortedByDescending { it.timestamp }
     }
 
-    private suspend fun PebbleNeuroEngine.watchHistory() =
+    private suspend fun FlowNeuroEngine.watchHistory() =
         with(NeuroLearningBenchmark) {
             for (i in 0 until 38) watch(comedy(i), 0.45f)
             watch(guitar(0), 1f)

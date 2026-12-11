@@ -24,10 +24,10 @@ import com.pebblify.youtube.data.recommendation.NeuroTopicCatalog
 import com.pebblify.youtube.ui.components.settings.SettingsPage
 import com.pebblify.youtube.ui.components.settings.SettingsTabs
 import com.pebblify.youtube.ui.components.settings.notice
-import com.pebblify.youtube.ui.components.shared.PebbleConnectedToggleGroup
-import com.pebblify.youtube.ui.components.shared.PebblePillChip
-import com.pebblify.youtube.ui.components.shared.PebblePillSection
-import com.pebblify.youtube.ui.components.shared.PebbleToggleOption
+import com.pebblify.youtube.ui.components.shared.FlowConnectedToggleGroup
+import com.pebblify.youtube.ui.components.shared.FlowPillChip
+import com.pebblify.youtube.ui.components.shared.FlowPillSection
+import com.pebblify.youtube.ui.components.shared.FlowToggleOption
 import com.pebblify.youtube.ui.components.topicCategoryIcon
 import com.pebblify.youtube.ui.components.topicCategoryNameRes
 import com.pebblify.youtube.ui.screens.settings.index.TopicsIndex
@@ -57,15 +57,15 @@ internal fun TopicPreferencesScreen(
         onBack = onBack,
         highlight = highlight,
         header = {
-            PebbleConnectedToggleGroup(
+            FlowConnectedToggleGroup(
                 options =
                     listOf(
-                        PebbleToggleOption(
+                        FlowToggleOption(
                             SettingsTabs.TOPICS_INTERESTS,
                             stringResource(R.string.settings_topics_tab_interests),
                             PebblifyIcons.Heart,
                         ),
-                        PebbleToggleOption(
+                        FlowToggleOption(
                             SettingsTabs.TOPICS_BLOCKED,
                             stringResource(R.string.settings_topics_tab_blocked),
                             PebblifyIcons.Block,
@@ -112,14 +112,14 @@ internal fun TopicPreferencesScreen(
             notice("topics.interests.notice", text = { stringResource(R.string.your_interests_desc) }, icon = Icons.Filled.TipsAndUpdates)
             NeuroTopicCatalog.TOPIC_CATEGORIES.forEach { category ->
                 item("topics.category.${category.name}") {
-                    PebblePillSection(
+                    FlowPillSection(
                         title = stringResource(topicCategoryNameRes(category.name)),
                         icon = topicCategoryIcon(category.icon),
                         selectedCount = category.topics.count(interests::contains),
                         modifier = Modifier.padding(vertical = SectionVerticalPadding),
                     ) {
                         category.topics.forEach { topic ->
-                            PebblePillChip(label = topic, selected = topic in interests, onClick = { viewModel.toggleInterest(topic) })
+                            FlowPillChip(label = topic, selected = topic in interests, onClick = { viewModel.toggleInterest(topic) })
                         }
                     }
                 }

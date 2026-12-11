@@ -37,10 +37,10 @@ import com.pebblify.youtube.data.local.LocalDataManager.AutoBackupType
 import com.pebblify.youtube.ui.components.settings.SettingsPage
 import com.pebblify.youtube.ui.components.settings.SettingsTabs
 import com.pebblify.youtube.ui.components.settings.notice
-import com.pebblify.youtube.ui.components.shared.PebbleConfirmDialog
-import com.pebblify.youtube.ui.components.shared.PebbleConnectedToggleGroup
-import com.pebblify.youtube.ui.components.shared.PebbleProgressBanner
-import com.pebblify.youtube.ui.components.shared.PebbleToggleOption
+import com.pebblify.youtube.ui.components.shared.FlowConfirmDialog
+import com.pebblify.youtube.ui.components.shared.FlowConnectedToggleGroup
+import com.pebblify.youtube.ui.components.shared.FlowProgressBanner
+import com.pebblify.youtube.ui.components.shared.FlowToggleOption
 import com.pebblify.youtube.ui.utils.rememberDocumentPickerAvailable
 import kotlinx.coroutines.launch
 import java.time.Instant
@@ -79,7 +79,7 @@ internal fun BackupScreen(
     val start: (Boolean) -> Unit = { started -> if (!started) scope.launch { snackbarHostState.showSnackbar(busy) } }
 
     (operation as? BackupOperation.Confirming)?.let { confirming ->
-        PebbleConfirmDialog(
+        FlowConfirmDialog(
             title = stringResource(R.string.master_restore_confirm_title),
             text = confirming.message,
             confirmLabel = stringResource(R.string.master_restore_confirm),
@@ -147,10 +147,10 @@ internal fun BackupScreen(
             severalProfiles = severalProfiles,
             frequencyOptions =
                 listOf(
-                    PebbleToggleOption(AutoBackupFrequency.NONE, stringResource(R.string.auto_backup_frequency_none)),
-                    PebbleToggleOption(AutoBackupFrequency.DAILY, stringResource(R.string.auto_backup_frequency_daily)),
-                    PebbleToggleOption(AutoBackupFrequency.WEEKLY, stringResource(R.string.auto_backup_frequency_weekly)),
-                    PebbleToggleOption(AutoBackupFrequency.MONTHLY, stringResource(R.string.auto_backup_frequency_monthly)),
+                    FlowToggleOption(AutoBackupFrequency.NONE, stringResource(R.string.auto_backup_frequency_none)),
+                    FlowToggleOption(AutoBackupFrequency.DAILY, stringResource(R.string.auto_backup_frequency_daily)),
+                    FlowToggleOption(AutoBackupFrequency.WEEKLY, stringResource(R.string.auto_backup_frequency_weekly)),
+                    FlowToggleOption(AutoBackupFrequency.MONTHLY, stringResource(R.string.auto_backup_frequency_monthly)),
                 ),
             typeLabels =
                 mapOf(
@@ -167,20 +167,20 @@ internal fun BackupScreen(
         snackbarHostState = snackbarHostState,
         header = {
             Column {
-                PebbleConnectedToggleGroup(
+                FlowConnectedToggleGroup(
                     options =
                         listOf(
-                            PebbleToggleOption(
+                            FlowToggleOption(
                                 SettingsTabs.BACKUP_EXPORT,
                                 stringResource(R.string.settings_backup_tab_export),
                                 Icons.Filled.FileUpload,
                             ),
-                            PebbleToggleOption(
+                            FlowToggleOption(
                                 SettingsTabs.BACKUP_IMPORT,
                                 stringResource(R.string.settings_backup_tab_import),
                                 Icons.Filled.FileDownload,
                             ),
-                            PebbleToggleOption(
+                            FlowToggleOption(
                                 SettingsTabs.BACKUP_AUTO,
                                 stringResource(R.string.settings_backup_tab_auto),
                                 PebblifyIcons.Clock,
@@ -191,7 +191,7 @@ internal fun BackupScreen(
                     modifier = Modifier.padding(bottom = HeaderSpacing),
                 )
                 (operation as? BackupOperation.Running)?.let { running ->
-                    PebbleProgressBanner(
+                    FlowProgressBanner(
                         headline = running.headline,
                         current = running.current,
                         total = running.total,

@@ -28,8 +28,8 @@ import com.pebblify.youtube.ui.components.layout.flowBottomContentPadding
 import com.pebblify.youtube.ui.components.shared.FeedGridSkeleton
 import com.pebblify.youtube.ui.components.shared.FeedGridTopPadding
 import com.pebblify.youtube.ui.components.shared.FeedPagingFooter
-import com.pebblify.youtube.ui.components.shared.PebbleEmptyState
-import com.pebblify.youtube.ui.components.shared.PebbleErrorState
+import com.pebblify.youtube.ui.components.shared.FlowEmptyState
+import com.pebblify.youtube.ui.components.shared.FlowErrorState
 import com.pebblify.youtube.ui.components.shared.RetryWhenBackOnline
 import com.pebblify.youtube.ui.components.shared.card.MediaVideoCard
 import com.pebblify.youtube.ui.components.shared.rememberFeedGridPlan
@@ -60,7 +60,7 @@ internal fun CategoryPagedGrid(
             }
 
             refresh is LoadState.Error -> {
-                PebbleErrorState(
+                FlowErrorState(
                     error = stringResource(LoadErrorKind.of(refresh.error).messageRes(R.string.error_failed_to_load_videos)),
                     onRetry = pagingItems::retry,
                     modifier = modifier,
@@ -68,7 +68,7 @@ internal fun CategoryPagedGrid(
             }
 
             refresh.endOfPaginationReached -> {
-                PebbleEmptyState(
+                FlowEmptyState(
                     title = stringResource(R.string.error_no_videos_for_category),
                     modifier = modifier,
                 )

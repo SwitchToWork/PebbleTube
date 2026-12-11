@@ -2,7 +2,7 @@ package com.pebblify.youtube.innertube
 
 import android.net.ConnectivityManager
 import android.util.Log
-import com.pebblify.youtube.PebbleApplication
+import com.pebblify.youtube.FlowApplication
 import com.pebblify.youtube.data.local.PlayerPreferences
 import com.pebblify.youtube.innertube.models.Context
 import com.pebblify.youtube.innertube.models.MediaInfo
@@ -15,7 +15,7 @@ import com.pebblify.youtube.innertube.models.response.NextResponse
 import com.pebblify.youtube.innertube.models.response.PlayerResponse
 import com.pebblify.youtube.innertube.utils.parseCookieString
 import com.pebblify.youtube.innertube.utils.sha1
-import com.pebblify.youtube.network.PebbleRequestLog
+import com.pebblify.youtube.network.FlowRequestLog
 import com.pebblify.youtube.network.SharedConnectionPool
 import io.ktor.client.*
 import io.ktor.client.call.body
@@ -152,7 +152,7 @@ class InnerTube {
             // PERFORMANCE OPTIMIZED: Enhanced network configuration
             engine {
                 config {
-                    PebbleRequestLog.install(this)
+                    FlowRequestLog.install(this)
                     connectionPool(SharedConnectionPool.pool)
 
                     // Faster timeout configurations - fail fast, retry smart
@@ -213,7 +213,7 @@ class InnerTube {
 
     private fun hasActiveNetwork(): Boolean =
         runCatching {
-            PebbleApplication.appContext.getSystemService(ConnectivityManager::class.java)?.activeNetwork != null
+            FlowApplication.appContext.getSystemService(ConnectivityManager::class.java)?.activeNetwork != null
         }.getOrDefault(true)
 
     private fun HttpRequestBuilder.ytClient(
@@ -1241,7 +1241,7 @@ class InnerTube {
                         it?.videoPrimaryInfoRenderer != null
                     }?.videoPrimaryInfoRenderer
 
-            val rytdEnabled = PlayerPreferences(PebbleApplication.appContext).rytdEnabled.first()
+            val rytdEnabled = PlayerPreferences(FlowApplication.appContext).rytdEnabled.first()
             val returnYouTubeDislikeResponse =
                 if (rytdEnabled) {
                     returnYouTubeDislike(videoId).body<ReturnYouTubeDislikeResponse>()

@@ -20,7 +20,7 @@ import com.pebblify.youtube.data.music.model.toMusicTrack
 import com.pebblify.youtube.data.music.model.toVideo
 import com.pebblify.youtube.data.video.DownloadedVideo
 import com.pebblify.youtube.player.queue.QueuePageSource
-import com.pebblify.youtube.ui.components.layout.navigation.PebbleTab
+import com.pebblify.youtube.ui.components.layout.navigation.FlowTab
 import com.pebblify.youtube.ui.components.shared.MediaKind
 import com.pebblify.youtube.ui.screens.channel.ChannelScreen
 import com.pebblify.youtube.ui.screens.history.HistoryScreen
@@ -70,16 +70,16 @@ fun TvNavHost(
         startDestination = startRoute,
         modifier = modifier,
     ) {
-        composable(PebbleTab.Home.route) {
+        composable(FlowTab.Home.route) {
             TvHomeScreen(
                 viewModel = homeViewModel,
                 onVideoClick = onPlayVideo,
                 onPlayPlaylist = { videos, title -> onPlayPlaylist(videos, 0, title, false, null) },
-                onOpenLibrary = { onSelectRoot(PebbleTab.Library.route) },
+                onOpenLibrary = { onSelectRoot(FlowTab.Library.route) },
                 modifier = Modifier.fillMaxSize(),
             )
         }
-        composable(PebbleTab.Subscriptions.route) {
+        composable(FlowTab.Subscriptions.route) {
             TvSubscriptionsScreen(
                 viewModel = hiltViewModel<SubscriptionsViewModel>(activity),
                 onVideoClick = onPlayVideo,
@@ -87,7 +87,7 @@ fun TvNavHost(
                 modifier = Modifier.fillMaxSize(),
             )
         }
-        composable(PebbleTab.Search.route) {
+        composable(FlowTab.Search.route) {
             TvSearchScreen(
                 viewModel = hiltViewModel<SearchViewModel>(activity),
                 onVideoClick = onPlayVideo,
@@ -105,7 +105,7 @@ fun TvNavHost(
                 modifier = Modifier.fillMaxSize(),
             )
         }
-        composable(PebbleTab.Library.route) {
+        composable(FlowTab.Library.route) {
             TvLibraryScreen(
                 onVideoClick = onPlayVideo,
                 onMusicClick = musicPlayerViewModel::loadAndPlayTrack,

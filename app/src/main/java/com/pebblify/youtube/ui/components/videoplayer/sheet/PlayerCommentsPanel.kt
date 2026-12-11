@@ -21,8 +21,8 @@ import com.pebblify.youtube.ui.components.shared.CommentSortFilter
 import com.pebblify.youtube.ui.components.shared.CommentThreadState
 import com.pebblify.youtube.ui.components.shared.CommentsTimedFollow
 import com.pebblify.youtube.ui.components.shared.CommentsTimedFollowRow
-import com.pebblify.youtube.ui.components.shared.PebbleCommentsList
-import com.pebblify.youtube.ui.components.shared.PebbleTubeSheetHeader
+import com.pebblify.youtube.ui.components.shared.FlowCommentsList
+import com.pebblify.youtube.ui.components.shared.FlowSheetHeader
 import com.pebblify.youtube.ui.components.shared.rememberMediaArtworkTint
 
 internal val PlayerPanelHeaderPadding = PaddingValues(start = 20.dp, end = 8.dp, top = 6.dp, bottom = 8.dp)
@@ -59,7 +59,7 @@ fun PlayerCommentsPanel(
     val tint = rememberMediaArtworkTint(artworkUrl)
 
     Column(modifier.fillMaxSize()) {
-        PebbleTubeSheetHeader(
+        FlowSheetHeader(
             title = stringResource(R.string.comments),
             onClose = onClose,
             subtitle = totalText?.takeIf { it.isNotBlank() },
@@ -80,7 +80,7 @@ fun PlayerCommentsPanel(
             CommentsTimedFollowRow(timedFollow)
         }
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.2f))
-        PebbleCommentsList(
+        FlowCommentsList(
             comments = comments,
             isLoading = isLoading,
             listState = listState,

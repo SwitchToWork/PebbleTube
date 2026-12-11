@@ -3,7 +3,7 @@ package com.pebblify.youtube.ui.screens.home
 import com.pebblify.youtube.BuildConfig
 import com.pebblify.youtube.data.local.PlayerPreferences
 import com.pebblify.youtube.data.model.Video
-import com.pebblify.youtube.data.recommendation.PebbleNeuroEngine
+import com.pebblify.youtube.data.recommendation.FlowNeuroEngine
 import com.pebblify.youtube.data.recommendation.NeuroKeySpec
 import com.pebblify.youtube.data.recommendation.RankTrace
 import com.pebblify.youtube.data.recommendation.snapshot.HomeSnapshot
@@ -40,7 +40,7 @@ class HomeSnapshotRecorder
             sourceOf: (String) -> FeedSource?,
             trace: RankTrace,
         ) {
-            val state = runCatching { PebbleNeuroEngine.diagnosticState() }.getOrNull() ?: return
+            val state = runCatching { FlowNeuroEngine.diagnosticState() }.getOrNull() ?: return
             val snapshot =
                 HomeSnapshot(
                     appVersion = BuildConfig.VERSION_NAME,

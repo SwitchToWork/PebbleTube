@@ -73,13 +73,13 @@ fun MediaChannelSubscribeRow(
         },
         supportingContent = supportingText?.let { text -> { Text(text) } },
         trailingContent = {
-            PebbleSubscribeButton(
+            FlowSubscribeButton(
                 isSubscribed = subscribed,
                 onSubscribeClick = onToggle,
                 onUnsubscribeClick = onToggle,
                 isNotificationsEnabled = notifying,
                 onNotificationChange = onNotificationsChange,
-                size = PebbleSubscribeButtonSize.Compact,
+                size = FlowSubscribeButtonSize.Compact,
                 onAddNote = organize?.onAddNote,
                 onManageGroups = organize?.onManageGroups,
             )

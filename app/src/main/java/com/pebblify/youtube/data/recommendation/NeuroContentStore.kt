@@ -3,7 +3,7 @@
  *
  * This file is part of Flow (https://github.com/Flow-Tube/Flow).
  *
- * This recommendation algorithm (PebbleNeuroEngine) is the intellectual property
+ * This recommendation algorithm (FlowNeuroEngine) is the intellectual property
  * of the Flow project. Any use of this code in other projects must
  * explicitly credit "Flow Android Client" and link back to the original repository.
  */
@@ -38,7 +38,7 @@ internal class NeuroContentStore(
     private val appContext: Context,
 ) {
     companion object {
-        private const val TAG = "PebbleNeuroEngine"
+        private const val TAG = "FlowNeuroEngine"
         private const val MAX_ENTRIES = 1500
         private const val TOPICS_PER_ENTRY = 12
     }

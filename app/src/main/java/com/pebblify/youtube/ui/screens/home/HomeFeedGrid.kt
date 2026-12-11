@@ -21,7 +21,7 @@ import com.pebblify.youtube.ui.components.FeedGridLayout
 import com.pebblify.youtube.ui.components.home.ContinueWatchingShelf
 import com.pebblify.youtube.ui.components.home.ContinueWatchingShelfDefaults
 import com.pebblify.youtube.ui.components.layout.flowBottomContentPadding
-import com.pebblify.youtube.ui.components.shared.PebbleFeedProgress
+import com.pebblify.youtube.ui.components.shared.FlowFeedProgress
 import com.pebblify.youtube.ui.components.shared.MediaShortsShelf
 import com.pebblify.youtube.ui.components.shared.card.MediaVideoCard
 import com.pebblify.youtube.ui.components.shared.dpadFocusGroup
@@ -147,7 +147,7 @@ internal fun HomeFeedGrid(
                 contentType = HomeContentType.LoadingMore,
                 span = { GridItemSpan(maxLineSpan) },
             ) {
-                PebbleFeedProgress()
+                FlowFeedProgress()
             }
         }
 
@@ -167,7 +167,7 @@ internal fun HomeFeedGrid(
                 contentType = HomeContentType.EndFooter,
                 span = { GridItemSpan(maxLineSpan) },
             ) {
-                PebbleFeedFooter(
+                FlowFeedFooter(
                     videoCount = videos.size,
                     onRefresh = onRefresh,
                 )

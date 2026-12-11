@@ -48,7 +48,7 @@ data class CustomTheme(
         fun from(
             id: String,
             name: String,
-            base: PalettePair = PebblePalettes.default,
+            base: PalettePair = FlowPalettes.default,
         ): CustomTheme =
             CustomTheme(
                 id = id,

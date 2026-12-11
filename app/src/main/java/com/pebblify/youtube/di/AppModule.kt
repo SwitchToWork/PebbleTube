@@ -22,7 +22,7 @@ import com.pebblify.youtube.BuildConfig
 import com.pebblify.youtube.data.images.DrawnSizeImageInterceptor
 import com.pebblify.youtube.data.localmedia.MediaRetrieverDecoderFactory
 import com.pebblify.youtube.data.localmedia.MediaStoreThumbnailFetcher
-import com.pebblify.youtube.data.recommendation.PebbleNeuroEngine
+import com.pebblify.youtube.data.recommendation.FlowNeuroEngine
 import com.pebblify.youtube.innertube.YouTube
 import com.pebblify.youtube.player.cache.PlayerCacheManager
 import okhttp3.OkHttpClient
@@ -46,7 +46,7 @@ object AppModule {
     @Singleton
     fun provideFlowNeuroEngine(
         @ApplicationContext context: Context,
-    ): PebbleNeuroEngine = PebbleNeuroEngine.getInstance(context)
+    ): FlowNeuroEngine = FlowNeuroEngine.getInstance(context)
 
     @Provides
     @Singleton

@@ -31,9 +31,9 @@ import com.pebblify.youtube.data.model.SponsorBlockCategories
 import com.pebblify.youtube.ui.components.settings.SettingsListScope
 import com.pebblify.youtube.ui.components.settings.choice
 import com.pebblify.youtube.ui.components.settings.switch
-import com.pebblify.youtube.ui.components.shared.PebbleChoice
-import com.pebblify.youtube.ui.components.shared.PebbleChoiceDialog
-import com.pebblify.youtube.ui.components.shared.PebbleTubeNavRow
+import com.pebblify.youtube.ui.components.shared.FlowChoice
+import com.pebblify.youtube.ui.components.shared.FlowChoiceDialog
+import com.pebblify.youtube.ui.components.shared.FlowNavRow
 import com.pebblify.youtube.ui.components.shared.LocalDpadNavigation
 import com.pebblify.youtube.ui.components.shared.skipDpadFocus
 import com.pebblify.youtube.ui.screens.settings.index.IntegrationsIndex
@@ -65,7 +65,7 @@ internal fun SettingsListScope.sponsorBlockSection(
         switch(IntegrationsIndex.contribute, viewModel.submitButton, viewModel::setSubmitButton, enabled = enabled)
         if (submitButton) {
             row(IntegrationsIndex.userId.key) { shape ->
-                PebbleTubeNavRow(
+                FlowNavRow(
                     title = stringResource(IntegrationsIndex.userId.title),
                     supportingText =
                         userId?.let { stringResource(R.string.settings_truncated, it.take(USER_ID_PREVIEW_LENGTH)) }
@@ -135,11 +135,11 @@ private fun SegmentRow(
         Text(label)
     }
     if (menuOpen) {
-        PebbleChoiceDialog(
+        FlowChoiceDialog(
             title = label,
             options =
                 SponsorBlockCategories.actionsFor(category).map {
-                    PebbleChoice(it, segmentActionLabel(category, it), segmentActionDetail(category, it))
+                    FlowChoice(it, segmentActionLabel(category, it), segmentActionDetail(category, it))
                 },
             selected = action,
             onSelect = onActionSelected,
@@ -148,7 +148,7 @@ private fun SegmentRow(
             footer =
                 if (LocalDpadNavigation.current) {
                     {
-                        PebbleTubeNavRow(
+                        FlowNavRow(
                             title = stringResource(R.string.settings_segment_colour, label),
                             onClick = {
                                 menuOpen = false

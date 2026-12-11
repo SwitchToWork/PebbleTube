@@ -9,7 +9,7 @@ package com.pebblify.youtube.ui.screens.home
 import com.google.common.truth.Truth.assertThat
 import com.pebblify.youtube.data.local.VideoHistoryEntry
 import com.pebblify.youtube.data.model.Video
-import com.pebblify.youtube.data.recommendation.PebblePersona
+import com.pebblify.youtube.data.recommendation.FlowPersona
 import com.pebblify.youtube.data.recommendation.GraphSeedInput
 import com.pebblify.youtube.data.recommendation.GraphSeedSource
 import com.pebblify.youtube.data.recommendation.UserBrain
@@ -99,7 +99,7 @@ class HomeFeedLogicTest {
         val deepDiver =
             feedTasteProfile(
                 UserBrain(totalInteractions = 200),
-                PebblePersona.DEEP_DIVER,
+                FlowPersona.DEEP_DIVER,
             )
         assertThat(feedFitPenalty(essay, deepDiver)).isEqualTo(0.0)
     }

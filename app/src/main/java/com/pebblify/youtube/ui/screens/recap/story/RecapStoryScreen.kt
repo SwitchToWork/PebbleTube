@@ -67,7 +67,7 @@ import com.pebblify.youtube.data.stats.RecapPeriod
 import com.pebblify.youtube.data.stats.RecapSummary
 import com.pebblify.youtube.ui.components.layout.LocalFlowBottomInsets
 import com.pebblify.youtube.ui.components.shared.FittedShareCard
-import com.pebblify.youtube.ui.components.shared.PebbleLoadingIndicator
+import com.pebblify.youtube.ui.components.shared.FlowLoadingIndicator
 import com.pebblify.youtube.ui.components.shared.LocalDpadNavigation
 import com.pebblify.youtube.ui.components.shared.drawSegmentedProgress
 import com.pebblify.youtube.ui.components.stats.spentTimeLabel
@@ -104,7 +104,7 @@ internal fun RecapStoryScreen(
     val locale = ConfigurationCompat.getLocales(LocalConfiguration.current)[0] ?: Locale.getDefault()
 
     if (summary == null) {
-        Box(Modifier.fillMaxSize()) { PebbleLoadingIndicator() }
+        Box(Modifier.fillMaxSize()) { FlowLoadingIndicator() }
     } else {
         StoryPager(summary, periodLabel(period, locale), locale, onClose)
     }

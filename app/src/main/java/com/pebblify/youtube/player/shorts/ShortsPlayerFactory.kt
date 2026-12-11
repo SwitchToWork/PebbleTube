@@ -37,7 +37,7 @@ import com.pebblify.youtube.player.renderer.SpeedHold
 internal object ShortsPlayerFactory {
     private const val SESSION_ID = "flow_shorts_session"
     private const val TAG = "ShortsPlayerPool"
-    private const val STATS_TAG = "PebblePlaybackStats"
+    private const val STATS_TAG = "FlowPlaybackStats"
 
     fun cachedDataSourceFactory(
         appContext: Context,

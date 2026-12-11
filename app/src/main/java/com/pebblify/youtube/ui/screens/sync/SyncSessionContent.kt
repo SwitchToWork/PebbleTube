@@ -50,7 +50,7 @@ import androidx.compose.ui.unit.sp
 import com.pebblify.youtube.R
 import com.pebblify.youtube.sync.SyncState
 import com.pebblify.youtube.sync.protocol.ApplyStats
-import com.pebblify.youtube.ui.components.shared.PebbleSpinner
+import com.pebblify.youtube.ui.components.shared.FlowSpinner
 import com.pebblify.youtube.ui.components.shared.LocalDpadNavigation
 import com.pebblify.youtube.utils.copyPlainText
 import kotlinx.coroutines.delay
@@ -325,7 +325,7 @@ internal fun SyncBusyContent(label: String) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
-        PebbleSpinner()
+        FlowSpinner()
         Text(
             text = label,
             style = MaterialTheme.typography.bodyLarge,

@@ -30,9 +30,9 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
 import com.pebblify.youtube.platform.ShareTargetChosenReceiver
-import com.pebblify.youtube.ui.components.shared.PebbleTubeNavRow
-import com.pebblify.youtube.ui.components.shared.PebbleTubeSheetHeader
-import com.pebblify.youtube.ui.components.shared.PebbleTubeSwitch
+import com.pebblify.youtube.ui.components.shared.FlowNavRow
+import com.pebblify.youtube.ui.components.shared.FlowSheetHeader
+import com.pebblify.youtube.ui.components.shared.FlowSwitch
 import com.pebblify.youtube.ui.components.shared.quickactions.QuickActionRow
 import com.pebblify.youtube.ui.components.shared.quickactions.QuickActionsGroup
 import com.pebblify.youtube.ui.components.shared.quickactions.QuickActionsSheet
@@ -72,7 +72,7 @@ internal fun VideoShareSheet(
     val start = subject.startSeconds?.takeIf { atTime }
 
     QuickActionsSheet(onDismiss = onDismiss) { sheet ->
-        PebbleTubeSheetHeader(
+        FlowSheetHeader(
             title = stringResource(R.string.share),
             onClose = sheet::close,
             showDragHandle = false,
@@ -98,7 +98,7 @@ internal fun VideoShareSheet(
             rows =
                 listOf(
                     QuickActionRow("copy_link") { shape ->
-                        PebbleTubeNavRow(
+                        FlowNavRow(
                             title = stringResource(R.string.player_action_copy_link),
                             leadingIcon = PebblifyIcons.Link,
                             onClick = {
@@ -111,7 +111,7 @@ internal fun VideoShareSheet(
                         )
                     },
                     QuickActionRow("more_apps") { shape ->
-                        PebbleTubeNavRow(
+                        FlowNavRow(
                             title = stringResource(R.string.share_more_apps),
                             leadingIcon = PebblifyIcons.Apps,
                             onClick = {
@@ -148,7 +148,7 @@ private fun StartAtToggle(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(Modifier.width(StartAtSpacing))
-        PebbleTubeSwitch(checked = checked, onCheckedChange = null)
+        FlowSwitch(checked = checked, onCheckedChange = null)
     }
 }
 

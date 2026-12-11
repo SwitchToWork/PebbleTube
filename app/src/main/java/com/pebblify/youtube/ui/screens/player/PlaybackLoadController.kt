@@ -8,7 +8,7 @@ import com.pebblify.youtube.data.localmedia.LocalMediaDetails
 import com.pebblify.youtube.data.localmedia.LocalMediaIds
 import com.pebblify.youtube.data.model.Video
 import com.pebblify.youtube.data.recommendation.FeedExclusions
-import com.pebblify.youtube.data.recommendation.PebbleNeuroEngine
+import com.pebblify.youtube.data.recommendation.FlowNeuroEngine
 import com.pebblify.youtube.data.video.AutoDownloadResolution
 import com.pebblify.youtube.data.video.AutoDownloadTrigger
 import com.pebblify.youtube.player.EnhancedPlayerManager
@@ -299,7 +299,7 @@ internal class PlaybackLoadController(
 
     private fun refreshFeedExclusions() {
         scope.launch(ioDispatcher) {
-            runCatching { PebbleNeuroEngine.getInstance(context).feedExclusions() }.onSuccess { exclusions = it }
+            runCatching { FlowNeuroEngine.getInstance(context).feedExclusions() }.onSuccess { exclusions = it }
         }
     }
 }

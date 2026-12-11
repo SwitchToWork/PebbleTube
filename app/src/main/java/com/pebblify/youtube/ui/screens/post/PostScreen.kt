@@ -19,9 +19,9 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pebblify.youtube.R
 import com.pebblify.youtube.data.model.Video
-import com.pebblify.youtube.ui.components.layout.topbar.PebbleTubeTopBar
-import com.pebblify.youtube.ui.components.shared.PebbleErrorState
-import com.pebblify.youtube.ui.components.shared.PebbleLoadingIndicator
+import com.pebblify.youtube.ui.components.layout.topbar.FlowTopBar
+import com.pebblify.youtube.ui.components.shared.FlowErrorState
+import com.pebblify.youtube.ui.components.shared.FlowLoadingIndicator
 import com.pebblify.youtube.ui.components.shared.MediaPostCard
 import com.pebblify.youtube.ui.components.shared.MediaPostCommentsSheet
 import com.pebblify.youtube.ui.components.shared.rememberPostShareAction
@@ -41,17 +41,17 @@ internal fun PostScreen(
     LaunchedEffect(Unit) { viewModel.load() }
 
     Scaffold(
-        topBar = { PebbleTubeTopBar(title = stringResource(R.string.post_title), onBack = onBack) },
+        topBar = { FlowTopBar(title = stringResource(R.string.post_title), onBack = onBack) },
         containerColor = androidx.compose.ui.graphics.Color.Transparent,
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding)) {
             when (val current = state) {
                 PostUiState.Loading -> {
-                    PebbleLoadingIndicator()
+                    FlowLoadingIndicator()
                 }
 
                 PostUiState.Failed -> {
-                    PebbleErrorState(error = stringResource(R.string.post_load_failed), onRetry = viewModel::load)
+                    FlowErrorState(error = stringResource(R.string.post_load_failed), onRetry = viewModel::load)
                 }
 
                 is PostUiState.Loaded -> {

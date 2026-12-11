@@ -79,7 +79,7 @@ internal fun AboutScreen(
     val open = { url: String -> runCatching { uriHandler.openUri(url) } }
 
     SettingsPage(
-        title = stringResource(R.string.settings_item_about_pebble),
+        title = stringResource(R.string.settings_item_about_flow),
         onBack = onBack,
         highlight = highlight,
     ) {

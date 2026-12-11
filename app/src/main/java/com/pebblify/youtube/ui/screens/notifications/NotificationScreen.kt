@@ -52,12 +52,12 @@ import com.pebblify.youtube.data.model.Video
 import com.pebblify.youtube.ui.components.layout.LocalFlowBottomInsets
 import com.pebblify.youtube.ui.components.layout.floatAboveBottomChrome
 import com.pebblify.youtube.ui.components.layout.flowBottomContentPadding
-import com.pebblify.youtube.ui.components.layout.topbar.PebbleTubeTopBar
-import com.pebblify.youtube.ui.components.shared.PebbleAlertDialog
-import com.pebblify.youtube.ui.components.shared.PebbleEmptyState
-import com.pebblify.youtube.ui.components.shared.PebbleMaxContentWidth
-import com.pebblify.youtube.ui.components.shared.PebbleSectionHeader
-import com.pebblify.youtube.ui.components.shared.PebbleSegmentedGap
+import com.pebblify.youtube.ui.components.layout.topbar.FlowTopBar
+import com.pebblify.youtube.ui.components.shared.FlowAlertDialog
+import com.pebblify.youtube.ui.components.shared.FlowEmptyState
+import com.pebblify.youtube.ui.components.shared.FlowMaxContentWidth
+import com.pebblify.youtube.ui.components.shared.FlowSectionHeader
+import com.pebblify.youtube.ui.components.shared.FlowSegmentedGap
 import com.pebblify.youtube.ui.components.shared.flowSegmentShape
 import com.pebblify.youtube.ui.components.shared.quickactions.VideoQuickActionsBottomSheet
 import kotlinx.coroutines.launch
@@ -130,7 +130,7 @@ fun NotificationScreen(
             SnackbarHost(snackbarHostState, Modifier.floatAboveBottomChrome(LocalFlowBottomInsets.current))
         },
         topBar = {
-            PebbleTubeTopBar(
+            FlowTopBar(
                 title = stringResource(R.string.notifications),
                 onBack = onBackClick,
                 actions = {
@@ -152,7 +152,7 @@ fun NotificationScreen(
         }
         Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
             LazyColumn(
-                modifier = Modifier.widthIn(max = PebbleMaxContentWidth).fillMaxWidth(),
+                modifier = Modifier.widthIn(max = FlowMaxContentWidth).fillMaxWidth(),
                 contentPadding =
                     PaddingValues(
                         start = GroupPadding,
@@ -162,7 +162,7 @@ fun NotificationScreen(
             ) {
                 sectionRows.forEach { (section, rows) ->
                     item(key = section.bucket, contentType = "header") {
-                        PebbleSectionHeader(stringResource(section.bucket.titleRes))
+                        FlowSectionHeader(stringResource(section.bucket.titleRes))
                     }
                     val isNew = section.bucket == NotificationBucket.NEW
                     val lines = inboxLines(rows, expanded.toSet())
@@ -172,7 +172,7 @@ fun NotificationScreen(
                         contentType = { _, line -> line is InboxLine.Header },
                     ) { index, line ->
                         val shape = flowSegmentShape(index, lines.size)
-                        val rowModifier = Modifier.animateItem().padding(bottom = PebbleSegmentedGap)
+                        val rowModifier = Modifier.animateItem().padding(bottom = FlowSegmentedGap)
                         when (line) {
                             is InboxLine.Item -> {
                                 val item = line.notification
@@ -237,7 +237,7 @@ private fun EmptyInbox(
     onOpenSettings: () -> Unit,
     modifier: Modifier,
 ) {
-    PebbleEmptyState(
+    FlowEmptyState(
         title = stringResource(R.string.peace_and_quiet),
         subtitle = stringResource(R.string.notifications_empty_body),
         icon = Icons.Filled.NotificationsNone,
@@ -257,7 +257,7 @@ private fun ClearAllDialog(
     onConfirm: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    PebbleAlertDialog(
+    FlowAlertDialog(
         onDismissRequest = onDismiss,
         icon = { Icon(Icons.Filled.DeleteSweep, contentDescription = null) },
         title = { Text(stringResource(R.string.notifications_clear_title)) },
