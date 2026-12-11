@@ -9,6 +9,14 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -68,7 +76,8 @@ internal fun PebbleNavBar(
     modifier: Modifier = Modifier,
     selectedIndex: Int = -1,
     slotCount: Int = 0,
-    content: @Composable RowScope.() -> Unit,
+    onScrubSelect: (Int) -> Unit = {},
+    content: @Composable RowScope.(activeIndex: Int) -> Unit,
 ) {
     val pal = pebble
     val shape = RoundedCornerShape(PebbleDim.pill)
@@ -88,37 +97,83 @@ internal fun PebbleNavBar(
             .padding(horizontal = 6.dp)
 
     BoxWithConstraints(modifier = slab) {
-        // The selection is one pill that travels, not a fill that appears on the tab you touched and
-        // another that disappears behind it. A travelling pill is a single translation in the draw
-        // phase: the row is never re-measured, so nothing under the finger can shift or flash while
-        // it moves. Two colours changing at once is what read as jitter before.
+        val density = LocalDensity.current
+        val haptics = LocalHapticFeedback.current
+        val widthPx = with(density) { maxWidth.toPx() }
+        val slotWidth = if (slotCount > 0) widthPx / slotCount else widthPx
+
+        // Scrubbing: a drag along the bar moves the selection with the finger, and the tab under it
+        // opens when the finger lifts. Nothing is committed mid-drag, so a drag that wanders across
+        // three tabs on its way does not open three screens on the way.
+        var scrubbing by remember { mutableStateOf(false) }
+        var scrubX by remember { mutableFloatStateOf(0f) }
+        var scrubIndex by remember { mutableIntStateOf(-1) }
+
+        val travel by animateFloatAsState(
+            targetValue = selectedIndex.toFloat(),
+            animationSpec =
+                spring(
+                    dampingRatio = Spring.DampingRatioNoBouncy,
+                    stiffness = Spring.StiffnessMediumLow,
+                ),
+            label = "navTravel",
+        )
+
         if (slotCount > 0 && selectedIndex in 0 until slotCount) {
-            val density = LocalDensity.current
-            val widthPx = with(density) { maxWidth.toPx() } / slotCount
-            val travel by animateFloatAsState(
-                targetValue = selectedIndex.toFloat(),
-                animationSpec =
-                    spring(
-                        dampingRatio = Spring.DampingRatioNoBouncy,
-                        stiffness = Spring.StiffnessMediumLow,
-                    ),
-                label = "navTravel",
-            )
+            val pillLeft =
+                if (scrubbing) {
+                    (scrubX - slotWidth / 2f).coerceIn(0f, (widthPx - slotWidth).coerceAtLeast(0f))
+                } else {
+                    travel * slotWidth
+                }
             Box(
                 Modifier
-                    .width(with(density) { widthPx.toDp() })
+                    .width(with(density) { slotWidth.toDp() })
                     .fillMaxHeight()
-                    .graphicsLayer { translationX = travel * widthPx }
+                    .graphicsLayer { translationX = pillLeft }
                     .clip(shape)
                     .background(pal.soft),
             )
         }
+
         Row(
-            modifier = Modifier.fillMaxSize(),
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .pointerInput(slotCount, widthPx) {
+                        if (slotCount <= 0) return@pointerInput
+                        detectHorizontalDragGestures(
+                            onDragStart = { offset ->
+                                scrubbing = true
+                                scrubX = offset.x.coerceIn(0f, widthPx)
+                                scrubIndex = (scrubX / slotWidth).toInt().coerceIn(0, slotCount - 1)
+                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            },
+                            onHorizontalDrag = { change, dragAmount ->
+                                change.consume()
+                                scrubX = (scrubX + dragAmount).coerceIn(0f, widthPx)
+                                val index = (scrubX / slotWidth).toInt().coerceIn(0, slotCount - 1)
+                                if (index != scrubIndex) {
+                                    scrubIndex = index
+                                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                }
+                            },
+                            onDragEnd = {
+                                scrubbing = false
+                                if (scrubIndex in 0 until slotCount) onScrubSelect(scrubIndex)
+                                scrubIndex = -1
+                            },
+                            onDragCancel = {
+                                scrubbing = false
+                                scrubIndex = -1
+                            },
+                        )
+                    },
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(2.dp),
-            content = content,
-        )
+        ) {
+            content(if (scrubbing) scrubIndex else selectedIndex)
+        }
     }
 }
 
@@ -138,10 +193,11 @@ internal fun RowScope.PebbleNavItem(
     onClick: () -> Unit,
     showsLabel: Boolean,
     modifier: Modifier = Modifier,
+    highlighted: Boolean = selected,
 ) {
     val pal = pebble
     val tint by animateColorAsState(
-        targetValue = if (selected) pal.accentDeep else pal.muted,
+        targetValue = if (highlighted || selected) pal.accentDeep else pal.muted,
         animationSpec = tween(180),
         label = "navTint",
     )
@@ -189,6 +245,7 @@ internal fun PebbleNavMoreItem(
     onClick: () -> Unit,
     showsLabel: Boolean,
     modifier: Modifier = Modifier,
+    highlighted: Boolean = selected,
 ) {
     val pal = pebble
     Box(
@@ -209,7 +266,7 @@ internal fun PebbleNavMoreItem(
             Text(
                 text = "•••",
                 style = PebbleType.pill,
-                color = if (selected) pal.accentDeep else pal.muted,
+                color = if (highlighted || selected) pal.accentDeep else pal.muted,
             )
             if (showsLabel) {
                 Spacer(Modifier.height(1.dp))

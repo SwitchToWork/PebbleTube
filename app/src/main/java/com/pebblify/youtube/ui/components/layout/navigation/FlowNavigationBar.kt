@@ -50,13 +50,17 @@ internal fun FlowNavigationBar(
         modifier = modifier,
         selectedIndex = selectedIndex,
         slotCount = slotCount,
-    ) {
-        barTabs.forEach { tab ->
+        // A drag that ends on a tab opens it; ending on "More" opens nothing, because the slot is a
+        // menu rather than a destination.
+        onScrubSelect = { index -> barTabs.getOrNull(index)?.let(onTabSelected) },
+    ) { activeIndex ->
+        barTabs.forEachIndexed { index, tab ->
             val selected = tab == selectedTab
             PebbleNavItem(
-                icon = tab.icon(selected),
+                icon = tab.icon(selected || index == activeIndex),
                 name = stringResource(tab.labelRes),
                 selected = selected,
+                highlighted = index == activeIndex,
                 onClick = { onTabSelected(tab) },
                 showsLabel = labels.shows(selected),
             )
@@ -67,6 +71,7 @@ internal fun FlowNavigationBar(
                 selectedTab = selectedTab,
                 onTabSelected = onTabSelected,
                 showsLabel = labels.shows(selectedTab in overflowTabs),
+                highlighted = activeIndex == barTabs.size,
             )
         }
     }
@@ -80,6 +85,7 @@ internal fun RowScope.FlowOverflowBarItem(
     onTabSelected: (FlowTab) -> Unit,
     showsLabel: Boolean,
     modifier: Modifier = Modifier,
+    highlighted: Boolean = selectedTab in tabs,
 ) {
     var expanded by remember { mutableStateOf(false) }
     val name = stringResource(R.string.nav_more)
@@ -95,6 +101,7 @@ internal fun RowScope.FlowOverflowBarItem(
             selected = selectedTab in tabs,
             onClick = { expanded = true },
             showsLabel = showsLabel,
+            highlighted = highlighted,
         )
         FlowTabOverflowMenu(
             expanded = expanded,
