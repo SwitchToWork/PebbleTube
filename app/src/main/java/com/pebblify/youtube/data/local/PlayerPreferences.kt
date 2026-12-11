@@ -2002,13 +2002,13 @@ class PlayerPreferences(
     /**
      * Whether the page takes its colour from the artwork on screen.
      *
-     * On by default, because it is the app's own idea of itself, but a tint that follows a picture is
-     * not to everyone's taste — and a picture with a strong colour can make the page fight the text.
+     * Off by default: a page that changes colour under a thumbnail is a surprise, and a surprise is
+     * the one thing a theme should never be. The switch in Appearance turns it on.
      */
     val artworkThemeEnabled: Flow<Boolean> =
         context.playerPreferencesDataStore.data
             .map { preferences ->
-                preferences[Keys.ARTWORK_THEME_ENABLED] ?: true
+                preferences[Keys.ARTWORK_THEME_ENABLED] ?: false
             }
 
     suspend fun setArtworkThemeEnabled(enabled: Boolean) {

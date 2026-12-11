@@ -124,7 +124,7 @@ object ArtworkTheme {
      * [active] once, and turning it off empties the page's colour on the next frame without any
      * screen having to know.
      */
-    var enabled: Boolean by mutableStateOf(true)
+    var enabled: Boolean by mutableStateOf(false)
 
     /** The accent the theme should paint with — null when the switch is off. */
     val active: ArtworkAccent?
