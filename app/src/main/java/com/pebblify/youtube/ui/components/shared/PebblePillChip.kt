@@ -6,7 +6,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.PebbleRowScope
+import androidx.compose.foundation.layout.FlowRowScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
@@ -63,7 +63,7 @@ fun PebblePillSection(
     icon: ImageVector,
     selectedCount: Int,
     modifier: Modifier = Modifier,
-    content: @Composable PebbleRowScope.() -> Unit,
+    content: @Composable FlowRowScope.() -> Unit,
 ) {
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(SectionSpacing)) {
         Row(
