@@ -456,7 +456,7 @@
         <activity-alias
             android:name=".DownloadShareAlias"
             android:exported="true"
-            android:label="@string/share_download_with_flow"
+            android:label="@string/share_download_with_pebble"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
