@@ -97,12 +97,24 @@ fun ContinueWatchingShelf(
             )
             if (onSeeAllClick != null) {
                 Spacer(modifier = Modifier.weight(1f))
-                Icon(
-                    imageVector = PebblifyIcons.ChevronRight,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.size(24.dp),
-                )
+                // The leading glyph is a filled disc, so a bare arrow beside it reads as a stray
+                // mark. It gets the same kind of body: a puck of the accent's wash with the arrow
+                // sitting in it.
+                Box(
+                    modifier =
+                        Modifier
+                            .size(28.dp)
+                            .clip(CircleShape)
+                            .background(pebble.soft),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        imageVector = PebblifyIcons.ChevronRight,
+                        contentDescription = null,
+                        tint = pebble.accentDeep,
+                        modifier = Modifier.size(17.dp),
+                    )
+                }
             }
         }
         LazyRow(
