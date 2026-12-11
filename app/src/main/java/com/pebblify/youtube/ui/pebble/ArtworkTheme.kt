@@ -12,6 +12,7 @@ import coil3.request.ImageRequest
 import coil3.request.SuccessResult
 import coil3.request.allowHardware
 import coil3.toBitmap
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlin.math.max
@@ -22,7 +23,7 @@ import kotlin.math.min
  *
  * Auris derives a whole page from the sleeve: a wash of the artwork's colour, a
  * card, an accent that stays legible on that wash. This is the same idea for a
- * video client — the accent is read off the picture that is playing, and
+ * video client — the accent is read off the picture you are looking at, and
  * [PebblePalette.tinted] carries it through the page without turning the app into
  * a different app.
  *
@@ -129,15 +130,50 @@ object ArtworkTheme {
             accent = null
             return
         }
-        val request =
-            ImageRequest
-                .Builder(context)
-                .data(url)
-                .allowHardware(false)
-                .size(ArtworkColours.SAMPLE_HINT)
-                .build()
-        val result = SingletonImageLoader.get(context).execute(request)
-        val bitmap = (result as? SuccessResult)?.image?.toBitmap()
-        accent = bitmap?.let { withContext(Dispatchers.Default) { ArtworkColours.accentOf(it) } }
+        // A failed fetch must not poison the key. It used to record the url before trying, so one
+        // network error meant that artwork could never be read again for the rest of the session —
+        // which is exactly what "I don't see the adaptive theme" looks like from the outside.
+        val bitmap =
+            try {
+                val request =
+                    ImageRequest
+                        .Builder(context)
+                        .data(url)
+                        .allowHardware(false)
+                        .size(ArtworkColours.SAMPLE_HINT)
+                        .build()
+                val result = SingletonImageLoader.get(context).execute(request)
+                (result as? SuccessResult)?.image?.toBitmap()
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Throwable) {
+                lastUrl = null
+                null
+            }
+        publish(bitmap)
+    }
+
+    /**
+     * Publishes an image a screen already holds.
+     *
+     * A page that has its artwork in hand — the player, the watch page — should not make the loader
+     * fetch it a second time just to read one colour out of it.
+     */
+    suspend fun followBitmap(bitmap: Bitmap?) {
+        publish(bitmap)
+    }
+
+    private suspend fun publish(bitmap: Bitmap?) {
+        if (bitmap == null) {
+            accent = null
+            return
+        }
+        val read =
+            withContext(Dispatchers.Default) {
+                runCatching { ArtworkColours.accentOf(bitmap) }.getOrNull()
+            }
+        // A grey picture leaves the last accent alone rather than snapping the app back to sage
+        // mid-scroll: the page should not flash every time a thumbnail has no colour in it.
+        if (read != null) accent = read
     }
 }

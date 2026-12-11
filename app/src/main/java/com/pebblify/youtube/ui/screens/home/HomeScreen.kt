@@ -1,5 +1,6 @@
 package com.pebblify.youtube.ui.screens.home
 
+import com.pebblify.youtube.ui.pebble.ArtworkTheme
 import com.pebblify.youtube.ui.pebble.PebbleType
 
 import com.pebblify.youtube.ui.pebble.PebblifyIcons
@@ -106,6 +107,14 @@ fun HomeScreen(
     val snackbarHostState = remember { SnackbarHostState() }
     val refreshFailed = stringResource(R.string.home_refresh_failed)
     val retryLabel = stringResource(R.string.retry)
+
+    // The page takes its colour from the first thing on it, the way an album page takes its colour
+    // from the sleeve. Home is where a listener spends the most time and where the tint is most
+    // visible, so it is published from here rather than only from whatever is playing.
+    val artworkUrl = uiState.videos.firstOrNull()?.thumbnailUrl
+    LaunchedEffect(artworkUrl) {
+        ArtworkTheme.follow(artworkUrl, context)
+    }
 
     LaunchedEffect(viewModel) {
         viewModel.refreshFailures.collectLatest {
