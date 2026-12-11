@@ -5800,4 +5800,8 @@
     <string name="icon_name_pt_indigo_rect">Indigo Square</string>
     <string name="icon_name_pt_magenta_oval">Magenta Oval</string>
     <string name="icon_name_pt_magenta_rect">Magenta Square</string>
+    <string name="icon_name_pt_stone">Pebble</string>
+    <string name="icon_name_pt_stoneblack">Pebble Black</string>
+    <string name="icon_name_pt_stonewhite">Pebble White</string>
+    <string name="icon_name_pt_stonemono">Pebble Mono</string>
 </resources>

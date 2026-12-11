@@ -491,10 +491,65 @@
 
 
 
-                <!-- PebbleTube Sage, oval (the default) -->
+                        <!-- PebbleTube Pebble (the default) -->
+        <activity-alias
+            android:name=".IconPtStone"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_pt_stone"
+            android:roundIcon="@mipmap/ic_launcher_pt_stone_round"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- PebbleTube Pebble Black -->
+        <activity-alias
+            android:name=".IconPtStoneBlack"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_pt_stoneblack"
+            android:roundIcon="@mipmap/ic_launcher_pt_stoneblack_round"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- PebbleTube Pebble White -->
+        <activity-alias
+            android:name=".IconPtStoneWhite"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_pt_stonewhite"
+            android:roundIcon="@mipmap/ic_launcher_pt_stonewhite_round"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- PebbleTube Pebble Mono -->
+        <activity-alias
+            android:name=".IconPtStoneMono"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_pt_stonemono"
+            android:roundIcon="@mipmap/ic_launcher_pt_stonemono_round"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+<!-- PebbleTube Sage, oval (the default) -->
         <activity-alias
             android:name=".IconPtSageOval"
-            android:enabled="true"
+            android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_pt_sage_oval"
             android:roundIcon="@mipmap/ic_launcher_pt_sage_oval_round"

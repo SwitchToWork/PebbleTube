@@ -16,7 +16,7 @@ object AppIcons {
     const val NAMESPACE = "com.pebblify.youtube"
 
     /** The alias enabled by default in the manifest. Used as a safe fallback. */
-    const val DEFAULT_SUFFIX = ".IconPtSageOval"
+    const val DEFAULT_SUFFIX = ".IconPtStone"
 
     /**
      * Every launcher alias, in manifest declaration order. A shipped alias is never removed or renamed:
@@ -25,6 +25,10 @@ object AppIcons {
      */
     val ALL: List<LauncherIcon> =
         listOf(
+            LauncherIcon(".IconPtStone", R.string.icon_name_pt_stone, R.mipmap.ic_launcher_pt_stone),
+            LauncherIcon(".IconPtStoneBlack", R.string.icon_name_pt_stoneblack, R.mipmap.ic_launcher_pt_stoneblack),
+            LauncherIcon(".IconPtStoneWhite", R.string.icon_name_pt_stonewhite, R.mipmap.ic_launcher_pt_stonewhite),
+            LauncherIcon(".IconPtStoneMono", R.string.icon_name_pt_stonemono, R.mipmap.ic_launcher_pt_stonemono),
             LauncherIcon(".IconPtSageOval", R.string.icon_name_pt_sage_oval, R.mipmap.ic_launcher_pt_sage_oval),
             LauncherIcon(".IconPtSageRect", R.string.icon_name_pt_sage_rect, R.mipmap.ic_launcher_pt_sage_rect),
             LauncherIcon(".IconPtAmberOval", R.string.icon_name_pt_amber_oval, R.mipmap.ic_launcher_pt_amber_oval),
