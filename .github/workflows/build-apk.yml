@@ -20,7 +20,7 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   apk:
@@ -69,6 +69,23 @@ jobs:
           path: dist/PebbleTube.apk
           if-no-files-found: error
           retention-days: 30
+
+      # The in-app updater asks GitHub for a release, not an artifact. Publishing every green build
+      # under a rolling "nightly" tag is what makes the update link resolve to something real.
+      - name: Publish the nightly release
+        if: success() && github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: nightly
+          name: PebbleTube nightly
+          prerelease: true
+          body: |
+            Built from ${{ github.sha }}.
+
+            The in-app updater reads this release, so installing it once means later builds arrive
+            as updates rather than as manual downloads.
+          files: dist/PebbleTube.apk
+          fail_on_unmatched_files: true
 
       - name: Upload compile report
         if: failure()
