@@ -7,6 +7,7 @@ import androidx.compose.material3.TopAppBarColors
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.ui.pebble.PebbleType
 import com.pebblify.youtube.ui.pebble.pebble
@@ -20,6 +21,9 @@ import com.pebblify.youtube.ui.pebble.pebble
  * `TopAppBar` apply its own insets would double the status-bar gap on every screen.
  */
 object FlowTopBarDefaults {
+    /** Air between the bar and the first thing on the page. */
+    val BarToContentSpacing: Dp = 6.dp
+
     /** Status bar padding is applied once by the root scaffold, never by an individual bar. */
     val WindowInsets: WindowInsets = WindowInsets(0.dp)
 

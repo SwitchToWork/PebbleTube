@@ -38,6 +38,9 @@ import kotlinx.coroutines.flow.first
 internal val SettingsMaxContentWidth = FlowMaxContentWidth
 internal val SettingsHorizontalPadding = 20.dp
 private val SettingsBottomSpacing = 32.dp
+
+/** Air between the top bar and the first row of a settings page. */
+private val SettingsTopSpacing = 8.dp
 private const val HIGHLIGHT_VISIBLE_OFFSET_PX = -160
 
 /** The key of the option a search result asked this page to scroll to and flash. */
@@ -110,8 +113,13 @@ fun SettingsPage(
                     state = listState,
                     modifier = Modifier.fillMaxSize(),
                     verticalArrangement = Arrangement.spacedBy(SettingsRowGap),
+                    // A page needs air under its title. Without this the first row starts flush
+                    // against the top bar and the whole screen reads as pushed into the corner.
                     contentPadding =
-                        PaddingValues(bottom = flowBottomContentPadding(SettingsBottomSpacing)),
+                        PaddingValues(
+                            top = SettingsTopSpacing,
+                            bottom = flowBottomContentPadding(SettingsBottomSpacing),
+                        ),
                 ) {
                     keys.reset()
                     SettingsListScope(this, keys, onTv = onTv).content()

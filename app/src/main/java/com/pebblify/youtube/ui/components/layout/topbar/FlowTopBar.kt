@@ -5,6 +5,7 @@ import com.pebblify.youtube.ui.pebble.PebblifyIcons
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -97,7 +98,9 @@ fun FlowTopBar(
         }
 
     TopAppBar(
-        modifier = modifier,
+        // A bar that sits flush on the content below it makes the page look pushed into the top of
+        // the window. A few dp of air is the difference between a title and a lid.
+        modifier = modifier.padding(bottom = FlowTopBarDefaults.BarToContentSpacing),
         title = title,
         navigationIcon = {
             when {
