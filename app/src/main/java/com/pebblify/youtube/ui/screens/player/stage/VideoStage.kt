@@ -281,10 +281,12 @@ internal fun VideoStage(
                 modifier = Modifier.fillMaxSize(),
                 onVideoAspectRatioChanged = onDecodedVideoAspectRatioChanged,
                 cornerRadiusDp =
-                    if (isMinimized && !localIsInPipMode) {
-                        MINI_PLAYER_CORNER_RADIUS_DP / playerSheetState.miniVisualScale
-                    } else {
-                        0f
+                    when {
+                        isMinimized && !localIsInPipMode -> MINI_PLAYER_CORNER_RADIUS_DP / playerSheetState.miniVisualScale
+                        // The inline player is a card now, like the page under it. Fullscreen and
+                        // picture-in-picture stay square: one is the whole screen, the other is the system's.
+                        localIsInPipMode || session.isFullscreenShown -> 0f
+                        else -> INLINE_PLAYER_CORNER_RADIUS_DP
                     },
                 ambientMode = prefs.ambientModeEnabled && !isMinimized && !localIsInPipMode,
                 ambientFrames = session.ambient.frames,
@@ -383,6 +385,9 @@ internal fun VideoStage(
 }
 
 /** How much smaller the video gets as an exit drag reaches its commit point. */
+/** The inline player's corner: a card radius, so it matches the page beneath it. */
+private const val INLINE_PLAYER_CORNER_RADIUS_DP = 28f
+
 private const val EXIT_DRAG_SHRINK = 0.05f
 
 /**

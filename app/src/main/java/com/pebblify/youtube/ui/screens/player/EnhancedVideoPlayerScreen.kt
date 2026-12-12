@@ -14,6 +14,7 @@ import androidx.compose.material3.adaptive.layout.calculatePaneScaffoldDirective
 import androidx.compose.material3.adaptive.navigation.rememberSupportingPaneScaffoldNavigator
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.graphicsLayer
@@ -36,6 +37,7 @@ import com.pebblify.youtube.ui.components.videoplayer.sheet.PlaylistQueueDock
 import com.pebblify.youtube.ui.components.videoplayer.sheet.PlaylistQueueDockDefaults
 import com.pebblify.youtube.ui.components.videoplayer.sheet.PlaylistQueuePaneCard
 import com.pebblify.youtube.ui.screens.player.content.PlayerDetailSideColumn
+import com.pebblify.youtube.ui.pebble.pebble
 import com.pebblify.youtube.ui.screens.player.content.VideoInfoContent
 import com.pebblify.youtube.ui.screens.player.content.labelledUpNext
 import com.pebblify.youtube.ui.screens.player.content.relatedListUsesGrid
@@ -72,6 +74,10 @@ private val ListEndPadding = 80.dp
  * This composable only renders the VIDEO DETAILS (description, comments, related videos).
  * The video player surface and all effects are handled by PebbleApp.kt
  */
+/** The page under the player: a card, inset from the edges like everything else. */
+private val WatchPageGutter = 12.dp
+private val WatchPageRadius = 28.dp
+
 @UnstableApi
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3AdaptiveApi::class)
 @Composable
@@ -172,6 +178,17 @@ internal fun EnhancedVideoPlayerScreen(
                                     },
                             )
 
+                            // Everything under the player sits in one card, inset from the edges,
+                            // so the page reads as a sheet below the video rather than as loose
+                            // elements on the page background.
+                            Box(
+                                modifier =
+                                    Modifier
+                                        .fillMaxWidth()
+                                        .padding(horizontal = WatchPageGutter)
+                                        .clip(RoundedCornerShape(WatchPageRadius))
+                                        .background(pebble.card),
+                            ) {
                             VideoInfoContent(
                                 video = video,
                                 uiState = uiState,
@@ -186,6 +203,7 @@ internal fun EnhancedVideoPlayerScreen(
                                 snackbarHostState = snackbarHostState,
                                 onChannelClick = onChannelClick,
                             )
+                            }
                         }
                     }
                 },
