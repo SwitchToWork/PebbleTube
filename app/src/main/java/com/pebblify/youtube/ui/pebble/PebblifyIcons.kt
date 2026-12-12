@@ -172,7 +172,7 @@ object PebblifyIcons {
     val Subscriptions: ImageVector by lazy {
         symbol(
             "Subscriptions",
-            "M120 150h480v120H120V150Zm0 240h720v120H120V390Zm0 240h720v120H120V630Zm540-390 200 130-200 130V240Z",
+            "M120-810h440v120H120v-120Zm0 240h720v120H120v-120Zm0 240h720v120H120v-120Zm560-240 180 105-180 105v-210Z",
         )
     }
 
