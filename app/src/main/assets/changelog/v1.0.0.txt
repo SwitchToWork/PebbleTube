@@ -27,6 +27,7 @@ APPEARANCE
 - Colour from artwork, off by default: the page takes the colour of what you are watching
 
 CREDITS
+- PebbleTube by BonkerUnkil (Bonki) — prompt engineering, Android debugging, UI/UX design. Owned by MockUpToAlive. Telegram: @WorkFluentlySupport
 - PebbleTube is a fork of Flow (github.com/Flow-Tube/Flow), Copyright (C) 2025-2026 Flow | A-EDev, GPL-3.0
 - The Pebble design language comes from Auris (github.com/SwitchToWork/Auris), Copyright (C) 2026 Convx Project, GPL-3.0
 - Icons are drawn from Google's Material Symbols, Copyright (C) Google LLC, Apache-2.0

@@ -44,6 +44,26 @@ it as flat slabs with a wide radius and no shadow, and the accent is used sparin
 - Twenty-eight launcher icons: twelve hues in two fields, plus Black, Mono and Mono Dark.
 - Glass chrome over the page, through Kyant's backdrop engine.
 
+## What's new in PebbleTube
+
+**New**
+
+- A design system of its own: Pebble's palette, type scale, radii and 1,114-glyph icon set, applied
+  to every screen rather than painted on top of one.
+- Its own identity — package, launcher label, mark, splash, notification icon and TV banner.
+- Twenty-eight launcher icons: twelve hues in two fields, plus Black, Mono and Mono Dark.
+- Colour from artwork, off by default: the page takes the colour of what is playing.
+- A changelog you can read in the app, under Settings → About.
+
+**Improved**
+
+- The navigation is one travelling highlight, hidden on Shorts and on scroll, with a drag to switch
+  tabs — no second bar, no duplicated chrome.
+- Shorts runs edge to edge, with a rail that folds away and stays folded for the rest of the feed.
+- The channel's sections and its sort row use the same chips, so the page reads as one design.
+- Page titles step down in size rather than truncating.
+- Rebranded end to end: strings in 36 locales, the theme name, the bundled changelog, the About page.
+
 ## Install
 
 Download the APK from the [releases page](https://github.com/SwitchToWork/PebbleTube/releases) and
@@ -59,9 +79,19 @@ JDK 17+, the Android SDK, then:
 
 ## Credits
 
-PebbleTube is a fork of [Flow](https://github.com/Flow-Tube/Flow) by **Flow | A-EDev**, and wears the
-design language of [Auris](https://github.com/SwitchToWork/Auris) by **Convx Project**. Icons come
-from Google's [Material Symbols](https://github.com/google/material-design-icons), and the glass
-engine from [Kyant's backdrop](https://github.com/Kyant0/backdrop).
+**PebbleTube** — by **BonkerUnkil (Bonki)**, age 20. Prompt engineering, Android debugging, UI/UX
+design. Owned by **MockUpToAlive**. Telegram: [@WorkFluentlySupport](https://t.me/WorkFluentlySupport).
 
-All three are free software; this is too. See [License](License) and [NOTICE](NOTICE).
+**Flow** — the client this is forked from, by **Flow | A-EDev**
+([Flow-Tube/Flow](https://github.com/Flow-Tube/Flow)). Every feature under the design is theirs; the
+app would not exist without it.
+
+**Auris** — the Pebble design language, by **Convx Project**
+([SwitchToWork/Auris](https://github.com/SwitchToWork/Auris)).
+
+**Material Symbols** — the icon set, by **Google LLC**
+([material-design-icons](https://github.com/google/material-design-icons)).
+
+**Kyant's backdrop** — the glass engine, by **Kyant0** ([Kyant0/backdrop](https://github.com/Kyant0/backdrop)).
+
+All of it is free software; this is too. See [License](License) and [NOTICE](NOTICE).
