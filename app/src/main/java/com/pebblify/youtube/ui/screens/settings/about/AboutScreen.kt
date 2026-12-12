@@ -5,6 +5,7 @@ import com.pebblify.youtube.ui.pebble.PebblifyIcons
 import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -43,7 +44,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.pm.PackageInfoCompat
-import coil3.compose.AsyncImage
 import com.pebblify.youtube.R
 import com.pebblify.youtube.ui.components.settings.SettingsDestination
 import com.pebblify.youtube.ui.components.settings.SettingsPage
@@ -57,10 +57,12 @@ private enum class AboutDialog { CHANGELOG, DEVICE, NOTICES }
 private const val WEBSITE_URL = "https://github.com/SwitchToWork/PebbleTube"
 private const val GITHUB_URL = "https://github.com/SwitchToWork/PebbleTube"
 private const val REDDIT_URL = "https://github.com/SwitchToWork/PebbleTube/discussions"
-private const val CREATOR_URL = "https://github.com/A-EDev"
+private const val CREATOR_URL = "https://t.me/WorkFluentlySupport"
 private const val NEWPIPE_URL = "https://github.com/TeamNewPipe/NewPipeExtractor"
 private const val LICENSE_URL = "https://github.com/SwitchToWork/PebbleTube/blob/main/License"
-private const val CREATOR_AVATAR_URL = "https://github.com/A-EDev.png?size=144"
+// The portrait ships with the app: it is one small picture, and it should not depend on a
+// network fetch to appear.
+private const val CREATOR_AVATAR_URL = ""
 
 private val LogoSize = 72.dp
 private val HeaderPadding = 24.dp
@@ -96,6 +98,8 @@ internal fun AboutScreen(
             )
         }
         group(key = "about.contact", header = R.string.section_contact) {
+            nav(AboutIndex.telegram, icon = PebblifyIcons.ChatBubble, showChevron = false, onClick = { open(CREATOR_URL) })
+            nav(AboutIndex.owner, icon = PebblifyIcons.Person, showChevron = false, onClick = { open(GITHUB_URL) })
             nav(AboutIndex.website, icon = PebblifyIcons.Globe, showChevron = false, onClick = { open(WEBSITE_URL) })
             nav(AboutIndex.github, iconRes = R.drawable.ic_github, showChevron = false, onClick = { open(GITHUB_URL) })
             nav(AboutIndex.reddit, icon = IconReddit, showChevron = false, onClick = { open(REDDIT_URL) })
@@ -164,7 +168,6 @@ private fun CreatorRow(
     shape: Shape,
     onClick: () -> Unit,
 ) {
-    var avatarLoaded by remember { mutableStateOf(false) }
     SegmentedListItem(
         onClick = onClick,
         verticalAlignment = Alignment.CenterVertically,
@@ -175,21 +178,18 @@ private fun CreatorRow(
                 modifier = Modifier.size(AvatarSize).clip(CircleShape).background(MaterialTheme.colorScheme.surfaceContainerHighest),
                 contentAlignment = Alignment.Center,
             ) {
-                if (!avatarLoaded) {
-                    Icon(PebblifyIcons.Person, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                AsyncImage(
-                    model = CREATOR_AVATAR_URL,
+                Image(
+                    painter = painterResource(R.drawable.dev_avatar),
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
-                    onSuccess = { avatarLoaded = true },
                     modifier = Modifier.matchParentSize(),
                 )
             }
         },
         overlineContent = { Text(stringResource(R.string.about_creator)) },
         supportingContent = { Text(stringResource(R.string.settings_creator_role)) },
-        trailingContent = { Icon(painterResource(R.drawable.ic_github), contentDescription = null) },
+        // The row opens Telegram, so the mark on the right is Telegram's.
+        trailingContent = { Icon(PebblifyIcons.ChatBubble, contentDescription = null) },
     ) {
         Text(stringResource(R.string.about_creator_name), style = MaterialTheme.typography.titleMedium)
     }

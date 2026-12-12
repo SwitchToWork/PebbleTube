@@ -2416,7 +2416,7 @@
     <string name="donation_prompt_never">Don\'t show again</string>
     <!-- About Screen -->
     <string name="about_creator">Creator</string>
-    <string name="about_creator_name">A-EDev</string>
+    <string name="about_creator_name">BonkerUnkil (Bonki)</string>
     <string name="about_website">Website</string>
     <string name="about_website_address">github.com/SwitchToWork/PebbleTube</string>
     <string name="about_reddit">Reddit</string>
@@ -5098,7 +5098,7 @@
     <string name="settings_changelog_all_releases">All releases on GitHub</string>
     <string name="settings_changelog_expand">Show changes</string>
     <string name="settings_changelog_collapse">Hide changes</string>
-    <string name="settings_creator_role">Creator and developer of PebbleTube</string>
+    <string name="settings_creator_role">Age 20 · Prompt Engineering · Android Debugging · UI/UX Designer</string>
     <string name="device_info_section_device">Device</string>
     <string name="device_info_section_system">System</string>
     <string name="device_info_section_display">Display</string>
@@ -5806,4 +5806,8 @@
     <string name="settings_item_artwork_theme_subtitle">Tint the page with the colour of what is on screen.</string>
     <string name="cd_hide_shorts_actions">Show or hide the buttons</string>
     <string name="icon_name_pt_stonemonodark">Pebble Mono Dark</string>
+    <string name="about_owner">Owned by</string>
+    <string name="about_owner_name">MockUpToAlive</string>
+    <string name="about_telegram">Telegram</string>
+    <string name="about_telegram_handle">@WorkFluentlySupport</string>
 </resources>
