@@ -36,6 +36,7 @@ internal fun PlayerPillIconButton(
     modifier: Modifier = Modifier,
     containerColor: Color = PlayerScrimAffordance,
     contentColor: Color = PlayerScrimContent,
+    rimColor: Color = PlayerScrimRim,
     haptic: HapticFeedbackType? = HapticFeedbackType.ContextClick,
     interactionSource: MutableInteractionSource? = null,
 ) {
@@ -53,7 +54,7 @@ internal fun PlayerPillIconButton(
             ),
         // A hairline of light along the edge: the rim is what makes a translucent puck read as a
         // piece of glass lying on the video rather than a dark blob painted on it.
-        modifier = modifier.size(buttonSize).border(1.dp, PlayerScrimRim, CircleShape),
+        modifier = modifier.size(buttonSize).border(1.dp, rimColor, CircleShape),
         interactionSource = interactionSource,
     ) {
         Icon(

@@ -1,6 +1,7 @@
 package com.pebblify.youtube.ui.components.shorts
 
 import com.pebblify.youtube.ui.pebble.PebbleType
+import com.pebblify.youtube.ui.pebble.pebble
 import com.pebblify.youtube.ui.pebble.PebblifyIcons
 
 import androidx.compose.animation.core.LinearEasing
@@ -24,7 +25,6 @@ import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.ChatBubbleOutline
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -41,7 +41,6 @@ import com.pebblify.youtube.R
 import com.pebblify.youtube.ui.components.shared.ChannelAvatarImage
 import com.pebblify.youtube.ui.components.videoplayer.controls.PlayerPillIconButton
 import com.pebblify.youtube.ui.theme.PlayerScrimContent
-import com.pebblify.youtube.ui.theme.PlayerScrimPanel
 
 private const val DISC_SPIN_MS = 4_000
 private val RailSpacing = 16.dp
@@ -82,7 +81,6 @@ internal fun ShortsActionRail(
             icon = if (isLiked) PebblifyIcons.HeartFilled else PebblifyIcons.Heart,
             label = likeLabel,
             contentDescription = stringResource(R.string.action_like),
-            contentColor = if (isLiked) MaterialTheme.colorScheme.primary else PlayerScrimContent,
             onClick = onLikeClick,
             haptic = null,
         )
@@ -96,7 +94,6 @@ internal fun ShortsActionRail(
             icon = if (isSaved) PebblifyIcons.Bookmark else PebblifyIcons.BookmarkAdd,
             label = saveLabel,
             contentDescription = stringResource(R.string.action_save),
-            contentColor = if (isSaved) MaterialTheme.colorScheme.primary else PlayerScrimContent,
             onClick = onSaveClick,
             haptic = null,
         )
@@ -126,17 +123,21 @@ private fun ShortsRailAction(
     label: String,
     contentDescription: String,
     onClick: () -> Unit,
-    contentColor: Color = PlayerScrimContent,
+    contentColor: Color? = null,
     haptic: HapticFeedbackType? = HapticFeedbackType.ContextClick,
 ) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        // Pebble's puck, not the player's: the same soft surface and accent ink the Subscribe pill
+        // beside it wears, so the rail and the button that sits next to it belong to one system.
         PlayerPillIconButton(
             onClick = onClick,
             icon = icon,
             contentDescription = contentDescription,
             buttonSize = RailButtonSize,
             iconSize = RailIconSize,
-            contentColor = contentColor,
+            containerColor = pebble.soft,
+            contentColor = contentColor ?: pebble.accentDeep,
+            rimColor = pebble.hair,
             haptic = haptic,
         )
         if (label.isNotBlank()) {
@@ -164,7 +165,7 @@ private fun ShortsSoundDisc(
         modifier =
             Modifier
                 .size(SoundDiscSize)
-                .background(PlayerScrimPanel, CircleShape)
+                .background(pebble.soft, CircleShape)
                 .padding(SoundDiscRim),
     ) {
         ChannelAvatarImage(
