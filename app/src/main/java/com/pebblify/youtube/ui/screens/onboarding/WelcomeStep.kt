@@ -118,9 +118,11 @@ internal fun WelcomeStep(
 internal fun BookendLayout(
     contentPadding: PaddingValues,
     stage: @Composable () -> Unit,
-    text: @Composable () -> Unit,
     // Handed in by a step that needs to scroll itself, so a tap can bring what it opened into view.
+    // It sits before [text] because a trailing lambda binds to the last parameter, and every caller
+    // passes its content that way.
     scrollState: ScrollState = rememberScrollState(),
+    text: @Composable () -> Unit,
 ) {
     BoxWithConstraints(Modifier.fillMaxSize()) {
         Column(
