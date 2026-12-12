@@ -81,6 +81,7 @@ internal fun ShortsActionRail(
             icon = if (isLiked) PebblifyIcons.HeartFilled else PebblifyIcons.Heart,
             label = likeLabel,
             contentDescription = stringResource(R.string.action_like),
+            active = isLiked,
             onClick = onLikeClick,
             haptic = null,
         )
@@ -94,6 +95,7 @@ internal fun ShortsActionRail(
             icon = if (isSaved) PebblifyIcons.Bookmark else PebblifyIcons.BookmarkAdd,
             label = saveLabel,
             contentDescription = stringResource(R.string.action_save),
+            active = isSaved,
             onClick = onSaveClick,
             haptic = null,
         )
@@ -124,20 +126,21 @@ private fun ShortsRailAction(
     contentDescription: String,
     onClick: () -> Unit,
     contentColor: Color? = null,
+    active: Boolean = false,
     haptic: HapticFeedbackType? = HapticFeedbackType.ContextClick,
 ) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        // Pebble's puck, not the player's: the same soft surface and accent ink the Subscribe pill
-        // beside it wears, so the rail and the button that sits next to it belong to one system.
+        // A solid puck on the slab's surface, not the player's translucent scrim — and the one you
+        // have acted on fills with the accent, the way the Subscribe pill does when it is taken.
         PlayerPillIconButton(
             onClick = onClick,
             icon = icon,
             contentDescription = contentDescription,
             buttonSize = RailButtonSize,
             iconSize = RailIconSize,
-            containerColor = pebble.soft,
-            contentColor = contentColor ?: pebble.accentDeep,
-            rimColor = pebble.hair,
+            containerColor = if (active) pebble.accent else pebble.card,
+            contentColor = contentColor ?: if (active) pebble.onAccent else pebble.accentDeep,
+            rimColor = if (active) pebble.accentDeep else pebble.hair,
             haptic = haptic,
         )
         if (label.isNotBlank()) {
