@@ -3,8 +3,6 @@
 Everything that has shipped in PebbleTube. The app reads the same notes from
 `app/src/main/assets/changelog/`, under Settings → About → Changelog.
 
----
-
 ## 1.0.1 — 2026-12-12
 
 The first update since release: everything below arrived after 1.0.0.
@@ -77,21 +75,3 @@ account needed to start.
 - Shorts runs edge to edge, with no band of empty page below it.
 - The channel's sections and its sort row use the same chips.
 - Page titles step down in size rather than truncating.
-
----
-
-## Credits
-
-PebbleTube is built on other people's work, and says so.
-
-- **Flow** — the client this is forked from. Copyright © 2025-2026 Flow | A-EDev, GPL-3.0.
-  [Flow-Tube/Flow](https://github.com/Flow-Tube/Flow)
-- **Auris** — the Pebble design language. Copyright © 2026 Convx Project, GPL-3.0.
-  [SwitchToWork/Auris](https://github.com/SwitchToWork/Auris)
-- **Material Symbols** — the icon set. Copyright © Google LLC, Apache-2.0.
-  [google/material-design-icons](https://github.com/google/material-design-icons)
-- **Kyant's backdrop** — the glass engine. Copyright © 2025 Kyant0, Apache-2.0.
-  [Kyant0/backdrop](https://github.com/Kyant0/backdrop)
-
-PebbleTube itself is Copyright © 2026 MockUpToAlive, written by **BonkerUnkil (Bonki)**, and is free
-software under GPL-3.0. See [License](License) and [NOTICE](NOTICE).
