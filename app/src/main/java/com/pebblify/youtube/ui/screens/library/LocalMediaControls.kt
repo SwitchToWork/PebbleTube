@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.runtime.Composable
+import com.pebblify.youtube.ui.components.shared.PebbleChipRowCard
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -24,7 +25,8 @@ internal fun LocalMediaFilterBar(
     onFiltersChange: ((LocalFilters) -> LocalFilters) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    LazyRow(
+    PebbleChipRowCard {
+LazyRow(
         modifier = modifier,
         contentPadding = PaddingValues(horizontal = 16.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -86,5 +88,6 @@ internal fun LocalMediaFilterBar(
                 )
             }
         }
+    }
     }
 }

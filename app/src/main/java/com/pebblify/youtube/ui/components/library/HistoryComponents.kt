@@ -27,6 +27,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import com.pebblify.youtube.ui.components.shared.PebbleChipRowCard
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -85,7 +86,8 @@ internal fun HistoryFilterRow(
             HistoryContentFilter.entries.filter { shortsEnabled || it != HistoryContentFilter.Shorts }
         }
 
-    LazyRow(
+    PebbleChipRowCard {
+LazyRow(
         modifier = Modifier.fillMaxWidth(),
         contentPadding = FilterRowPadding,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -152,6 +154,7 @@ internal fun HistoryFilterRow(
                 }
             }
         }
+    }
     }
 }
 

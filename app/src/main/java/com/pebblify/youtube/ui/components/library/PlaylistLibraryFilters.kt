@@ -16,6 +16,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import com.pebblify.youtube.ui.components.shared.PebbleChipRowCard
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -62,7 +63,8 @@ internal fun PlaylistLibraryFilterRow(
 ) {
     var ownershipExpanded by remember { mutableStateOf(false) }
 
-    LazyRow(
+    PebbleChipRowCard {
+LazyRow(
         modifier = Modifier.fillMaxWidth(),
         contentPadding = FilterRowPadding,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -123,6 +125,7 @@ internal fun PlaylistLibraryFilterRow(
                 onSelected = onOrderSelected,
             )
         }
+    }
     }
 }
 

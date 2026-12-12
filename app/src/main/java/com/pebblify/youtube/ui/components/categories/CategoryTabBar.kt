@@ -12,6 +12,7 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import com.pebblify.youtube.ui.components.shared.PebbleChipRowCard
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -44,7 +45,8 @@ internal fun CategoryTabBar(
             item != null && item.offset >= info.viewportStartOffset && item.offset + item.size <= info.viewportEndOffset
         if (index >= 0 && !fullyVisible) rowState.animateScrollToItem(index)
     }
-    LazyRow(
+    PebbleChipRowCard {
+LazyRow(
         state = rowState,
         modifier = modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(ChipSpacing),
@@ -58,6 +60,7 @@ internal fun CategoryTabBar(
                 onClick = { onSelect(tab.destination) },
             )
         }
+    }
     }
 }
 
