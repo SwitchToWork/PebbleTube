@@ -1,10 +1,14 @@
 package com.pebblify.youtube.ui.components.layout.topbar
 
+import com.pebblify.youtube.ui.pebble.pebble
 import com.pebblify.youtube.ui.pebble.PebblifyIcons
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -15,7 +19,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import com.pebblify.youtube.R
@@ -109,10 +115,22 @@ fun PebbleTubeTopBar(
                 }
 
                 onBack != null -> {
-                    IconButton(onClick = onBack) {
+                    // The back arrow sits on a disc like every other control, so the bar reads as a
+                    // row of elements rather than an icon floating on the page.
+                    IconButton(
+                        onClick = onBack,
+                        modifier =
+                            Modifier
+                                .padding(horizontal = 4.dp)
+                                .size(40.dp)
+                                .clip(CircleShape)
+                                .background(pebble.chip),
+                    ) {
                         Icon(
                             imageVector = PebblifyIcons.ArrowBack,
                             contentDescription = stringResource(R.string.btn_back),
+                            tint = pebble.ink,
+                            modifier = Modifier.size(20.dp),
                         )
                     }
                 }
