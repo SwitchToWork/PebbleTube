@@ -104,7 +104,9 @@ fun PebbleCommentItem(
                 .fillMaxWidth()
                 .padding(horizontal = 12.dp, vertical = 4.dp)
                 .clip(RoundedCornerShape(CommentCardRadius))
-                .background(pebble.card),
+                // `panel`, not `card`: the sheet these sit in is already a card, so a card-toned slab
+                // inside it was the same colour and read as no container at all.
+                .background(pebble.panel),
     ) {
         Row(
             modifier =
