@@ -44,7 +44,6 @@ internal sealed interface SettingsSearchResultAction {
         fun of(entry: SettingEntry): SettingsSearchResultAction {
             val page = DestinationIndex.destinationOf(entry)
             return when {
-                entry.key == HomeIndex.support.key -> OpenDonations
                 entry.key == HomeIndex.checkForUpdates.key -> CheckForUpdates
                 page != null -> OpenPage(page)
                 entry.destination == SettingsDestination.HOME -> Highlight(entry.key)
