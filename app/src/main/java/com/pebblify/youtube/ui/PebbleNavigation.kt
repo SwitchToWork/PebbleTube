@@ -15,7 +15,6 @@ import com.pebblify.youtube.data.model.Video
 import com.pebblify.youtube.data.music.model.toMusicTrack
 import com.pebblify.youtube.data.music.model.toVideo
 import com.pebblify.youtube.data.shorts.queue.ShortsQueueSource
-import com.pebblify.youtube.ui.components.layout.LocalFlowBottomInsets
 import com.pebblify.youtube.ui.components.layout.navigation.PebbleTab
 import com.pebblify.youtube.ui.components.layout.navigation.MediaNavigator
 import com.pebblify.youtube.ui.components.musicplayer.sheet.MusicPlayerSheetState
@@ -153,10 +152,11 @@ fun NavGraphBuilder.flowAppGraph(
             ),
     ) { backStackEntry ->
         val source = ShortsQueueSource.decode(backStackEntry.arguments?.getString(SHORTS_ROUTE_ARG))
-        val isRootTab = source == ShortsQueueSource.Feed
         ShortsScreen(
             source = source,
-            bottomNavOverlayPadding = if (isRootTab) LocalFlowBottomInsets.current.barBottom else 0.dp,
+            // The bar is not drawn on Shorts, so its inset must not be reserved: the bar's height was
+            // being held open under the reel, which is the empty band under the caption.
+            bottomNavOverlayPadding = 0.dp,
             onBack = {
                 navController.popBackStack()
             },
