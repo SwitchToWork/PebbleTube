@@ -1,6 +1,10 @@
 package com.pebblify.youtube.ui.screens.home.chips
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -9,19 +13,24 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
+import com.pebblify.youtube.ui.pebble.PebbleDim
+import com.pebblify.youtube.ui.pebble.pebble
 import com.pebblify.youtube.ui.components.shared.PebbleFilterChip
 
 private val ChipRowHeight = 48.dp
-// Room at both ends, so the first and last chips sit clear of the screen edge with their rounded
-// ends visible instead of being sliced off by it.
-private val ChipRowPadding = 20.dp
+// The row is a card now, so its own inset is small: the container carries the page's gutter.
+private val ChipRowPadding = 12.dp
 private val ChipSpacing = 8.dp
+
+/** The page's own gutter, so the container lines up with the cards under it. */
+private val ChipRowGutter = 16.dp
 
 /** The chips above the feed. They ride in Home's scroll-away header, so they move with the top bar. */
 @Composable
@@ -30,9 +39,19 @@ internal fun HomeChipRow(
     onSelect: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    LazyRow(
+    // The container is a card, with the same radius and the same gutter as the thumbnails below it,
+    // so the chips read as the top of the feed rather than as a loose row floating over it.
+    Box(
         modifier =
             modifier
+                .fillMaxWidth()
+                .padding(horizontal = ChipRowGutter)
+                .clip(RoundedCornerShape(PebbleDim.card))
+                .background(pebble.card),
+    ) {
+    LazyRow(
+        modifier =
+            Modifier
                 .fillMaxWidth()
                 .height(ChipRowHeight),
         contentPadding = PaddingValues(horizontal = ChipRowPadding),
@@ -49,6 +68,7 @@ internal fun HomeChipRow(
                 modifier = Modifier.semantics { contentDescription = description },
             )
         }
+    }
     }
 }
 
