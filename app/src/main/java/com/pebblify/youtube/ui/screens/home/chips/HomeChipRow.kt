@@ -1,8 +1,6 @@
 package com.pebblify.youtube.ui.screens.home.chips
 
 import androidx.annotation.StringRes
-import androidx.compose.foundation.background
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -11,18 +9,18 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
-import com.pebblify.youtube.ui.pebble.pebble
 import com.pebblify.youtube.ui.components.shared.PebbleFilterChip
 
 private val ChipRowHeight = 48.dp
-private val ChipRowPadding = 12.dp
+// Room at both ends, so the first and last chips sit clear of the screen edge with their rounded
+// ends visible instead of being sliced off by it.
+private val ChipRowPadding = 20.dp
 private val ChipSpacing = 8.dp
 
 /** The chips above the feed. They ride in Home's scroll-away header, so they move with the top bar. */
@@ -36,11 +34,6 @@ internal fun HomeChipRow(
         modifier =
             modifier
                 .fillMaxWidth()
-                // A rounded plate under the chips. They ride in the scroll-away header, so without
-                // one the row's ends met the screen edge square and the chips sat straight on the
-                // card behind them as it scrolled past.
-                .clip(RoundedCornerShape(percent = 50))
-                .background(pebble.bg)
                 .height(ChipRowHeight),
         contentPadding = PaddingValues(horizontal = ChipRowPadding),
         horizontalArrangement = Arrangement.spacedBy(ChipSpacing),
