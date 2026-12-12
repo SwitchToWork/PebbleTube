@@ -1,58 +1,66 @@
 # PebbleTube — changelog
 
-PebbleTube is a fork of [Flow](https://github.com/Flow-Tube/Flow) (Copyright © 2025-2026 Flow | A-EDev,
-GPL-3.0), dressed in the [Pebble](https://github.com/SwitchToWork/Auris) design language
-(Copyright © 2026 Convx Project, GPL-3.0). The features below are inherited from Flow unless a line
-says otherwise; the design, the identity and the icon set are PebbleTube's own.
-
-The in-app changelog reads `app/src/main/assets/changelog/`. This file mirrors it for the repo.
+Everything that has shipped in PebbleTube. The app reads the same notes from
+`app/src/main/assets/changelog/`, under Settings → About → Changelog.
 
 ---
 
 ## 1.0.0 — 2026-12-12
 
-First release.
+The first release.
+
+### What it is
+
+A YouTube client for Android: video, Shorts, music, playlists, downloads and local media, with no
+account needed to start.
+
+### Watching
+
+- Watch, search, subscribe, and save to playlists.
+- Shorts with a rail that folds away, and stays folded for the rest of the feed.
+- Picture-in-picture, background audio, and a mini player that docks above the navigation.
+- Captions, playback speed, quality and codec selection, gesture seeking.
 
 ### The app
 
-- A full YouTube client: watch, search, subscribe, playlists, downloads, and Shorts.
-- Home, Shorts, Music, Subscriptions and Library as tabs you can reorder, rename and switch off.
-- Profiles, so several people can keep their own feed, history and subscriptions in one app.
-- Linked devices, over your own Wi-Fi or a WebDAV folder.
-- Last.fm scrobbling, a lyrics view that follows playback, local media, and a settings tree with search.
-- Picture-in-picture, background audio, and a mini player that docks above the navigation.
+- Home, Shorts, Music, Subscriptions and Library as tabs you can reorder and switch off.
+- Profiles: several people, each with their own feed, history and subscriptions.
+- Linked devices over your own Wi-Fi or a WebDAV folder.
+- Last.fm scrobbling, lyrics that follow playback, and a settings tree you can search.
 
 ### The design
 
-- **Pebble, as a system rather than a skin.** A washed page, flat slabs with a wide radius and no
-  shadow, ink and muted ink, and an accent used only as a fill — a switch, the chosen tab, a primary
-  button.
-- **One icon set.** 1,114 glyphs drawn from Material Symbols, at one weight throughout.
+- **One palette.** A washed page, flat slabs with a wide radius and no shadow, ink and muted ink, and
+  an accent used only as a fill. Light, dark and pitch black.
+- **One icon set.** 1,114 glyphs, at one weight throughout.
 - **One font.** OneGit Sans, in five weights.
-- **Three palettes.** Light, dark and pitch black.
 - **Twenty-eight launcher icons.** Twelve hues in two fields, plus Pebble Black, Pebble Mono and
   Pebble Mono Dark.
+- **Glass.** The navigation slab, sheets and the mini player blur the page behind them.
 - **Colour from artwork**, off by default: the page takes the colour of what is playing.
 
-### This release's work
+### First-release fixes
 
-- The launcher icon, splash, notification icon and TV banner all draw the same pebble mark.
-- The navigation is one travelling highlight, hidden on Shorts and on scroll, with a drag to switch tabs.
-- Shorts runs edge to edge, with a rail that folds away and stays folded for the feed.
+- The launcher icon, splash, notification icon and TV banner all draw the same mark.
+- The navigation is one travelling highlight — no second bar, no duplicated chrome.
+- Shorts runs edge to edge, with no band of empty page below it.
 - The channel's sections and its sort row use the same chips.
 - Page titles step down in size rather than truncating.
-- Settings → About carries the developer, the Telegram contact and the owner, with no Reddit row.
 
 ---
 
 ## Credits
 
-| Project | Author | Licence |
-|---|---|---|
-| Flow — the client this is forked from | Flow \| A-EDev | GPL-3.0 |
-| Auris — the Pebble design language | Convx Project | GPL-3.0 |
-| Material Symbols — the icon set | Google LLC | Apache-2.0 |
-| Kyant's backdrop — the glass engine | Kyant0 | Apache-2.0 |
+PebbleTube is built on other people's work, and says so.
 
-PebbleTube is free software under the GNU General Public License v3.0. See [License](License) and
-[NOTICE](NOTICE).
+- **Flow** — the client this is forked from. Copyright © 2025-2026 Flow | A-EDev, GPL-3.0.
+  [Flow-Tube/Flow](https://github.com/Flow-Tube/Flow)
+- **Auris** — the Pebble design language. Copyright © 2026 Convx Project, GPL-3.0.
+  [SwitchToWork/Auris](https://github.com/SwitchToWork/Auris)
+- **Material Symbols** — the icon set. Copyright © Google LLC, Apache-2.0.
+  [google/material-design-icons](https://github.com/google/material-design-icons)
+- **Kyant's backdrop** — the glass engine. Copyright © 2025 Kyant0, Apache-2.0.
+  [Kyant0/backdrop](https://github.com/Kyant0/backdrop)
+
+PebbleTube itself is Copyright © 2026 MockUpToAlive, written by **BonkerUnkil (Bonki)**, and is free
+software under GPL-3.0. See [License](License) and [NOTICE](NOTICE).
