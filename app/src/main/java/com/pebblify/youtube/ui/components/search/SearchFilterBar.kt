@@ -120,8 +120,8 @@ private val WATCH_CHIPS = listOf(WatchState.UNWATCHED, WatchState.WATCHED)
 
 private const val RECENT_KEY = "recently_uploaded"
 
-private val ChipSpacing = 8.dp
-private val RowHorizontalPadding = 12.dp
+private val ChipSpacing = 6.dp
+private val RowHorizontalPadding = 8.dp
 
 /** The page gutter, so this row lines up with the cards under it. */
 private val RowGutter = 16.dp
