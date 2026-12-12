@@ -53,14 +53,14 @@ fun SearchFilterBar(
         modifier =
             modifier
                 .fillMaxWidth()
-                .padding(horizontal = RowGutter)
+                .padding(horizontal = RowGutter, vertical = RowVerticalGutter)
                 .clip(RoundedCornerShape(PebbleDim.card))
                 .background(pebble.card),
     ) {
     LazyRow(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(ChipSpacing),
-        contentPadding = PaddingValues(horizontal = RowHorizontalPadding),
+        contentPadding = PaddingValues(horizontal = RowHorizontalPadding, vertical = RowInnerPadding),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         items(types, key = { it.name }) { type ->
@@ -125,3 +125,9 @@ private val RowHorizontalPadding = 12.dp
 
 /** The page gutter, so this row lines up with the cards under it. */
 private val RowGutter = 16.dp
+
+/** Space between the row card and what sits above and below it. */
+private val RowVerticalGutter = 6.dp
+
+/** Space inside the card, so the chips are not flush with its edges. */
+private val RowInnerPadding = 6.dp
