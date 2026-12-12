@@ -14,9 +14,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.navigationBars
-import androidx.compose.foundation.layout.calculateBottomPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -136,7 +134,7 @@ internal fun ShortsReelPage(
             label = "shorts_chrome_alpha",
         )
     // The reel now runs under the gesture bar, so its chrome has to clear it itself.
-    val systemBottomInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    val systemBottomInset = with(LocalDensity.current) { WindowInsets.navigationBars.getBottom(this).toDp() }
     val seekBarBottomPadding = bottomNavOverlayPadding.coerceAtLeast(0.dp) + systemBottomInset
     val controlsBottomPadding = seekBarBottomPadding + ShortsOverlayDefaults.ControlsBottomOffset
     val seekBarInteractionSource = remember { MutableInteractionSource() }
