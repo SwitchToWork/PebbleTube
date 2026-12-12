@@ -1,26 +1,58 @@
-# What's new in PebbleTube
+# PebbleTube — changelog
 
-The update page in the app reads this file, so the notes below are what a listener
-sees when a new build arrives. Keep the three headings — the app splits the page on
-them — and write one line per change.
+PebbleTube is a fork of [Flow](https://github.com/Flow-Tube/Flow) (Copyright © 2025-2026 Flow | A-EDev,
+GPL-3.0), dressed in the [Pebble](https://github.com/SwitchToWork/Auris) design language
+(Copyright © 2026 Convx Project, GPL-3.0). The features below are inherited from Flow unless a line
+says otherwise; the design, the identity and the icon set are PebbleTube's own.
 
-## New
+The in-app changelog reads `app/src/main/assets/changelog/`. This file mirrors it for the repo.
 
-- The Shorts rail folds away, and stays folded for the rest of the feed.
-- A colour-from-artwork switch in Appearance, off by default.
-- Pebble Mono Dark: the white mark on the ink field.
-- The channel's sections are Pebble chips, matching the sort row beneath them.
+---
 
-## Improved
+## 1.0.0 — 2026-12-12
 
-- Shorts runs edge to edge, under the gesture bar, with no band of empty page below it.
-- The minimised player's chevron comes from the app's own icon set and sits on the video
-  with nothing behind it.
+First release.
+
+### The app
+
+- A full YouTube client: watch, search, subscribe, playlists, downloads, and Shorts.
+- Home, Shorts, Music, Subscriptions and Library as tabs you can reorder, rename and switch off.
+- Profiles, so several people can keep their own feed, history and subscriptions in one app.
+- Linked devices, over your own Wi-Fi or a WebDAV folder.
+- Last.fm scrobbling, a lyrics view that follows playback, local media, and a settings tree with search.
+- Picture-in-picture, background audio, and a mini player that docks above the navigation.
+
+### The design
+
+- **Pebble, as a system rather than a skin.** A washed page, flat slabs with a wide radius and no
+  shadow, ink and muted ink, and an accent used only as a fill — a switch, the chosen tab, a primary
+  button.
+- **One icon set.** 1,114 glyphs drawn from Material Symbols, at one weight throughout.
+- **One font.** OneGit Sans, in five weights.
+- **Three palettes.** Light, dark and pitch black.
+- **Twenty-eight launcher icons.** Twelve hues in two fields, plus Pebble Black, Pebble Mono and
+  Pebble Mono Dark.
+- **Colour from artwork**, off by default: the page takes the colour of what is playing.
+
+### This release's work
+
+- The launcher icon, splash, notification icon and TV banner all draw the same pebble mark.
+- The navigation is one travelling highlight, hidden on Shorts and on scroll, with a drag to switch tabs.
+- Shorts runs edge to edge, with a rail that folds away and stays folded for the feed.
+- The channel's sections and its sort row use the same chips.
 - Page titles step down in size rather than truncating.
+- Settings → About carries the developer, the Telegram contact and the owner, with no Reddit row.
 
-## Fixed
+---
 
-- The launcher icon, the splash, the notification icon and the TV banner draw the pebble
-  instead of the old mark.
-- The theme is named after the app, so the window no longer wears another app's name in
-  its first frames.
+## Credits
+
+| Project | Author | Licence |
+|---|---|---|
+| Flow — the client this is forked from | Flow \| A-EDev | GPL-3.0 |
+| Auris — the Pebble design language | Convx Project | GPL-3.0 |
+| Material Symbols — the icon set | Google LLC | Apache-2.0 |
+| Kyant's backdrop — the glass engine | Kyant0 | Apache-2.0 |
+
+PebbleTube is free software under the GNU General Public License v3.0. See [License](License) and
+[NOTICE](NOTICE).

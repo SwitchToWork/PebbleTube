@@ -1,0 +1,32 @@
+PEBBLETUBE CHANGE LOG
+VERSION: 1.0.0
+DATE: 2026-12-12
+STATUS: RELEASE
+
+FIRST RELEASE
+- PebbleTube is a full YouTube client for Android, built on Flow and dressed in the Pebble design language
+- Every screen reads one palette: a washed page, flat slabs with a wide radius, ink and muted ink, and an accent used only as a fill
+- One icon set of 1,114 glyphs, drawn from Material Symbols, at one weight throughout
+
+WATCHING
+- Watch, search, subscribe, save to playlists and download, with no account required to start
+- Shorts with a rail that folds away and stays folded for the rest of the feed
+- Picture-in-picture, background audio, and a mini player that docks above the navigation
+- Captions, playback speed, quality and codec selection, and gesture seeking
+
+THE APP
+- Home, Shorts, Music, Subscriptions and Library as tabs you can reorder and switch off
+- Profiles: several people can each keep their own feed, history and subscriptions in one app
+- Linked devices: keep two devices in step over your own Wi-Fi or a WebDAV folder
+- Last.fm scrobbling, and a lyrics view that follows what is playing
+- Local media, downloads, and a full settings tree with search
+
+APPEARANCE
+- Twelve icon colours in two fields, plus Pebble Black, Pebble Mono and Pebble Mono Dark
+- Light, dark and pitch-black palettes, with OneGit Sans throughout
+- Colour from artwork, off by default: the page takes the colour of what you are watching
+
+CREDITS
+- PebbleTube is a fork of Flow (github.com/Flow-Tube/Flow), Copyright (C) 2025-2026 Flow | A-EDev, GPL-3.0
+- The Pebble design language comes from Auris (github.com/SwitchToWork/Auris), Copyright (C) 2026 Convx Project, GPL-3.0
+- Icons are drawn from Google's Material Symbols, Copyright (C) Google LLC, Apache-2.0
