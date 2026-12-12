@@ -28,7 +28,6 @@ import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -73,9 +72,10 @@ internal fun ShortsActionRail(
     isDiscSpinning: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    // Folding the rail away is the listener's call, not the app's: the buttons sit over the picture
-    // and sometimes the picture is the point. The state lives here because nothing outside needs it.
-    var railHidden by rememberSaveable { mutableStateOf(false) }
+    // Folding the rail away is the listener's call, and it is a decision about the feed, not about
+    // one reel: holding it per page meant every swipe brought the buttons back, so hiding them had
+    // to be done again on each short. It lives above the page now.
+    val railHidden = ShortsRailVisibility.hidden
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -85,7 +85,7 @@ internal fun ShortsActionRail(
         // The toggle is always drawn, so a hidden rail can always be brought back. It wears no puck:
         // it is a handle, not an action.
         PlayerPillIconButton(
-            onClick = { railHidden = !railHidden },
+            onClick = { ShortsRailVisibility.hidden = !ShortsRailVisibility.hidden },
             icon = if (railHidden) PebblifyIcons.KeyboardArrowUp else PebblifyIcons.KeyboardArrowDown,
             contentDescription = stringResource(R.string.cd_hide_shorts_actions),
             buttonSize = RailButtonSize,
@@ -140,6 +140,11 @@ internal fun ShortsActionRail(
             )
         }
     }
+}
+
+/** Whether the rail is folded away. One value for the whole feed, so a swipe does not undo it. */
+internal object ShortsRailVisibility {
+    var hidden: Boolean by mutableStateOf(false)
 }
 
 @Composable

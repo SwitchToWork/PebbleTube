@@ -14,6 +14,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -55,6 +56,8 @@ internal fun ShortsTopBar(
                 contentDescription = stringResource(R.string.btn_back),
                 buttonSize = BackButtonSize,
                 iconSize = BackIconSize,
+                // No ring: the rim drew a circle around the arrow on the video.
+                rimColor = Color.Transparent,
             )
         } else {
             Text(
