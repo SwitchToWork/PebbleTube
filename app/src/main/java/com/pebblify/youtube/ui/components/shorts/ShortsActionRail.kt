@@ -27,6 +27,9 @@ import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -70,12 +73,31 @@ internal fun ShortsActionRail(
     isDiscSpinning: Boolean,
     modifier: Modifier = Modifier,
 ) {
+    // Folding the rail away is the listener's call, not the app's: the buttons sit over the picture
+    // and sometimes the picture is the point. The state lives here because nothing outside needs it.
+    var railHidden by rememberSaveable { mutableStateOf(false) }
+
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(RailSpacing),
         modifier = modifier,
     ) {
-        ShortsRailAction(
+        // The toggle is always drawn, so a hidden rail can always be brought back. It wears no puck:
+        // it is a handle, not an action.
+        PlayerPillIconButton(
+            onClick = { railHidden = !railHidden },
+            icon = if (railHidden) PebblifyIcons.KeyboardArrowUp else PebblifyIcons.KeyboardArrowDown,
+            contentDescription = stringResource(R.string.cd_hide_shorts_actions),
+            buttonSize = RailButtonSize,
+            iconSize = RailIconSize,
+            containerColor = Color.Transparent,
+            contentColor = PlayerScrimContent,
+            rimColor = Color.Transparent,
+            haptic = HapticFeedbackType.ContextClick,
+        )
+
+        if (!railHidden) {
+            ShortsRailAction(
             // Pebble's own vocabulary: a heart, filled when you have liked it. The Material
             // thumb was the one glyph in this rail that came from a different family.
             icon = if (isLiked) PebblifyIcons.HeartFilled else PebblifyIcons.Heart,
@@ -111,11 +133,12 @@ internal fun ShortsActionRail(
             contentDescription = stringResource(R.string.cd_more_options),
             onClick = onMoreClick,
         )
-        ShortsSoundDisc(
-            avatarUrl = channelAvatarUrl,
-            channelName = channelName,
-            spinning = isDiscSpinning,
-        )
+            ShortsSoundDisc(
+                avatarUrl = channelAvatarUrl,
+                channelName = channelName,
+                spinning = isDiscSpinning,
+            )
+        }
     }
 }
 
@@ -142,7 +165,7 @@ private fun ShortsRailAction(
             iconSize = RailIconSize,
             containerColor = if (active) pebble.accentDeep else pebble.accent,
             contentColor = contentColor ?: pebble.onAccent,
-            rimColor = if (active) pebble.onAccent.copy(alpha = 0.35f) else pebble.accentDeep,
+            rimColor = Color.Transparent,
             haptic = haptic,
         )
         if (label.isNotBlank()) {

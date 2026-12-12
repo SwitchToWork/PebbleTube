@@ -433,6 +433,8 @@ object PebblifyIcons {
     val ArrowDownward: ImageVector by lazy { symbol("ArrowDownward", "M440-313v-447q0-17 11.5-28.5T480-800q17 0 28.5 11.5T520-760v447l196-196q12-12 28-11.5t28 12.5q11 12 11.5 28T772-452L508-188q-6 6-13 8.5t-15 2.5q-8 0-15-2.5t-13-8.5L188-452q-11-11-11-27.5t11-28.5q12-12 28.5-12t28.5 12l195 195Z") }
     val ArrowDownwardAlt: ImageVector by lazy { symbol("ArrowDownwardAlt", "M440-392v-328q0-17 11.5-28.5T480-760q17 0 28.5 11.5T520-720v328l116-116q11-11 28-11t28 11q11 11 11 28t-11 28L508-268q-12 12-28 12t-28-12L268-452q-11-11-11-28t11-28q11-11 28-11t28 11l116 116Z") }
     /** A chevron, not a filled triangle: the shape that reads as "fold this away". */
+    val KeyboardArrowUp: ImageVector by lazy { symbol("KeyboardArrowUp", "M480-616 240-376l56 56 184-184 184 184 56-56-240-240Z") }
+
     val KeyboardArrowDown: ImageVector by lazy { symbol("KeyboardArrowDown", "M480-344 240-584l56-56 184 184 184-184 56 56-240 240Z") }
 
     val ArrowDropDown: ImageVector by lazy { symbol("ArrowDropDown", "M459-381 314-526q-3-3-4.5-6.5T308-540q0-8 5.5-14t14.5-6h304q9 0 14.5 6t5.5 14q0 2-6 14L501-381q-5 5-10 7t-11 2q-6 0-11-2t-10-7Z") }

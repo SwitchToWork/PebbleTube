@@ -5804,4 +5804,5 @@
     <string name="icon_name_pt_stoneblack">Pebble Black</string>
     <string name="settings_item_artwork_theme">Colour from artwork</string>
     <string name="settings_item_artwork_theme_subtitle">Tint the page with the colour of what is on screen.</string>
+    <string name="cd_hide_shorts_actions">Show or hide the buttons</string>
 </resources>
