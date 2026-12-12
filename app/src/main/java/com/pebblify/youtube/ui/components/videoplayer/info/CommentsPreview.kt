@@ -47,7 +47,7 @@ internal fun CommentsPreview(
         // A Pebble card: the same 28dp corner and the same gutter as everything else on the page.
         // It was a 12dp corner inset by 12, which read as a different system next to the cards
         // above and below it.
-        shape = RoundedCornerShape(PebbleDim.card),
+        shape = RoundedCornerShape(36.dp),
         color = pebble.card,
         modifier =
             Modifier

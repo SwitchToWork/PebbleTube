@@ -44,6 +44,9 @@ import com.pebblify.youtube.data.model.Comment
 import com.pebblify.youtube.ui.pebble.PebbleDim
 import com.pebblify.youtube.ui.pebble.pebble
 
+/** Rounder than a card: a comment is a small thing and its corners can carry more curve. */
+private val CommentCardRadius = 36.dp
+
 @Composable
 fun PebbleCommentItem(
     comment: Comment,
@@ -100,7 +103,7 @@ fun PebbleCommentItem(
             Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 12.dp, vertical = 4.dp)
-                .clip(RoundedCornerShape(PebbleDim.card))
+                .clip(RoundedCornerShape(CommentCardRadius))
                 .background(pebble.card),
     ) {
         Row(
