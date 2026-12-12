@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.subscriptions
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -16,6 +18,9 @@ import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import com.pebblify.youtube.ui.pebble.PebbleDim
+import com.pebblify.youtube.ui.pebble.pebble
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -45,7 +50,15 @@ internal fun SubscriptionsQuickAccessRow(
     val pinnedIds = channels.take(pinnedCount).map(Channel::id)
     // A lazy row keeps its first visible item in place, so a new pin would land off-screen to the left.
     LaunchedEffect(pinnedIds) { listState.animateScrollToItem(0) }
-    Column(modifier = modifier) {
+    Column(
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 6.dp)
+                .clip(RoundedCornerShape(PebbleDim.card))
+                .background(pebble.card)
+                .padding(top = 12.dp, bottom = 8.dp),
+    ) {
         Row(
             modifier =
                 Modifier
