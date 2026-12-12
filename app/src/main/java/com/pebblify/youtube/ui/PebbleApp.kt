@@ -465,11 +465,15 @@ fun PebbleApp(
                         if (
                             isShortsPlayerRoute
                         ) {
+                            // The reel runs edge to edge, under the gesture bar, the way a full-bleed
+                            // video should: reserving the system inset here left a band of page
+                            // background under the caption. The reel's own chrome clears the gesture
+                            // bar itself.
                             PaddingValues(
                                 start = paddingValues.calculateStartPadding(layoutDirection),
                                 top = 0.dp,
                                 end = paddingValues.calculateEndPadding(layoutDirection),
-                                bottom = bottomInsets.systemBottom,
+                                bottom = 0.dp,
                             )
                         } else {
                             paddingValues

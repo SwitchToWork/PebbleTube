@@ -13,6 +13,10 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.calculateBottomPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -131,7 +135,9 @@ internal fun ShortsReelPage(
             animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec(),
             label = "shorts_chrome_alpha",
         )
-    val seekBarBottomPadding = bottomNavOverlayPadding.coerceAtLeast(0.dp)
+    // The reel now runs under the gesture bar, so its chrome has to clear it itself.
+    val systemBottomInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    val seekBarBottomPadding = bottomNavOverlayPadding.coerceAtLeast(0.dp) + systemBottomInset
     val controlsBottomPadding = seekBarBottomPadding + ShortsOverlayDefaults.ControlsBottomOffset
     val seekBarInteractionSource = remember { MutableInteractionSource() }
     // Captions rest on the title and channel rows, whose size changes from reel to reel, clear of the action rail.
