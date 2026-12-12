@@ -2,6 +2,7 @@ package com.pebblify.youtube.ui.components.shared
 
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
@@ -105,8 +106,11 @@ fun PebbleCommentItem(
                 .padding(horizontal = 12.dp, vertical = 4.dp)
                 .clip(RoundedCornerShape(CommentCardRadius))
                 // `panel`, not `card`: the sheet these sit in is already a card, so a card-toned slab
-                // inside it was the same colour and read as no container at all.
-                .background(pebble.panel),
+                // inside it was the same colour and read as no container at all. The hairline is the
+                // belt to that brace — the two tones are close, and a seam is what makes a list of
+                // comments legible as a list.
+                .background(pebble.panel)
+                .border(1.dp, pebble.hair, RoundedCornerShape(CommentCardRadius)),
     ) {
         Row(
             modifier =
