@@ -18,7 +18,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
-import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -49,7 +49,11 @@ class UpdateViewModel
             combine(
                 updates.latest.flatMapLatest { release ->
                     if (release == null) {
-                        flowOf(UpdateUiState())
+                        // No update to offer, but the page still says what changed: the changelog is
+                        // the point of opening it when the app is already current.
+                        updates.changelog.map { markdown ->
+                            UpdateUiState(notes = markdown?.let(::parseReleaseNotes))
+                        }
                     } else {
                         val notes = parseReleaseNotes(release.notes)
                         combine(
@@ -66,6 +70,7 @@ class UpdateViewModel
                 .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), UpdateUiState(loading = loading.value))
 
         init {
+            viewModelScope.launch { updates.refreshChangelog() }
             if (loading.value) {
                 viewModelScope.launch {
                     runCatching { updates.fetch() }

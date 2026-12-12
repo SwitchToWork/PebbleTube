@@ -26,6 +26,10 @@ private const val NIGHTLY_RELEASE_API = "https://api.github.com/repos/SwitchToWo
 private const val NIGHTLY_CHANNEL = "nightly"
 private const val GITHUB_JSON = "application/vnd.github+json"
 
+// The notes a listener reads on the update page. A file rather than a release body: this repo
+// publishes no releases, and a changelog should not depend on one existing.
+private const val CHANGELOG_URL = "https://raw.githubusercontent.com/SwitchToWork/PebbleTube/main/CHANGELOG.md"
+
 /** How the automatic checks space themselves out and which releases they may show. */
 internal object UpdateSchedule {
     val COOLDOWN_MS: Long = TimeUnit.HOURS.toMillis(12)
@@ -77,10 +81,30 @@ class UpdateRepository
         private val mutex = Mutex()
         private val isNightly = BuildConfig.UPDATE_CHANNEL == NIGHTLY_CHANNEL
         private val _latest = MutableStateFlow<AppRelease?>(null)
+        private val _changelog = MutableStateFlow<String?>(null)
+
+        /** The changelog the update page shows, whether or not there is an update to install. */
+        val changelog: StateFlow<String?> = _changelog.asStateFlow()
+        private var changelogFetched = false
         private var fetchedThisProcess = false
 
         /** The newest release found this process, or null when none is known or this build is current. */
         val latest: StateFlow<AppRelease?> = _latest.asStateFlow()
+
+        /**
+         * Reads the changelog once per process. A failure leaves the last text in place rather than
+         * blanking the page: a listener on a bad connection should still see the notes they had.
+         */
+        suspend fun refreshChangelog() {
+            if (changelogFetched) return
+            changelogFetched = true
+            runCatching {
+                val request = Request.Builder().url(CHANGELOG_URL).get().build()
+                client.newCall(request).execute().use { response ->
+                    if (response.isSuccessful) _changelog.value = response.body.string()
+                }
+            }.onFailure { changelogFetched = false }
+        }
 
         /** Asks GitHub now. Throws when the request fails, so a check the user started can say so. */
         suspend fun fetch(): AppRelease? = mutex.withLock { fetchLocked() }

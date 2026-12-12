@@ -142,7 +142,17 @@ fun UpdateScreen(
                 }
 
                 release == null -> {
-                    PebbleEmptyState(title = stringResource(R.string.pebble_is_up_to_date), icon = Icons.Filled.Verified)
+                    // Up to date, and still worth opening: the changelog below says what changed in
+                    // the builds this one already has.
+                    LazyColumn(
+                        modifier = Modifier.widthIn(max = PebbleMaxContentWidth).fillMaxWidth(),
+                        contentPadding = ContentPadding,
+                    ) {
+                        item(key = "current") {
+                            PebbleEmptyState(title = stringResource(R.string.pebble_is_up_to_date), icon = Icons.Filled.Verified)
+                        }
+                        state.notes?.let { releaseNotes(it) }
+                    }
                 }
 
                 else -> {
