@@ -174,12 +174,12 @@ fun HomeScreen(
                 PebbleTubeTopBar(
                     title = {
                         Text(
-                            stringResource(R.string.app_name_uppercase),
+                            stringResource(R.string.app_name),
                             modifier = logoClicks,
-                            // The wordmark shares the bar with four actions, so it is set smaller than
-                            // a page title and held to one line: a name that wraps to "PEBBLETU / BE"
-                            // reads as a bug, and an ellipsis on a brand reads worse, so the size is
-                            // what gives way.
+                            // The name as it is written, not as it is shouted. It shares the bar with
+                            // four actions, so it is set smaller than a page title and held to one
+                            // line: a name that wraps reads as a bug, and an ellipsis on a brand reads
+                            // worse, so the size is what gives way.
                             style = PebbleType.title.copy(fontSize = 26.sp, letterSpacing = 0.sp),
                             maxLines = 1,
                             softWrap = false,
