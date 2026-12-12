@@ -78,7 +78,6 @@ import com.pebblify.youtube.ui.screens.settings.wellbeing.TIMES_UP_ROUTE
 import com.pebblify.youtube.ui.screens.settings.wellbeing.TimesUpLaunchEffect
 import com.pebblify.youtube.ui.screens.sync.linked.LinkedSyncAlerts
 import com.pebblify.youtube.ui.screens.update.UPDATE_ROUTE
-import com.pebblify.youtube.ui.screens.update.UpdatePromptHost
 import com.pebblify.youtube.ui.screens.update.UpdateLaunchEffect
 import com.pebblify.youtube.ui.pebble.PebbleDim
 import com.pebblify.youtube.ui.pebble.pebbleBackdropSource
@@ -624,11 +623,6 @@ fun PebbleApp(
         UpdateLaunchEffect(needsOnboarding = needsOnboarding) {
             navController.navigate(UPDATE_ROUTE) { launchSingleTop = true }
         }
-        // The panel over the app when a build is waiting, on the home screen's own surface.
-        UpdatePromptHost(
-            onChangelog = { navController.navigate(UPDATE_ROUTE) { launchSingleTop = true } },
-            onInstall = { navController.navigate(UPDATE_ROUTE) { launchSingleTop = true } },
-        )
         TimesUpLaunchEffect(enabled = needsOnboarding == false && !isInPipMode) {
             collapseExpandedPlayers()
             navController.navigate(TIMES_UP_ROUTE) { launchSingleTop = true }
