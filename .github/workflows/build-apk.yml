@@ -48,18 +48,18 @@ jobs:
 
       # The compile errors are the point when this fails, so the whole log is
       # printed rather than swallowed by Gradle's quiet console.
-      # Nightly, not debug: it is the release build type (R8, resource shrinking, baseline
-      # profiles) signed with the debug key, so it installs with no keystore while still running
-      # at release speed. A debug APK runs Compose unminified and unprofiled, which is slow enough
-      # to read as a laggy app on its own.
+      # Release, not debug or nightly: R8, resource shrinking and baseline profiles, the id the
+      # published app uses, and the version as it is written in build.gradle.kts — 1.0.0, with no
+      # channel suffix. Signed with the debug key until release.keystore exists, because an
+      # unsigned APK cannot be installed.
       - name: Assemble
-        run: ./gradlew :app:assembleGithubNightly --stacktrace --console=plain
+        run: ./gradlew :app:assembleGithubRelease --stacktrace --console=plain
 
       - name: Collect the universal APK
         if: success()
         run: |
           mkdir -p dist
-          cp app/build/outputs/apk/github/nightly/app-github-universal-nightly.apk dist/PebbleTube.apk
+          cp app/build/outputs/apk/github/release/app-github-universal-release.apk dist/PebbleTube.apk
           ls -la dist
           sha256sum dist/PebbleTube.apk
 

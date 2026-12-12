@@ -178,8 +178,11 @@ android {
                 signingConfig = signingConfigs.getByName("release")
                 println("Using RELEASE signing config with keystore: ${releaseKeystore.absolutePath}")
             } else {
-                signingConfig = null // Let Gradle build an unsigned APK for IzzyOnDroid/F-Droid
-                println("WARNING: Release keystore not found. Building UNSIGNED release APK.")
+                // Signed with the debug key rather than left unsigned: an unsigned APK cannot be
+                // installed at all, so a release build without a keystore would be a file nobody
+                // could open. Add release.keystore and this switches over on its own.
+                signingConfig = signingConfigs.getByName("debug")
+                println("WARNING: Release keystore not found. Signing the release APK with the debug key.")
             }
         }
         // Nightly: release-level performance under its own app id. It must come after release,
