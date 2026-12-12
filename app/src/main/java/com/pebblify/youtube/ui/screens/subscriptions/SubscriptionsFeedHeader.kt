@@ -25,6 +25,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
 import com.pebblify.youtube.data.model.Channel
+import com.pebblify.youtube.ui.components.shared.PebbleChipRowCard
 import com.pebblify.youtube.ui.components.shared.PebbleFilterChip
 
 internal val GroupRowHorizontalPadding = 12.dp
@@ -73,6 +74,9 @@ internal fun SubscriptionsFeedHeader(
 
         HorizontalDivider()
 
+        // The same card every other chip row in the app sits in, so this page's tabs read as the
+        // same element as Home's, Search's and the channel's.
+        PebbleChipRowCard {
         Row(
             modifier =
                 Modifier
@@ -120,6 +124,7 @@ internal fun SubscriptionsFeedHeader(
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
+        }
         }
     }
 }
