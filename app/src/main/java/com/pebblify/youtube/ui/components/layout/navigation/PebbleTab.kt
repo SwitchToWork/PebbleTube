@@ -64,7 +64,7 @@ fun PebbleTab.icon(selected: Boolean): ImageVector =
         PebbleTab.Home -> if (selected) PebblifyIcons.HomeFilled else PebblifyIcons.Home
         PebbleTab.Shorts -> ImageVector.vectorResource(if (selected) R.drawable.ic_shorts_filled else R.drawable.ic_shorts)
         PebbleTab.Music -> PebblifyIcons.MusicNote
-        PebbleTab.Subscriptions -> PebblifyIcons.Subscriptions
+        PebbleTab.Subscriptions -> PebblifyIcons.Pebble
         // Both states use the three-bar library. `PebblifyIcons.Library` is a music note in a
         // stack — the wrong mark for a video library, and the reason the tab changed shape the
         // moment you opened it.
