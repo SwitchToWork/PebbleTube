@@ -81,6 +81,7 @@ internal fun ShortsActionRail(
             icon = if (isLiked) PebblifyIcons.HeartFilled else PebblifyIcons.Heart,
             label = likeLabel,
             contentDescription = stringResource(R.string.action_like),
+            active = isLiked,
             onClick = onLikeClick,
             haptic = null,
         )
@@ -94,6 +95,7 @@ internal fun ShortsActionRail(
             icon = if (isSaved) PebblifyIcons.Bookmark else PebblifyIcons.BookmarkAdd,
             label = saveLabel,
             contentDescription = stringResource(R.string.action_save),
+            active = isSaved,
             onClick = onSaveClick,
             haptic = null,
         )
@@ -124,22 +126,23 @@ private fun ShortsRailAction(
     contentDescription: String,
     onClick: () -> Unit,
     contentColor: Color? = null,
+    /** Whether you have already acted on this one — liked, saved. It fills a shade darker. */
+    active: Boolean = false,
     haptic: HapticFeedbackType? = HapticFeedbackType.ContextClick,
 ) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        // Every puck is filled with the accent, like the Subscribe pill and like the liked state.
-        // One fill for the whole rail: the icons read as one row of Pebble buttons on the video
-        // rather than a set of dark discs, and the one you have acted on is already in the same
-        // material — only its glyph changes.
+        // Every puck is filled with the accent, like the Subscribe pill. Acting on one takes it a
+        // shade darker — accentDeep — so the row stays one material and the ones you have touched
+        // read as pressed rather than as a different kind of button.
         PlayerPillIconButton(
             onClick = onClick,
             icon = icon,
             contentDescription = contentDescription,
             buttonSize = RailButtonSize,
             iconSize = RailIconSize,
-            containerColor = pebble.accent,
+            containerColor = if (active) pebble.accentDeep else pebble.accent,
             contentColor = contentColor ?: pebble.onAccent,
-            rimColor = pebble.accentDeep,
+            rimColor = if (active) pebble.onAccent.copy(alpha = 0.35f) else pebble.accentDeep,
             haptic = haptic,
         )
         if (label.isNotBlank()) {
