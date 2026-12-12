@@ -30,6 +30,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Size
@@ -37,6 +39,7 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.IntOffset
 import com.pebblify.youtube.ui.LocalStatusBarHero
 import com.pebblify.youtube.ui.components.layout.navigation.flowUsesNavigationRail
@@ -84,6 +87,9 @@ fun rememberFlowScrollAwayState(): PebbleScrollAwayState {
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
+/** The header's bottom corners: a card's radius, so it matches what scrolls under it. */
+private val HeaderBottomRadius = 28.dp
+
 fun PebbleScrollAwayLayout(
     header: @Composable ColumnScope.() -> Unit,
     modifier: Modifier = Modifier,
@@ -138,6 +144,9 @@ fun PebbleScrollAwayLayout(
                         headerHeightPx = size.height
                         state.barState.heightOffsetLimit = -size.height.toFloat()
                     }.offset { IntOffset(0, state.barState.heightOffset.roundToInt()) }
+                    // The header is a sheet with a rounded bottom edge, so the feed scrolls under a
+                    // curve instead of being sliced by a straight line across the page.
+                    .clip(RoundedCornerShape(bottomStart = HeaderBottomRadius, bottomEnd = HeaderBottomRadius))
                     .background(ground),
         ) {
             Spacer(Modifier.height(statusBarTop))
