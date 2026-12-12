@@ -1,5 +1,9 @@
 package com.pebblify.youtube.ui.components.search
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -8,6 +12,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -17,6 +22,8 @@ import com.pebblify.youtube.data.local.SearchFilter
 import com.pebblify.youtube.data.local.UploadDate
 import com.pebblify.youtube.data.local.WatchState
 import com.pebblify.youtube.data.paging.supportsVideoFilters
+import com.pebblify.youtube.ui.pebble.PebbleDim
+import com.pebblify.youtube.ui.pebble.pebble
 import com.pebblify.youtube.ui.components.shared.PebbleFilterChip
 
 /**
@@ -40,8 +47,18 @@ fun SearchFilterBar(
         }
     val videoFilters = filter.contentType.supportsVideoFilters()
 
+    // The same card the home chips sit in: the page gutter and the card radius, so the row's ends
+    // are rounded instead of meeting the screen edge square.
+    Box(
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .padding(horizontal = RowGutter)
+                .clip(RoundedCornerShape(PebbleDim.card))
+                .background(pebble.card),
+    ) {
     LazyRow(
-        modifier = modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(ChipSpacing),
         contentPadding = PaddingValues(horizontal = RowHorizontalPadding),
         verticalAlignment = Alignment.CenterVertically,
@@ -74,6 +91,7 @@ fun SearchFilterBar(
             }
         }
     }
+    }
 }
 
 internal fun ContentType.labelRes(): Int =
@@ -104,3 +122,6 @@ private const val RECENT_KEY = "recently_uploaded"
 
 private val ChipSpacing = 8.dp
 private val RowHorizontalPadding = 12.dp
+
+/** The page gutter, so this row lines up with the cards under it. */
+private val RowGutter = 16.dp
