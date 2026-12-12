@@ -3,6 +3,9 @@ package com.pebblify.youtube.ui.screens.onboarding
 import com.pebblify.youtube.ui.pebble.PebblifyIcons
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.text.style.TextOverflow
+import coil3.compose.AsyncImage
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -50,6 +53,12 @@ import com.pebblify.youtube.ui.components.shared.PebbleMorphingPortrait
 private val PortraitSize = 56.dp
 private val ChipSpacing = 8.dp
 private const val PORTRAIT_DELAY = 2
+
+/** Where to find the developer, and what they build in. */
+private const val DEV_GITHUB = "https://github.com/SwitchToWork"
+private const val DEV_GITHUB_HANDLE = "SwitchToWork"
+private const val DEV_GITHUB_AVATAR = "https://github.com/SwitchToWork.png?size=144"
+private val DEV_STACK = listOf("Kotlin", "Compose", "Gradle", "XML")
 
 /** Where subscribed channels land around the hero, in the order they were added. */
 private val PortraitOrbit =
@@ -131,6 +140,8 @@ internal fun ReadyStep(
         Spacer(Modifier.height(8.dp))
         DeveloperCard()
         Spacer(Modifier.height(8.dp))
+        DeveloperLinks(onOpen = { url -> runCatching { uri.openUri(url) } })
+        Spacer(Modifier.height(8.dp))
         val uri = LocalUriHandler.current
         TelegramChannelCard(onJoin = { runCatching { uri.openUri(TELEGRAM_CHANNEL_URL) } })
     }
@@ -168,7 +179,95 @@ private fun DeveloperCard() {
                 style = MaterialTheme.typography.bodySmall,
                 color = pal.muted,
             )
+            Text(
+                text = stringResource(R.string.about_owner) + " · " + stringResource(R.string.about_owner_name),
+                style = MaterialTheme.typography.bodySmall,
+                color = pal.muted,
+            )
         }
+    }
+}
+
+/** What the developer builds with, and where to find them. */
+@Composable
+private fun DeveloperLinks(onOpen: (String) -> Unit) {
+    val pal = pebble
+    Column(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(PebbleDim.card))
+                .background(pal.card)
+                .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Text(
+            text = stringResource(R.string.onboarding_dev_about),
+            style = MaterialTheme.typography.bodySmall,
+            color = pal.muted,
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            DEV_STACK.forEach { item ->
+                Text(
+                    text = item,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = pal.accentDeep,
+                    modifier =
+                        Modifier
+                            .background(pal.soft, RoundedCornerShape(percent = 50))
+                            .padding(horizontal = 12.dp, vertical = 6.dp),
+                )
+            }
+        }
+        LinkRow(
+            title = "GitHub",
+            subtitle = DEV_GITHUB_HANDLE,
+            avatarUrl = DEV_GITHUB_AVATAR,
+            onClick = { onOpen(DEV_GITHUB) },
+        )
+        LinkRow(
+            title = "Telegram",
+            subtitle = "@$TELEGRAM_CHANNEL",
+            avatarUrl = null,
+            onClick = { onOpen(TELEGRAM_CHANNEL_URL) },
+        )
+    }
+}
+
+@Composable
+private fun LinkRow(
+    title: String,
+    subtitle: String,
+    avatarUrl: String?,
+    onClick: () -> Unit,
+) {
+    val pal = pebble
+    Row(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(percent = 50))
+                .background(pal.chip)
+                .clickable(onClick = onClick)
+                .padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        if (avatarUrl != null) {
+            AsyncImage(
+                model = avatarUrl,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.size(32.dp).clip(CircleShape),
+            )
+        } else {
+            Icon(PebblifyIcons.ChatBubble, contentDescription = null, tint = pal.accentDeep, modifier = Modifier.size(24.dp))
+        }
+        Column(Modifier.weight(1f)) {
+            Text(title, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = pal.ink)
+            Text(subtitle, style = MaterialTheme.typography.bodySmall, color = pal.muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        Text("›", style = MaterialTheme.typography.titleMedium, color = pal.muted)
     }
 }
 
