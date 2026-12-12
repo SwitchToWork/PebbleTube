@@ -1,6 +1,8 @@
 package com.pebblify.youtube.ui.components.channel
 
 import androidx.compose.foundation.focusGroup
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -11,11 +13,14 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.unit.dp
+import com.pebblify.youtube.ui.pebble.PebbleDim
+import com.pebblify.youtube.ui.pebble.pebble
 import com.pebblify.youtube.ui.components.shared.LocalDpadNavigation
 import com.pebblify.youtube.ui.components.shared.PebbleFilterChip
 
@@ -35,6 +40,16 @@ internal fun ChannelTabRow(
     val selectedTabFocus = remember { FocusRequester() }
     val dpad = LocalDpadNavigation.current
 
+    // The same card the home and search chip rows sit in: the page gutter, the card radius and the
+    // card surface, so every chip row in the app is one design.
+    Box(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 6.dp)
+                .clip(RoundedCornerShape(PebbleDim.card))
+                .background(pebble.card),
+    ) {
     Row(
         modifier =
             Modifier
@@ -48,7 +63,7 @@ internal fun ChannelTabRow(
                     },
                 )
                 .horizontalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 6.dp),
+                .padding(horizontal = 8.dp, vertical = 6.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -63,5 +78,6 @@ internal fun ChannelTabRow(
                 )
             }
         }
+    }
     }
 }

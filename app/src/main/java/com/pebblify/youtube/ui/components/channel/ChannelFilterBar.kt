@@ -2,6 +2,8 @@ package com.pebblify.youtube.ui.components.channel
 
 import com.pebblify.youtube.ui.pebble.PebblifyIcons
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -34,6 +36,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
@@ -43,6 +46,8 @@ import com.pebblify.youtube.R
 import com.pebblify.youtube.data.local.WatchState
 import com.pebblify.youtube.innertube.pages.channel.ChannelFilterGroup
 import com.pebblify.youtube.ui.components.shared.PebbleDropdownFilterChip
+import com.pebblify.youtube.ui.pebble.PebbleDim
+import com.pebblify.youtube.ui.pebble.pebble
 import com.pebblify.youtube.ui.components.shared.PebbleFilterChip
 import com.pebblify.youtube.ui.components.shared.PebbleTubeSearchField
 
@@ -65,11 +70,15 @@ internal fun ChannelFilterBar(
     onSearchToggle: () -> Unit = {},
     onSearchQueryChange: (String) -> Unit = {},
 ) {
+    // The sort chips get the same card as the section chips above them and the chip rows on Home
+    // and Search, so the page reads as one system rather than two rows of two designs.
     Row(
         modifier =
             Modifier
                 .fillMaxWidth()
-                .padding(start = 4.dp, end = 4.dp, bottom = 8.dp),
+                .padding(horizontal = 16.dp, vertical = 6.dp)
+                .clip(RoundedCornerShape(PebbleDim.card))
+                .background(pebble.card),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (searchActive && showListControls) {
