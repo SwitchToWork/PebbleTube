@@ -56,7 +56,6 @@ private enum class AboutDialog { CHANGELOG, DEVICE, NOTICES }
 
 private const val WEBSITE_URL = "https://github.com/SwitchToWork/PebbleTube"
 private const val GITHUB_URL = "https://github.com/SwitchToWork/PebbleTube"
-private const val REDDIT_URL = "https://github.com/SwitchToWork/PebbleTube/discussions"
 private const val CREATOR_URL = "https://t.me/WorkFluentlySupport"
 private const val NEWPIPE_URL = "https://github.com/TeamNewPipe/NewPipeExtractor"
 private const val LICENSE_URL = "https://github.com/SwitchToWork/PebbleTube/blob/main/License"
@@ -102,7 +101,6 @@ internal fun AboutScreen(
             nav(AboutIndex.owner, icon = PebblifyIcons.Person, showChevron = false, onClick = { open(GITHUB_URL) })
             nav(AboutIndex.website, icon = PebblifyIcons.Globe, showChevron = false, onClick = { open(WEBSITE_URL) })
             nav(AboutIndex.github, iconRes = R.drawable.ic_github, showChevron = false, onClick = { open(GITHUB_URL) })
-            nav(AboutIndex.reddit, icon = IconReddit, showChevron = false, onClick = { open(REDDIT_URL) })
         }
         group(key = "about.legal", header = R.string.section_legal) {
             nav(AboutIndex.license, icon = Icons.Filled.Description, showChevron = false, onClick = { open(LICENSE_URL) })
