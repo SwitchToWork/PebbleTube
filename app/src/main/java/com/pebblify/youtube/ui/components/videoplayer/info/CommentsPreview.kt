@@ -21,6 +21,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.pebblify.youtube.R
+import com.pebblify.youtube.ui.pebble.PebbleDim
+import com.pebblify.youtube.ui.pebble.pebble
 import com.pebblify.youtube.data.model.Comment
 import com.pebblify.youtube.data.model.plainRichText
 import com.pebblify.youtube.ui.components.shared.rememberRichTextInlineContent
@@ -42,12 +44,15 @@ internal fun CommentsPreview(
     Surface(
         onClick = onClick,
         enabled = !isDisabled,
-        shape = RoundedCornerShape(12.dp),
-        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+        // A Pebble card: the same 28dp corner and the same gutter as everything else on the page.
+        // It was a 12dp corner inset by 12, which read as a different system next to the cards
+        // above and below it.
+        shape = RoundedCornerShape(PebbleDim.card),
+        color = pebble.card,
         modifier =
             Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 8.dp),
+                .padding(horizontal = 16.dp, vertical = 8.dp),
     ) {
         Column(modifier = Modifier.padding(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
