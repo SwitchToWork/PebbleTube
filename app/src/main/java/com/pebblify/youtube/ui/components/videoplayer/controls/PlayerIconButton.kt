@@ -36,7 +36,9 @@ internal fun PlayerPillIconButton(
     modifier: Modifier = Modifier,
     containerColor: Color = PlayerScrimAffordance,
     contentColor: Color = PlayerScrimContent,
-    rimColor: Color = PlayerScrimRim,
+    // No ring by default: the hairline of light around a puck read as a glass border on every
+    // control over the video. A caller that wants one asks for it.
+    rimColor: Color = Color.Transparent,
     haptic: HapticFeedbackType? = HapticFeedbackType.ContextClick,
     interactionSource: MutableInteractionSource? = null,
 ) {
