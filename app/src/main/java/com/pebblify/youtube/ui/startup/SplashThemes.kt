@@ -88,8 +88,8 @@ private val ExpressiveSplashes =
     )
 
 /**
- * The starting style for a launcher alias on a tone. The ghost icon is a white outline, so on a
- * light splash it falls back to the Flow badge rather than vanish.
+ * The starting style for a launcher alias on a tone. Every style draws the app's own pebble, so a
+ * splash can never show a mark from another app — which is exactly what the red badge did before.
  */
 @StyleRes
 fun splashThemeFor(
