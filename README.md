@@ -16,11 +16,25 @@
 
 <br/>
 
-[**Features**](#features) · [**What's new**](#whats-new) · [**Install**](#install) · [**Build**](#build) · [**Credits**](#credits)
+[**About**](#about) · [**Features**](#features) · [**What's new**](#whats-new) · [**Install**](#install) · [**Build**](#build) · [**Credits**](#credits)
 
 ---
 
 </div>
+
+## About
+
+**PebbleTube** is a free, open-source YouTube client for Android, built on
+[Flow](https://github.com/Flow-Tube/Flow) and dressed in the [Pebble](https://github.com/SwitchToWork/Auris)
+design language. No ads, no account needed to start, no tracking of its own.
+
+It is a fork: the client — playback, downloads, profiles, linked devices, scrobbling — is Flow's, and
+the design, the identity and the icon set are this fork's own. Both are GPL-3.0, so this is too.
+
+- **Author** — BonkerUnkil (Bonki), owned by MockUpToAlive · [Telegram](https://t.me/WorkFluentlySupport)
+- **Original client** — Flow | A-EDev · [Flow-Tube/Flow](https://github.com/Flow-Tube/Flow)
+- **Design language** — Convx Project · [SwitchToWork/Auris](https://github.com/SwitchToWork/Auris)
+- **Licence** — GPL-3.0 · [License](License) and [NOTICE](NOTICE)
 
 ## Features
 
