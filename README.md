@@ -11,11 +11,12 @@
 <br/>
 
 [![Latest release](https://img.shields.io/github/v/release/SwitchToWork/PebbleTube?style=for-the-badge&labelColor=0d1117)](https://github.com/SwitchToWork/PebbleTube/releases)
+[![Downloads](https://img.shields.io/github/downloads/SwitchToWork/PebbleTube/total?style=for-the-badge&labelColor=0d1117)](https://github.com/SwitchToWork/PebbleTube/releases)
 [![License](https://img.shields.io/github/license/SwitchToWork/PebbleTube?style=for-the-badge&labelColor=0d1117)](https://github.com/SwitchToWork/PebbleTube/blob/main/License)
 
 <br/>
 
-[**Features**](#features) · [**Install**](#install) · [**Build**](#build) · [**Credits**](#credits)
+[**Features**](#features) · [**What's new**](#whats-new) · [**Install**](#install) · [**Build**](#build) · [**Credits**](#credits)
 
 ---
 
@@ -32,37 +33,20 @@
 - **Small things that matter** — Last.fm scrobbling, lyrics that follow playback, local media, and a
   settings tree you can search.
 
-## The design
+## What's new
 
-Pebble is not a colour scheme, it is a way of using one. A page is a wash of something, cards sit on
-it as flat slabs with a wide radius and no shadow, and the accent is used sparingly and always as a
-*fill*. That is the whole system, and it is applied to every screen.
-
-- One icon set of 1,114 glyphs, at one weight throughout.
-- One font, OneGit Sans, in five weights.
-- Light, dark and pitch-black palettes.
-- Twenty-eight launcher icons: twelve hues in two fields, plus Black, Mono and Mono Dark.
-- Glass chrome over the page, through Kyant's backdrop engine.
-
-## What's new in PebbleTube
-
-**New**
-
-- A design system of its own: Pebble's palette, type scale, radii and 1,114-glyph icon set, applied
-  to every screen rather than painted on top of one.
-- Its own identity — package, launcher label, mark, splash, notification icon and TV banner.
-- Twenty-eight launcher icons: twelve hues in two fields, plus Black, Mono and Mono Dark.
-- Colour from artwork, off by default: the page takes the colour of what is playing.
-- A changelog you can read in the app, under Settings → About.
-
-**Improved**
-
-- The navigation is one travelling highlight, hidden on Shorts and on scroll, with a drag to switch
-  tabs — no second bar, no duplicated chrome.
-- Shorts runs edge to edge, with a rail that folds away and stays folded for the rest of the feed.
-- The channel's sections and its sort row use the same chips, so the page reads as one design.
-- Page titles step down in size rather than truncating.
-- Rebranded end to end: strings in 36 locales, the theme name, the bundled changelog, the About page.
+| | |
+|---|---|
+| **New** | Its own design system — palette, type scale, radii and a 1,114-glyph icon set — applied to every screen, not painted over one |
+| | Its own identity: package, label, mark, splash, notification icon, TV banner |
+| | Twenty-eight launcher icons — twelve hues in two fields, plus Black, Mono and Mono Dark |
+| | Colour from artwork, off by default: the page takes the colour of what is playing |
+| | A changelog you can read in the app, under Settings → About |
+| **Better** | One travelling highlight in the navigation, hidden on Shorts and on scroll, with a drag to switch tabs — no second bar, no duplicated chrome |
+| | Shorts edge to edge, with a rail that folds away and stays folded for the feed |
+| | The channel's sections and its sort row use the same chips |
+| | Page titles step down in size instead of truncating |
+| | Rebranded end to end: strings in 36 locales, the theme name, the bundled changelog, the About page |
 
 ## Install
 
