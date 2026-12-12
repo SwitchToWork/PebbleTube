@@ -868,7 +868,21 @@
             </intent-filter>
         </activity-alias>
 
-        <!-- PebbleTube Pebble Mono -->
+                <!-- PebbleTube Pebble Mono Dark -->
+        <activity-alias
+            android:name=".IconPtStoneMonoDark"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_pt_stonemonodark"
+            android:roundIcon="@mipmap/ic_launcher_pt_stonemonodark_round"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+<!-- PebbleTube Pebble Mono -->
         <activity-alias
             android:name=".IconPtStoneMono"
             android:enabled="false"
