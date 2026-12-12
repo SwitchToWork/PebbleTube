@@ -85,6 +85,11 @@ internal fun AboutScreen(
         highlight = highlight,
     ) {
         item("about.header") { AboutHeader() }
+        item("about.telegram") {
+            Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
+                TelegramChannelCard(onJoin = { open(TELEGRAM_CHANNEL_URL) })
+            }
+        }
         group(key = "about.creator") {
             row(AboutIndex.creator.key) { shape -> CreatorRow(shape = shape, onClick = { open(CREATOR_URL) }) }
         }

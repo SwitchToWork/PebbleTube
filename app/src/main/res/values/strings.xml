@@ -5810,4 +5810,5 @@
     <string name="about_owner_name">MockUpToAlive</string>
     <string name="about_telegram">Telegram</string>
     <string name="about_telegram_handle">@WorkFluentlySupport</string>
+    <string name="about_telegram_join">Join</string>
 </resources>
