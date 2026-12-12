@@ -24,6 +24,7 @@ import androidx.compose.ui.text.font.FontWeight
 import com.pebblify.youtube.ui.pebble.PebbleDim
 import com.pebblify.youtube.ui.pebble.pebble
 import com.pebblify.youtube.ui.screens.settings.about.TelegramChannelCard
+import com.pebblify.youtube.ui.screens.settings.about.TELEGRAM_CHANNEL
 import com.pebblify.youtube.ui.screens.settings.about.TELEGRAM_CHANNEL_URL
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.FlowRow
@@ -139,11 +140,11 @@ internal fun ReadyStep(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(Modifier.height(8.dp))
+        val uri = LocalUriHandler.current
         DeveloperCard()
         Spacer(Modifier.height(8.dp))
         DeveloperLinks(onOpen = { url -> runCatching { uri.openUri(url) } })
         Spacer(Modifier.height(8.dp))
-        val uri = LocalUriHandler.current
         TelegramChannelCard(onJoin = { runCatching { uri.openUri(TELEGRAM_CHANNEL_URL) } })
     }
 }
