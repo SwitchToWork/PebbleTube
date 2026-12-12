@@ -5816,4 +5816,6 @@
     <string name="onboarding_dev_star">Star</string>
     <string name="onboarding_dev_follow">Follow</string>
     <string name="onboarding_dev_join">Join</string>
+    <string name="onboarding_dev_more">More details</string>
+    <string name="onboarding_dev_less">Less</string>
 </resources>

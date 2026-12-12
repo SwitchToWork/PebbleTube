@@ -42,6 +42,10 @@ import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.SuggestionChipDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.pluralStringResource
@@ -80,6 +84,7 @@ internal fun ReadyStep(
     onEdit: (OnboardingStep) -> Unit,
     contentPadding: PaddingValues,
 ) {
+    var devExpanded by rememberSaveable { mutableStateOf(false) }
     BookendLayout(
         contentPadding = contentPadding,
         stage = {
@@ -142,8 +147,13 @@ internal fun ReadyStep(
         Spacer(Modifier.height(8.dp))
         val uri = LocalUriHandler.current
         DeveloperCard()
-        Spacer(Modifier.height(8.dp))
-        DeveloperLinks(onOpen = { url -> runCatching { uri.openUri(url) } })
+        // The card alone is what most people read; the rest is one tap away, and the arrow says so
+        // rather than leaving the details to be discovered by scrolling past them.
+        MoreDetailsArrow(expanded = devExpanded, onToggle = { devExpanded = !devExpanded })
+        if (devExpanded) {
+            Spacer(Modifier.height(8.dp))
+            DeveloperLinks(onOpen = { url -> runCatching { uri.openUri(url) } })
+        }
         Spacer(Modifier.height(8.dp))
         TelegramChannelCard(onJoin = { runCatching { uri.openUri(TELEGRAM_CHANNEL_URL) } })
     }
@@ -187,6 +197,37 @@ private fun DeveloperCard() {
                 color = pal.muted,
             )
         }
+    }
+}
+
+/** A chevron that opens the rest of the developer's details, and closes them again. */
+@Composable
+private fun MoreDetailsArrow(
+    expanded: Boolean,
+    onToggle: () -> Unit,
+) {
+    val pal = pebble
+    Row(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(percent = 50))
+                .clickable(onClick = onToggle)
+                .padding(vertical = 8.dp),
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = stringResource(if (expanded) R.string.onboarding_dev_less else R.string.onboarding_dev_more),
+            style = MaterialTheme.typography.labelLarge,
+            color = pal.accentDeep,
+        )
+        Icon(
+            imageVector = if (expanded) PebblifyIcons.KeyboardArrowUp else PebblifyIcons.KeyboardArrowDown,
+            contentDescription = null,
+            tint = pal.accentDeep,
+            modifier = Modifier.size(20.dp),
+        )
     }
 }
 
