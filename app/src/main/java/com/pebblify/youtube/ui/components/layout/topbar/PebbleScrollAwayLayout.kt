@@ -85,11 +85,11 @@ fun rememberFlowScrollAwayState(): PebbleScrollAwayState {
  * The header stays put when [hideOnScroll] is off, with a screen reader exploring by touch, and on
  * windows with the rail.
  */
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
 /** The header's bottom corners: a card's radius, so it matches what scrolls under it. */
 private val HeaderBottomRadius = 28.dp
 
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
 fun PebbleScrollAwayLayout(
     header: @Composable ColumnScope.() -> Unit,
     modifier: Modifier = Modifier,
