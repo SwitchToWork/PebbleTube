@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -40,6 +41,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
 import com.pebblify.youtube.data.model.Comment
+import com.pebblify.youtube.ui.pebble.PebbleDim
+import com.pebblify.youtube.ui.pebble.pebble
 
 @Composable
 fun PebbleCommentItem(
@@ -90,7 +93,16 @@ fun PebbleCommentItem(
     val threadOpen = isRepliesVisible && comment.replies.isNotEmpty()
     val lineColor = MaterialTheme.colorScheme.outlineVariant
 
-    Column(modifier = Modifier.fillMaxWidth()) {
+    // Each comment is its own slab, so a column of them reads as a list of things rather than as one
+    // wall of text with no seams. The page shows through between them, the way it does between cards.
+    Column(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 12.dp, vertical = 4.dp)
+                .clip(RoundedCornerShape(PebbleDim.card))
+                .background(pebble.card),
+    ) {
         Row(
             modifier =
                 Modifier
