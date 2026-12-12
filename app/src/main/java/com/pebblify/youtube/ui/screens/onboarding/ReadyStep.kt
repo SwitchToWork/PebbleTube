@@ -56,6 +56,7 @@ private const val PORTRAIT_DELAY = 2
 
 /** Where to find the developer, and what they build in. */
 private const val DEV_GITHUB = "https://github.com/SwitchToWork"
+private const val DEV_REPO = "https://github.com/SwitchToWork/PebbleTube"
 private const val DEV_GITHUB_HANDLE = "SwitchToWork"
 private const val DEV_GITHUB_AVATAR = "https://github.com/SwitchToWork.png?size=144"
 private val DEV_STACK = listOf("Kotlin", "Compose", "Gradle", "XML")
@@ -219,6 +220,26 @@ private fun DeveloperLinks(onOpen: (String) -> Unit) {
                 )
             }
         }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            SocialPill(
+                icon = PebblifyIcons.Star,
+                label = stringResource(R.string.onboarding_dev_star),
+                onClick = { onOpen(DEV_REPO) },
+                modifier = Modifier.weight(1f),
+            )
+            SocialPill(
+                icon = PebblifyIcons.PersonAdd,
+                label = stringResource(R.string.onboarding_dev_follow),
+                onClick = { onOpen(DEV_GITHUB) },
+                modifier = Modifier.weight(1f),
+            )
+            SocialPill(
+                icon = PebblifyIcons.ChatBubble,
+                label = stringResource(R.string.onboarding_dev_join),
+                onClick = { onOpen(TELEGRAM_CHANNEL_URL) },
+                modifier = Modifier.weight(1f),
+            )
+        }
         LinkRow(
             title = "GitHub",
             subtitle = DEV_GITHUB_HANDLE,
@@ -231,6 +252,30 @@ private fun DeveloperLinks(onOpen: (String) -> Unit) {
             avatarUrl = null,
             onClick = { onOpen(TELEGRAM_CHANNEL_URL) },
         )
+    }
+}
+
+/** A labelled pill with a mark: the things a reader might do about a project they just installed. */
+@Composable
+private fun SocialPill(
+    icon: ImageVector,
+    label: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val pal = pebble
+    Row(
+        modifier =
+            modifier
+                .clip(RoundedCornerShape(percent = 50))
+                .background(pal.chip)
+                .clickable(onClick = onClick)
+                .padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Icon(icon, contentDescription = null, tint = pal.accentDeep, modifier = Modifier.size(18.dp))
+        Text(label, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = pal.ink, maxLines = 1)
     }
 }
 
