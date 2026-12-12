@@ -6,6 +6,7 @@ import com.pebblify.youtube.ui.pebble.PebblifyIcons
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -118,12 +119,14 @@ internal fun BookendLayout(
     contentPadding: PaddingValues,
     stage: @Composable () -> Unit,
     text: @Composable () -> Unit,
+    // Handed in by a step that needs to scroll itself, so a tap can bring what it opened into view.
+    scrollState: ScrollState = rememberScrollState(),
 ) {
     BoxWithConstraints(Modifier.fillMaxSize()) {
         Column(
             modifier =
                 Modifier
-                    .verticalScroll(rememberScrollState())
+                    .verticalScroll(scrollState)
                     .heightIn(min = maxHeight)
                     .padding(contentPadding),
             verticalArrangement = Arrangement.SpaceBetween,

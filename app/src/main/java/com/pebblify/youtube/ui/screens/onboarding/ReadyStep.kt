@@ -41,6 +41,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.SuggestionChipDefaults
 import androidx.compose.material3.Text
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.Box
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -85,7 +88,15 @@ internal fun ReadyStep(
     contentPadding: PaddingValues,
 ) {
     var devExpanded by rememberSaveable { mutableStateOf(false) }
+    val scrollState = rememberScrollState()
+    // A tap opens the details and brings them into view itself: asking the reader to scroll to what
+    // they just opened is the thing this control exists to avoid.
+    LaunchedEffect(devExpanded) {
+        if (devExpanded) scrollState.animateScrollTo(scrollState.maxValue)
+    }
+    Box(Modifier.fillMaxSize()) {
     BookendLayout(
+        scrollState = scrollState,
         contentPadding = contentPadding,
         stage = {
             hero(HeroReady)
@@ -149,13 +160,21 @@ internal fun ReadyStep(
         DeveloperCard()
         // The card alone is what most people read; the rest is one tap away, and the arrow says so
         // rather than leaving the details to be discovered by scrolling past them.
-        MoreDetailsArrow(expanded = devExpanded, onToggle = { devExpanded = !devExpanded })
+
         if (devExpanded) {
             Spacer(Modifier.height(8.dp))
             DeveloperLinks(onOpen = { url -> runCatching { uri.openUri(url) } })
         }
         Spacer(Modifier.height(8.dp))
         TelegramChannelCard(onJoin = { runCatching { uri.openUri(TELEGRAM_CHANNEL_URL) } })
+    }
+        // Pinned: the details live below the fold on a short phone, and a control nobody can see is
+        // not a control.
+        MoreDetailsArrow(
+            expanded = devExpanded,
+            onToggle = { devExpanded = !devExpanded },
+            modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 6.dp),
+        )
     }
 }
 
@@ -205,15 +224,16 @@ private fun DeveloperCard() {
 private fun MoreDetailsArrow(
     expanded: Boolean,
     onToggle: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val pal = pebble
     Row(
         modifier =
-            Modifier
-                .fillMaxWidth()
+            modifier
                 .clip(RoundedCornerShape(percent = 50))
+                .background(pebble.card)
                 .clickable(onClick = onToggle)
-                .padding(vertical = 8.dp),
+                .padding(horizontal = 16.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
     ) {
