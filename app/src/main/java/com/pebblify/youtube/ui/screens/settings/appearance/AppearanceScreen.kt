@@ -223,6 +223,7 @@ internal fun AppearanceScreen(
             switch(AppearanceIndex.libraryPreviews, libraryPreviews, viewModel::setLibraryPreviews)
             switch(AppearanceIndex.separatePlaylists, separatePlaylists, viewModel::setSeparatePlaylists)
             switch(AppearanceIndex.appLogo, appLogo, viewModel::setAppLogo)
+            switch(AppearanceIndex.classicDesign, viewModel.classicDesign, viewModel::setClassicDesign)
             switch(AppearanceIndex.topBarProfile, topBarProfile, viewModel::setTopBarProfile)
             switch(
                 AppearanceIndex.settingsInProfileMenu,

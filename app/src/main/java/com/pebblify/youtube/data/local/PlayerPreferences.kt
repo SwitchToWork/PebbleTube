@@ -456,6 +456,9 @@ class PlayerPreferences(
         val COMMENTS_ENABLED = booleanPreferencesKey("comments_enabled")
         val LIVE_CHAT_ENABLED = booleanPreferencesKey("live_chat_enabled")
         val COMMENTS_PREVIEW_ENABLED = booleanPreferencesKey("comments_preview_enabled")
+
+        /** 1.0.1's design language: no rounded containers, no card slabs. */
+        val CLASSIC_DESIGN = booleanPreferencesKey("classic_design")
         val COMMENT_GIFS_ENABLED = booleanPreferencesKey("comment_gifs_enabled")
         val TIMED_COMMENTS_FOLLOW = booleanPreferencesKey("timed_comments_follow")
 
@@ -4308,6 +4311,17 @@ class PlayerPreferences(
     suspend fun setCommentsPreviewEnabled(enabled: Boolean) {
         context.playerPreferencesDataStore.edit { preferences ->
             preferences[Keys.COMMENTS_PREVIEW_ENABLED] = enabled
+        }
+    }
+
+    /** Whether the app draws in 1.0.1's flat style instead of the Pebble cards. */
+    val classicDesign: Flow<Boolean> =
+        context.playerPreferencesDataStore.data
+            .map { preferences -> preferences[Keys.CLASSIC_DESIGN] ?: false }
+
+    suspend fun setClassicDesign(enabled: Boolean) {
+        context.playerPreferencesDataStore.edit { preferences ->
+            preferences[Keys.CLASSIC_DESIGN] = enabled
         }
     }
 

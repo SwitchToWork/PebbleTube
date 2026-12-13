@@ -22,6 +22,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.pebblify.youtube.R
+import com.pebblify.youtube.ui.pebble.PebbleDesign
 import com.pebblify.youtube.ui.pebble.PebbleDim
 import com.pebblify.youtube.ui.pebble.pebble
 import com.pebblify.youtube.data.model.Comment
@@ -45,10 +46,10 @@ internal fun CommentsPreview(
         // A Pebble card: the same 28dp corner and the same gutter as everything else on the page.
         // It was a 12dp corner inset by 12, which read as a different system next to the cards
         // above and below it.
-        shape = RoundedCornerShape(32.dp),
+        shape = RoundedCornerShape(if (PebbleDesign.classic) 12.dp else 32.dp),
         // `panel`, not `card`: on a page that is itself card-toned the card tone disappeared into it,
         // which is why the comments lost their container.
-        color = pebble.panel,
+        color = if (PebbleDesign.classic) MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f) else pebble.panel,
         modifier =
             Modifier
                 .fillMaxWidth()

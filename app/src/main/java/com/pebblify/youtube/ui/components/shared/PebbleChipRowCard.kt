@@ -9,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
+import com.pebblify.youtube.ui.pebble.PebbleDesign
 import com.pebblify.youtube.ui.pebble.PebbleDim
 import com.pebblify.youtube.ui.pebble.pebble
 
@@ -21,15 +22,20 @@ fun PebbleChipRowCard(
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
-    Box(
-        modifier =
-            modifier
-                .fillMaxWidth()
-                .padding(horizontal = ChipRowGutter, vertical = ChipRowVerticalGutter)
-                .clip(RoundedCornerShape(PebbleDim.card))
-                .background(pebble.card),
-    ) {
+    if (PebbleDesign.classic) {
+        // 1.0.1: the row is just a row, on the page.
         content()
+    } else {
+        Box(
+            modifier =
+                modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = ChipRowGutter, vertical = ChipRowVerticalGutter)
+                    .clip(RoundedCornerShape(PebbleDim.card))
+                    .background(pebble.card),
+        ) {
+            content()
+        }
     }
 }
 

@@ -5821,4 +5821,6 @@
     <string name="font_google_sans">Google Sans Flex</string>
     <string name="onboarding_dev_title">Made by</string>
     <string name="onboarding_dev_subtitle">PebbleTube is built by one person, and he reads the support channel.</string>
+    <string name="settings_classic_design_title">Classic design</string>
+    <string name="settings_classic_design_summary">Flat edges and plain rows, the way 1.0.1 looked. Turns off the rounded containers.</string>
 </resources>

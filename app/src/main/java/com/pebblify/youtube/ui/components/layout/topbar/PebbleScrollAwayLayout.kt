@@ -33,6 +33,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.RectangleShape
+import com.pebblify.youtube.ui.pebble.PebbleDesign
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -146,7 +148,13 @@ fun PebbleScrollAwayLayout(
                     }.offset { IntOffset(0, state.barState.heightOffset.roundToInt()) }
                     // The header is a sheet with a rounded bottom edge, so the feed scrolls under a
                     // curve instead of being sliced by a straight line across the page.
-                    .clip(RoundedCornerShape(bottomStart = HeaderBottomRadius, bottomEnd = HeaderBottomRadius))
+                    .clip(
+                        if (PebbleDesign.classic) {
+                            RectangleShape
+                        } else {
+                            RoundedCornerShape(bottomStart = HeaderBottomRadius, bottomEnd = HeaderBottomRadius)
+                        },
+                    )
                     .background(ground),
         ) {
             Spacer(Modifier.height(statusBarTop))

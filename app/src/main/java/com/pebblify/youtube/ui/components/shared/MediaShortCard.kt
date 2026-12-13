@@ -38,6 +38,7 @@ import com.pebblify.youtube.ui.components.shared.card.LocalVideoCardPreferences
 import com.pebblify.youtube.ui.components.shared.card.rememberOriginalTitle
 import com.pebblify.youtube.ui.components.shared.quickactions.VideoQuickActionsBottomSheet
 import com.pebblify.youtube.ui.components.shared.quickactions.sharedQuickActionsViewModel
+import com.pebblify.youtube.ui.pebble.PebbleDesign
 import com.pebblify.youtube.ui.pebble.PebbleDim
 import com.pebblify.youtube.ui.theme.extendedColors
 import com.pebblify.youtube.utils.formatViewCount
@@ -101,7 +102,7 @@ fun MediaShortCard(
                 Modifier
                     .fillMaxWidth()
                     .aspectRatio(ShortCardDefaults.ASPECT_RATIO)
-                    .clip(RoundedCornerShape(PebbleDim.card))
+                    .clip(if (PebbleDesign.classic) MaterialTheme.shapes.large else RoundedCornerShape(PebbleDim.card))
                     .background(MaterialTheme.colorScheme.surfaceVariant)
                     .thumbnailGradientOverlay(),
         ) {

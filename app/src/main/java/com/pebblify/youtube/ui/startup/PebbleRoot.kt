@@ -25,6 +25,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.pebblify.youtube.ui.pebble.DesignViewModel
 import com.pebblify.youtube.applock.AppLock
 import com.pebblify.youtube.data.contentfilter.aislist.AiListRepository
 import com.pebblify.youtube.data.local.AppUiModePreferences
@@ -160,6 +161,8 @@ internal fun PebbleRoot(
                                 val pendingRoute by links.route
                                 val downloadVideoId by links.downloadVideoId
 
+                                // Keeps the design flag in step with the stored choice.
+                                hiltViewModel<DesignViewModel>()
                                 ProvideChannelGroupLabels {
                                     // One "Play on" for every player and both shells.
                                     CompositionLocalProvider(LocalPlayOn provides hiltViewModel<PlayOnViewModel>()) {

@@ -42,6 +42,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.R
 import com.pebblify.youtube.data.model.Comment
+import com.pebblify.youtube.ui.pebble.PebbleDesign
 import com.pebblify.youtube.ui.pebble.PebbleDim
 import com.pebblify.youtube.ui.pebble.pebble
 
@@ -104,13 +105,19 @@ fun PebbleCommentItem(
             Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 12.dp, vertical = 4.dp)
-                .clip(RoundedCornerShape(CommentCardRadius))
-                // `panel`, not `card`: the sheet these sit in is already a card, so a card-toned slab
-                // inside it was the same colour and read as no container at all. The hairline is the
-                // belt to that brace — the two tones are close, and a seam is what makes a list of
-                // comments legible as a list.
-                .background(pebble.panel)
-                .border(1.dp, pebble.hair, RoundedCornerShape(CommentCardRadius)),
+                .then(
+                    if (PebbleDesign.classic) {
+                        Modifier
+                    } else {
+                        Modifier
+                            .clip(RoundedCornerShape(CommentCardRadius))
+                            // `panel`, not `card`: a card-toned slab inside a card-toned sheet was
+                            // the same colour and read as no container at all. The hairline is the
+                            // belt to that brace.
+                            .background(pebble.panel)
+                            .border(1.dp, pebble.hair, RoundedCornerShape(CommentCardRadius))
+                    },
+                ),
     ) {
         Row(
             modifier =

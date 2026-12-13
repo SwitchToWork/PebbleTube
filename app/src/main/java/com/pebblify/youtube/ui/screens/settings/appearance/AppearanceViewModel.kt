@@ -54,6 +54,8 @@ class AppearanceViewModel
             preferences.gridItemSize
                 .map { raw -> GridItemSize.entries.firstOrNull { it.name == raw } ?: GridItemSize.BIG }
                 .asState(GridItemSize.BIG)
+        /** 1.0.1's flat design: no rounded containers, no card slabs. */
+        val classicDesign = preferences.classicDesign.asState(false)
         val libraryPreviews = preferences.libraryShelfPreviewsEnabled.asState(true)
         val separatePlaylists = preferences.separatePlaylistKinds.asState(false)
         val appLogo = preferences.showAppLogoIcon.asState(true)
@@ -146,6 +148,8 @@ class AppearanceViewModel
         fun setSeparatePlaylists(enabled: Boolean) = write { preferences.setSeparatePlaylistKinds(enabled) }
 
         fun setAppLogo(enabled: Boolean) = write { preferences.setShowAppLogoIcon(enabled) }
+
+        fun setClassicDesign(enabled: Boolean) = write { preferences.setClassicDesign(enabled) }
 
         fun setTopBarProfile(enabled: Boolean) = write { preferences.setShowProfileInTopBar(enabled) }
 

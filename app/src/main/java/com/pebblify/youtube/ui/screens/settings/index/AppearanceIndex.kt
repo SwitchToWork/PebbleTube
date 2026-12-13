@@ -85,6 +85,15 @@ internal object AppearanceIndex {
             destination = page,
             availability = SettingAvailability.NotOnTv,
         )
+    val classicDesign =
+        SettingEntry(
+            key = "appearance.classic_design",
+            title = R.string.settings_classic_design_title,
+            summary = R.string.settings_classic_design_summary,
+            section = R.string.settings_section_layout,
+            destination = page,
+            availability = SettingAvailability.NotOnTv,
+        )
     val topBarProfile =
         SettingEntry(
             key = "appearance.top_bar_profile",
@@ -248,6 +257,7 @@ internal object AppearanceIndex {
             libraryPreviews,
             separatePlaylists,
             appLogo,
+            classicDesign,
             topBarProfile,
             settingsInProfileMenu,
             topBarHideOnScroll,
