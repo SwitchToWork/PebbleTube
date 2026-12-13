@@ -1,0 +1,50 @@
+package com.pebblify.youtube.innertube
+
+/**
+ * One channel a login carries.
+ *
+ * [pageId] is the brand channel; it is null for the account's own channel, which is exactly the
+ * distinction `X-Goog-PageId` needs. [dataSyncId] is the account id sent as `onBehalfOfUser`.
+ */
+data class AccountChannel(
+    val name: String,
+    val pageId: String?,
+    val dataSyncId: String?,
+    val selected: Boolean,
+)
+
+/**
+ * Reads the channels out of YouTube's account-switcher response.
+ *
+ * Deliberately tolerant rather than path-based: the switcher's JSON has moved twice and a strict
+ * walk breaks silently on the third move. The ids it needs have a shape of their own — `UC` and 22
+ * characters — so they are found by shape, and the name nearest each one is taken with it.
+ */
+internal fun parseAccountChannels(body: String): List<AccountChannel> {
+    val channelIds = Regex("\"(?:pageId|externalChannelId|browseId)\"\\s*:\\s*\"(UC[\\w-]{22})\"")
+        .findAll(body)
+        .map { it.groupValues[1] }
+        .distinct()
+        .toList()
+    if (channelIds.isEmpty()) return emptyList()
+
+    val names = Regex("\"accountName\"\\s*:\\s*\\{[^}]*\"(?:simpleText|content)\"\\s*:\\s*\"([^\"]{1,80})\"")
+        .findAll(body)
+        .map { it.groupValues[1] }
+        .toList()
+
+    val selectedId =
+        Regex("\"isSelected\"\\s*:\\s*true[\\s\\S]{0,400}?\"(UC[\\w-]{22})\"")
+            .find(body)
+            ?.groupValues
+            ?.get(1)
+
+    return channelIds.mapIndexed { index, id ->
+        AccountChannel(
+            name = names.getOrNull(index) ?: id,
+            pageId = id,
+            dataSyncId = id,
+            selected = id == selectedId,
+        )
+    }
+}
