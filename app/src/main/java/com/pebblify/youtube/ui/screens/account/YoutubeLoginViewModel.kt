@@ -61,6 +61,17 @@ class YoutubeLoginViewModel
             }
         }
 
+        /** Applies the stored session again — what the profile sheet's button does. */
+        fun applyStoredSession() {
+            viewModelScope.launch {
+                YoutubeSession.apply(
+                    cookie = preferences.youtubeSessionCookie.first(),
+                    dataSyncId = preferences.youtubeDataSyncId.first(),
+                    authUser = preferences.youtubeAuthUser.first(),
+                )
+            }
+        }
+
         /** The channels the current session carries, as YouTube reports them. */
         private val _channels = MutableStateFlow<List<AccountChannel>>(emptyList())
         val channels: StateFlow<List<AccountChannel>> = _channels.asStateFlow()

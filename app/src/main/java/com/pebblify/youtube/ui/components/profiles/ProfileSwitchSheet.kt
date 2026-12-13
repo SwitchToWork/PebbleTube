@@ -24,6 +24,8 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import com.pebblify.youtube.ui.screens.account.YoutubeLoginViewModel
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -135,6 +137,31 @@ internal fun ProfileSwitchSheet(
                 onSwitch(id)
             },
         )
+        // The account, in the place Pebblify puts it: the sheet you switch profiles from.
+        val accountViewModel: YoutubeLoginViewModel = hiltViewModel()
+        val accountLine by accountViewModel.diagnostics.collectAsStateWithLifecycle()
+        if (accountLine.isNotBlank()) {
+            Spacer(Modifier.height(GroupSpacing))
+            QuickActionsGroup(
+                title = null,
+                rows =
+                    listOf(
+                        QuickActionRow("account.use") { shape ->
+                            PebbleTubeNavRow(
+                                title = stringResource(R.string.account_use),
+                                supportingText = accountLine,
+                                onClick = {
+                                    accountViewModel.applyStoredSession()
+                                    sheet.close()
+                                },
+                                showChevron = false,
+                                leadingIcon = PebblifyIcons.Person,
+                                shape = shape,
+                            )
+                        },
+                    ),
+            )
+        }
         Spacer(Modifier.height(GroupSpacing))
         QuickActionsGroup(
             title = null,
