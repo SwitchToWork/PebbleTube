@@ -75,10 +75,6 @@ private val ListEndPadding = 80.dp
  * This composable only renders the VIDEO DETAILS (description, comments, related videos).
  * The video player surface and all effects are handled by PebbleApp.kt
  */
-/** The page under the player: a card, inset from the edges like everything else. */
-private val WatchPageGutter = 12.dp
-private val WatchPageRadius = 28.dp
-
 @UnstableApi
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3AdaptiveApi::class)
 @Composable
@@ -182,15 +178,6 @@ internal fun EnhancedVideoPlayerScreen(
                             // Everything under the player sits in one card, inset from the edges,
                             // so the page reads as a sheet below the video rather than as loose
                             // elements on the page background.
-                            Box(
-                                modifier =
-                                    Modifier
-                                        .fillMaxWidth()
-                                        .padding(horizontal = WatchPageGutter)
-                                        .clip(RoundedCornerShape(WatchPageRadius))
-                                        .background(pebble.card),
-                            ) {
-                            Column {
                             VideoInfoContent(
                                 video = video,
                                 uiState = uiState,
@@ -205,8 +192,6 @@ internal fun EnhancedVideoPlayerScreen(
                                 snackbarHostState = snackbarHostState,
                                 onChannelClick = onChannelClick,
                             )
-                            }
-                            }
                         }
                     }
                 },
@@ -277,18 +262,6 @@ internal fun EnhancedVideoPlayerScreen(
                         contentPadding = PaddingValues(bottom = maxOf(ListEndPadding, dockReserve + QueueDockGap)),
                     ) {
                         item {
-                            // The phone path needs the card as well as the pane path: this is the
-                            // one a phone actually renders, and it was the reason the page under the
-                            // player still met the screen edges square.
-                            Box(
-                                modifier =
-                                    Modifier
-                                        .fillMaxWidth()
-                                        .padding(horizontal = WatchPageGutter)
-                                        .clip(RoundedCornerShape(WatchPageRadius))
-                                        .background(pebble.card),
-                            ) {
-                            Column {
                             VideoInfoContent(
                                 video = video,
                                 uiState = uiState,
@@ -303,8 +276,6 @@ internal fun EnhancedVideoPlayerScreen(
                                 snackbarHostState = snackbarHostState,
                                 onChannelClick = onChannelClick,
                             )
-                            }
-                            }
                         }
                         if (showRelatedVideos) {
                             if (showsRelatedSkeleton) {
