@@ -50,8 +50,8 @@ private fun normalizeDataSyncId(raw: String): String {
 private const val IDENTITY_PROBE =
     "(function(){try{var c=window.ytcfg;" +
         "return JSON.stringify({" +
-        "pageId:c.get('PAGE_ID')||''," +
-        "channelId:c.get('CHANNEL_ID')||''," +
+        "pageId:c.get('DELEGATED_SESSION_ID')||''," +
+        "channelId:c.get('PAGE_ID')||c.get('CHANNEL_ID')||''," +
         "dataSyncId:c.get('DATASYNC_ID')||''," +
         "authUser:c.get('SESSION_INDEX')||'0'," +
         "clientVersion:c.get('INNERTUBE_CLIENT_VERSION')||''," +

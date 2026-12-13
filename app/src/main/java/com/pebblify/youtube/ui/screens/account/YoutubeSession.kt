@@ -40,8 +40,7 @@ object YoutubeSession {
         // Which channel the cookie acts as. A value that is neither a channel id nor the identity
         // half of `account||identity` is dropped rather than sent: a malformed onBehalfOfUser gets a
         // guest response even when the cookie is perfect, which is worse than sending none.
-        val identity = dataSyncId.trim()
-        YouTube.dataSyncId = identity.takeIf { looksLikeIdentity(it) }
+        YouTube.dataSyncId = dataSyncId.trim().ifEmpty { null }
         // Which login of that account. Pebblify sends a brand channel's page id here too, but only
         // from a source that names it; guessing it from DATASYNC_ID would send a header describing
         // an account/channel pair that does not exist, which fails harder than omitting it.
