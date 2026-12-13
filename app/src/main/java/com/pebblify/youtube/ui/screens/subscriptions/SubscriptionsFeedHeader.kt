@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -72,15 +71,14 @@ internal fun SubscriptionsFeedHeader(
                     .padding(top = HeaderTopPadding, bottom = HeaderBottomPadding),
         )
 
-        HorizontalDivider()
-
         // The same card every other chip row in the app sits in, so this page's tabs read as the
         // same element as Home's, Search's and the channel's.
         PebbleChipRowCard {
+        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Row(
             modifier =
                 Modifier
-                    .fillMaxWidth()
+                    .weight(1f)
                     .horizontalScroll(rememberScrollState())
                     .padding(
                         horizontal = GroupRowHorizontalPadding,
@@ -113,6 +111,9 @@ internal fun SubscriptionsFeedHeader(
                     onClick = { onGroupSelected(group.name) },
                 )
             }
+        }
+            // At the card's right edge, where a row's action belongs, rather than trailing the chips
+            // wherever the scroll happens to leave it.
             IconButton(
                 onClick = onManageGroups,
                 modifier = Modifier.size(GroupEditButtonSize),

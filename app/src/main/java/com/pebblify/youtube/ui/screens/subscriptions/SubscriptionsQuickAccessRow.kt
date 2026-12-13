@@ -2,6 +2,7 @@ package com.pebblify.youtube.ui.screens.subscriptions
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -82,9 +83,10 @@ internal fun SubscriptionsQuickAccessRow(
             }
         }
 
+        Row(verticalAlignment = Alignment.CenterVertically) {
         LazyRow(
             state = listState,
-            modifier = Modifier.dpadFocusGroup(),
+            modifier = Modifier.weight(1f).dpadFocusGroup(),
             contentPadding =
                 PaddingValues(
                     start = RowHorizontalPadding,
@@ -115,7 +117,10 @@ internal fun SubscriptionsQuickAccessRow(
                     onTogglePin = onTogglePin?.let { toggle -> { toggle(channel) } },
                 )
             }
-            item(key = "view_all") {
+        }
+            // Pinned to the right edge: the way into the full list is a destination, not the last
+            // thing in a queue that may run off the screen.
+            Box(modifier = Modifier.padding(end = RowHorizontalPadding, top = AvatarRowTopPadding)) {
                 AllSubscriptionsAvatarItem(onClick = onViewAllClick)
             }
         }
