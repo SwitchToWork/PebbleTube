@@ -1,6 +1,6 @@
-package com.pebblify.youtube.ui.screens.onboarding
-
 @file:OptIn(ExperimentalMaterial3ExpressiveApi::class)
+
+package com.pebblify.youtube.ui.screens.onboarding
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
