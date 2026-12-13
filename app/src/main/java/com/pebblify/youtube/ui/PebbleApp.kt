@@ -78,6 +78,8 @@ import com.pebblify.youtube.ui.screens.settings.wellbeing.TIMES_UP_ROUTE
 import com.pebblify.youtube.ui.screens.settings.wellbeing.TimesUpLaunchEffect
 import com.pebblify.youtube.ui.screens.sync.linked.LinkedSyncAlerts
 import com.pebblify.youtube.ui.screens.update.UPDATE_ROUTE
+import com.pebblify.youtube.ui.screens.whatsnew.WHATS_NEW_ROUTE
+import com.pebblify.youtube.ui.screens.whatsnew.WhatsNewLaunchEffect
 import com.pebblify.youtube.ui.screens.update.UpdateLaunchEffect
 import com.pebblify.youtube.ui.pebble.PebbleDim
 import com.pebblify.youtube.ui.pebble.pebbleBackdropSource
@@ -620,6 +622,9 @@ fun PebbleApp(
             )
         }
 
+        WhatsNewLaunchEffect(needsOnboarding = needsOnboarding) {
+            navController.navigate(WHATS_NEW_ROUTE) { launchSingleTop = true }
+        }
         UpdateLaunchEffect(needsOnboarding = needsOnboarding) {
             navController.navigate(UPDATE_ROUTE) { launchSingleTop = true }
         }

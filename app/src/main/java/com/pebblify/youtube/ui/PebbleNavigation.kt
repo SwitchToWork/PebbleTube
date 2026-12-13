@@ -52,6 +52,8 @@ import com.pebblify.youtube.ui.screens.settings.wellbeing.TimesUpScreen
 import com.pebblify.youtube.ui.screens.shorts.ShortsScreen
 import com.pebblify.youtube.ui.screens.subscriptions.SubscriptionsScreen
 import com.pebblify.youtube.ui.screens.update.UPDATE_ROUTE
+import com.pebblify.youtube.ui.screens.whatsnew.WHATS_NEW_ROUTE
+import com.pebblify.youtube.ui.screens.whatsnew.WhatsNewScreen
 import com.pebblify.youtube.ui.screens.update.UpdateScreen
 import kotlinx.coroutines.flow.first
 
@@ -121,6 +123,10 @@ fun NavGraphBuilder.flowAppGraph(
 
     page(UPDATE_ROUTE) {
         UpdateScreen(onClose = { navController.popBackStack() })
+    }
+
+    page(WHATS_NEW_ROUTE) {
+        WhatsNewScreen(onDone = { navController.popBackStack() })
     }
 
     page(TIMES_UP_ROUTE) {

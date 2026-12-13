@@ -459,6 +459,9 @@ class PlayerPreferences(
 
         /** 1.0.1's design language: no rounded containers, no card slabs. */
         val CLASSIC_DESIGN = booleanPreferencesKey("classic_design")
+
+        /** The app version whose What's New page has been shown. */
+        val WHATS_NEW_SEEN_VERSION = stringPreferencesKey("whats_new_seen_version")
         val COMMENT_GIFS_ENABLED = booleanPreferencesKey("comment_gifs_enabled")
         val TIMED_COMMENTS_FOLLOW = booleanPreferencesKey("timed_comments_follow")
 
@@ -4313,6 +4316,17 @@ class PlayerPreferences(
     suspend fun setCommentsPreviewEnabled(enabled: Boolean) {
         context.playerPreferencesDataStore.edit { preferences ->
             preferences[Keys.COMMENTS_PREVIEW_ENABLED] = enabled
+        }
+    }
+
+    /** The version whose What's New page has been read, or empty for a fresh install. */
+    val whatsNewSeenVersion: Flow<String> =
+        context.playerPreferencesDataStore.data
+            .map { preferences -> preferences[Keys.WHATS_NEW_SEEN_VERSION].orEmpty() }
+
+    suspend fun setWhatsNewSeenVersion(version: String) {
+        context.playerPreferencesDataStore.edit { preferences ->
+            preferences[Keys.WHATS_NEW_SEEN_VERSION] = version
         }
     }
 

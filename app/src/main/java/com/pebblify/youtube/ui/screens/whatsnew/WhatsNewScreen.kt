@@ -1,0 +1,132 @@
+package com.pebblify.youtube.ui.screens.whatsnew
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.pebblify.youtube.R
+import com.pebblify.youtube.ui.components.shared.PebbleActionButton
+import com.pebblify.youtube.ui.pebble.PebbleDim
+import com.pebblify.youtube.ui.pebble.PebbleType
+import com.pebblify.youtube.ui.pebble.pebble
+
+const val WHATS_NEW_ROUTE = "whats_new"
+
+/**
+ * What changed in this build, with the controls that turn each change on.
+ *
+ * It opens once, the first time a build runs, and then not again until the next version. Every row
+ * is the real switch from the real settings — flipping it here flips it there.
+ */
+@Composable
+fun WhatsNewScreen(
+    onDone: () -> Unit,
+    viewModel: WhatsNewViewModel = hiltViewModel(),
+) {
+    val pal = pebble
+    val entries by viewModel.entries.collectAsStateWithLifecycle()
+
+    Column(Modifier.fillMaxSize().background(pal.bg)) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(top = 32.dp, bottom = 8.dp)) {
+            Text(
+                text = stringResource(R.string.whats_new_title, viewModel.version),
+                style = MaterialTheme.typography.displaySmallEmphasized,
+                color = pal.ink,
+            )
+            Spacer(Modifier.height(6.dp))
+            Text(
+                text = stringResource(R.string.whats_new_subtitle),
+                style = MaterialTheme.typography.bodyLarge,
+                color = pal.muted,
+            )
+        }
+        LazyColumn(
+            modifier = Modifier.weight(1f),
+            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            items(entries) { entry ->
+                when (entry) {
+                    is WhatsNewEntry.ClassicDesign -> EntryRow(
+                        title = stringResource(R.string.settings_classic_design_title),
+                        body = stringResource(R.string.settings_classic_design_summary),
+                        checked = entry.enabled,
+                        onCheckedChange = viewModel::setClassicDesign,
+                    )
+
+                    is WhatsNewEntry.AdaptivePlayerSize -> EntryRow(
+                        title = stringResource(R.string.whats_new_adaptive_title),
+                        body = stringResource(R.string.whats_new_adaptive_body),
+                        checked = entry.enabled,
+                        onCheckedChange = viewModel::setAdaptivePlayerSize,
+                    )
+
+                    is WhatsNewEntry.ArtworkTheme -> EntryRow(
+                        title = stringResource(R.string.whats_new_artwork_title),
+                        body = stringResource(R.string.whats_new_artwork_body),
+                        checked = entry.enabled,
+                        onCheckedChange = viewModel::setArtworkTheme,
+                    )
+                }
+            }
+        }
+        Row(Modifier.fillMaxWidth().padding(20.dp), horizontalArrangement = Arrangement.End) {
+            PebbleActionButton(
+                text = stringResource(R.string.whats_new_done),
+                onClick = {
+                    viewModel.markSeen()
+                    onDone()
+                },
+            )
+        }
+    }
+}
+
+/** A new thing and its real switch. */
+@Composable
+private fun EntryRow(
+    title: String,
+    body: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+) {
+    val pal = pebble
+    Row(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(PebbleDim.card))
+                .background(pal.card)
+                .padding(horizontal = 16.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(title, style = PebbleType.tab, color = pal.ink, fontWeight = FontWeight.SemiBold)
+            Text(body, style = MaterialTheme.typography.bodySmall, color = pal.muted)
+        }
+        Switch(checked = checked, onCheckedChange = onCheckedChange)
+    }
+}
