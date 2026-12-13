@@ -1,6 +1,5 @@
 package com.pebblify.youtube.ui.screens.account
 
-import android.os.Build
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.pebblify.youtube.data.local.PlayerPreferences
@@ -26,6 +25,7 @@ class DeviceSignInViewModel
     @Inject
     constructor(
         private val preferences: PlayerPreferences,
+        @dagger.hilt.android.qualifiers.ApplicationContext private val appContext: android.content.Context,
     ) : ViewModel() {
         private val _state = MutableStateFlow(DeviceSignInState())
         val state: StateFlow<DeviceSignInState> = _state.asStateFlow()
@@ -37,7 +37,7 @@ class DeviceSignInViewModel
                     return@launch
                 }
                 val device =
-                    withContext(Dispatchers.IO) { DeviceSignIn.requestCode(Build.MODEL ?: "Android") }
+                    withContext(Dispatchers.IO) { DeviceSignIn.requestCode(android.provider.Settings.Secure.getString(appContext.contentResolver, android.provider.Settings.Secure.ANDROID_ID) ?: "pebbletube") }
                         ?: run {
                             _state.value = DeviceSignInState(status = "Could not reach YouTube.")
                             return@launch

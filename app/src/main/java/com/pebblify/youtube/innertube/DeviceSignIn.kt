@@ -33,8 +33,11 @@ data class DeviceCode(
 object DeviceSignIn {
     private const val CODE_URL = "https://www.youtube.com/o/oauth2/device/code"
     private const val TOKEN_URL = "https://www.youtube.com/o/oauth2/token"
-    private const val SCOPE = "https://www.googleapis.com/auth/youtube"
+    // The scope and model name a TV client sends; anything else is refused by the device endpoint.
+    private const val SCOPE = "http://gdata.youtube.com https://www.googleapis.com/auth/youtube-paid-content"
+    private const val MODEL_NAME = "ytlr::"
     private const val GRANT_DEVICE = "http://oauth.net/grant_type/device/1.0"
+    private const val GRANT_REFRESH = "refresh_token"
 
     private val json = Json { ignoreUnknownKeys = true }
     private val http = ProxyAwareClient()
@@ -44,12 +47,12 @@ object DeviceSignIn {
         get() = BuildConfig.YOUTUBE_OAUTH_CLIENT_ID.isNotBlank()
 
     /** Asks YouTube for a code to show the reader. Null when the credentials are not set. */
-    fun requestCode(modelName: String): DeviceCode? {
+    fun requestCode(deviceId: String): DeviceCode? {
         if (!isConfigured) return null
         val body =
             """{"client_id":"${BuildConfig.YOUTUBE_OAUTH_CLIENT_ID}",""" +
-                """"device_id":"${BuildConfig.YOUTUBE_OAUTH_CLIENT_SECRET.hashCode()}",""" +
-                """"model_name":"$modelName","scope":"$SCOPE"}"""
+                """"device_id":"$deviceId",""" +
+                """"model_name":"$MODEL_NAME","scope":"$SCOPE"}"""
         val request =
             Request
                 .Builder()
@@ -77,6 +80,25 @@ object DeviceSignIn {
             """{"code":"$deviceCode","client_id":"${BuildConfig.YOUTUBE_OAUTH_CLIENT_ID}",""" +
                 """"client_secret":"${BuildConfig.YOUTUBE_OAUTH_CLIENT_SECRET}",""" +
                 """"grant_type":"$GRANT_DEVICE"}"""
+        val request =
+            Request
+                .Builder()
+                .url(TOKEN_URL)
+                .post(body.toRequestBody(mediaType))
+                .build()
+        val text = http.get().newCall(request).execute().use { it.body?.string().orEmpty() }
+        val root = runCatching { json.parseToJsonElement(text).jsonObject }.getOrNull() ?: return null
+        // The device endpoint hands back a refresh token; the access token is a second exchange.
+        val refresh = root.str("refresh_token") ?: return root.str("access_token")
+        return exchangeRefreshToken(refresh)
+    }
+
+    /** Trades the refresh token for an access token, the way the TV client does. */
+    private fun exchangeRefreshToken(refreshToken: String): String? {
+        val body =
+            """{"refresh_token":"$refreshToken","client_id":"${BuildConfig.YOUTUBE_OAUTH_CLIENT_ID}",""" +
+                """"client_secret":"${BuildConfig.YOUTUBE_OAUTH_CLIENT_SECRET}",""" +
+                """"grant_type":"$GRANT_REFRESH"}"""
         val request =
             Request
                 .Builder()
