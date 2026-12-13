@@ -32,7 +32,16 @@ data class Profile(
     val createdAt: Long = 0L,
     /** The tone this profile's theme last gave the splash, so a switch can open the next launch in it. */
     val splashTone: String = "",
-)
+    // The Google session this profile acts as. Empty for a local profile, which is what every
+    // profile was before sign-in existed — so old data loads unchanged.
+    val youtubeCookie: String = "",
+    val youtubeDataSyncId: String = "",
+    val youtubeAuthUser: String = "",
+    val youtubePageId: String = "",
+) {
+    /** True when this profile carries a signed-in account. */
+    val hasYoutubeSession: Boolean get() = youtubeCookie.isNotBlank() && "SAPISID" in youtubeCookie
+}
 
 /** The name to show: Default's is blank until it is renamed, and shows the localized "Default". */
 fun Profile.displayName(context: Context): String = name.ifBlank { context.getString(R.string.profile_default_name) }
