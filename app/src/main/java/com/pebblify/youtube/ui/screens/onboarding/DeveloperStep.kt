@@ -111,6 +111,9 @@ internal fun DeveloperStep(
             modifier = Modifier.fillMaxWidth(),
         )
 
+        Spacer(Modifier.height(12.dp))
+        // The channel with its live count, on screen this time rather than below the fold.
+        TelegramChannelCard(onJoin = { open(TELEGRAM_CHANNEL_URL) })
         Spacer(Modifier.height(16.dp))
         Column(
             modifier =
@@ -153,9 +156,6 @@ internal fun DeveloperStep(
             )
         }
 
-        Spacer(Modifier.height(12.dp))
-        // The channel with its live count, on screen this time rather than below the fold.
-        TelegramChannelCard(onJoin = { open(TELEGRAM_CHANNEL_URL) })
         Spacer(Modifier.height(8.dp))
     }
 }
