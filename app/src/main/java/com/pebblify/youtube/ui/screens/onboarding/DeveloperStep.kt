@@ -188,36 +188,6 @@ private fun SocialPill(
 /** The portrait fills the hero's shape exactly, so the face is the shape. */
 internal val HeroPortraitSize = 180.dp
 
-/** The hero's outline as a path source: a morph from the shape to itself, at rest. */
-private val HeroShapeMorph: Morph by lazy {
-    val cookie = MaterialShapes.Cookie12Sided.normalized()
-    Morph(cookie, cookie)
-}
-
-/** The hero's own outline, used to cut the portrait to it. */
-private val HeroPortraitMask: Shape =
-    object : Shape {
-        override fun createOutline(
-            size: Size,
-            layoutDirection: LayoutDirection,
-            density: Density,
-        ): Outline {
-            val path =
-                Path().apply {
-                    HeroShapeMorph.toPath(1f, this)
-                    // The polygon is centred on the origin and one unit out; move and scale it onto
-                    // the composable's box.
-                    val matrix =
-                        Matrix().apply {
-                            translate(size.width / 2f, size.height / 2f)
-                            scale(size.minDimension / 2f, size.minDimension / 2f)
-                        }
-                    transform(matrix)
-                }
-            return Outline.Generic(path)
-        }
-    }
-
 /** The developer's portrait as the hero's mark, cut to the hero's shape and filling it. */
 @Composable
 internal fun DeveloperHeroMark() {
@@ -225,7 +195,7 @@ internal fun DeveloperHeroMark() {
         painter = painterResource(R.drawable.dev_avatar),
         contentDescription = null,
         contentScale = ContentScale.Crop,
-        modifier = Modifier.size(HeroPortraitSize).clip(HeroPortraitMask),
+        modifier = Modifier.size(HeroPortraitSize).clip(CircleShape),
     )
 }
 private const val DEV_GITHUB = "https://github.com/SwitchToWork"

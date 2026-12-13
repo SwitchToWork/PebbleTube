@@ -25,8 +25,6 @@ import com.pebblify.youtube.R
 import com.pebblify.youtube.ui.pebble.PebbleDim
 import com.pebblify.youtube.ui.pebble.pebble
 import com.pebblify.youtube.data.model.Comment
-import com.pebblify.youtube.data.model.plainRichText
-import com.pebblify.youtube.utils.toAnnotatedString
 
 private const val DISABLED_CONTENT_ALPHA = 0.38f
 private val DisabledIconSize = 18.dp
@@ -100,16 +98,11 @@ internal fun CommentsPreview(
                     )
                     Spacer(modifier = Modifier.width(12.dp))
 
-                    val linkColor = MaterialTheme.colorScheme.primary
-                    val textColor = MaterialTheme.colorScheme.onSurface
-                    val richText = remember(latestComment) { latestComment.richText ?: plainRichText(latestComment.text) }
-                    val annotatedComment =
-                        remember(richText, linkColor, textColor) {
-                            richText.toAnnotatedString(linkColor = linkColor, textColor = textColor)
-                        }
-
+                    // Plain text, deliberately. The rich version carries styled spans and emoji
+                    // images, and a two-line clamp on that could draw outside the row — the overlap
+                    // that showed above the card. A teaser needs none of it.
                     Text(
-                        text = annotatedComment,
+                        text = latestComment.text,
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 2,
