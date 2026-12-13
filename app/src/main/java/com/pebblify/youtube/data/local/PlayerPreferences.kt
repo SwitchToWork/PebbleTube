@@ -468,6 +468,9 @@ class PlayerPreferences(
 
         /** Which channel the session acts as, when a login carries more than one. */
         val YOUTUBE_DATA_SYNC_ID = stringPreferencesKey("youtube_data_sync_id")
+
+        /** Which Google login this session is: u/0, u/1, ... Without it YouTube picks the wrong one. */
+        val YOUTUBE_AUTH_USER = stringPreferencesKey("youtube_auth_user")
         val COMMENT_GIFS_ENABLED = booleanPreferencesKey("comment_gifs_enabled")
         val TIMED_COMMENTS_FOLLOW = booleanPreferencesKey("timed_comments_follow")
 
@@ -4333,6 +4336,16 @@ class PlayerPreferences(
     val youtubeDataSyncId: Flow<String> =
         context.playerPreferencesDataStore.data
             .map { preferences -> preferences[Keys.YOUTUBE_DATA_SYNC_ID].orEmpty() }
+
+    val youtubeAuthUser: Flow<String> =
+        context.playerPreferencesDataStore.data
+            .map { preferences -> preferences[Keys.YOUTUBE_AUTH_USER] ?: "0" }
+
+    suspend fun setYoutubeAuthUser(authUser: String) {
+        context.playerPreferencesDataStore.edit { preferences ->
+            preferences[Keys.YOUTUBE_AUTH_USER] = authUser
+        }
+    }
 
     suspend fun setYoutubeDataSyncId(dataSyncId: String) {
         context.playerPreferencesDataStore.edit { preferences ->

@@ -73,11 +73,15 @@ fun YoutubeLoginScreen(
                                 // The channel, not just the account: one Google login carries
                                 // several, and account data is only returned for the one named here.
                                 view.evaluateJavascript(
-                                    "(function(){try{return window.ytcfg.get('DATASYNC_ID')||''}catch(e){return ''}})()",
+                                    "(function(){try{var c=window.ytcfg;" +
+                                        "return (c.get('DATASYNC_ID')||'')+'|'+(c.get('SESSION_INDEX')||'0')}" +
+                                        "catch(e){return '|0'}})()",
                                 ) { raw ->
                                     finished = true
-                                    val dataSyncId = raw?.trim()?.trim('"').orEmpty()
-                                    viewModel.saveSession(cookie, dataSyncId)
+                                    val parts = raw?.trim()?.trim('"')?.split('|').orEmpty()
+                                    val dataSyncId = parts.getOrNull(0).orEmpty()
+                                    val authUser = parts.getOrNull(1).orEmpty().ifBlank { "0" }
+                                    viewModel.saveSession(cookie, dataSyncId, authUser)
                                     onClose()
                                 }
                             }
