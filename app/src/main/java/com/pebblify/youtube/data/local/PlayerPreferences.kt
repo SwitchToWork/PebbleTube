@@ -3192,9 +3192,11 @@ class PlayerPreferences(
         }
     }
 
+    /** Off by default: an inline player that grows to a portrait video's shape surprises more than
+     * it helps. The switch lives in Appearance -> Player appearance. */
     val adaptivePlayerSizeEnabled: Flow<Boolean> =
         context.playerPreferencesDataStore.data
-            .map { preferences -> preferences[Keys.ADAPTIVE_PLAYER_SIZE_ENABLED] ?: true }
+            .map { preferences -> preferences[Keys.ADAPTIVE_PLAYER_SIZE_ENABLED] ?: false }
 
     suspend fun setAdaptivePlayerSizeEnabled(enabled: Boolean) {
         context.playerPreferencesDataStore.edit { preferences ->

@@ -182,11 +182,12 @@ internal fun rememberPlayerMediaSheetGeometry(
         } else {
             null
         }
-    // Only fullscreen follows the video's own shape. Inline stays 16:9, so a portrait video cannot
-    // take the whole screen and push the page off it.
+    // Off by default, so a portrait video cannot take the whole screen inline. On, the player
+    // follows the video's own shape — the switch is Appearance -> Player appearance -> Adaptive
+    // player size.
     val effectiveVideoAspectRatio =
         when {
-            screenState.isFullscreen -> videoAspectRatio
+            screenState.isFullscreen || adaptivePlayerSizeEnabled -> videoAspectRatio
             else -> 16f / 9f
         }
     return PlayerMediaSheetGeometry(
