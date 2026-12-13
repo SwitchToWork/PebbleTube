@@ -66,6 +66,9 @@ fun YoutubeLoginScreen(
                                 // the page alone is missing it, and without it every request goes out
                                 // as a guest. Both origins, merged.
                                 val jar = CookieManager.getInstance()
+                                // Pebblify flushes before reading, and it is the difference between
+                                // seeing the session and seeing a half-written jar.
+                                jar.flush()
                                 val cookie =
                                     listOf(GOOGLE_ORIGIN, YOUTUBE_ORIGIN)
                                         .mapNotNull { origin -> jar.getCookie(origin) }
