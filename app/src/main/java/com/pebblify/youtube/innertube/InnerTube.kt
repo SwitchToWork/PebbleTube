@@ -256,6 +256,31 @@ class InnerTube {
         parameter("prettyPrint", false)
     }
 
+    /**
+     * The channels this login carries, straight from YouTube's own switcher endpoint.
+     *
+     * This is the only call that authoritatively says which channels exist and which one the
+     * session currently acts as — a cookie does not say that. Returns the raw body; the caller
+     * picks out the page ids.
+     */
+    suspend fun accountSwitcher(): String =
+        httpClient
+            .get("https://www.youtube.com/youtubei/v1/getAccountSwitcherEndpoint") {
+                headers {
+                    append("X-Origin", "https://www.youtube.com")
+                    append("Referer", "https://www.youtube.com/")
+                    cookie?.let { c ->
+                        append("cookie", c)
+                        append("X-Goog-AuthUser", authUser ?: "0")
+                        if ("SAPISID" in cookieMap) {
+                            val currentTime = System.currentTimeMillis() / 1000
+                            val sapisidHash = sha1("$currentTime ${cookieMap["SAPISID"]} https://www.youtube.com")
+                            append("Authorization", "SAPISIDHASH ${currentTime}_$sapisidHash")
+                        }
+                    }
+                }
+            }.body<String>()
+
     suspend fun search(
         client: YouTubeClient,
         query: String? = null,
