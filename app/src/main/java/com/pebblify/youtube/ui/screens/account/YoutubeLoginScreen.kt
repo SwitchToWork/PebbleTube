@@ -35,6 +35,20 @@ import com.pebblify.youtube.ui.pebble.pebble
 
 const val YOUTUBE_LOGIN_ROUTE = "youtube_login"
 
+
+/** The value Innertube accepts as `onBehalfOfUser`: the identity half of `account||identity`. */
+private fun normalizeDataSyncId(raw: String): String {
+    val value = raw.trim()
+    if ("||" !in value) return value
+    return value.substringAfter("||").ifBlank { value.substringBefore("||") }
+}
+
+/** Reads the page's own identity, the way Pebblify probes its `ytcfg`. */
+private const val IDENTITY_PROBE =
+    "(function(){try{var c=window.ytcfg;" +
+        "return [(c.get('PAGE_ID')||''),(c.get('DATASYNC_ID')||''),(c.get('SESSION_INDEX')||'0')].join('|')" +
+        "}catch(e){return '||0'}})()"
+
 /** Google's own sign-in page, pointed back at YouTube rather than YouTube Music. */
 private const val LOGIN_URL =
     "https://accounts.google.com/ServiceLogin" +
@@ -83,16 +97,14 @@ fun YoutubeLoginScreen(
                 .distinct()
                 .joinToString("; ")
         android.util.Log.w("PebbleAuth", "manual import: ${cookie.length} chars, hasApiSid=${hasApiSid(cookie)}")
-        view.evaluateJavascript(
-            "(function(){try{var c=window.ytcfg;" +
-                "return (c.get('DATASYNC_ID')||'')+'|'+(c.get('SESSION_INDEX')||'0')}" +
-                "catch(e){return '|0'}})()",
-        ) { raw ->
+        view.evaluateJavascript(IDENTITY_PROBE) { raw ->
             val parts = raw?.trim()?.trim('"')?.split('|').orEmpty()
+            val pageId = parts.getOrNull(0).orEmpty()
+            val dataSyncId = pageId.ifBlank { normalizeDataSyncId(parts.getOrNull(1).orEmpty()) }
             viewModel.saveSession(
                 cookie,
-                parts.getOrNull(0).orEmpty(),
-                parts.getOrNull(1).orEmpty().ifBlank { "0" },
+                dataSyncId,
+                parts.getOrNull(2).orEmpty().ifBlank { "0" },
             )
             onClose()
         }
@@ -127,17 +139,14 @@ fun YoutubeLoginScreen(
                                     "cookie ${cookie.length} chars, hasApiSid=${hasApiSid(cookie)}",
                                 )
                                 if (!hasApiSid(cookie)) return
-                                view.evaluateJavascript(
-                                    "(function(){try{var c=window.ytcfg;" +
-                                        "return (c.get('DATASYNC_ID')||'')+'|'+(c.get('SESSION_INDEX')||'0')}" +
-                                        "catch(e){return '|0'}})()",
-                                ) { raw ->
+                                view.evaluateJavascript(IDENTITY_PROBE) { raw ->
                                     val parts = raw?.trim()?.trim('"')?.split('|').orEmpty()
+                                    val pageId = parts.getOrNull(0).orEmpty()
                                     captured =
                                         CapturedSession(
                                             cookie = cookie,
-                                            dataSyncId = parts.getOrNull(0).orEmpty(),
-                                            authUser = parts.getOrNull(1).orEmpty().ifBlank { "0" },
+                                            dataSyncId = pageId.ifBlank { normalizeDataSyncId(parts.getOrNull(1).orEmpty()) },
+                                            authUser = parts.getOrNull(2).orEmpty().ifBlank { "0" },
                                         )
                                 }
                             }
