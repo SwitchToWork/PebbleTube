@@ -190,6 +190,7 @@ internal fun EnhancedVideoPlayerScreen(
                                         .clip(RoundedCornerShape(WatchPageRadius))
                                         .background(pebble.card),
                             ) {
+                            Column {
                             VideoInfoContent(
                                 video = video,
                                 uiState = uiState,
@@ -204,6 +205,7 @@ internal fun EnhancedVideoPlayerScreen(
                                 snackbarHostState = snackbarHostState,
                                 onChannelClick = onChannelClick,
                             )
+                            }
                             }
                         }
                     }
@@ -286,6 +288,7 @@ internal fun EnhancedVideoPlayerScreen(
                                         .clip(RoundedCornerShape(WatchPageRadius))
                                         .background(pebble.card),
                             ) {
+                            Column {
                             VideoInfoContent(
                                 video = video,
                                 uiState = uiState,
@@ -300,6 +303,7 @@ internal fun EnhancedVideoPlayerScreen(
                                 snackbarHostState = snackbarHostState,
                                 onChannelClick = onChannelClick,
                             )
+                            }
                             }
                         }
                         if (showRelatedVideos) {
