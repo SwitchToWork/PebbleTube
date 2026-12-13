@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.pebblify.youtube.R
+import com.pebblify.youtube.ui.components.shared.PebbleActionButton
 import com.pebblify.youtube.ui.pebble.pebble
 
 const val YOUTUBE_LOGIN_ROUTE = "youtube_login"
@@ -67,6 +68,34 @@ fun YoutubeLoginScreen(
 ) {
     val pal = pebble
     var captured by remember { mutableStateOf<CapturedSession?>(null) }
+    var webView by remember { mutableStateOf<WebView?>(null) }
+
+    // Reads the session on demand, whatever page the browser is on. The automatic capture only
+    // fires on a youtube.com page that already carries SAPISID; after a sign-in that lands anywhere
+    // else there was no way to ask for it, which is what "no button to import" was.
+    fun importSession() {
+        val view = webView ?: return
+        val jar = CookieManager.getInstance()
+        jar.flush()
+        val cookie =
+            listOf(GOOGLE_ORIGIN, YOUTUBE_ORIGIN)
+                .mapNotNull { origin -> jar.getCookie(origin) }
+                .joinToString("; ")
+        android.util.Log.w("PebbleAuth", "manual import: ${cookie.length} chars, SAPISID=${"SAPISID" in cookie}")
+        view.evaluateJavascript(
+            "(function(){try{var c=window.ytcfg;" +
+                "return (c.get('DATASYNC_ID')||'')+'|'+(c.get('SESSION_INDEX')||'0')}" +
+                "catch(e){return '|0'}})()",
+        ) { raw ->
+            val parts = raw?.trim()?.trim('"')?.split('|').orEmpty()
+            viewModel.saveSession(
+                cookie,
+                parts.getOrNull(0).orEmpty(),
+                parts.getOrNull(1).orEmpty().ifBlank { "0" },
+            )
+            onClose()
+        }
+    }
 
     Box(Modifier.fillMaxSize()) {
         AndroidView(
@@ -109,10 +138,19 @@ fun YoutubeLoginScreen(
                                 }
                             }
                         }
+                    webView = this
                     loadUrl(LOGIN_URL)
                 }
             },
         )
+
+        if (captured == null) {
+            PebbleActionButton(
+                text = stringResource(R.string.account_import_session),
+                onClick = { importSession() },
+                modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(16.dp),
+            )
+        }
 
         captured?.let { session ->
             Column(
