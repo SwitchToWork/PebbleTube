@@ -56,9 +56,18 @@ internal fun DeveloperStep(
     BookendLayout(
         contentPadding = contentPadding,
         stage = {
-            // The same slot the tick occupies on the page before this one, so the two pages read as
-            // a pair: one says you are done, the next says who did it.
-            hero(HeroDeveloper)
+            // The portrait sits inside the hero's shape, where the tick sits on the page before this
+            // one — one mark, not a shape and then a separate photo below it. That is also what
+            // frees the height the Join button needed.
+            Box(contentAlignment = Alignment.Center) {
+                hero(HeroDeveloper)
+                Image(
+                    painter = painterResource(R.drawable.dev_avatar),
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.size(HeroPortraitSize).clip(CircleShape),
+                )
+            }
         },
     ) {
         Text(
@@ -76,18 +85,7 @@ internal fun DeveloperStep(
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
         )
-        Spacer(Modifier.height(18.dp))
-
-        // The portrait, centred, in the same shape the hero uses.
-        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-            Image(
-                painter = painterResource(R.drawable.dev_avatar),
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.size(PortraitSize).clip(CircleShape),
-            )
-        }
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(10.dp))
         Text(
             text = stringResource(R.string.about_creator_name),
             style = MaterialTheme.typography.titleLarge,
@@ -182,7 +180,8 @@ private fun SocialPill(
     }
 }
 
-private val PortraitSize = 96.dp
+/** The portrait inside the hero: large enough to read a face, small enough to leave room below. */
+private val HeroPortraitSize = 132.dp
 private const val DEV_GITHUB = "https://github.com/SwitchToWork"
 private const val DEV_REPO = "https://github.com/SwitchToWork/PebbleTube"
 private val DEV_STACK = listOf("Kotlin", "Compose", "Gradle", "XML")
