@@ -98,6 +98,7 @@ fun YoutubeLoginScreen(
                 .joinToString("; ")
         android.util.Log.w("PebbleAuth", "manual import: ${cookie.length} chars, hasApiSid=${hasApiSid(cookie)}")
         view.evaluateJavascript(IDENTITY_PROBE) { raw ->
+            android.util.Log.w("PebbleAuth", "identity probe: $raw")
             val parts = raw?.trim()?.trim('"')?.split('|').orEmpty()
             val pageId = parts.getOrNull(0).orEmpty()
             val dataSyncId = pageId.ifBlank { normalizeDataSyncId(parts.getOrNull(1).orEmpty()) }
