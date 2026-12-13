@@ -1,6 +1,11 @@
 package com.pebblify.youtube.ui.screens.whatsnew
 
 import androidx.compose.foundation.background
+import com.pebblify.youtube.ui.screens.onboarding.onboardingBackdrop
+import com.pebblify.youtube.ui.screens.onboarding.OnboardingStep
+import com.pebblify.youtube.ui.screens.onboarding.OnboardingHero
+import com.pebblify.youtube.ui.screens.onboarding.HeroReady
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -54,28 +59,30 @@ fun WhatsNewScreen(
     val pal = pebble
     val entries by viewModel.entries.collectAsStateWithLifecycle()
 
-    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+    Box(
+        Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
+            // The setup pages' wash: two large shapes behind the content, drawn in the container
+            // colour. Without it the page reads as a settings list on a flat field.
+            .onboardingBackdrop(
+                fromStep = OnboardingStep.READY,
+                step = OnboardingStep.DEVELOPER,
+                color = MaterialTheme.colorScheme.surfaceContainer,
+            ) { 1f },
+    ) {
+    Column(Modifier.fillMaxSize()) {
         // The mark and the headline, centred, the way every setup page opens.
         Column(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(top = 40.dp, bottom = 12.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Column(
-                modifier =
-                    Modifier
-                        .size(96.dp)
-                        .clip(CircleShape)
-                        .background(pal.accent.copy(alpha = 0.18f)),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center,
-            ) {
-                Icon(
-                    imageVector = PebblifyIcons.Star,
-                    contentDescription = null,
-                    tint = pal.accentDeep,
-                    modifier = Modifier.size(44.dp),
-                )
-            }
+            // The same hero the setup pages use: the shape, with the mark inside it.
+            OnboardingHero(
+                step = OnboardingStep.DEVELOPER,
+                fromStep = OnboardingStep.DEVELOPER,
+                size = HeroReady,
+            )
             Spacer(Modifier.height(20.dp))
             Text(
                 text = stringResource(R.string.whats_new_title, viewModel.version),
@@ -133,6 +140,7 @@ fun WhatsNewScreen(
             leading = PebblifyIcons.Check,
             modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 16.dp),
         )
+    }
     }
 }
 
