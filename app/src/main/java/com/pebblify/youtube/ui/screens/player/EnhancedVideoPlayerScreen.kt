@@ -275,6 +275,17 @@ internal fun EnhancedVideoPlayerScreen(
                         contentPadding = PaddingValues(bottom = maxOf(ListEndPadding, dockReserve + QueueDockGap)),
                     ) {
                         item {
+                            // The phone path needs the card as well as the pane path: this is the
+                            // one a phone actually renders, and it was the reason the page under the
+                            // player still met the screen edges square.
+                            Box(
+                                modifier =
+                                    Modifier
+                                        .fillMaxWidth()
+                                        .padding(horizontal = WatchPageGutter)
+                                        .clip(RoundedCornerShape(WatchPageRadius))
+                                        .background(pebble.card),
+                            ) {
                             VideoInfoContent(
                                 video = video,
                                 uiState = uiState,
@@ -289,6 +300,7 @@ internal fun EnhancedVideoPlayerScreen(
                                 snackbarHostState = snackbarHostState,
                                 onChannelClick = onChannelClick,
                             )
+                            }
                         }
                         if (showRelatedVideos) {
                             if (showsRelatedSkeleton) {
