@@ -80,6 +80,12 @@ class InnerTube {
     var onVisitorDataChanged: ((String?) -> Unit)? = null
     var dataSyncId: String? = null
 
+    /**
+     * The client version the signed-in session claims, when the page has told us one. A session
+     * pinned to a version it does not match is treated as a different client and answers as guest.
+     */
+    var clientVersionOverride: String? = null
+
     /** The device-authorisation token. A second credential beside the cookie; either can be null. */
     var accessToken: String? = null
 
@@ -237,7 +243,7 @@ class InnerTube {
         headers {
             append("X-Goog-Api-Format-Version", "1")
             append("X-YouTube-Client-Name", client.clientId)
-            append("X-YouTube-Client-Version", client.clientVersion)
+            append("X-YouTube-Client-Version", clientVersionOverride ?: client.clientVersion)
             append("X-Origin", origin)
             append("Referer", referer)
             visitorData?.let { append("X-Goog-Visitor-Id", it) }
@@ -345,7 +351,7 @@ class InnerTube {
             httpClient.post("https://www.youtube.com/youtubei/v1/search") {
                 headers {
                     append("X-YouTube-Client-Name", client.clientId)
-                    append("X-YouTube-Client-Version", client.clientVersion)
+                    append("X-YouTube-Client-Version", clientVersionOverride ?: client.clientVersion)
                     if (anonymous) {
                         append(HttpHeaders.Origin, YouTubeClient.ORIGIN_YOUTUBE)
                         append("Referer", YouTubeClient.ORIGIN_YOUTUBE)
@@ -400,7 +406,7 @@ class InnerTube {
             httpClient.post("https://www.youtube.com/youtubei/v1/$path") {
                 headers {
                     append("X-YouTube-Client-Name", client.clientId)
-                    append("X-YouTube-Client-Version", client.clientVersion)
+                    append("X-YouTube-Client-Version", clientVersionOverride ?: client.clientVersion)
                     append("X-Origin", YouTubeClient.ORIGIN_YOUTUBE)
                     append("Referer", YouTubeClient.REFERER_YOUTUBE)
                     requestVisitorData?.let { append("X-Goog-Visitor-Id", it) }
@@ -613,7 +619,7 @@ class InnerTube {
             headers {
                 append("X-Goog-Api-Format-Version", "1")
                 append("X-YouTube-Client-Name", client.clientId)
-                append("X-YouTube-Client-Version", client.clientVersion)
+                append("X-YouTube-Client-Version", clientVersionOverride ?: client.clientVersion)
                 append("X-Origin", "https://www.youtube.com")
                 append("Referer", "https://www.youtube.com/")
                 visitorData?.let { append("X-Goog-Visitor-Id", it) }
@@ -763,7 +769,7 @@ class InnerTube {
         headers {
             append("X-Goog-Api-Format-Version", "1")
             append("X-YouTube-Client-Name", client.clientId)
-            append("X-YouTube-Client-Version", client.clientVersion)
+            append("X-YouTube-Client-Version", clientVersionOverride ?: client.clientVersion)
             append("X-Origin", "https://www.youtube.com")
             append("Referer", "https://www.youtube.com/")
             visitor?.let { append("X-Goog-Visitor-Id", it) }

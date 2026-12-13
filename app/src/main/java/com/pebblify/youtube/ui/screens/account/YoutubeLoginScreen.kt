@@ -46,7 +46,7 @@ private fun normalizeDataSyncId(raw: String): String {
 /** Reads the page's own identity, the way Pebblify probes its `ytcfg`. */
 private const val IDENTITY_PROBE =
     "(function(){try{var c=window.ytcfg;" +
-        "return [(c.get('PAGE_ID')||''),(c.get('DATASYNC_ID')||''),(c.get('SESSION_INDEX')||'0')].join('|')" +
+        "return [(c.get('PAGE_ID')||''),(c.get('DATASYNC_ID')||''),(c.get('SESSION_INDEX')||'0'),(c.get('INNERTUBE_CLIENT_VERSION')||'')].join('|')" +
         "}catch(e){return '||0'}})()"
 
 /** Google's own sign-in page, pointed back at YouTube rather than YouTube Music. */
@@ -105,6 +105,7 @@ fun YoutubeLoginScreen(
                 cookie,
                 dataSyncId,
                 parts.getOrNull(2).orEmpty().ifBlank { "0" },
+                parts.getOrNull(3).orEmpty(),
             )
             onClose()
         }

@@ -209,6 +209,11 @@ object YouTube {
         set(value) {
             innerTube.cookie = value
         }
+    var clientVersionOverride: String?
+        get() = innerTube.clientVersionOverride
+        set(value) {
+            innerTube.clientVersionOverride = value
+        }
     var accessToken: String?
         get() = innerTube.accessToken
         set(value) {

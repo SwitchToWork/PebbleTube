@@ -120,11 +120,13 @@ class YoutubeLoginViewModel
             cookie: String,
             dataSyncId: String = "",
             authUser: String = "0",
+            clientVersion: String = "",
         ) {
             viewModelScope.launch {
                 preferences.setYoutubeSessionCookie(cookie)
                 preferences.setYoutubeDataSyncId(dataSyncId)
                 preferences.setYoutubeAuthUser(authUser)
+                com.pebblify.youtube.innertube.YouTube.clientVersionOverride = clientVersion.ifBlank { null }
                 // And onto the profile running right now, so the account belongs to it rather than
                 // to the app — which is what lets the sheet switch between accounts later.
                 runCatching {
