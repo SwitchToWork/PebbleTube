@@ -52,7 +52,7 @@ private const val IDENTITY_PROBE =
 /** Google's own sign-in page, pointed back at YouTube rather than YouTube Music. */
 private const val LOGIN_URL =
     "https://accounts.google.com/ServiceLogin" +
-        "?ltmpl=popup&service=youtube&passive=true" +
+        "?service=youtube&passive=true" +
         "&continue=https%3A%2F%2Fwww.youtube.com%2F"
 
 private const val YOUTUBE_ORIGIN = "https://www.youtube.com"
