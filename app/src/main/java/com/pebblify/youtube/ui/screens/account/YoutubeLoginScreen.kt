@@ -29,6 +29,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.hilt.navigation.compose.hiltViewModel
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.contentOrNull
 import com.pebblify.youtube.R
 import com.pebblify.youtube.ui.components.shared.PebbleActionButton
 import com.pebblify.youtube.ui.pebble.pebble
@@ -43,11 +47,40 @@ private fun normalizeDataSyncId(raw: String): String {
     return value.substringAfter("||").ifBlank { value.substringBefore("||") }
 }
 
-/** Reads the page's own identity, the way Pebblify probes its `ytcfg`. */
 private const val IDENTITY_PROBE =
     "(function(){try{var c=window.ytcfg;" +
-        "return [(c.get('PAGE_ID')||''),(c.get('DATASYNC_ID')||''),(c.get('SESSION_INDEX')||'0'),(c.get('INNERTUBE_CLIENT_VERSION')||''),(c.get('VISITOR_DATA')||''),(c.get('CHANNEL_ID')||'')].join('|')" +
-        "}catch(e){return '||0'}})()"
+        "return JSON.stringify({" +
+        "pageId:c.get('PAGE_ID')||''," +
+        "channelId:c.get('CHANNEL_ID')||''," +
+        "dataSyncId:c.get('DATASYNC_ID')||''," +
+        "authUser:c.get('SESSION_INDEX')||'0'," +
+        "clientVersion:c.get('INNERTUBE_CLIENT_VERSION')||''," +
+        "visitorData:c.get('VISITOR_DATA')||''})" +
+        "}catch(e){return '{}'}})()"
+
+/** The page's identity, read by name so a field can never land in the wrong slot. */
+private data class PageIdentity(
+    val channelId: String,
+    val authUser: String,
+    val clientVersion: String,
+    val visitorData: String,
+)
+
+private fun parseIdentity(raw: String?): PageIdentity {
+    val json = raw?.let { runCatching { Json.parseToJsonElement(it.trim('"').replace("\\\"", "\"")).jsonObject }.getOrNull() }
+    fun field(key: String) = json?.get(key)?.jsonPrimitive?.contentOrNull.orEmpty()
+    val channel =
+        field("pageId").ifBlank { field("channelId") }.ifBlank {
+            normalizeDataSyncId(field("dataSyncId"))
+        }
+    return PageIdentity(
+        channelId = channel,
+        authUser = field("authUser").ifBlank { "0" },
+        clientVersion = field("clientVersion"),
+        visitorData = field("visitorData"),
+    )
+}
+
 
 /** Google's own sign-in page, pointed back at YouTube rather than YouTube Music. */
 private const val LOGIN_URL =
@@ -99,20 +132,13 @@ fun YoutubeLoginScreen(
         android.util.Log.w("PebbleAuth", "manual import: ${cookie.length} chars, hasApiSid=${hasApiSid(cookie)}")
         view.evaluateJavascript(IDENTITY_PROBE) { raw ->
             android.util.Log.w("PebbleAuth", "identity probe: $raw")
-            val parts = raw?.trim()?.trim('"')?.split('|').orEmpty()
-            // A channel id, from whichever key the page fills in. PAGE_ID is often empty on a
-            // personal account, and DATASYNC_ID is then the account number, not the channel.
-            val pageId =
-                parts.getOrNull(0).orEmpty()
-                    .ifBlank { parts.getOrNull(5).orEmpty() }
-                    .ifBlank { normalizeDataSyncId(parts.getOrNull(1).orEmpty()) }
-            val dataSyncId = pageId
+            val identity = parseIdentity(raw)
             viewModel.saveSession(
                 cookie,
-                dataSyncId,
-                parts.getOrNull(2).orEmpty().ifBlank { "0" },
-                parts.getOrNull(3).orEmpty(),
-                parts.getOrNull(4).orEmpty(),
+                identity.channelId,
+                identity.authUser,
+                identity.clientVersion,
+                identity.visitorData,
             )
             onClose()
         }
