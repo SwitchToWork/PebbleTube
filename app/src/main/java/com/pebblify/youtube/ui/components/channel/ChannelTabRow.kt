@@ -46,7 +46,7 @@ internal fun ChannelTabRow(
         modifier =
             Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 6.dp)
+                .padding(horizontal = 16.dp, vertical = ChannelCardGutter)
                 .clip(RoundedCornerShape(PebbleDim.card))
                 .background(pebble.card),
     ) {
@@ -63,7 +63,7 @@ internal fun ChannelTabRow(
                     },
                 )
                 .horizontalScroll(rememberScrollState())
-                .padding(horizontal = 8.dp, vertical = 6.dp),
+                .padding(horizontal = 8.dp, vertical = ChannelChipInset),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -81,3 +81,9 @@ internal fun ChannelTabRow(
     }
     }
 }
+
+/** Air above and below each chip card, so the two rows read as two rows and not one block. */
+private val ChannelCardGutter = 10.dp
+
+/** Air inside the card, so the chips do not touch its top and bottom edges. */
+private val ChannelChipInset = 8.dp

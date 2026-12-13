@@ -76,7 +76,7 @@ internal fun ChannelFilterBar(
         modifier =
             Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 6.dp)
+                .padding(horizontal = 16.dp, vertical = ChannelCardGutter)
                 .clip(RoundedCornerShape(PebbleDim.card))
                 .background(pebble.card),
         verticalAlignment = Alignment.CenterVertically,
@@ -221,3 +221,6 @@ private val WATCH_CHIPS =
         WatchState.UNWATCHED to R.string.search_filter_unwatched,
         WatchState.WATCHED to R.string.search_filter_watched,
     )
+
+/** Air above and below each chip card, so the two rows read as two rows and not one block. */
+private val ChannelCardGutter = 10.dp
