@@ -10,11 +10,15 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -23,13 +27,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pebblify.youtube.R
 import com.pebblify.youtube.ui.components.shared.PebbleActionButton
 import com.pebblify.youtube.ui.pebble.PebbleDim
-import com.pebblify.youtube.ui.pebble.PebbleType
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
 import com.pebblify.youtube.ui.pebble.pebble
 
 const val WHATS_NEW_ROUTE = "whats_new"
@@ -37,8 +42,9 @@ const val WHATS_NEW_ROUTE = "whats_new"
 /**
  * What changed in this build, with the controls that turn each change on.
  *
- * It opens once, the first time a build runs, and then not again until the next version. Every row
- * is the real switch from the real settings — flipping it here flips it there.
+ * Built like the setup pages: one big statement at the top, big cards, and one big button at the
+ * bottom. It opens once, the first time a build runs, and not again until the next version. Every
+ * row is the real switch from the real settings.
  */
 @Composable
 fun WhatsNewScreen(
@@ -49,23 +55,47 @@ fun WhatsNewScreen(
     val entries by viewModel.entries.collectAsStateWithLifecycle()
 
     Column(Modifier.fillMaxSize().background(pal.bg)) {
-        Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(top = 32.dp, bottom = 8.dp)) {
+        // The mark and the headline, centred, the way every setup page opens.
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 28.dp).padding(top = 40.dp, bottom = 12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Column(
+                modifier =
+                    Modifier
+                        .size(96.dp)
+                        .clip(CircleShape)
+                        .background(pal.accent.copy(alpha = 0.18f)),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center,
+            ) {
+                Icon(
+                    imageVector = PebblifyIcons.Star,
+                    contentDescription = null,
+                    tint = pal.accentDeep,
+                    modifier = Modifier.size(44.dp),
+                )
+            }
+            Spacer(Modifier.height(20.dp))
             Text(
                 text = stringResource(R.string.whats_new_title, viewModel.version),
                 style = MaterialTheme.typography.displaySmallEmphasized,
                 color = pal.ink,
+                textAlign = TextAlign.Center,
             )
-            Spacer(Modifier.height(6.dp))
+            Spacer(Modifier.height(10.dp))
             Text(
                 text = stringResource(R.string.whats_new_subtitle),
                 style = MaterialTheme.typography.bodyLarge,
                 color = pal.muted,
+                textAlign = TextAlign.Center,
             )
         }
+
         LazyColumn(
             modifier = Modifier.weight(1f),
-            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             items(entries) { entry ->
                 when (entry) {
@@ -92,19 +122,21 @@ fun WhatsNewScreen(
                 }
             }
         }
-        Row(Modifier.fillMaxWidth().padding(20.dp), horizontalArrangement = Arrangement.End) {
-            PebbleActionButton(
-                text = stringResource(R.string.whats_new_done),
-                onClick = {
-                    viewModel.markSeen()
-                    onDone()
-                },
-            )
-        }
+
+        // One big action, full width, like the setup pages' bottom bar.
+        PebbleActionButton(
+            text = stringResource(R.string.whats_new_done),
+            onClick = {
+                viewModel.markSeen()
+                onDone()
+            },
+            leading = PebblifyIcons.Check,
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 20.dp),
+        )
     }
 }
 
-/** A new thing and its real switch. */
+/** A new thing and its real switch, sized like a setup card. */
 @Composable
 private fun EntryRow(
     title: String,
@@ -119,14 +151,27 @@ private fun EntryRow(
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(PebbleDim.card))
                 .background(pal.card)
-                .padding(horizontal = 16.dp, vertical = 14.dp),
+                .padding(horizontal = 22.dp, vertical = 22.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(title, style = PebbleType.tab, color = pal.ink, fontWeight = FontWeight.SemiBold)
-            Text(body, style = MaterialTheme.typography.bodySmall, color = pal.muted)
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.SemiBold,
+                color = pal.ink,
+            )
+            Text(
+                text = body,
+                style = MaterialTheme.typography.bodyMedium,
+                color = pal.muted,
+            )
         }
-        Switch(checked = checked, onCheckedChange = onCheckedChange)
+        Switch(
+            checked = checked,
+            onCheckedChange = onCheckedChange,
+            colors = SwitchDefaults.colors(checkedTrackColor = pal.accent, checkedThumbColor = pal.onAccent),
+        )
     }
 }
