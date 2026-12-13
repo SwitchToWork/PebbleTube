@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -37,6 +38,7 @@ import com.pebblify.youtube.ui.components.shared.card.LocalVideoCardPreferences
 import com.pebblify.youtube.ui.components.shared.card.rememberOriginalTitle
 import com.pebblify.youtube.ui.components.shared.quickactions.VideoQuickActionsBottomSheet
 import com.pebblify.youtube.ui.components.shared.quickactions.sharedQuickActionsViewModel
+import com.pebblify.youtube.ui.pebble.PebbleDim
 import com.pebblify.youtube.ui.theme.extendedColors
 import com.pebblify.youtube.utils.formatViewCount
 
@@ -94,7 +96,7 @@ fun MediaShortCard(
                 Modifier
                     .fillMaxWidth()
                     .aspectRatio(ShortCardDefaults.ASPECT_RATIO)
-                    .clip(MaterialTheme.shapes.large)
+                    .clip(RoundedCornerShape(PebbleDim.card))
                     .background(MaterialTheme.colorScheme.surfaceVariant)
                     .thumbnailGradientOverlay(),
         ) {
