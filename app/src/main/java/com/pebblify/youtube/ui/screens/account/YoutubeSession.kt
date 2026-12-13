@@ -20,9 +20,11 @@ object YoutubeSession {
         YouTube.useLoginForBrowse = trimmed.isNotEmpty()
         // Which channel the cookie acts as. Empty means the account's default one.
         YouTube.dataSyncId = dataSyncId.trim().ifEmpty { null }
-        // Which login of that account, and its brand channel when it has one.
+        // Which login of that account. Pebblify sends a brand channel's page id here too, but only
+        // from a source that names it; guessing it from DATASYNC_ID would send a header describing
+        // an account/channel pair that does not exist, which fails harder than omitting it.
         YouTube.authUser = authUser.trim().ifEmpty { "0" }
-        YouTube.pageId = dataSyncId.substringAfter('||', "").trim().ifEmpty { null }
+        YouTube.pageId = null
     }
 
     fun isSignedIn(cookie: String): Boolean = cookie.isNotBlank() && "SAPISID" in cookie
