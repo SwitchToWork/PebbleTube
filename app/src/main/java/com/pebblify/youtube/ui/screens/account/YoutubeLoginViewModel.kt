@@ -127,6 +127,14 @@ class YoutubeLoginViewModel
                 preferences.setYoutubeSessionCookie(cookie)
                 preferences.setYoutubeDataSyncId(dataSyncId)
                 preferences.setYoutubeAuthUser(authUser)
+                // Applied right here, not on the next launch: signing in should start using the
+                // account at once, without the reader having to pick it again from the sheet.
+                YoutubeSession.apply(
+                    cookie = cookie,
+                    dataSyncId = dataSyncId,
+                    authUser = authUser,
+                    accessToken = "",
+                )
                 com.pebblify.youtube.innertube.YouTube.clientVersionOverride = clientVersion.ifBlank { null }
                 // The page's own visitor id, bound to this session: better than an anonymous one.
                 com.pebblify.youtube.innertube.YouTube.visitorData = visitorData.ifBlank { null }
