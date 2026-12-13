@@ -2,6 +2,7 @@ package com.pebblify.youtube.ui.screens.settings.account
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -28,6 +29,7 @@ import com.pebblify.youtube.ui.screens.account.YoutubeLoginViewModel
 internal fun AccountScreen(
     onBack: (() -> Unit)?,
     onSignIn: () -> Unit,
+    onDeviceSignIn: () -> Unit = {},
     viewModel: YoutubeLoginViewModel = hiltViewModel(),
 ) {
     val signedIn by viewModel.signedIn.collectAsStateWithLifecycle()
@@ -62,6 +64,19 @@ internal fun AccountScreen(
                             showChevron = false,
                             shape = shape,
                         )
+                    }
+                }
+            }
+        }
+        if (!signedIn) {
+            group(key = "account.device") {
+                row("account.device") { shape ->
+                    Button(
+                        onClick = onDeviceSignIn,
+                        shape = shape,
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
+                    ) {
+                        Text(stringResource(R.string.device_sign_in_title))
                     }
                 }
             }

@@ -54,6 +54,7 @@ internal fun SettingsDetail(
     onBack: (() -> Unit)?,
     onNavigate: (SettingsTarget) -> Unit,
     onOpenSignIn: () -> Unit = {},
+    onOpenDeviceSignIn: () -> Unit = {},
     onOpenRecap: () -> Unit,
     options: SettingsHostOptions = SettingsHostOptions(),
 ) {
@@ -221,7 +222,7 @@ internal fun SettingsDetail(
         }
 
         SettingsDestination.ACCOUNT -> {
-            AccountScreen(onBack = onBack, onSignIn = onOpenSignIn)
+            AccountScreen(onBack = onBack, onSignIn = onOpenSignIn, onDeviceSignIn = onOpenDeviceSignIn)
         }
 
         SettingsDestination.REMOTE_GUIDE -> {
