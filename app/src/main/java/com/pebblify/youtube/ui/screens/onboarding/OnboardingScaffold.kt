@@ -251,7 +251,7 @@ internal fun stepCopy(
             )
         }
 
-        OnboardingStep.WELCOME, OnboardingStep.READY -> {
+        OnboardingStep.WELCOME, OnboardingStep.READY, OnboardingStep.DEVELOPER -> {
             StepCopy("", "")
         }
     }

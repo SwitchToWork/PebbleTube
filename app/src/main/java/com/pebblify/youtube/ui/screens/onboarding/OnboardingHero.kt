@@ -57,6 +57,8 @@ private fun heroShape(step: OnboardingStep): RoundedPolygon =
         OnboardingStep.ALERTS -> MaterialShapes.Sunny
         OnboardingStep.IMPORT -> MaterialShapes.Cookie4Sided
         OnboardingStep.READY -> MaterialShapes.Cookie12Sided
+        // The developer page borrows the ready page's shape, so the portrait sits in the same blob.
+        OnboardingStep.DEVELOPER -> MaterialShapes.Cookie12Sided
     }.normalized()
 
 private fun backdropShapes(step: OnboardingStep): Pair<RoundedPolygon, RoundedPolygon> =
@@ -68,6 +70,7 @@ private fun backdropShapes(step: OnboardingStep): Pair<RoundedPolygon, RoundedPo
         OnboardingStep.ALERTS -> MaterialShapes.Burst to MaterialShapes.Cookie12Sided
         OnboardingStep.IMPORT -> MaterialShapes.Cookie4Sided to MaterialShapes.Clover4Leaf
         OnboardingStep.READY -> MaterialShapes.SoftBurst to MaterialShapes.Flower
+        OnboardingStep.DEVELOPER -> MaterialShapes.SoftBurst to MaterialShapes.Flower
     }.let { (near, far) -> near.normalized() to far.normalized() }
 
 private val PetalMorph: Morph by lazy { Morph(MaterialShapes.Clover4Leaf.normalized(), MaterialShapes.Clover8Leaf.normalized()) }
@@ -141,6 +144,7 @@ private fun HeroMark(step: OnboardingStep) {
             OnboardingStep.ALERTS -> PebblifyIcons.CircleNotifications
             OnboardingStep.IMPORT -> Icons.Filled.MoveToInbox
             OnboardingStep.READY -> PebblifyIcons.Check
+            OnboardingStep.DEVELOPER -> null
         }
     if (icon != null) {
         Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.fillMaxWidth(HERO_ICON_SHARE).aspectRatio(1f))

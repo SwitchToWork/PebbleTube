@@ -189,7 +189,7 @@ private fun StepBody(
             )
         }
 
-        OnboardingStep.WELCOME, OnboardingStep.READY -> {
+        OnboardingStep.WELCOME, OnboardingStep.READY, OnboardingStep.DEVELOPER -> {
             Unit
         }
     }
