@@ -174,13 +174,12 @@ fun YoutubeLoginScreen(
                                 )
                                 if (!hasApiSid(cookie)) return
                                 view.evaluateJavascript(IDENTITY_PROBE) { raw ->
-                                    val parts = raw?.trim()?.trim('"')?.split('|').orEmpty()
-                                    val pageId = parts.getOrNull(0).orEmpty()
+                                    val identity = parseIdentity(raw)
                                     captured =
                                         CapturedSession(
                                             cookie = cookie,
-                                            dataSyncId = pageId.ifBlank { normalizeDataSyncId(parts.getOrNull(1).orEmpty()) },
-                                            authUser = parts.getOrNull(2).orEmpty().ifBlank { "0" },
+                                            dataSyncId = identity.channelId,
+                                            authUser = identity.authUser,
                                         )
                                 }
                             }
