@@ -170,7 +170,7 @@ object PebblifyIcons {
     val Display: ImageVector by lazy { symbol("Display", "M400-200v-80H160q-33 0-56.5-23.5T80-360v-400q0-33 23.5-56.5T160-840h640q33 0 56.5 23.5T880-760v400q0 33-23.5 56.5T800-280H560v80h40q17 0 28.5 11.5T640-160q0 17-11.5 28.5T600-120H360q-17 0-28.5-11.5T320-160q0-17 11.5-28.5T360-200h40Z") }
     val Replay: ImageVector by lazy { symbol("Replay", "M480-80q-75 0-140.5-28.5t-114-77q-48.5-48.5-77-114T120-440q0-17 11.5-28.5T160-480q17 0 28.5 11.5T200-440q0 117 81.5 198.5T480-160q117 0 198.5-81.5T760-440q0-117-81.5-198.5T480-720h-6l34 34q12 12 11.5 28T508-630q-12 12-28.5 12.5T451-629L348-732q-12-12-12-28t12-28l103-103q12-12 28.5-11.5T508-890q11 12 11.5 28T508-834l-34 34h6q75 0 140.5 28.5t114 77q48.5 48.5 77 114T840-440q0 75-28.5 140.5t-77 114q-48.5 48.5-114 77T480-80Z") }
     /** How much the logo is grown to sit at the same optical weight as a Material glyph. */
-    private const val PebbleOpticalScale = 1.42f
+    private const val PebbleOpticalScale = 1.58f
 
     /**
      * The app's own mark: the pebble with the play cut into it, on the 24-unit grid the logo is
