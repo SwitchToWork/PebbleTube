@@ -27,7 +27,7 @@ import com.pebblify.youtube.ui.components.shared.PebbleFilterChip
 private val ChipRowHeight = 48.dp
 // The row is a card now, so its own inset is small: the container carries the page's gutter.
 private val ChipRowPadding = 12.dp
-private val ChipSpacing = 8.dp
+private val ChipSpacing = 4.dp
 
 /** The page's own gutter, so the container lines up with the cards under it. */
 private val ChipRowGutter = 16.dp

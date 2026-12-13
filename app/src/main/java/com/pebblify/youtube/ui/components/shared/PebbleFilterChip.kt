@@ -101,7 +101,7 @@ internal fun PebbleChip(
                     role = Role.Button,
                     onClick = onClick,
                 )
-                .padding(horizontal = 15.dp, vertical = 9.dp),
+                .padding(horizontal = ChipSidePadding, vertical = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(7.dp),
     ) {
@@ -115,3 +115,9 @@ internal fun PebbleChip(
         trailing?.invoke()
     }
 }
+
+/**
+ * Side padding inside a chip. 11dp rather than 15 so four chips — All, New to you, Recently
+ * uploaded, Live — fit a phone's width without the last one losing its end.
+ */
+private val ChipSidePadding = 11.dp
