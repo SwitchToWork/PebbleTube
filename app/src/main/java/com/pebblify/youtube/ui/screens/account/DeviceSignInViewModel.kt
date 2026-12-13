@@ -6,11 +6,13 @@ import androidx.lifecycle.viewModelScope
 import com.pebblify.youtube.data.local.PlayerPreferences
 import com.pebblify.youtube.innertube.DeviceSignIn
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 /** What the screen shows while the code is waiting to be approved. */
@@ -35,7 +37,7 @@ class DeviceSignInViewModel
                     return@launch
                 }
                 val device =
-                    DeviceSignIn.requestCode(Build.MODEL ?: "Android")
+                    withContext(Dispatchers.IO) { DeviceSignIn.requestCode(Build.MODEL ?: "Android") }
                         ?: run {
                             _state.value = DeviceSignInState(status = "Could not reach YouTube.")
                             return@launch
@@ -46,7 +48,7 @@ class DeviceSignInViewModel
                 val deadline = System.currentTimeMillis() + device.expiresInSeconds * 1000L
                 while (System.currentTimeMillis() < deadline) {
                     delay(device.intervalSeconds * 1000L)
-                    val token = DeviceSignIn.pollToken(device.deviceCode)
+                    val token = withContext(Dispatchers.IO) { DeviceSignIn.pollToken(device.deviceCode) }
                     if (token != null) {
                         preferences.setYoutubeAccessToken(token)
                         _state.value = _state.value.copy(status = "Signed in.")
