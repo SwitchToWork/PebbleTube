@@ -121,7 +121,9 @@ internal fun ChannelFilterBar(
         Box(modifier = Modifier.weight(1f)) {
             LazyRow(
                 state = rowState,
-                contentPadding = PaddingValues(horizontal = 8.dp),
+                // Air inside the card, so it is taller than the chips it holds. Without it the
+                // card and the chips are the same height and the container stops reading as one.
+                contentPadding = PaddingValues(horizontal = 8.dp, vertical = ChannelChipInset),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 items(
@@ -224,3 +226,6 @@ private val WATCH_CHIPS =
 
 /** Air above and below each chip card, so the two rows read as two rows and not one block. */
 private val ChannelCardGutter = 10.dp
+
+/** Air inside a chip card, above and below the chips. */
+private val ChannelChipInset = 8.dp
