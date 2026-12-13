@@ -440,7 +440,7 @@ private fun rememberTwoFingerSpeedDrag(
             onEnd = { currentOnEnd(it) },
         )
     }
+}
+
 /** The inline player's corner: a card radius, at full width. */
 private const val INLINE_PLAYER_CORNER_RADIUS_DP = 28f
-
-}
