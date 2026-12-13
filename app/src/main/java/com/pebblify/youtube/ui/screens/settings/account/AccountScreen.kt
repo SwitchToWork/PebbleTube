@@ -13,6 +13,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pebblify.youtube.R
 import com.pebblify.youtube.ui.components.settings.SettingsPage
+import com.pebblify.youtube.ui.components.shared.PebbleTubeNavRow
 import com.pebblify.youtube.ui.pebble.PebblifyIcons
 import com.pebblify.youtube.ui.pebble.pebble
 import com.pebblify.youtube.ui.screens.account.YoutubeLoginViewModel
@@ -54,7 +55,7 @@ internal fun AccountScreen(
             group(key = "account.channels", header = R.string.account_channels) {
                 channels.forEach { channel ->
                     row("account.channel.${channel.pageId}") { shape ->
-                        com.pebblify.youtube.ui.components.settings.PebbleTubeNavRow(
+                        PebbleTubeNavRow(
                             title = channel.name,
                             supportingText = if (channel.selected) stringResource(R.string.account_channel_active) else null,
                             onClick = { viewModel.selectChannel(channel) },

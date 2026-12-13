@@ -241,7 +241,7 @@ class ProfileRegistry internal constructor(
 
     /** The session [id] carries, or null when it is a local profile. */
     suspend fun youtubeSessionOf(id: String): Profile? =
-        store.data.firstOrNull()?.let { state -> state.completed(newId, now).profiles.firstOrNull { it.id == id } }
+        store.data.first().completed(newId, now).profiles.firstOrNull { it.id == id }
 
     /** Makes [id] the profile the next process runs as. The caller restarts the process. */
     suspend fun setActive(id: String): Boolean {
