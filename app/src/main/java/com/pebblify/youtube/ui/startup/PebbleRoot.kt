@@ -26,6 +26,7 @@ import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.pebblify.youtube.ui.pebble.DesignViewModel
+import com.pebblify.youtube.ui.screens.account.YoutubeLoginViewModel
 import com.pebblify.youtube.applock.AppLock
 import com.pebblify.youtube.data.contentfilter.aislist.AiListRepository
 import com.pebblify.youtube.data.local.AppUiModePreferences
@@ -163,6 +164,8 @@ internal fun PebbleRoot(
 
                                 // Keeps the design flag in step with the stored choice.
                                 hiltViewModel<DesignViewModel>()
+                                // Applies the saved YouTube session before the first request.
+                                hiltViewModel<YoutubeLoginViewModel>()
                                 ProvideChannelGroupLabels {
                                     // One "Play on" for every player and both shells.
                                     CompositionLocalProvider(LocalPlayOn provides hiltViewModel<PlayOnViewModel>()) {

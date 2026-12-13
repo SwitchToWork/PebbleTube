@@ -462,6 +462,9 @@ class PlayerPreferences(
 
         /** The app version whose What's New page has been shown. */
         val WHATS_NEW_SEEN_VERSION = stringPreferencesKey("whats_new_seen_version")
+
+        /** The Google session cookie captured by the sign-in WebView. Empty = browsing as a guest. */
+        val YOUTUBE_SESSION_COOKIE = stringPreferencesKey("youtube_session_cookie")
         val COMMENT_GIFS_ENABLED = booleanPreferencesKey("comment_gifs_enabled")
         val TIMED_COMMENTS_FOLLOW = booleanPreferencesKey("timed_comments_follow")
 
@@ -4316,6 +4319,17 @@ class PlayerPreferences(
     suspend fun setCommentsPreviewEnabled(enabled: Boolean) {
         context.playerPreferencesDataStore.edit { preferences ->
             preferences[Keys.COMMENTS_PREVIEW_ENABLED] = enabled
+        }
+    }
+
+    /** The signed-in Google session, or empty for a guest. */
+    val youtubeSessionCookie: Flow<String> =
+        context.playerPreferencesDataStore.data
+            .map { preferences -> preferences[Keys.YOUTUBE_SESSION_COOKIE].orEmpty() }
+
+    suspend fun setYoutubeSessionCookie(cookie: String) {
+        context.playerPreferencesDataStore.edit { preferences ->
+            preferences[Keys.YOUTUBE_SESSION_COOKIE] = cookie
         }
     }
 

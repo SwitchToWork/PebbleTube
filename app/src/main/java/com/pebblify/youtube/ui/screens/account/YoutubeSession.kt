@@ -1,0 +1,20 @@
+package com.pebblify.youtube.ui.screens.account
+
+import com.pebblify.youtube.innertube.YouTube
+
+/**
+ * The one place that hands the signed-in session to the request layer.
+ *
+ * A blank cookie is a guest, which is what the app has always been; setting one makes every
+ * Innertube call carry the cookie and a SAPISIDHASH signature, the same way the web client
+ * authenticates. Nothing else in the app needs to know whether it is signed in.
+ */
+object YoutubeSession {
+    fun apply(cookie: String) {
+        val trimmed = cookie.trim()
+        YouTube.cookie = trimmed.ifEmpty { null }
+        YouTube.useLoginForBrowse = trimmed.isNotEmpty()
+    }
+
+    fun isSignedIn(cookie: String): Boolean = cookie.isNotBlank() && "SAPISID" in cookie
+}
