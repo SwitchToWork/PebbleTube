@@ -74,6 +74,9 @@ private const val MILLIS_PER_SECOND = 1000L
 private const val MIN_HANDOFF_POSITION_MS = 1_000L
 
 @OptIn(ExperimentalMaterial3Api::class)
+/** Air between the chip card and the first card under it. */
+private val FeedTopGap = 10.dp
+
 @Composable
 fun HomeScreen(
     onVideoClick: (Video) -> Unit,
@@ -216,6 +219,10 @@ fun HomeScreen(
                             viewModel.selectChip(key)
                         },
                     )
+                    // Air between the chip card and the first card of the feed. The header's height
+                    // becomes the feed's top padding, so this spacer is what puts the gap there —
+                    // Search had one and Home did not, and that was the only difference.
+                    Spacer(Modifier.height(FeedTopGap))
                 }
             },
         ) { topPadding ->
