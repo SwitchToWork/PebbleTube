@@ -4,6 +4,7 @@ import androidx.compose.ui.text.font.DeviceFontFamilyName
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import com.pebblify.youtube.R
 import java.io.File
 
 /** The font the app draws its text in. Stored by [storageId], so entries can be renamed freely. */
@@ -13,6 +14,9 @@ enum class AppFont(
     SYSTEM("system"),
     CONDENSED("condensed"),
     SERIF("serif"),
+
+    /** Google Sans Flex, the face Minus Plus draws in. Bundled, so it works offline. */
+    GOOGLE_SANS("google_sans"),
     CUSTOM("custom"),
     ;
 
@@ -37,5 +41,11 @@ fun appFontFamily(
         AppFont.SYSTEM -> PebbleFontFamily
         AppFont.CONDENSED -> FontFamily(CondensedWeights.map { Font(DeviceFontFamilyName("sans-serif-condensed"), it) })
         AppFont.SERIF -> FontFamily.Serif
+        AppFont.GOOGLE_SANS ->
+            FontFamily(
+                CondensedWeights.map { weight ->
+                    Font(R.font.google_sans_flex, weight)
+                },
+            )
         AppFont.CUSTOM -> customFile?.takeIf { it.isFile }?.let(loadCustom) ?: PebbleFontFamily
     }

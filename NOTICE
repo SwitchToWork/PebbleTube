@@ -16,3 +16,13 @@ The Pebble design language (ui/pebble/, ui/theme/PebbleTheme.kt) is taken from t
 The icon set in ui/pebble/PebblifyIcons.kt is drawn from Google's Material Symbols
 (https://github.com/google/material-design-icons), Copyright (C) Google LLC, licensed under the
 Apache License 2.0.
+
+Google Sans Flex
+----------------
+app/src/main/res/font/google_sans_flex.ttf
+Copyright (c) Google LLC.
+Licensed under the SIL Open Font License, Version 1.1.
+https://openfontlicense.org
+
+The same face Minus Plus (github.com/SwitchToWork/MinusPlus) draws in, bundled so the font
+choice works offline.

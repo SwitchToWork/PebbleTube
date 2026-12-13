@@ -107,6 +107,7 @@ private val builtInFonts =
         AppFont.SYSTEM to R.string.font_system_default,
         AppFont.CONDENSED to R.string.font_condensed,
         AppFont.SERIF to R.string.font_serif,
+        AppFont.GOOGLE_SANS to R.string.font_google_sans,
     )
 
 /** A sample in each type role, drawn with the app's own typography so it changes the moment the font does. */
