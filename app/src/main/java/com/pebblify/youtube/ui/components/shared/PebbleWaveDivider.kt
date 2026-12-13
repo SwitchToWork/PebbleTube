@@ -6,6 +6,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -29,7 +30,9 @@ fun PebbleWaveDivider(modifier: Modifier = Modifier) {
         settle.animateTo(1f, tween(durationMillis = 600, easing = FastOutSlowInEasing))
     }
 
-    Canvas(modifier = modifier.fillMaxWidth().height(LineHeight)) {
+    // Inset to the page gutter, so the rule's round ends are visible the way a card's corners are,
+    // instead of running into the screen edge and being clipped square.
+    Canvas(modifier = modifier.fillMaxWidth().padding(horizontal = LineGutter).height(LineHeight)) {
         val middle = size.height / 2f
         drawLine(
             color = colour,
@@ -42,4 +45,5 @@ fun PebbleWaveDivider(modifier: Modifier = Modifier) {
 }
 
 private val LineHeight = 4.dp
+private val LineGutter = 16.dp
 private val LineThickness = 1.dp
