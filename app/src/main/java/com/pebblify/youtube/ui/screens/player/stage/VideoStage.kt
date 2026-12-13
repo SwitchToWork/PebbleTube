@@ -284,9 +284,9 @@ internal fun VideoStage(
                     if (isMinimized && !localIsInPipMode) {
                         MINI_PLAYER_CORNER_RADIUS_DP / playerSheetState.miniVisualScale
                     } else {
-                        // Edge to edge, as it was in 1.0.1: the inset was costing picture, not
-                        // adding polish.
-                        0f
+                        // Full width — the size 1.0.1 had — with the corner kept. A corner costs no
+                        // picture; the inset I had added did, and that is gone.
+                        INLINE_PLAYER_CORNER_RADIUS_DP
                     },
                 ambientMode = prefs.ambientModeEnabled && !isMinimized && !localIsInPipMode,
                 ambientFrames = session.ambient.frames,
