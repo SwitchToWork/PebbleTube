@@ -79,6 +79,12 @@ class InnerTube {
     /** Every change of identity, including a refused one dropped to null, so it can be persisted. */
     var onVisitorDataChanged: ((String?) -> Unit)? = null
     var dataSyncId: String? = null
+
+    /** Which Google login this is: u/0, u/1, ... A jar can hold several. */
+    var authUser: String? = null
+
+    /** The brand channel, when the account has one. */
+    var pageId: String? = null
     var cookie: String? = null
         set(value) {
             field = value
@@ -239,6 +245,10 @@ class InnerTube {
                     val currentTime = System.currentTimeMillis() / 1000
                     val sapisidHash = sha1("$currentTime ${cookieMap["SAPISID"]} $origin")
                     append("Authorization", "SAPISIDHASH ${currentTime}_$sapisidHash")
+                    // Which login, and which channel of it. Without these YouTube resolves the
+                    // session to whichever account sits at index 0 and answers as a guest.
+                    authUser?.let { append("X-Goog-AuthUser", it) }
+                    pageId?.let { append("X-Goog-PageId", it) }
                 }
             }
         }

@@ -206,6 +206,16 @@ object YouTube {
         set(value) {
             innerTube.cookie = value
         }
+    var authUser: String?
+        get() = innerTube.authUser
+        set(value) {
+            innerTube.authUser = value
+        }
+    var pageId: String?
+        get() = innerTube.pageId
+        set(value) {
+            innerTube.pageId = value
+        }
     var proxy: Proxy?
         get() = innerTube.proxy
         set(value) {

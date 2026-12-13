@@ -47,8 +47,11 @@ class YoutubeLoginViewModel
                 combine(
                     preferences.youtubeSessionCookie,
                     preferences.youtubeDataSyncId,
-                ) { cookie, dataSyncId -> cookie to dataSyncId }
-                    .collect { (cookie, dataSyncId) -> YoutubeSession.apply(cookie, dataSyncId) }
+                    preferences.youtubeAuthUser,
+                ) { cookie, dataSyncId, authUser -> Triple(cookie, dataSyncId, authUser) }
+                    .collect { (cookie, dataSyncId, authUser) ->
+                        YoutubeSession.apply(cookie, dataSyncId, authUser)
+                    }
             }
         }
 

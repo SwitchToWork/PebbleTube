@@ -13,12 +13,16 @@ object YoutubeSession {
     fun apply(
         cookie: String,
         dataSyncId: String = "",
+        authUser: String = "0",
     ) {
         val trimmed = cookie.trim()
         YouTube.cookie = trimmed.ifEmpty { null }
         YouTube.useLoginForBrowse = trimmed.isNotEmpty()
         // Which channel the cookie acts as. Empty means the account's default one.
         YouTube.dataSyncId = dataSyncId.trim().ifEmpty { null }
+        // Which login of that account, and its brand channel when it has one.
+        YouTube.authUser = authUser.trim().ifEmpty { "0" }
+        YouTube.pageId = dataSyncId.substringAfter('||', "").trim().ifEmpty { null }
     }
 
     fun isSignedIn(cookie: String): Boolean = cookie.isNotBlank() && "SAPISID" in cookie
