@@ -75,6 +75,9 @@ private val ListEndPadding = 80.dp
  * This composable only renders the VIDEO DETAILS (description, comments, related videos).
  * The video player surface and all effects are handled by PebbleApp.kt
  */
+/** The container below the player, rounded on every edge. */
+private val PageSheetRadius = 28.dp
+
 @UnstableApi
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3AdaptiveApi::class)
 @Composable
@@ -256,6 +259,16 @@ internal fun EnhancedVideoPlayerScreen(
                 // Kept through fullscreen: the layout hides the page there, and keeping the list
                 // means leaving fullscreen, or waiting for the turn into it, never shows it empty.
                 if (!isInPipMode) {
+                    // One container below the video, holding the title, the channel, the actions,
+                    // the comments and Up next — with rounded edges, so it reads as a sheet rather
+                    // than as the page running straight on from the player.
+                    Box(
+                        modifier =
+                            Modifier
+                                .fillMaxSize()
+                                .clip(RoundedCornerShape(PageSheetRadius))
+                                .background(pebble.card),
+                    ) {
                     LazyColumn(
                         Modifier.fillMaxSize(),
                         state = listState,
@@ -311,6 +324,7 @@ internal fun EnhancedVideoPlayerScreen(
                                 )
                             }
                         }
+                    }
                     }
                 }
             }
