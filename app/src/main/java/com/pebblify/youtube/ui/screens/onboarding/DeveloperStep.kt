@@ -59,15 +59,7 @@ internal fun DeveloperStep(
             // The portrait sits inside the hero's shape, where the tick sits on the page before this
             // one — one mark, not a shape and then a separate photo below it. That is also what
             // frees the height the Join button needed.
-            Box(contentAlignment = Alignment.Center) {
-                hero(HeroDeveloper)
-                Image(
-                    painter = painterResource(R.drawable.dev_avatar),
-                    contentDescription = null,
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier.size(HeroPortraitSize).clip(CircleShape),
-                )
-            }
+            hero(HeroDeveloper)
         },
     ) {
         Text(
@@ -180,8 +172,19 @@ private fun SocialPill(
     }
 }
 
-/** The portrait inside the hero: large enough to read a face, small enough to leave room below. */
-private val HeroPortraitSize = 132.dp
+/** The portrait that sits in the hero's shape, filling it. */
+internal val HeroPortraitSize = 168.dp
+
+/** The developer's portrait as the hero's mark, so the shape and the face arrive together. */
+@Composable
+internal val DeveloperHeroMark: @Composable () -> Unit = {
+    Image(
+        painter = painterResource(R.drawable.dev_avatar),
+        contentDescription = null,
+        contentScale = ContentScale.Crop,
+        modifier = Modifier.size(HeroPortraitSize).clip(CircleShape),
+    )
+}
 private const val DEV_GITHUB = "https://github.com/SwitchToWork"
 private const val DEV_REPO = "https://github.com/SwitchToWork/PebbleTube"
 private val DEV_STACK = listOf("Kotlin", "Compose", "Gradle", "XML")

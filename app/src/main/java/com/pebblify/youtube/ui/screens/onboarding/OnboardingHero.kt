@@ -87,6 +87,7 @@ internal fun OnboardingHero(
     size: Dp,
     modifier: Modifier = Modifier,
     petals: Float = 0f,
+    mark: (@Composable () -> Unit)? = null,
 ) {
     val entry = remember { Animatable(if (step == fromStep) 1f else 0f) }
     val petal = remember { Animatable(0f) }
@@ -128,7 +129,9 @@ internal fun OnboardingHero(
                 },
         contentAlignment = Alignment.Center,
     ) {
-        HeroMark(step)
+        // A page that has its own mark — the developer's portrait — draws it here rather than on top
+        // of the hero, so nothing of the previous step shows through while the shape morphs in.
+        if (mark != null) mark() else HeroMark(step)
     }
 }
 
