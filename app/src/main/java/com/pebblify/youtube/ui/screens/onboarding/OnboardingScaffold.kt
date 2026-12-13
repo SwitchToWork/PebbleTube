@@ -153,6 +153,16 @@ internal fun OnboardingBottomBar(
         }
         when {
             state.step == OnboardingStep.READY -> {
+                // There is one page after this one, so the button says where it goes.
+                PebbleActionButton(
+                    stringResource(R.string.onboarding_btn_developer),
+                    onNext,
+                    Modifier.weight(1f),
+                    leading = PebblifyIcons.Person,
+                )
+            }
+
+            state.step == OnboardingStep.DEVELOPER -> {
                 PebbleActionButton(
                     stringResource(R.string.onboarding_start_watching),
                     onNext,
