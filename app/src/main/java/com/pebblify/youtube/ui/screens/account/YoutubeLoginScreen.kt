@@ -78,8 +78,9 @@ fun YoutubeLoginScreen(
         val jar = CookieManager.getInstance()
         jar.flush()
         val cookie =
-            listOf(GOOGLE_ORIGIN, YOUTUBE_ORIGIN)
+            listOfNotNull(view.url, GOOGLE_ORIGIN, YOUTUBE_ORIGIN)
                 .mapNotNull { origin -> jar.getCookie(origin) }
+                .distinct()
                 .joinToString("; ")
         android.util.Log.w("PebbleAuth", "manual import: ${cookie.length} chars, hasApiSid=${hasApiSid(cookie)}")
         view.evaluateJavascript(
@@ -114,9 +115,12 @@ fun YoutubeLoginScreen(
                                 // The jar lags the page; a read before the flush sees half of it.
                                 val jar = CookieManager.getInstance()
                                 jar.flush()
+                                // The page's own origin first: that is where the session lives, and a
+                                // redirect can leave it somewhere other than the two fixed origins.
                                 val cookie =
-                                    listOf(GOOGLE_ORIGIN, YOUTUBE_ORIGIN)
+                                    listOfNotNull(url, GOOGLE_ORIGIN, YOUTUBE_ORIGIN)
                                         .mapNotNull { origin -> jar.getCookie(origin) }
+                                        .distinct()
                                         .joinToString("; ")
                                 android.util.Log.w(
                                     "PebbleAuth",
