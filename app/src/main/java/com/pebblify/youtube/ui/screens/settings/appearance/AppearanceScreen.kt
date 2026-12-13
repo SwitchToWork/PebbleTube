@@ -335,5 +335,6 @@ private fun fontLabel(font: AppFontSelection): String =
         AppFont.SYSTEM -> stringResource(R.string.font_system_default)
         AppFont.CONDENSED -> stringResource(R.string.font_condensed)
         AppFont.SERIF -> stringResource(R.string.font_serif)
+        AppFont.GOOGLE_SANS -> stringResource(R.string.font_google_sans)
         AppFont.CUSTOM -> font.customName?.takeIf { it.isNotBlank() } ?: stringResource(R.string.font_custom)
     }
