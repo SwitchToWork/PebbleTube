@@ -27,9 +27,8 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
-import androidx.graphics.shapes.MaterialShapes
-import androidx.graphics.shapes.normalized
-import androidx.graphics.shapes.toPath
+import androidx.compose.material3.MaterialShapes
+import androidx.graphics.shapes.Morph
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
@@ -185,6 +184,12 @@ private fun SocialPill(
 /** The portrait fills the hero's shape exactly, so the face is the shape. */
 internal val HeroPortraitSize = 180.dp
 
+/** The hero's outline as a path source: a morph from the shape to itself, at rest. */
+private val HeroShapeMorph: Morph by lazy {
+    val cookie = MaterialShapes.Cookie12Sided.normalized()
+    Morph(cookie, cookie)
+}
+
 /** The hero's own outline, used to cut the portrait to it. */
 private val HeroPortraitMask: Shape =
     object : Shape {
@@ -195,7 +200,7 @@ private val HeroPortraitMask: Shape =
         ): Outline {
             val path =
                 Path().apply {
-                    addPath(MaterialShapes.Cookie12Sided.normalized().toPath())
+                    HeroShapeMorph.toPath(1f, this)
                     // The polygon is centred on the origin and one unit out; move and scale it onto
                     // the composable's box.
                     val matrix =
@@ -211,7 +216,7 @@ private val HeroPortraitMask: Shape =
 
 /** The developer's portrait as the hero's mark, cut to the hero's shape and filling it. */
 @Composable
-internal val DeveloperHeroMark: @Composable () -> Unit = {
+internal fun DeveloperHeroMark() {
     Image(
         painter = painterResource(R.drawable.dev_avatar),
         contentDescription = null,

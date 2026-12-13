@@ -80,7 +80,7 @@ internal fun SharedTransitionScope.OnboardingSteps(
                 modifier = heroModifier(this@AnimatedContent, BoundsTransform { _, _ -> bounds }),
                 // Drawn by the hero itself, so the portrait is in place from the first frame instead
                 // of appearing after the shape has settled.
-                mark = if (step == OnboardingStep.DEVELOPER) DeveloperHeroMark else null,
+                mark = if (step == OnboardingStep.DEVELOPER) ({ DeveloperHeroMark() }) else null,
             )
         }
         when {
