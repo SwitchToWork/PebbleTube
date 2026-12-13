@@ -29,6 +29,7 @@ private const val LOGIN_URL =
         "&continue=https%3A%2F%2Fwww.youtube.com%2F"
 
 private const val YOUTUBE_ORIGIN = "https://www.youtube.com"
+private const val GOOGLE_ORIGIN = "https://www.google.com"
 
 /**
  * Signs in to YouTube the way the web does: Google's real login page in a WebView, and the session
@@ -60,8 +61,15 @@ fun YoutubeLoginScreen(
                         object : WebViewClient() {
                             override fun onPageFinished(view: WebView, url: String) {
                                 if (finished || !url.startsWith(YOUTUBE_ORIGIN)) return
-                                val cookie = CookieManager.getInstance().getCookie(url).orEmpty()
-                                if (cookie.isBlank()) return
+                                // SAPISID lives on .google.com, not .youtube.com: a cookie read from
+                                // the page alone is missing it, and without it every request goes out
+                                // as a guest. Both origins, merged.
+                                val jar = CookieManager.getInstance()
+                                val cookie =
+                                    listOf(GOOGLE_ORIGIN, YOUTUBE_ORIGIN)
+                                        .mapNotNull { origin -> jar.getCookie(origin) }
+                                        .joinToString("; ")
+                                if ("SAPISID" !in cookie) return
                                 finished = true
                                 viewModel.saveSession(cookie)
                                 onClose()
