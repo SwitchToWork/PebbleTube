@@ -471,6 +471,9 @@ class PlayerPreferences(
 
         /** Which Google login this session is: u/0, u/1, ... Without it YouTube picks the wrong one. */
         val YOUTUBE_AUTH_USER = stringPreferencesKey("youtube_auth_user")
+
+        /** The token the device-authorisation flow returns. A second kind of credential beside the cookie. */
+        val YOUTUBE_ACCESS_TOKEN = stringPreferencesKey("youtube_access_token")
         val COMMENT_GIFS_ENABLED = booleanPreferencesKey("comment_gifs_enabled")
         val TIMED_COMMENTS_FOLLOW = booleanPreferencesKey("timed_comments_follow")
 
@@ -4340,6 +4343,16 @@ class PlayerPreferences(
     val youtubeAuthUser: Flow<String> =
         context.playerPreferencesDataStore.data
             .map { preferences -> preferences[Keys.YOUTUBE_AUTH_USER] ?: "0" }
+
+    val youtubeAccessToken: Flow<String> =
+        context.playerPreferencesDataStore.data
+            .map { preferences -> preferences[Keys.YOUTUBE_ACCESS_TOKEN].orEmpty() }
+
+    suspend fun setYoutubeAccessToken(token: String) {
+        context.playerPreferencesDataStore.edit { preferences ->
+            preferences[Keys.YOUTUBE_ACCESS_TOKEN] = token
+        }
+    }
 
     suspend fun setYoutubeAuthUser(authUser: String) {
         context.playerPreferencesDataStore.edit { preferences ->
