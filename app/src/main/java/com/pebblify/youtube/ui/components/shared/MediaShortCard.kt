@@ -47,6 +47,9 @@ object ShortCardDefaults {
     val MinWidth = 160.dp
     val Spacing = 12.dp
 
+    /** The page gutter every Shorts grid is inset by, matching the cards above it. */
+    val GridGutter = 16.dp
+
     /** The gap between reels in a horizontal strip, a little tighter than a grid's. */
     val StripSpacing = 10.dp
     const val ASPECT_RATIO = 9f / 16f
@@ -54,7 +57,9 @@ object ShortCardDefaults {
     /** A Shorts grid's side padding: its own on a phone, the feed's margin once the window widens. */
     fun gridPadding(
         layout: FeedGridLayout,
-        compactPadding: Dp = Spacing,
+        // The page's gutter, not the gap between cards. A grid inset by 12 sat tighter than the
+        // chip cards above it, which use 16, and the two rows never lined up.
+        compactPadding: Dp = GridGutter,
     ): Dp = if (layout.isCompact) compactPadding else layout.contentPadding + layout.cardInset
 }
 
