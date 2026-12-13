@@ -1,0 +1,59 @@
+package com.pebblify.youtube.ui.screens.account
+
+import android.os.Build
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.pebblify.youtube.data.local.PlayerPreferences
+import com.pebblify.youtube.innertube.DeviceSignIn
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+
+/** What the screen shows while the code is waiting to be approved. */
+data class DeviceSignInState(
+    val code: String? = null,
+    val status: String = "",
+)
+
+@HiltViewModel
+class DeviceSignInViewModel
+    @Inject
+    constructor(
+        private val preferences: PlayerPreferences,
+    ) : ViewModel() {
+        private val _state = MutableStateFlow(DeviceSignInState())
+        val state: StateFlow<DeviceSignInState> = _state.asStateFlow()
+
+        init {
+            viewModelScope.launch {
+                if (!DeviceSignIn.isConfigured) {
+                    _state.value = DeviceSignInState(status = "Sign-in is not configured in this build.")
+                    return@launch
+                }
+                val device =
+                    DeviceSignIn.requestCode(Build.MODEL ?: "Android")
+                        ?: run {
+                            _state.value = DeviceSignInState(status = "Could not reach YouTube.")
+                            return@launch
+                        }
+                _state.value = DeviceSignInState(code = device.userCode, status = "Waiting for approval…")
+                // Poll until the code is approved or it expires. The interval is YouTube's, not ours:
+                // asking faster is how a client gets rate-limited off the endpoint.
+                val deadline = System.currentTimeMillis() + device.expiresInSeconds * 1000L
+                while (System.currentTimeMillis() < deadline) {
+                    delay(device.intervalSeconds * 1000L)
+                    val token = DeviceSignIn.pollToken(device.deviceCode)
+                    if (token != null) {
+                        preferences.setYoutubeAccessToken(token)
+                        _state.value = _state.value.copy(status = "Signed in.")
+                        return@launch
+                    }
+                }
+                _state.value = _state.value.copy(status = "The code expired. Open this again for a new one.")
+            }
+        }
+    }

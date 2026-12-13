@@ -51,6 +51,8 @@ import com.pebblify.youtube.ui.screens.settings.wellbeing.TIMES_UP_ROUTE
 import com.pebblify.youtube.ui.screens.settings.wellbeing.TimesUpScreen
 import com.pebblify.youtube.ui.screens.shorts.ShortsScreen
 import com.pebblify.youtube.ui.screens.subscriptions.SubscriptionsScreen
+import com.pebblify.youtube.ui.screens.account.DEVICE_SIGN_IN_ROUTE
+import com.pebblify.youtube.ui.screens.account.DeviceSignInScreen
 import com.pebblify.youtube.ui.screens.account.YOUTUBE_LOGIN_ROUTE
 import com.pebblify.youtube.ui.screens.account.YoutubeLoginScreen
 import com.pebblify.youtube.ui.screens.update.UPDATE_ROUTE
@@ -133,6 +135,10 @@ fun NavGraphBuilder.flowAppGraph(
 
     page(YOUTUBE_LOGIN_ROUTE) {
         YoutubeLoginScreen(onClose = { navController.popBackStack() })
+    }
+
+    page(DEVICE_SIGN_IN_ROUTE) {
+        DeviceSignInScreen(onClose = { navController.popBackStack() })
     }
 
     page(TIMES_UP_ROUTE) {
