@@ -75,6 +75,9 @@ private val ListEndPadding = 80.dp
  * This composable only renders the VIDEO DETAILS (description, comments, related videos).
  * The video player surface and all effects are handled by PebbleApp.kt
  */
+/** Air between the player and the sheet, so both shapes read. */
+private val VideoToPageGap = 8.dp
+
 /** The container below the player, rounded on every edge. */
 private val PageSheetRadius = 28.dp
 
@@ -266,6 +269,9 @@ internal fun EnhancedVideoPlayerScreen(
                         modifier =
                             Modifier
                                 .fillMaxSize()
+                                // A gap, so the player's own bottom corners are visible: without
+                                // it the sheet covers them and the video reads as squared off.
+                                .padding(top = VideoToPageGap)
                                 .clip(RoundedCornerShape(PageSheetRadius))
                                 .background(pebble.card),
                     ) {
