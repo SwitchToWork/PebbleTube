@@ -107,6 +107,10 @@ internal fun CommentsPreview(
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
+                        // Given a share of the row's width rather than its natural width: an
+                        // unbounded text in a Row can measure wider than the row and lay itself out
+                        // outside it, which is what put the text above the card.
+                        modifier = Modifier.weight(1f),
                     )
                 }
             } else if (showPreviewText) {
