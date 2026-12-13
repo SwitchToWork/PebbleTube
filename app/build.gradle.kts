@@ -63,8 +63,18 @@ android {
         // PebbleTube own numbering, not the upstream client: this is its first release.
         // Device-authorisation credentials for the TV sign-in. Left empty on purpose: they are
         // credentials, not code, so they are supplied at build time rather than committed.
-        buildConfigField("String", "YOUTUBE_OAUTH_CLIENT_ID", "\"\"")
-        buildConfigField("String", "YOUTUBE_OAUTH_CLIENT_SECRET", "\"\"")
+        // Read from local.properties or a Gradle property, so the credentials never enter the repo.
+        // Blank in a checkout that has neither, and the code sign-in then declines cleanly.
+        val oauthId =
+            providers.gradleProperty("youtubeOauthClientId").orNull
+                ?: localProperties.getProperty("youtubeOauthClientId")
+                ?: ""
+        val oauthSecret =
+            providers.gradleProperty("youtubeOauthClientSecret").orNull
+                ?: localProperties.getProperty("youtubeOauthClientSecret")
+                ?: ""
+        buildConfigField("String", "YOUTUBE_OAUTH_CLIENT_ID", "\"$oauthId\"")
+        buildConfigField("String", "YOUTUBE_OAUTH_CLIENT_SECRET", "\"$oauthSecret\"")
         versionCode = 3
         versionName = "1.0.3"
 
