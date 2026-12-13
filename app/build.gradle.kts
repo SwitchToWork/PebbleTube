@@ -61,6 +61,10 @@ android {
         minSdk = 26
         targetSdk = 36
         // PebbleTube own numbering, not the upstream client: this is its first release.
+        // Device-authorisation credentials for the TV sign-in. Left empty on purpose: they are
+        // credentials, not code, so they are supplied at build time rather than committed.
+        buildConfigField("String", "YOUTUBE_OAUTH_CLIENT_ID", "\"\"")
+        buildConfigField("String", "YOUTUBE_OAUTH_CLIENT_SECRET", "\"\"")
         versionCode = 3
         versionName = "1.0.3"
 
