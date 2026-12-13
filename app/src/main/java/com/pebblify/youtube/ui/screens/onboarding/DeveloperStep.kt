@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.onboarding
 
+@file:OptIn(ExperimentalMaterial3ExpressiveApi::class)
+
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -27,7 +29,9 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialShapes
+import androidx.compose.material3.toPath
 import androidx.graphics.shapes.Morph
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
