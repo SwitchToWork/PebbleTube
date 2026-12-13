@@ -178,4 +178,7 @@ internal fun Modifier.onboardingBackdrop(
 internal val HeroSmall: Dp = 72.dp
 internal val HeroLarge: Dp = 220.dp
 internal val HeroReady: Dp = 180.dp
+
+/** The developer page's hero: the same slot and size, carrying a portrait instead of the tick. */
+internal val HeroDeveloper: Dp = HeroReady
 internal val HeroSide: Dp = 132.dp

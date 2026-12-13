@@ -99,6 +99,10 @@ internal fun SharedTransitionScope.OnboardingSteps(
                 }
             }
 
+            step == OnboardingStep.DEVELOPER -> {
+                Readable { DeveloperStep(hero = hero, contentPadding = StepPadding) }
+            }
+
             twoPane -> {
                 val copy = stepCopy(state, step)
                 Row(Modifier.fillMaxSize()) {

@@ -5819,4 +5819,6 @@
     <string name="onboarding_dev_more">More details</string>
     <string name="onboarding_dev_less">Less</string>
     <string name="font_google_sans">Google Sans Flex</string>
+    <string name="onboarding_dev_title">Made by</string>
+    <string name="onboarding_dev_subtitle">PebbleTube is built by one person, and he reads the support channel.</string>
 </resources>

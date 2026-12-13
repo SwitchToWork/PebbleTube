@@ -20,6 +20,9 @@ enum class OnboardingStep(
     ALERTS(R.string.onboarding_step_alerts),
     IMPORT(R.string.onboarding_step_import),
     READY(null),
+
+    /** Who made it, and where to reach them. The last page, after setup is done. */
+    DEVELOPER(null),
     ;
 
     val index: Int get() = ordinal
