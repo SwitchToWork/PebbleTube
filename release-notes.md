@@ -1,33 +1,39 @@
-# PebbleTube v1.0.1
+## PebbleTube 1.0.3
 
-**Release date:** 2026-12-12
-**Status:** Stable
+Everything since 1.0.1, plus a first pass at signing in.
 
-The first update since release.
+### New
 
-## New
+- **Sign in to YouTube.** Settings → System → Account opens Google's own login page and keeps the
+  session it leaves behind. Likes, subscriptions and history follow the account instead of the
+  device. Sign out from the same page.
+- **What's New, once per build.** The first launch after an update opens a page with the real
+  switches for what changed — not a list. Try a feature there and it stays on.
+- **Classic design** (Appearance). One switch puts the app back in 1.0.1's language: flat rows, no
+  rounded containers.
+- **Google Sans Flex** joins the font choices.
+- **Adaptive player size** is a switch again, off by default.
 
-- **An update panel.** When a build is waiting, a sheet rises over the feed with the version, three
-  lines of what changed, and three answers: What's new, Remind me, Download and install.
-- **The support channel, in the app.** About and the last setup step show the Telegram channel's own
-  picture, its name and its live member count, with a Join button.
-- **The developer, in the setup.** Portrait, name, age and role, what they build with, and Star,
-  Follow and Join — collapsed behind a "More details" arrow so it never blocks the finish button.
-- **Pebble Mono Dark.** The white mark on the ink field, alongside the other launcher icons.
+### Better
 
-## Better
+- Every chip row — Home, Search, Channel, Library, History, Explore, Music, Subscriptions — sits in
+  the same card, at the same gutter.
+- The watch page: comments are their own container again, and the page's sections stack in order.
+- Each comment is its own slab with a seam, so a thread reads as a list.
+- Shorts grids use the page gutter; Shorts posters take the card corner.
+- The channel's two chip rows have air between them and inside their cards.
+- The seek bar stops inside the player's corners.
+- The player's back control is a chevron again; the top bar's arrow is bare.
 
-- **Search suggestions are slabs.** They were bare list rows, edge to edge and touching; each is a
-  rounded card with page showing between rows.
-- **The search field is a pill.** It was a 28dp corner, which at that height reads as a rectangle.
-- **Shorts runs edge to edge**, under the gesture bar, with no band of empty page below it.
-- **Hiding the Shorts rail lasts** for the rest of the feed instead of returning on every swipe.
-- **The minimise chevron** comes from the app's own icon set and sits on the video with nothing behind it.
-- **The channel's sections** use the same chips as the sort row beneath them.
+### Fixed
 
-## Fixed
+- The comment preview drew outside its card — its text was unconstrained and its emoji were drawn
+  in a separate layer.
+- The Subscriptions tab icon was drawn outside its own box, so it showed as nothing.
+- The channel card lost its picture when it scrolled out of view and back.
 
-- The channel card kept losing its picture when it scrolled out of view and back.
-- Page titles step down in size rather than truncating.
-- Reddit removed from About: there is no account behind it.
-- Support and donations removed from Settings.
+### Notes
+
+- The APK is signed with the debug key, so it installs over earlier builds of the same key.
+- Sign-in uses the web session, not the official API. Google can change it; brand-channel switching
+  is not in this build yet.
