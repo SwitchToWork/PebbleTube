@@ -54,10 +54,10 @@ fun WhatsNewScreen(
     val pal = pebble
     val entries by viewModel.entries.collectAsStateWithLifecycle()
 
-    Column(Modifier.fillMaxSize().background(pal.bg)) {
+    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         // The mark and the headline, centred, the way every setup page opens.
         Column(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 28.dp).padding(top = 40.dp, bottom = 12.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(top = 40.dp, bottom = 12.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Column(
@@ -94,7 +94,7 @@ fun WhatsNewScreen(
 
         LazyColumn(
             modifier = Modifier.weight(1f),
-            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 16.dp),
+            contentPadding = PaddingValues(horizontal = 24.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             items(entries) { entry ->
@@ -131,7 +131,7 @@ fun WhatsNewScreen(
                 onDone()
             },
             leading = PebblifyIcons.Check,
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 20.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 16.dp),
         )
     }
 }
