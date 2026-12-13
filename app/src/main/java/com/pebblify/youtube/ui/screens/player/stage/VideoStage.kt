@@ -281,10 +281,12 @@ internal fun VideoStage(
                 modifier = Modifier.fillMaxSize(),
                 onVideoAspectRatioChanged = onDecodedVideoAspectRatioChanged,
                 cornerRadiusDp =
-                    if (isMinimized && !localIsInPipMode) {
-                        MINI_PLAYER_CORNER_RADIUS_DP / playerSheetState.miniVisualScale
-                    } else {
-                        0f
+                    when {
+                        isMinimized && !localIsInPipMode -> MINI_PLAYER_CORNER_RADIUS_DP / playerSheetState.miniVisualScale
+                        // Fullscreen is the whole screen and picture-in-picture belongs to the
+                        // system, so both stay square. The inline player keeps a card's corner.
+                        session.isFullscreenShown || localIsInPipMode -> 0f
+                        else -> INLINE_PLAYER_CORNER_RADIUS_DP
                     },
                 ambientMode = prefs.ambientModeEnabled && !isMinimized && !localIsInPipMode,
                 ambientFrames = session.ambient.frames,
@@ -438,4 +440,7 @@ private fun rememberTwoFingerSpeedDrag(
             onEnd = { currentOnEnd(it) },
         )
     }
+/** The inline player's corner: a card radius, at full width. */
+private const val INLINE_PLAYER_CORNER_RADIUS_DP = 28f
+
 }
