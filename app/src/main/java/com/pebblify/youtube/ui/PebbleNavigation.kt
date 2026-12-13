@@ -351,6 +351,7 @@ fun NavGraphBuilder.flowAppGraph(
             ),
     ) { backStackEntry ->
         SettingsHost(
+            onOpenSignIn = { navController.navigate(YOUTUBE_LOGIN_ROUTE) { launchSingleTop = true } },
             start = SettingsTarget.decode(backStackEntry.arguments?.getString("target")),
             onExit = { navController.popBackStack() },
             onOpenDonations = { navController.navigate("donations") },

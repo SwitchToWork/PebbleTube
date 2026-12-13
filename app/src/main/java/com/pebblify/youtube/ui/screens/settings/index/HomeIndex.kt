@@ -9,6 +9,16 @@ import com.pebblify.youtube.ui.components.settings.SettingsDestination
 internal object HomeIndex {
     private val home = SettingsDestination.HOME
 
+    /** Opens the YouTube account page. A page of its own, not a switch on this list. */
+    val account =
+        SettingEntry(
+            key = "home.account",
+            title = R.string.account_title,
+            summary = R.string.account_sign_in_summary,
+            section = R.string.settings_group_system,
+            destination = home,
+        )
+
     val persona =
         SettingEntry(
             key = "home.persona",

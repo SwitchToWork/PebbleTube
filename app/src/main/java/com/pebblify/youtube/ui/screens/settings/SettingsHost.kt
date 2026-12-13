@@ -53,6 +53,7 @@ fun SettingsHost(
     onOpenDonations: () -> Unit,
     onOpenRecap: () -> Unit,
     onOpenUpdate: () -> Unit,
+    onOpenSignIn: () -> Unit = {},
     options: SettingsHostOptions = SettingsHostOptions(),
 ) {
     val navigator = rememberListDetailPaneScaffoldNavigator<String>(scaffoldDirective = rememberFlowPaneScaffoldDirective())
@@ -187,6 +188,7 @@ fun SettingsHost(
                                     onBack = if (twoPane && stack.size <= 1 && !returnsToCaller) null else ::back,
                                     onNavigate = ::push,
                                     onOpenRecap = onOpenRecap,
+                                    onOpenSignIn = onOpenSignIn,
                                     options = options,
                                 )
                             }

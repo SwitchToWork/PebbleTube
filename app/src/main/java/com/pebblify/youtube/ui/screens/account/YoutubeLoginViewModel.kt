@@ -4,6 +4,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.pebblify.youtube.data.local.PlayerPreferences
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -14,6 +18,12 @@ class YoutubeLoginViewModel
     constructor(
         private val preferences: PlayerPreferences,
     ) : ViewModel() {
+        /** True once a session with a SAPISID in it is stored. */
+        val signedIn: StateFlow<Boolean> =
+            preferences.youtubeSessionCookie
+                .map { YoutubeSession.isSignedIn(it) }
+                .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+
         init {
             // Apply whatever was saved last run before the first request goes out.
             viewModelScope.launch {

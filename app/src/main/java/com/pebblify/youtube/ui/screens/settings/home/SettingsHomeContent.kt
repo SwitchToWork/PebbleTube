@@ -128,6 +128,7 @@ internal fun SettingsListScope.homeContent(
         page(SettingsDestination.DOWNLOADS)
     }
     group(key = "home.system", header = R.string.settings_group_system) {
+        nav(HomeIndex.account, onClick = { actions.onOpen(SettingsTarget(SettingsDestination.ACCOUNT)) })
         page(SettingsDestination.NOTIFICATIONS)
         page(SettingsDestination.NETWORK)
         page(SettingsDestination.WELLBEING)

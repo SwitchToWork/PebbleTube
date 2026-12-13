@@ -55,6 +55,9 @@ enum class SettingsDestination(
     ABOUT("about", R.string.settings_item_about_pebble),
     REMOTE_GUIDE("remote_guide", R.string.tv_remote_guide_title, ABOUT),
     DIAGNOSTICS("diagnostics", R.string.settings_item_diagnostics),
+
+    /** The signed-in YouTube account. */
+    ACCOUNT("account", R.string.account_title),
     ;
 
     /** The top-level destination this page lives under — what the settings list shows as selected. */

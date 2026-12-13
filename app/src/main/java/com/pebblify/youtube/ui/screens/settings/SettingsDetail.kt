@@ -5,6 +5,7 @@ import com.pebblify.youtube.ui.components.settings.SettingsDestination
 import com.pebblify.youtube.ui.components.settings.SettingsTarget
 import com.pebblify.youtube.ui.screens.equalizer.EqualizerScreen
 import com.pebblify.youtube.ui.screens.settings.about.AboutScreen
+import com.pebblify.youtube.ui.screens.settings.account.AccountScreen
 import com.pebblify.youtube.ui.screens.settings.appearance.AppearanceScreen
 import com.pebblify.youtube.ui.screens.settings.appearance.DateTimeScreen
 import com.pebblify.youtube.ui.screens.settings.appearance.FontScreen
@@ -52,6 +53,7 @@ internal fun SettingsDetail(
     target: SettingsTarget,
     onBack: (() -> Unit)?,
     onNavigate: (SettingsTarget) -> Unit,
+    onOpenSignIn: () -> Unit = {},
     onOpenRecap: () -> Unit,
     options: SettingsHostOptions = SettingsHostOptions(),
 ) {
@@ -216,6 +218,8 @@ internal fun SettingsDetail(
 
         SettingsDestination.ABOUT -> {
             AboutScreen(onBack = onBack, highlight = target.highlight, onNavigate = onNavigate)
+
+        SettingsDestination.ACCOUNT -> AccountScreen(onBack = onBack, onSignIn = onOpenSignIn)
         }
 
         SettingsDestination.REMOTE_GUIDE -> {

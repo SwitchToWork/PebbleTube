@@ -103,5 +103,6 @@ internal object DestinationIndex {
             SettingsDestination.ABOUT -> R.string.settings_about_summary
             SettingsDestination.DIAGNOSTICS -> R.string.settings_item_diagnostics_subtitle
             SettingsDestination.REMOTE_GUIDE -> R.string.tv_remote_guide_subtitle
+            SettingsDestination.ACCOUNT -> R.string.account_sign_in_summary
         }
 }
