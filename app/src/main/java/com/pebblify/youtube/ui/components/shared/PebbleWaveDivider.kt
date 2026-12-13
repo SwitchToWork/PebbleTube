@@ -16,49 +16,30 @@ import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.ui.pebble.pebble
 
 /**
- * A divider drawn like the setup progress: one fat segment, the rest flat, all with round ends.
+ * A single hairline across the page, drawn on from the left once it comes into view and then held.
  *
- * It rolls in once, when it first comes into view, and then holds still — a divider that keeps
- * moving is a thing asking for attention, and this one only has to say where the shelf ends.
+ * A lazy list composes an item as it nears the viewport, so this running on first composition is
+ * the same moment the reader scrolls up to it. One rule, full width, no segments.
  */
 @Composable
 fun PebbleWaveDivider(modifier: Modifier = Modifier) {
     val colour = pebble.hair
-    // A lazy list composes an item as it nears the viewport, so this running on first composition
-    // is the same moment the reader scrolls up to it.
     val settle = remember { Animatable(0f) }
     LaunchedEffect(Unit) {
         settle.animateTo(1f, tween(durationMillis = 600, easing = FastOutSlowInEasing))
     }
 
-    Canvas(modifier = modifier.fillMaxWidth().height(TrackHeight)) {
-        val gap = Gap.toPx()
-        val fatWidth = FatSegment.toPx()
-        val segments = SegmentCount
-        val thinWidth = ((size.width - fatWidth - gap * (segments - 1)) / (segments - 1)).coerceAtLeast(0f)
+    Canvas(modifier = modifier.fillMaxWidth().height(LineHeight)) {
         val middle = size.height / 2f
-        // Each segment draws on as the wave of the animation reaches it, left to right.
-        var x = 0f
-        repeat(segments) { index ->
-            val width = if (index == 0) fatWidth else thinWidth
-            val progress = ((settle.value * segments) - index).coerceIn(0f, 1f)
-            if (progress > 0f) {
-                drawLine(
-                    color = colour,
-                    start = Offset(x, middle),
-                    end = Offset(x + width * progress, middle),
-                    strokeWidth = (if (index == 0) FatThickness else ThinThickness).toPx(),
-                    cap = StrokeCap.Round,
-                )
-            }
-            x += width + gap
-        }
+        drawLine(
+            color = colour,
+            start = Offset(0f, middle),
+            end = Offset(size.width * settle.value, middle),
+            strokeWidth = LineThickness.toPx(),
+            cap = StrokeCap.Round,
+        )
     }
 }
 
-private val TrackHeight = 8.dp
-private val FatSegment = 88.dp
-private val FatThickness = 6.dp
-private val ThinThickness = 2.dp
-private val Gap = 10.dp
-private const val SegmentCount = 5
+private val LineHeight = 4.dp
+private val LineThickness = 1.dp
