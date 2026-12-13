@@ -169,12 +169,19 @@ object PebblifyIcons {
     val SwapVert: ImageVector by lazy { symbol("SwapVert", "M360-440q-17 0-28.5-11.5T320-480v-247l-75 75q-11 11-27.5 11T189-652q-12-12-12-28.5t12-28.5l143-143q6-6 13-8.5t15-2.5q8 0 15 2.5t13 8.5l144 144q12 12 11.5 28T531-652q-12 11-28 11.5T475-652l-75-75v247q0 17-11.5 28.5T360-440ZM600-97q-8 0-15-2.5t-13-8.5L428-252q-12-12-11.5-28t12.5-28q12-11 28-11.5t28 11.5l75 75v-247q0-17 11.5-28.5T600-520q17 0 28.5 11.5T640-480v247l75-75q11-11 27.5-11t28.5 11q12 12 12 28.5T771-251L628-108q-6 6-13 8.5T600-97Z") }
     val Display: ImageVector by lazy { symbol("Display", "M400-200v-80H160q-33 0-56.5-23.5T80-360v-400q0-33 23.5-56.5T160-840h640q33 0 56.5 23.5T880-760v400q0 33-23.5 56.5T800-280H560v80h40q17 0 28.5 11.5T640-160q0 17-11.5 28.5T600-120H360q-17 0-28.5-11.5T320-160q0-17 11.5-28.5T360-200h40Z") }
     val Replay: ImageVector by lazy { symbol("Replay", "M480-80q-75 0-140.5-28.5t-114-77q-48.5-48.5-77-114T120-440q0-17 11.5-28.5T160-480q17 0 28.5 11.5T200-440q0 117 81.5 198.5T480-160q117 0 198.5-81.5T760-440q0-117-81.5-198.5T480-720h-6l34 34q12 12 11.5 28T508-630q-12 12-28.5 12.5T451-629L348-732q-12-12-12-28t12-28l103-103q12-12 28.5-11.5T508-890q11 12 11.5 28T508-834l-34 34h6q75 0 140.5 28.5t114 77q48.5 48.5 77 114T840-440q0 75-28.5 140.5t-77 114q-48.5 48.5-114 77T480-80Z") }
+    /** How much the logo is grown to sit at the same optical weight as a Material glyph. */
+    private const val PebbleOpticalScale = 1.42f
+
     /**
      * The app's own mark: the pebble with the play cut into it, on the 24-unit grid the logo is
      * drawn on. Filled as one shape, so the stone reads solid and the play stays a hole.
      */
     val Pebble: ImageVector by lazy {
         ImageVector.Builder("Pebble", 24.dp, 24.dp, 24f, 24f).apply {
+            // The logo is drawn inside a smaller square than a Material glyph, so at the same box
+            // it sat visibly smaller than its neighbours in the bar. Scaled about its centre to
+            // the optical size the rest of the set uses.
+            group(scaleX = PebbleOpticalScale, scaleY = PebbleOpticalScale, pivotX = 12f, pivotY = 12f) {
             addPath(
                 pathData =
                     PathParser()
@@ -188,6 +195,7 @@ object PebblifyIcons {
                 fill = SolidColor(Color.Black),
                 pathFillType = PathFillType.EvenOdd,
             )
+            }
         }.build()
     }
 
