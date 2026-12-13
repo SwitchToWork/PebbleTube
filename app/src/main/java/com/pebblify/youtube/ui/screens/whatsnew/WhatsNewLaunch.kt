@@ -37,12 +37,12 @@ class WhatsNewLaunchViewModel
  */
 @Composable
 fun WhatsNewLaunchEffect(
-    needsOnboarding: Boolean,
+    needsOnboarding: Boolean?,
     onOpen: () -> Unit,
 ) {
     val viewModel: WhatsNewLaunchViewModel = hiltViewModel()
     val unseen by viewModel.unseen.collectAsStateWithLifecycle()
     LaunchedEffect(unseen, needsOnboarding) {
-        if (unseen && !needsOnboarding) onOpen()
+        if (unseen && needsOnboarding == false) onOpen()
     }
 }
