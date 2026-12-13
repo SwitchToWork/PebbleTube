@@ -61,5 +61,5 @@ fun PebbleWaveDivider(modifier: Modifier = Modifier) {
 }
 
 private val WaveHeight = 4.dp
-private val WaveLength = 56.dp
+private val WaveLength = 24.dp
 private val StrokeWidth = 1.dp
