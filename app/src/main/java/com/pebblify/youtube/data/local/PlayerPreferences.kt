@@ -465,6 +465,9 @@ class PlayerPreferences(
 
         /** The Google session cookie captured by the sign-in WebView. Empty = browsing as a guest. */
         val YOUTUBE_SESSION_COOKIE = stringPreferencesKey("youtube_session_cookie")
+
+        /** Which channel the session acts as, when a login carries more than one. */
+        val YOUTUBE_DATA_SYNC_ID = stringPreferencesKey("youtube_data_sync_id")
         val COMMENT_GIFS_ENABLED = booleanPreferencesKey("comment_gifs_enabled")
         val TIMED_COMMENTS_FOLLOW = booleanPreferencesKey("timed_comments_follow")
 
@@ -4326,6 +4329,16 @@ class PlayerPreferences(
     val youtubeSessionCookie: Flow<String> =
         context.playerPreferencesDataStore.data
             .map { preferences -> preferences[Keys.YOUTUBE_SESSION_COOKIE].orEmpty() }
+
+    val youtubeDataSyncId: Flow<String> =
+        context.playerPreferencesDataStore.data
+            .map { preferences -> preferences[Keys.YOUTUBE_DATA_SYNC_ID].orEmpty() }
+
+    suspend fun setYoutubeDataSyncId(dataSyncId: String) {
+        context.playerPreferencesDataStore.edit { preferences ->
+            preferences[Keys.YOUTUBE_DATA_SYNC_ID] = dataSyncId
+        }
+    }
 
     suspend fun setYoutubeSessionCookie(cookie: String) {
         context.playerPreferencesDataStore.edit { preferences ->

@@ -6,6 +6,7 @@ import com.pebblify.youtube.data.local.PlayerPreferences
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -27,14 +28,22 @@ class YoutubeLoginViewModel
         init {
             // Apply whatever was saved last run before the first request goes out.
             viewModelScope.launch {
-                preferences.youtubeSessionCookie.collect { cookie ->
-                    YoutubeSession.apply(cookie)
-                }
+                combine(
+                    preferences.youtubeSessionCookie,
+                    preferences.youtubeDataSyncId,
+                ) { cookie, dataSyncId -> cookie to dataSyncId }
+                    .collect { (cookie, dataSyncId) -> YoutubeSession.apply(cookie, dataSyncId) }
             }
         }
 
-        fun saveSession(cookie: String) {
-            viewModelScope.launch { preferences.setYoutubeSessionCookie(cookie) }
+        fun saveSession(
+            cookie: String,
+            dataSyncId: String = "",
+        ) {
+            viewModelScope.launch {
+                preferences.setYoutubeSessionCookie(cookie)
+                preferences.setYoutubeDataSyncId(dataSyncId)
+            }
         }
 
         fun signOut() {

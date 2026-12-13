@@ -70,9 +70,16 @@ fun YoutubeLoginScreen(
                                         .mapNotNull { origin -> jar.getCookie(origin) }
                                         .joinToString("; ")
                                 if ("SAPISID" !in cookie) return
-                                finished = true
-                                viewModel.saveSession(cookie)
-                                onClose()
+                                // The channel, not just the account: one Google login carries
+                                // several, and account data is only returned for the one named here.
+                                view.evaluateJavascript(
+                                    "(function(){try{return window.ytcfg.get('DATASYNC_ID')||''}catch(e){return ''}})()",
+                                ) { raw ->
+                                    finished = true
+                                    val dataSyncId = raw?.trim()?.trim('"').orEmpty()
+                                    viewModel.saveSession(cookie, dataSyncId)
+                                    onClose()
+                                }
                             }
                         }
                     loadUrl(LOGIN_URL)

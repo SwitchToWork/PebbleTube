@@ -10,10 +10,15 @@ import com.pebblify.youtube.innertube.YouTube
  * authenticates. Nothing else in the app needs to know whether it is signed in.
  */
 object YoutubeSession {
-    fun apply(cookie: String) {
+    fun apply(
+        cookie: String,
+        dataSyncId: String = "",
+    ) {
         val trimmed = cookie.trim()
         YouTube.cookie = trimmed.ifEmpty { null }
         YouTube.useLoginForBrowse = trimmed.isNotEmpty()
+        // Which channel the cookie acts as. Empty means the account's default one.
+        YouTube.dataSyncId = dataSyncId.trim().ifEmpty { null }
     }
 
     fun isSignedIn(cookie: String): Boolean = cookie.isNotBlank() && "SAPISID" in cookie
