@@ -52,6 +52,23 @@ class YoutubeLoginViewModel
         init {
             // Apply whatever was saved last run before the first request goes out.
             viewModelScope.launch {
+                // A profile that carries a session wins: after a switch, the global store still holds
+                // the previous profile's account, and applying that would sign the new profile in as
+                // the wrong one.
+                val profileSession =
+                    runCatching {
+                        val running = ActiveProfile.get(appContext)
+                        ActiveProfile.registry(appContext).youtubeSessionOf(running.id)
+                    }.getOrNull()
+                if (profileSession?.hasYoutubeSession == true) {
+                    YoutubeSession.apply(
+                        cookie = profileSession.youtubeCookie,
+                        dataSyncId = profileSession.youtubeDataSyncId,
+                        authUser = profileSession.youtubeAuthUser.ifBlank { "0" },
+                    )
+                    return@launch
+                }
+
                 combine(
                     preferences.youtubeSessionCookie,
                     preferences.youtubeDataSyncId,
