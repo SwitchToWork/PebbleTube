@@ -1,12 +1,9 @@
 ## PebbleTube 1.0.3
 
-Everything since 1.0.1, plus a first pass at signing in.
+Everything since 1.0.1.
 
 ### New
 
-- **Sign in to YouTube.** Settings → System → Account opens Google's own login page and keeps the
-  session it leaves behind. Likes, subscriptions and history follow the account instead of the
-  device. Sign out from the same page.
 - **What's New, once per build.** The first launch after an update opens a page with the real
   switches for what changed — not a list. Try a feature there and it stays on.
 - **Classic design** (Appearance). One switch puts the app back in 1.0.1's language: flat rows, no
@@ -35,5 +32,4 @@ Everything since 1.0.1, plus a first pass at signing in.
 ### Notes
 
 - The APK is signed with the debug key, so it installs over earlier builds of the same key.
-- Sign-in uses the web session, not the official API. Google can change it; brand-channel switching
-  is not in this build yet.
+- Sign-in is built but not in this APK: it lands in the next build, once its settings page is in.
