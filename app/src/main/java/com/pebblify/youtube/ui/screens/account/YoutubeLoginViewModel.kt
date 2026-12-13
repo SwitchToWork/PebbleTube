@@ -25,6 +25,20 @@ class YoutubeLoginViewModel
                 .map { YoutubeSession.isSignedIn(it) }
                 .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
 
+        /**
+         * What is actually stored, in one line. Without it, "signed in but no data" is a guess:
+         * a cookie with no SAPISID and a cookie with one look the same from the outside.
+         */
+        val diagnostics: StateFlow<String> =
+            combine(
+                preferences.youtubeSessionCookie,
+                preferences.youtubeDataSyncId,
+            ) { cookie, dataSyncId ->
+                val hasSapisid = "SAPISID" in cookie
+                val channel = dataSyncId.substringBefore('||').ifBlank { "none" }
+                "cookie ${cookie.length} chars · SAPISID ${if (hasSapisid) "yes" else "no"} · channel $channel"
+            }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), "")
+
         init {
             // Apply whatever was saved last run before the first request goes out.
             viewModelScope.launch {

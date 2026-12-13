@@ -30,6 +30,7 @@ internal fun AccountScreen(
     viewModel: YoutubeLoginViewModel = hiltViewModel(),
 ) {
     val signedIn by viewModel.signedIn.collectAsStateWithLifecycle()
+    val diagnostics by viewModel.diagnostics.collectAsStateWithLifecycle()
     val pal = pebble
 
     SettingsPage(
@@ -38,7 +39,9 @@ internal fun AccountScreen(
     ) {
         item("account.body") {
             Text(
-                text = stringResource(if (signedIn) R.string.account_signed_in else R.string.account_sign_in_summary),
+                text =
+                    stringResource(if (signedIn) R.string.account_signed_in else R.string.account_sign_in_summary) +
+                        if (diagnostics.isNotBlank()) "\n\n" + diagnostics else "",
                 style = MaterialTheme.typography.bodyMedium,
                 color = pal.muted,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp),
