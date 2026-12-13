@@ -14,9 +14,9 @@ import com.pebblify.youtube.ui.pebble.pebble
  * A divider that rolls rather than rules.
  *
  * Material 3's expressive language replaces the straight rule with a wave where two blocks of
- * content meet, and it does a job a line cannot: a line says "cut here", a wave says "one ends,
- * the next begins". Drawn rather than drawn from a vector, so it stretches to any width without
- * the crests thinning out.
+ * content meet. Kept shallow on purpose: at a long wavelength and 4dp of travel it reads as a
+ * considered seam, where a tight wave reads as decoration. Drawn in a Canvas so it stretches to
+ * any width without the crests thinning out.
  */
 @Composable
 fun PebbleWaveDivider(modifier: Modifier = Modifier) {
@@ -42,6 +42,6 @@ fun PebbleWaveDivider(modifier: Modifier = Modifier) {
     }
 }
 
-private val WaveHeight = 6.dp
-private val WaveLength = 24.dp
-private val StrokeWidth = 1.5.dp
+private val WaveHeight = 4.dp
+private val WaveLength = 56.dp
+private val StrokeWidth = 1.dp
