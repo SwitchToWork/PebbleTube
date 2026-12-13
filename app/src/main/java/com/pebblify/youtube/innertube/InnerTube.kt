@@ -80,6 +80,9 @@ class InnerTube {
     var onVisitorDataChanged: ((String?) -> Unit)? = null
     var dataSyncId: String? = null
 
+    /** The device-authorisation token. A second credential beside the cookie; either can be null. */
+    var accessToken: String? = null
+
     /** Which Google login this is: u/0, u/1, ... A jar can hold several. */
     var authUser: String? = null
 
@@ -239,6 +242,13 @@ class InnerTube {
             append("Referer", referer)
             visitorData?.let { append("X-Goog-Visitor-Id", it) }
             if (setLogin && client.loginSupported) {
+                // A token signs the request on its own; a cookie signs it with SAPISIDHASH. One or
+                // the other, never both — a request carrying two credentials is a request Google
+                // refuses.
+                accessToken?.let { token ->
+                    append("Authorization", "Bearer $token")
+                    return@let
+                }
                 cookie?.let { cookie ->
                     append("cookie", cookie)
                     if ("SAPISID" !in cookieMap) return@let

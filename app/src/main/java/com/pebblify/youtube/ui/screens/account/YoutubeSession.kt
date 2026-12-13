@@ -14,7 +14,11 @@ object YoutubeSession {
         cookie: String,
         dataSyncId: String = "",
         authUser: String = "0",
+        accessToken: String = "",
     ) {
+        // The token wins when there is one: it is the newer, Google-sanctioned credential, and the
+        // request layer sends exactly one of the two.
+        YouTube.accessToken = accessToken.trim().ifEmpty { null }
         val trimmed = cookie.trim()
         YouTube.cookie = trimmed.ifEmpty { null }
         YouTube.useLoginForBrowse = trimmed.isNotEmpty()

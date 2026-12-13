@@ -209,6 +209,11 @@ object YouTube {
         set(value) {
             innerTube.cookie = value
         }
+    var accessToken: String?
+        get() = innerTube.accessToken
+        set(value) {
+            innerTube.accessToken = value
+        }
     var authUser: String?
         get() = innerTube.authUser
         set(value) {
