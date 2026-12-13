@@ -115,17 +115,9 @@ fun PebbleTubeTopBar(
                 }
 
                 onBack != null -> {
-                    // The back arrow sits on a disc like every other control, so the bar reads as a
-                    // row of elements rather than an icon floating on the page.
-                    IconButton(
-                        onClick = onBack,
-                        modifier =
-                            Modifier
-                                .padding(horizontal = 4.dp)
-                                .size(40.dp)
-                                .clip(CircleShape)
-                                .background(pebble.chip),
-                    ) {
+                    // Bare on the page. A disc behind it made the arrow look like one button among
+                    // several, when it is the one control that is not part of the content.
+                    IconButton(onClick = onBack) {
                         Icon(
                             imageVector = PebblifyIcons.ArrowBack,
                             contentDescription = stringResource(R.string.btn_back),

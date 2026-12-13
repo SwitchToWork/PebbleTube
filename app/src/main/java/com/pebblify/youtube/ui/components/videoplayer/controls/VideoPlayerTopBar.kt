@@ -132,12 +132,12 @@ internal fun VideoPlayerTopBar(
                 verticalAlignment = rowAlignment,
                 horizontalArrangement = Arrangement.spacedBy(actionSpacing),
             ) {
-                // No puck and no rim: the glyph sits on the video on its own. The arrow is the one
-                // every other screen uses for back, so leaving the player reads the same way.
+                // No puck and no rim: the glyph sits on the video on its own. A chevron reads as
+                // "fold this away", which is what this does.
                 PlayerPillIconButton(
                     onClick = actions.onBack,
-                    icon = PebblifyIcons.ArrowBack,
-                    contentDescription = stringResource(R.string.btn_back),
+                    icon = PebblifyIcons.KeyboardArrowDown,
+                    contentDescription = stringResource(R.string.btn_minimize),
                     buttonSize = actionButtonSize,
                     iconSize = actionIconSize,
                     containerColor = Color.Transparent,
