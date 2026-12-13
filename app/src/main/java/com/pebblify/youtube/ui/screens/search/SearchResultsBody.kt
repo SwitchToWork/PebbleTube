@@ -53,7 +53,13 @@ import com.pebblify.youtube.utils.LoadErrorKind
 import com.pebblify.youtube.utils.YouTubeLink
 import com.pebblify.youtube.utils.parseYouTubeLink
 
-private val FilterBarVerticalPadding = 4.dp
+/**
+ * Air above and below the chip card. The bottom is the one that matters: the results scroll right
+ * up under the card, and a bright thumbnail filling the corner makes the card's rounded corner read
+ * as square. Home has the same gap for the same reason.
+ */
+private val FilterBarTopPadding = 4.dp
+private val FilterBarBottomPadding = 14.dp
 private val NoteHorizontalPadding = 16.dp
 private val NoteVerticalPadding = 8.dp
 
@@ -126,7 +132,7 @@ internal fun ColumnScope.SearchResultsBody(
         filter = filters,
         shortsEnabled = shortsEnabled,
         onFilterChange = viewModel::updateFilters,
-        modifier = Modifier.padding(vertical = FilterBarVerticalPadding),
+        modifier = Modifier.padding(top = FilterBarTopPadding, bottom = FilterBarBottomPadding),
     )
 
     RetryWhenBackOnline(pagingItems)
