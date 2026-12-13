@@ -26,6 +26,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -58,6 +59,10 @@ fun WhatsNewScreen(
 ) {
     val pal = pebble
     val entries by viewModel.entries.collectAsStateWithLifecycle()
+
+    // Opening the page counts as having seen it. If it were marked only on Done, backing out would
+    // bring it back on every launch, which is worse than missing it once.
+    LaunchedEffect(Unit) { viewModel.markSeen() }
 
     Box(
         Modifier

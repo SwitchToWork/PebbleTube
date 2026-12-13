@@ -61,8 +61,8 @@ android {
         minSdk = 26
         targetSdk = 36
         // PebbleTube own numbering, not the upstream client: this is its first release.
-        versionCode = 2
-        versionName = "1.0.1"
+        versionCode = 3
+        versionName = "1.0.3"
 
         buildConfigField("int", "NIGHTLY_RUN", "0")
         buildConfigField("String", "APP_LANGUAGE_TAGS", "\"${(listOf("en") + translatedLocaleTags()).joinToString(",")}\"")
