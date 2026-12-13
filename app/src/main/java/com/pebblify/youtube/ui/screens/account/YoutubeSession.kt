@@ -20,6 +20,10 @@ fun hasApiSid(cookie: String): Boolean =
         name in API_SID_NAMES && value.isNotEmpty()
     }
 
+/** A channel id, or the identity half of `account||identity`. Anything else is not an identity. */
+private fun looksLikeIdentity(value: String): Boolean =
+    value.isNotBlank() && (value.matches(Regex("UC[\\w-]{22}")) || "||" in value)
+
 object YoutubeSession {
     fun apply(
         cookie: String,
@@ -33,8 +37,11 @@ object YoutubeSession {
         val trimmed = cookie.trim()
         YouTube.cookie = trimmed.ifEmpty { null }
         YouTube.useLoginForBrowse = trimmed.isNotEmpty()
-        // Which channel the cookie acts as. Empty means the account's default one.
-        YouTube.dataSyncId = dataSyncId.trim().ifEmpty { null }
+        // Which channel the cookie acts as. A value that is neither a channel id nor the identity
+        // half of `account||identity` is dropped rather than sent: a malformed onBehalfOfUser gets a
+        // guest response even when the cookie is perfect, which is worse than sending none.
+        val identity = dataSyncId.trim()
+        YouTube.dataSyncId = identity.takeIf { looksLikeIdentity(it) }
         // Which login of that account. Pebblify sends a brand channel's page id here too, but only
         // from a source that names it; guessing it from DATASYNC_ID would send a header describing
         // an account/channel pair that does not exist, which fails harder than omitting it.
