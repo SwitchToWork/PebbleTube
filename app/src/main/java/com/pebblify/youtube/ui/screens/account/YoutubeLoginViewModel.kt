@@ -4,6 +4,12 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.pebblify.youtube.data.local.PlayerPreferences
 import dagger.hilt.android.lifecycle.HiltViewModel
+import com.pebblify.youtube.innertube.AccountChannel
+import com.pebblify.youtube.innertube.YouTube
+import com.pebblify.youtube.innertube.parseAccountChannels
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -52,6 +58,31 @@ class YoutubeLoginViewModel
                     .collect { (cookie, dataSyncId, authUser) ->
                         YoutubeSession.apply(cookie, dataSyncId, authUser)
                     }
+            }
+        }
+
+        /** The channels the current session carries, as YouTube reports them. */
+        private val _channels = MutableStateFlow<List<AccountChannel>>(emptyList())
+        val channels: StateFlow<List<AccountChannel>> = _channels.asStateFlow()
+
+        fun loadChannels() {
+            viewModelScope.launch {
+                runCatching { parseAccountChannels(YouTube.accountSwitcher()) }
+                    .onSuccess { _channels.value = it }
+            }
+        }
+
+        /** Acts as [channel] from here on, and remembers the choice. */
+        fun selectChannel(channel: AccountChannel) {
+            viewModelScope.launch {
+                preferences.setYoutubeDataSyncId(channel.dataSyncId.orEmpty())
+                YoutubeSession.apply(
+                    cookie = preferences.youtubeSessionCookie.first(),
+                    dataSyncId = channel.dataSyncId.orEmpty(),
+                    authUser = preferences.youtubeAuthUser.first(),
+                )
+                YouTube.pageId = channel.pageId
+                _channels.value = _channels.value.map { it.copy(selected = it.pageId == channel.pageId) }
             }
         }
 

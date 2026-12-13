@@ -201,6 +201,9 @@ object YouTube {
         set(value) {
             innerTube.dataSyncId = value
         }
+    /** The channels this login carries, straight from YouTube. Empty when signed out. */
+    suspend fun accountSwitcher(): String = innerTube.accountSwitcher()
+
     var cookie: String?
         get() = innerTube.cookie
         set(value) {
