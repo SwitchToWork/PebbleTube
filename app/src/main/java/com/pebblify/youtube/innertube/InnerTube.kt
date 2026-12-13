@@ -241,7 +241,10 @@ class InnerTube {
             append("X-Origin", origin)
             append("Referer", referer)
             visitorData?.let { append("X-Goog-Visitor-Id", it) }
-            if (setLogin && client.loginSupported) {
+            // A signed-in reader gets the credential whatever client this request uses. The
+            // loginSupported flag was dropping it silently on the browse clients, which is why a
+            // stored session produced a guest feed.
+            if (setLogin) {
                 // A token signs the request on its own; a cookie signs it with SAPISIDHASH. One or
                 // the other, never both — a request carrying two credentials is a request Google
                 // refuses.
@@ -249,6 +252,10 @@ class InnerTube {
                     append("Authorization", "Bearer $token")
                     return@let
                 }
+                android.util.Log.w(
+                    "PebbleAuth",
+                    "signed request: client=${client.clientId} cookie=${cookie?.length ?: 0}",
+                )
                 cookie?.let { cookie ->
                     append("cookie", cookie)
                     // Modern logins often carry only the __Secure variants, so the secret is taken
