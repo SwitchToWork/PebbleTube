@@ -284,7 +284,9 @@ internal fun VideoStage(
                     if (isMinimized && !localIsInPipMode) {
                         MINI_PLAYER_CORNER_RADIUS_DP / playerSheetState.miniVisualScale
                     } else {
-                        0f
+                        // Full width — the size 1.0.1 had. Only the size was reverted; the corner
+                        // stays, because a corner costs no picture.
+                        INLINE_PLAYER_CORNER_RADIUS_DP
                     },
                 ambientMode = prefs.ambientModeEnabled && !isMinimized && !localIsInPipMode,
                 ambientFrames = session.ambient.frames,
@@ -383,6 +385,9 @@ internal fun VideoStage(
 }
 
 /** How much smaller the video gets as an exit drag reaches its commit point. */
+/** The inline player's corner, at full width. */
+private const val INLINE_PLAYER_CORNER_RADIUS_DP = 28f
+
 private const val EXIT_DRAG_SHRINK = 0.05f
 
 /**
