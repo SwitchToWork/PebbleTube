@@ -42,7 +42,7 @@ class YoutubeLoginViewModel
                 preferences.youtubeAuthUser,
             ) { cookie, dataSyncId, authUser ->
                 val hasSapisid = "SAPISID" in cookie
-                val channel = dataSyncId.substringBefore('||').ifBlank { "none" }
+                val channel = dataSyncId.substringBefore("||").ifBlank { "none" }
                 "cookie ${cookie.length} chars · SAPISID ${if (hasSapisid) "yes" else "no"} · " +
                     "channel $channel · u/${authUser}"
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), "")
