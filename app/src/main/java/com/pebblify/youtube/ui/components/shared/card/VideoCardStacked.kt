@@ -17,6 +17,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.text.style.TextOverflow
@@ -193,17 +194,13 @@ private fun StackedCardText(
     }
 }
 
-/**
- * The thumbnail's corners. A full-width card used to drop them entirely, which is why a Search
- * result met the screen edges square while the same video on Home was rounded — the two should
- * read as the same card, so the corner no longer depends on the card being full width.
- */
 @Composable
 internal fun stackedThumbnailShape(
     dense: Boolean,
     fullBleed: Boolean,
 ): Shape =
     when {
+        fullBleed -> RectangleShape
         dense -> MaterialTheme.shapes.medium
         else -> MaterialTheme.shapes.large
     }
