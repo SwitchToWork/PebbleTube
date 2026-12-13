@@ -46,7 +46,9 @@ internal fun CommentsPreview(
         // It was a 12dp corner inset by 12, which read as a different system next to the cards
         // above and below it.
         shape = RoundedCornerShape(32.dp),
-        color = pebble.card,
+        // `panel`, not `card`: on a page that is itself card-toned the card tone disappeared into it,
+        // which is why the comments lost their container.
+        color = pebble.panel,
         modifier =
             Modifier
                 .fillMaxWidth()

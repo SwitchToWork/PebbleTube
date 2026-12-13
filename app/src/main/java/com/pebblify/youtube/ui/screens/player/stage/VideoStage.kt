@@ -284,9 +284,7 @@ internal fun VideoStage(
                     if (isMinimized && !localIsInPipMode) {
                         MINI_PLAYER_CORNER_RADIUS_DP / playerSheetState.miniVisualScale
                     } else {
-                        // Full width — the size 1.0.1 had — with the corner kept. A corner costs no
-                        // picture; the inset I had added did, and that is gone.
-                        INLINE_PLAYER_CORNER_RADIUS_DP
+                        0f
                     },
                 ambientMode = prefs.ambientModeEnabled && !isMinimized && !localIsInPipMode,
                 ambientFrames = session.ambient.frames,
@@ -383,9 +381,6 @@ internal fun VideoStage(
         }
     }
 }
-
-/** The inline player's corner, at full width. */
-private const val INLINE_PLAYER_CORNER_RADIUS_DP = 28f
 
 /** How much smaller the video gets as an exit drag reaches its commit point. */
 private const val EXIT_DRAG_SHRINK = 0.05f
