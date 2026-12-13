@@ -20,6 +20,16 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Matrix
+import androidx.compose.ui.graphics.Outline
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.graphics.shapes.MaterialShapes
+import androidx.graphics.shapes.normalized
+import androidx.graphics.shapes.toPath
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
@@ -172,17 +182,41 @@ private fun SocialPill(
     }
 }
 
-/** The portrait that sits in the hero's shape, filling it. */
-internal val HeroPortraitSize = 168.dp
+/** The portrait fills the hero's shape exactly, so the face is the shape. */
+internal val HeroPortraitSize = 180.dp
 
-/** The developer's portrait as the hero's mark, so the shape and the face arrive together. */
+/** The hero's own outline, used to cut the portrait to it. */
+private val HeroPortraitMask: Shape =
+    object : Shape {
+        override fun createOutline(
+            size: Size,
+            layoutDirection: LayoutDirection,
+            density: Density,
+        ): Outline {
+            val path =
+                Path().apply {
+                    addPath(MaterialShapes.Cookie12Sided.normalized().toPath())
+                    // The polygon is centred on the origin and one unit out; move and scale it onto
+                    // the composable's box.
+                    val matrix =
+                        Matrix().apply {
+                            translate(size.width / 2f, size.height / 2f)
+                            scale(size.minDimension / 2f, size.minDimension / 2f)
+                        }
+                    transform(matrix)
+                }
+            return Outline.Generic(path)
+        }
+    }
+
+/** The developer's portrait as the hero's mark, cut to the hero's shape and filling it. */
 @Composable
 internal val DeveloperHeroMark: @Composable () -> Unit = {
     Image(
         painter = painterResource(R.drawable.dev_avatar),
         contentDescription = null,
         contentScale = ContentScale.Crop,
-        modifier = Modifier.size(HeroPortraitSize).clip(CircleShape),
+        modifier = Modifier.size(HeroPortraitSize).clip(HeroPortraitMask),
     )
 }
 private const val DEV_GITHUB = "https://github.com/SwitchToWork"
