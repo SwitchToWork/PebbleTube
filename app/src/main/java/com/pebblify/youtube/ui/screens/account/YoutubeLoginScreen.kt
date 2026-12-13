@@ -81,7 +81,7 @@ fun YoutubeLoginScreen(
             listOf(GOOGLE_ORIGIN, YOUTUBE_ORIGIN)
                 .mapNotNull { origin -> jar.getCookie(origin) }
                 .joinToString("; ")
-        android.util.Log.w("PebbleAuth", "manual import: ${cookie.length} chars, SAPISID=${"SAPISID" in cookie}")
+        android.util.Log.w("PebbleAuth", "manual import: ${cookie.length} chars, hasApiSid=${hasApiSid(cookie)}")
         view.evaluateJavascript(
             "(function(){try{var c=window.ytcfg;" +
                 "return (c.get('DATASYNC_ID')||'')+'|'+(c.get('SESSION_INDEX')||'0')}" +
@@ -120,9 +120,9 @@ fun YoutubeLoginScreen(
                                         .joinToString("; ")
                                 android.util.Log.w(
                                     "PebbleAuth",
-                                    "cookie ${cookie.length} chars, SAPISID=${"SAPISID" in cookie}",
+                                    "cookie ${cookie.length} chars, hasApiSid=${hasApiSid(cookie)}",
                                 )
-                                if ("SAPISID" !in cookie) return
+                                if (!hasApiSid(cookie)) return
                                 view.evaluateJavascript(
                                     "(function(){try{var c=window.ytcfg;" +
                                         "return (c.get('DATASYNC_ID')||'')+'|'+(c.get('SESSION_INDEX')||'0')}" +

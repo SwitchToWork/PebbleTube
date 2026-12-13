@@ -251,9 +251,15 @@ class InnerTube {
                 }
                 cookie?.let { cookie ->
                     append("cookie", cookie)
-                    if ("SAPISID" !in cookieMap) return@let
+                    // Modern logins often carry only the __Secure variants, so the secret is taken
+                    // from whichever name is present rather than SAPISID alone.
+                    val sid =
+                        cookieMap["SAPISID"]
+                            ?: cookieMap["__Secure-3PAPISID"]
+                            ?: cookieMap["__Secure-1PAPISID"]
+                            ?: return@let
                     val currentTime = System.currentTimeMillis() / 1000
-                    val sapisidHash = sha1("$currentTime ${cookieMap["SAPISID"]} $origin")
+                    val sapisidHash = sha1("$currentTime $sid $origin")
                     append("Authorization", "SAPISIDHASH ${currentTime}_$sapisidHash")
                     // Which login, and which channel of it. Without these YouTube resolves the
                     // session to whichever account sits at index 0 and answers as a guest.

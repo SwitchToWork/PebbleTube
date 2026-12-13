@@ -9,6 +9,17 @@ import com.pebblify.youtube.innertube.YouTube
  * Innertube call carry the cookie and a SAPISIDHASH signature, the same way the web client
  * authenticates. Nothing else in the app needs to know whether it is signed in.
  */
+/** The cookie names Google uses for the signing secret. Modern logins often set only the __Secure ones. */
+private val API_SID_NAMES = setOf("SAPISID", "__Secure-3PAPISID", "__Secure-1PAPISID")
+
+/** True when [cookie] carries a signing secret under any of the names Google uses. */
+fun hasApiSid(cookie: String): Boolean =
+    cookie.split(';').any { entry ->
+        val name = entry.substringBefore('=').trim()
+        val value = entry.substringAfter('=', "").trim()
+        name in API_SID_NAMES && value.isNotEmpty()
+    }
+
 object YoutubeSession {
     fun apply(
         cookie: String,
@@ -36,5 +47,5 @@ object YoutubeSession {
         YouTube.pageId = null
     }
 
-    fun isSignedIn(cookie: String): Boolean = cookie.isNotBlank() && "SAPISID" in cookie
+    fun isSignedIn(cookie: String): Boolean = cookie.isNotBlank() && hasApiSid(cookie)
 }
