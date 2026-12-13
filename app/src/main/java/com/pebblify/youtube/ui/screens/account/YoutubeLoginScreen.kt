@@ -55,11 +55,13 @@ private const val IDENTITY_PROBE =
         "dataSyncId:c.get('DATASYNC_ID')||''," +
         "authUser:c.get('SESSION_INDEX')||'0'," +
         "clientVersion:c.get('INNERTUBE_CLIENT_VERSION')||''," +
-        "visitorData:c.get('VISITOR_DATA')||''})" +
+        "visitorData:c.get('VISITOR_DATA')||''," +
+        "loggedIn:String(!!c.get('LOGGED_IN'))})" +
         "}catch(e){return '{}'}})()"
 
 /** The page's identity, read by name so a field can never land in the wrong slot. */
 private data class PageIdentity(
+    val loggedIn: Boolean,
     val channelId: String,
     val authUser: String,
     val clientVersion: String,
@@ -74,6 +76,7 @@ private fun parseIdentity(raw: String?): PageIdentity {
             normalizeDataSyncId(field("dataSyncId"))
         }
     return PageIdentity(
+        loggedIn = field("loggedIn") == "true",
         channelId = channel,
         authUser = field("authUser").ifBlank { "0" },
         clientVersion = field("clientVersion"),
@@ -133,6 +136,8 @@ fun YoutubeLoginScreen(
         view.evaluateJavascript(IDENTITY_PROBE) { raw ->
             android.util.Log.w("PebbleAuth", "identity probe: $raw")
             val identity = parseIdentity(raw)
+            android.util.Log.w("PebbleAuth", "manual import: loggedIn=${identity.loggedIn}")
+            if (!identity.loggedIn) return@evaluateJavascript
             viewModel.saveSession(
                 cookie,
                 identity.channelId,
