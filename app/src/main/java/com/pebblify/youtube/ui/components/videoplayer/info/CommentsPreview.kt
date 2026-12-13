@@ -26,7 +26,6 @@ import com.pebblify.youtube.ui.pebble.PebbleDim
 import com.pebblify.youtube.ui.pebble.pebble
 import com.pebblify.youtube.data.model.Comment
 import com.pebblify.youtube.data.model.plainRichText
-import com.pebblify.youtube.ui.components.shared.rememberRichTextInlineContent
 import com.pebblify.youtube.utils.toAnnotatedString
 
 private const val DISABLED_CONTENT_ALPHA = 0.38f
