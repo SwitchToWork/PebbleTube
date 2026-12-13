@@ -31,6 +31,7 @@ import com.pebblify.youtube.ui.components.FEED_MAX_AUTO_COLUMNS
 import com.pebblify.youtube.ui.components.FeedCardMinWidth
 import com.pebblify.youtube.ui.components.layout.flowBottomContentPadding
 import com.pebblify.youtube.ui.components.rememberFeedGridLayout
+import com.pebblify.youtube.ui.components.shared.PebbleWaveDivider
 import com.pebblify.youtube.ui.components.shared.PebbleNewItemsButton
 import com.pebblify.youtube.ui.components.shared.PebblePullToRefreshBox
 import com.pebblify.youtube.ui.components.shared.MediaShortsShelf
@@ -157,7 +158,7 @@ internal fun SubscriptionsFeedContent(
                                 },
                             )
                             Spacer(modifier = Modifier.height(ShelfSpacing))
-                            HorizontalDivider()
+                            PebbleWaveDivider()
                         }
                     }
                 }
