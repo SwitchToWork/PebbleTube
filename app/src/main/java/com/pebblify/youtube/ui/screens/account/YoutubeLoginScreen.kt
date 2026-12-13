@@ -60,6 +60,7 @@ fun YoutubeLoginScreen(
                     webViewClient =
                         object : WebViewClient() {
                             override fun onPageFinished(view: WebView, url: String) {
+                                android.util.Log.w("PebbleAuth", "page finished: $url")
                                 if (finished || !url.startsWith(YOUTUBE_ORIGIN)) return
                                 // SAPISID lives on .google.com, not .youtube.com: a cookie read from
                                 // the page alone is missing it, and without it every request goes out
@@ -69,6 +70,10 @@ fun YoutubeLoginScreen(
                                     listOf(GOOGLE_ORIGIN, YOUTUBE_ORIGIN)
                                         .mapNotNull { origin -> jar.getCookie(origin) }
                                         .joinToString("; ")
+                                android.util.Log.w(
+                                    "PebbleAuth",
+                                    "cookie ${cookie.length} chars, SAPISID=${"SAPISID" in cookie}",
+                                )
                                 if ("SAPISID" !in cookie) return
                                 // The channel, not just the account: one Google login carries
                                 // several, and account data is only returned for the one named here.
@@ -81,6 +86,10 @@ fun YoutubeLoginScreen(
                                     val parts = raw?.trim()?.trim('"')?.split('|').orEmpty()
                                     val dataSyncId = parts.getOrNull(0).orEmpty()
                                     val authUser = parts.getOrNull(1).orEmpty().ifBlank { "0" }
+                                    android.util.Log.w(
+                                        "PebbleAuth",
+                                        "saving session: channel=$dataSyncId authUser=$authUser",
+                                    )
                                     viewModel.saveSession(cookie, dataSyncId, authUser)
                                     onClose()
                                 }

@@ -24,6 +24,11 @@ object YoutubeSession {
         // from a source that names it; guessing it from DATASYNC_ID would send a header describing
         // an account/channel pair that does not exist, which fails harder than omitting it.
         YouTube.authUser = authUser.trim().ifEmpty { "0" }
+        android.util.Log.w(
+            "PebbleAuth",
+            "applied: cookie=${trimmed.length} sapisid=${"SAPISID" in trimmed} " +
+                "channel=${dataSyncId.take(12)} authUser=$authUser login=${trimmed.isNotEmpty()}",
+        )
         YouTube.pageId = null
     }
 
