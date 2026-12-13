@@ -31,6 +31,9 @@ internal fun AccountScreen(
 ) {
     val signedIn by viewModel.signedIn.collectAsStateWithLifecycle()
     val diagnostics by viewModel.diagnostics.collectAsStateWithLifecycle()
+    val channels by viewModel.channels.collectAsStateWithLifecycle()
+    // One Google login can carry several channels; ask which ones once the page is open.
+    androidx.compose.runtime.LaunchedEffect(Unit) { viewModel.loadChannels() }
     val pal = pebble
 
     SettingsPage(
@@ -46,6 +49,21 @@ internal fun AccountScreen(
                 color = pal.muted,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp),
             )
+        }
+        if (channels.isNotEmpty()) {
+            group(key = "account.channels", header = R.string.account_channels) {
+                channels.forEach { channel ->
+                    row("account.channel.${channel.pageId}") { shape ->
+                        com.pebblify.youtube.ui.components.settings.PebbleTubeNavRow(
+                            title = channel.name,
+                            supportingText = if (channel.selected) stringResource(R.string.account_channel_active) else null,
+                            onClick = { viewModel.selectChannel(channel) },
+                            showChevron = false,
+                            shape = shape,
+                        )
+                    }
+                }
+            }
         }
         group(key = "account.actions") {
             row("account.action") { shape ->

@@ -5841,4 +5841,6 @@
     <string name="account_sign_in_use">Use this account</string>
     <string name="account_sign_in_wait">Not yet</string>
     <string name="account_use">Use this account</string>
+    <string name="account_channels">Channels</string>
+    <string name="account_channel_active">Active</string>
 </resources>
