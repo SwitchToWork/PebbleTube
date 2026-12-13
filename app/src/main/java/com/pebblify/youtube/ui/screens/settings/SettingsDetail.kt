@@ -218,8 +218,10 @@ internal fun SettingsDetail(
 
         SettingsDestination.ABOUT -> {
             AboutScreen(onBack = onBack, highlight = target.highlight, onNavigate = onNavigate)
+        }
 
-        SettingsDestination.ACCOUNT -> AccountScreen(onBack = onBack, onSignIn = onOpenSignIn)
+        SettingsDestination.ACCOUNT -> {
+            AccountScreen(onBack = onBack, onSignIn = onOpenSignIn)
         }
 
         SettingsDestination.REMOTE_GUIDE -> {
