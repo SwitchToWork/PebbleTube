@@ -207,6 +207,42 @@ class ProfileRegistry internal constructor(
         return removed
     }
 
+    /**
+     * Stores the Google session on [id], so the account belongs to that profile rather than to the
+     * app. Passing empty strings clears it, which is what signing out does.
+     */
+    suspend fun setYoutubeSession(
+        id: String,
+        cookie: String,
+        dataSyncId: String,
+        authUser: String,
+        pageId: String = "",
+    ) {
+        store.updateData { stored ->
+            val complete = stored.completed(newId, now)
+            if (complete.profiles.none { it.id == id }) return@updateData complete
+            complete.copy(
+                profiles =
+                    complete.profiles.map { profile ->
+                        if (profile.id != id) {
+                            profile
+                        } else {
+                            profile.copy(
+                                youtubeCookie = cookie,
+                                youtubeDataSyncId = dataSyncId,
+                                youtubeAuthUser = authUser,
+                                youtubePageId = pageId,
+                            )
+                        }
+                    },
+            )
+        }
+    }
+
+    /** The session [id] carries, or null when it is a local profile. */
+    suspend fun youtubeSessionOf(id: String): Profile? =
+        store.data.firstOrNull()?.let { state -> state.completed(newId, now).profiles.firstOrNull { it.id == id } }
+
     /** Makes [id] the profile the next process runs as. The caller restarts the process. */
     suspend fun setActive(id: String): Boolean {
         var set = false
