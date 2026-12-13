@@ -3,6 +3,7 @@ package com.pebblify.youtube.ui.screens.account
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.pebblify.youtube.data.local.PlayerPreferences
+import com.pebblify.youtube.data.profile.ActiveProfile
 import dagger.hilt.android.lifecycle.HiltViewModel
 import com.pebblify.youtube.innertube.AccountChannel
 import com.pebblify.youtube.innertube.YouTube
@@ -24,6 +25,7 @@ class YoutubeLoginViewModel
     @Inject
     constructor(
         private val preferences: PlayerPreferences,
+        @dagger.hilt.android.qualifiers.ApplicationContext private val appContext: android.content.Context,
     ) : ViewModel() {
         /** True once a session with a SAPISID in it is stored. */
         val signedIn: StateFlow<Boolean> =
@@ -106,6 +108,18 @@ class YoutubeLoginViewModel
                 preferences.setYoutubeSessionCookie(cookie)
                 preferences.setYoutubeDataSyncId(dataSyncId)
                 preferences.setYoutubeAuthUser(authUser)
+                // And onto the profile running right now, so the account belongs to it rather than
+                // to the app — which is what lets the sheet switch between accounts later.
+                runCatching {
+                    val context = appContext ?: return@runCatching
+                    val running = ActiveProfile.get(context)
+                    ActiveProfile.registry(context).setYoutubeSession(
+                        id = running.id,
+                        cookie = cookie,
+                        dataSyncId = dataSyncId,
+                        authUser = authUser,
+                    )
+                }
             }
         }
 
