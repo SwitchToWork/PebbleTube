@@ -384,6 +384,9 @@ internal fun VideoStage(
     }
 }
 
+/** The inline player's corner, at full width. */
+private const val INLINE_PLAYER_CORNER_RADIUS_DP = 28f
+
 /** How much smaller the video gets as an exit drag reaches its commit point. */
 private const val EXIT_DRAG_SHRINK = 0.05f
 
