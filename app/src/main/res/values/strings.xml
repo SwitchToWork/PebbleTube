@@ -5824,7 +5824,7 @@
     <string name="settings_classic_design_title">Classic design</string>
     <string name="settings_classic_design_summary">Flat edges and plain rows, the way 1.0.1 looked. Turns off the rounded containers.</string>
     <string name="onboarding_btn_developer">Developer page</string>
-    <string name="whats_new_title">What's new in %1$s</string>
+    <string name="whats_new_title">What\'s new in %1$s</string>
     <string name="whats_new_subtitle">The new things in this build, ready to try. Flip anything on and it stays on.</string>
     <string name="whats_new_done">Done</string>
     <string name="whats_new_adaptive_title">Adaptive player size</string>
