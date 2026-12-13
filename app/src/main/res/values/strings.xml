@@ -5836,4 +5836,8 @@
     <string name="account_sign_in_summary">Likes, subscriptions and history follow the account.</string>
     <string name="account_signed_in">Signed in</string>
     <string name="account_sign_out">Sign out</string>
+    <string name="account_sign_in_found">Signed in on the page</string>
+    <string name="account_sign_in_no_channel">No channel was reported for this login.</string>
+    <string name="account_sign_in_use">Use this account</string>
+    <string name="account_sign_in_wait">Not yet</string>
 </resources>

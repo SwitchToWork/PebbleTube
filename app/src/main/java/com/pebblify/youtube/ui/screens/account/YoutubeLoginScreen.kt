@@ -4,10 +4,19 @@ import android.annotation.SuppressLint
 import android.webkit.CookieManager
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -15,9 +24,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.pebblify.youtube.R
 import com.pebblify.youtube.ui.pebble.pebble
 
 const val YOUTUBE_LOGIN_ROUTE = "youtube_login"
@@ -31,13 +43,21 @@ private const val LOGIN_URL =
 private const val YOUTUBE_ORIGIN = "https://www.youtube.com"
 private const val GOOGLE_ORIGIN = "https://www.google.com"
 
+/** A session read off the page, waiting for the reader to say yes. */
+private data class CapturedSession(
+    val cookie: String,
+    val dataSyncId: String,
+    val authUser: String,
+)
+
 /**
  * Signs in to YouTube the way the web does: Google's real login page in a WebView, and the session
  * cookie it leaves behind.
  *
- * Nothing is typed into a form this app draws — 2FA and passkeys work because it is the real page.
- * When Google redirects back to youtube.com the cookie is read from the WebView's own jar and kept;
- * every request after that is signed with SAPISIDHASH, the scheme the web client uses.
+ * It does not take the session by itself. Reaching youtube.com only means the page is ready — a
+ * login with more than one channel can still be waiting for the reader to pick an identity on that
+ * very page, and taking the jar at that moment is how a session ends up attached to the wrong one.
+ * So the page reports what it found, and nothing is saved until the button is pressed.
  */
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
@@ -46,7 +66,7 @@ fun YoutubeLoginScreen(
     viewModel: YoutubeLoginViewModel = hiltViewModel(),
 ) {
     val pal = pebble
-    var finished by remember { mutableStateOf(false) }
+    var captured by remember { mutableStateOf<CapturedSession?>(null) }
 
     Box(Modifier.fillMaxSize()) {
         AndroidView(
@@ -61,13 +81,9 @@ fun YoutubeLoginScreen(
                         object : WebViewClient() {
                             override fun onPageFinished(view: WebView, url: String) {
                                 android.util.Log.w("PebbleAuth", "page finished: $url")
-                                if (finished || !url.startsWith(YOUTUBE_ORIGIN)) return
-                                // SAPISID lives on .google.com, not .youtube.com: a cookie read from
-                                // the page alone is missing it, and without it every request goes out
-                                // as a guest. Both origins, merged.
+                                if (!url.startsWith(YOUTUBE_ORIGIN)) return
+                                // The jar lags the page; a read before the flush sees half of it.
                                 val jar = CookieManager.getInstance()
-                                // Pebblify flushes before reading, and it is the difference between
-                                // seeing the session and seeing a half-written jar.
                                 jar.flush()
                                 val cookie =
                                     listOf(GOOGLE_ORIGIN, YOUTUBE_ORIGIN)
@@ -78,23 +94,18 @@ fun YoutubeLoginScreen(
                                     "cookie ${cookie.length} chars, SAPISID=${"SAPISID" in cookie}",
                                 )
                                 if ("SAPISID" !in cookie) return
-                                // The channel, not just the account: one Google login carries
-                                // several, and account data is only returned for the one named here.
                                 view.evaluateJavascript(
                                     "(function(){try{var c=window.ytcfg;" +
                                         "return (c.get('DATASYNC_ID')||'')+'|'+(c.get('SESSION_INDEX')||'0')}" +
                                         "catch(e){return '|0'}})()",
                                 ) { raw ->
-                                    finished = true
                                     val parts = raw?.trim()?.trim('"')?.split('|').orEmpty()
-                                    val dataSyncId = parts.getOrNull(0).orEmpty()
-                                    val authUser = parts.getOrNull(1).orEmpty().ifBlank { "0" }
-                                    android.util.Log.w(
-                                        "PebbleAuth",
-                                        "saving session: channel=$dataSyncId authUser=$authUser",
-                                    )
-                                    viewModel.saveSession(cookie, dataSyncId, authUser)
-                                    onClose()
+                                    captured =
+                                        CapturedSession(
+                                            cookie = cookie,
+                                            dataSyncId = parts.getOrNull(0).orEmpty(),
+                                            authUser = parts.getOrNull(1).orEmpty().ifBlank { "0" },
+                                        )
                                 }
                             }
                         }
@@ -102,11 +113,52 @@ fun YoutubeLoginScreen(
                 }
             },
         )
-        if (!finished) {
-            CircularProgressIndicator(
-                modifier = Modifier.align(Alignment.BottomCenter).padding(24.dp),
-                color = pal.accent,
-            )
+
+        captured?.let { session ->
+            Column(
+                modifier =
+                    Modifier
+                        .align(Alignment.BottomCenter)
+                        .fillMaxWidth()
+                        .padding(16.dp)
+                        .clip(RoundedCornerShape(28.dp))
+                        .background(pal.card)
+                        .padding(20.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text(
+                    text = stringResource(R.string.account_sign_in_found),
+                    style = MaterialTheme.typography.titleLarge,
+                    color = pal.ink,
+                )
+                Text(
+                    text =
+                        if (session.dataSyncId.isBlank()) {
+                            stringResource(R.string.account_sign_in_no_channel)
+                        } else {
+                            session.dataSyncId.substringBefore("||")
+                        },
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = pal.muted,
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(
+                        onClick = {
+                            android.util.Log.w(
+                                "PebbleAuth",
+                                "confirmed: channel=${session.dataSyncId} authUser=${session.authUser}",
+                            )
+                            viewModel.saveSession(session.cookie, session.dataSyncId, session.authUser)
+                            onClose()
+                        },
+                    ) {
+                        Text(stringResource(R.string.account_sign_in_use))
+                    }
+                    TextButton(onClick = { captured = null }) {
+                        Text(stringResource(R.string.account_sign_in_wait))
+                    }
+                }
+            }
         }
     }
 }
