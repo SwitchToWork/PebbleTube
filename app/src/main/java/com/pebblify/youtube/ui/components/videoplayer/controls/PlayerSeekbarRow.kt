@@ -100,7 +100,15 @@ internal fun PlayerSeekbarRow(
 
     // Above the pills row (zIndex 1f), so the scrub read-out overlays the time and chapter pills
     // rather than sliding behind them.
-    Box(modifier = modifier.fillMaxWidth().zIndex(seekbarZIndex)) {
+    Box(
+        modifier =
+            modifier
+                .fillMaxWidth()
+                // The player is a rounded card now, and the bar sat across the corner curve at both
+                // ends. Inset by the corner's radius so the line stops inside the straight part.
+                .padding(horizontal = SeekbarCornerInset)
+                .zIndex(seekbarZIndex),
+    ) {
         AnimatedVisibility(
             visible = isScrubbing && seekDuration > 0L,
             enter = fadeIn(MaterialTheme.motionScheme.defaultEffectsSpec()),
@@ -268,3 +276,6 @@ private fun SeekBar(
                 .insetPadding(horizontalPadding),
     )
 }
+
+/** The player's corner radius, as a horizontal inset for the seek bar. */
+private val SeekbarCornerInset = 20.dp
