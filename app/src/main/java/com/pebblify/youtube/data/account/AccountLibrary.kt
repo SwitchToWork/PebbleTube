@@ -174,7 +174,13 @@ class AccountLibrary
                     return 0
                 }
             Log.w(TAG, "playlists page: ${body.length} chars")
-            val titles = playlistTitles(body)
+            // The aggregation page under-reports: YTXTube notes it returned only one of a user's
+            // playlists, because the rest arrive in untyped sections of the library page.
+            val libraryBody =
+                runCatching { YouTube.accountLibraryFeed() }
+                    .onFailure { Log.w(TAG, "FElibrary failed: ${it.javaClass.simpleName}") }
+                    .getOrDefault("")
+            val titles = playlistTitles(body) + playlistTitles(libraryBody)
             val ids = titles.keys.toList().take(maxPlaylists)
             if (ids.isEmpty()) {
                 Log.w(TAG, "FEplaylist_aggregation listed no playlists")
