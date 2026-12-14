@@ -171,13 +171,8 @@ class AccountLibrary
                     Log.w(TAG, "FEplaylist_aggregation failed: ${error.javaClass.simpleName}: ${error.message}")
                     return 0
                 }
-            val ids =
-                Regex("\"playlistId\"\\s*:\\s*\"(PL[\\w-]{10,})\"")
-                    .findAll(body)
-                    .map { it.groupValues[1] }
-                    .distinct()
-                    .take(maxPlaylists)
-                    .toList()
+            val titles = playlistTitles(body)
+            val ids = titles.keys.toList().take(maxPlaylists)
             if (ids.isEmpty()) {
                 Log.w(TAG, "FEplaylist_aggregation listed no playlists")
                 return 0
@@ -189,7 +184,7 @@ class AccountLibrary
                         .onFailure { Log.w(TAG, "playlist $id failed: ${it.javaClass.simpleName}") }
                         .getOrDefault(emptyList())
                 if (videos.isEmpty()) continue
-                imported += playlists.importIntoFixedList(id, videos)
+                imported += playlists.importIntoFixedList(id, videos, titles[id])
             }
             Log.w(TAG, "imported $imported videos across ${ids.size} playlists")
             return imported
@@ -213,6 +208,21 @@ class AccountLibrary
             val added = playlists.importIntoFixedList(com.pebblify.youtube.data.local.PlaylistRepository.WATCH_LATER_ID, videos)
             Log.w(TAG, "imported $added watch later videos of ${videos.size}")
             return added
+        }
+
+        /**
+         * Playlist id to name, read beside each other.
+         *
+         * A playlist that arrives without its name is stored as "Saved Shorts", which is the name the
+         * shorts list uses — so the title has to come off the same page as the id.
+         */
+        private fun playlistTitles(body: String): Map<String, String> {
+            val ids = Regex("\"playlistId\"\\s*:\\s*\"(PL[\\w-]{10,})\"").findAll(body).toList()
+            val names = Regex("\"title\"\\s*:\\s*\\{[^}]*?\"(?:simpleText|content)\"\\s*:\\s*\"([^\"]{1,80})\"").findAll(body).map { it.groupValues[1] }.toList()
+            return ids.mapIndexedNotNull { index, match ->
+                val id = match.groupValues[1]
+                id to (names.getOrNull(index) ?: id)
+            }.toMap()
         }
 
         /** The account's liked videos, into the local likes the Library screen reads. */
