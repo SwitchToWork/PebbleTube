@@ -21,6 +21,8 @@ import io.ktor.client.*
 import io.ktor.client.call.body
 import io.ktor.client.engine.okhttp.*
 import io.ktor.client.plugins.*
+import io.ktor.client.statement.HttpResponse
+import io.ktor.client.plugins.ResponseObserver
 import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.compression.*
 import io.ktor.client.plugins.contentnegotiation.*
@@ -352,9 +354,30 @@ class InnerTube {
     private fun sanitizeLanguageCode(value: String): String = normalizeYouTubeHostLanguage(value)
 
     @OptIn(ExperimentalSerializationApi::class)
+    /** Merges any refreshed cookies into the session, the way a browser would. */
+    private fun absorbSetCookies(response: HttpResponse) {
+        val fresh = response.headers.getAll("Set-Cookie").orEmpty()
+        if (fresh.isEmpty() || cookie == null) return
+        val merged = LinkedHashMap(cookieMap)
+        for (entry in fresh) {
+            val pair = entry.substringBefore(';')
+            val name = pair.substringBefore('=').trim()
+            val value = pair.substringAfter('=', "").trim()
+            if (name.isNotEmpty() && value.isNotEmpty()) merged[name] = value
+        }
+        val rebuilt = merged.entries.joinToString("; ") { "${it.key}=${it.value}" }
+        if (rebuilt != cookie) cookie = rebuilt
+    }
+
     private fun createClient() =
         HttpClient(OkHttp) {
             expectSuccess = true
+
+            install(ResponseObserver) {
+                onResponse { response ->
+                    runCatching { absorbSetCookies(response) }
+                }
+            }
 
             install(ContentNegotiation) {
                 json(
