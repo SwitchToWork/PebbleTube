@@ -3,6 +3,7 @@ package com.pebblify.youtube.ui.screens.home
 import android.content.Context
 import android.util.Log
 import com.pebblify.youtube.R
+import com.pebblify.youtube.data.account.AccountLibrary
 import com.pebblify.youtube.data.local.HomeFeedCacheRepository
 import com.pebblify.youtube.data.local.PlayerPreferences
 import com.pebblify.youtube.data.local.SubscriptionRepository
@@ -48,6 +49,7 @@ internal class HomeFeedLoader(
     private val subscriptionFeedRepository: SubscriptionFeedRepository,
     private val playerPreferences: PlayerPreferences,
     private val feedSources: HomeFeedSources,
+    private val accountFeed: AccountLibrary,
     private val persistentHomeFeedCache: HomeFeedCacheRepository,
     private val channelMemory: ChannelMemoryRepository,
     private val neighbourChannels: NeighbourChannelsRepository,
@@ -296,6 +298,12 @@ internal class HomeFeedLoader(
                             totalInteractions = brain.totalInteractions,
                         )
                     val finalMix = mix.videos
+                    // Signed in, YouTube's own home goes first: the account's feed, in YouTube's
+                    // order, not a guess built from this device's history. It is also what gives
+                    // a fresh install a home at all, before any local history exists.
+                    val accountVideos = accountFeed.homeVideos()
+                    val pageVideos =
+                        if (accountVideos.isEmpty()) finalMix else (accountVideos + finalMix).distinctBy { it.id }
                     session.subsBacklog = mix.subsBacklog
                     session.channelMemoryQuota = mix.quotas[FeedSource.CHANNEL_MEMORY] ?: 0
                     session.relatedPickIds.clear()
@@ -303,7 +311,7 @@ internal class HomeFeedLoader(
                         .filter { it.source == FeedSource.RELATED }
                         .mapTo(session.relatedPickIds) { it.video.id }
 
-                    if (finalMix.isEmpty()) {
+                    if (pageVideos.isEmpty()) {
                         settleWithoutFeed(error = null)
                         return@launch
                     }
@@ -315,7 +323,7 @@ internal class HomeFeedLoader(
                             mergedRelatedCandidates = rawRelated,
                             filteredRelatedCandidates = lanes.relatedCandidates,
                             selectedSourceCounts = mix.selectedSourceCounts,
-                            finalFeedCount = finalMix.size,
+                            finalFeedCount = pageVideos.size,
                             finalRelatedVideoIds =
                                 mix.sourceMix.items
                                     .filter { it.source == FeedSource.RELATED }
@@ -326,7 +334,7 @@ internal class HomeFeedLoader(
 
                     Log.d(
                         HOME_LOG_TAG,
-                        "Flow mix: freshLane=${mix.freshAdded}, final=${finalMix.size}, " +
+                        "Flow mix: freshLane=${mix.freshAdded}, final=${pageVideos.size}, " +
                             "quotas=${mix.quotas}, selected=${mix.sourceMix.sourceCounts}",
                     )
 
@@ -335,7 +343,7 @@ internal class HomeFeedLoader(
                         repository.enrichLikelyCollabAvatarStacks(
                             spaceByChannel(
                                 rhythmBySource(
-                                    finalMix,
+                                    pageVideos,
                                     isSubscribed = { it.channelId in userSubs },
                                     sourceOf = { sourceById[it.id] },
                                     keepTop = mix.freshAdded,
@@ -409,7 +417,7 @@ internal class HomeFeedLoader(
                     // Enrich (post-paint) with related neighbours of saved/watched videos.
                     lateMerges.enrichFeedWithSavedInterest(userSubs, taste)
 
-                    wave2.startWave2Discovery(finalMix, userSubs, taste)
+                    wave2.startWave2Discovery(pageVideos, userSubs, taste)
                     lateMerges.startSubscriptionTopUp(userSubs, storedFeed)
                     lateMerges.startChannelMemoryRefresh(userSubs)
                     val offTopicNeighbours = rawNeighbours.map { it.channelId }.toSet() - lanes.relevantNeighbourChannels

@@ -25,7 +25,7 @@ class YoutubeLoginViewModel
     @Inject
     constructor(
         private val preferences: PlayerPreferences,
-        private val subscriptions: com.pebblify.youtube.data.local.SubscriptionRepository,
+        private val accountLibrary: com.pebblify.youtube.data.account.AccountLibrary,
         private val homeFeedCache: com.pebblify.youtube.data.local.HomeFeedCacheRepository,
         @dagger.hilt.android.qualifiers.ApplicationContext private val appContext: android.content.Context,
     ) : ViewModel() {
@@ -73,7 +73,6 @@ class YoutubeLoginViewModel
                         dataSyncId = profileSession.youtubeDataSyncId,
                         authUser = profileSession.youtubeAuthUser.ifBlank { "0" },
                     )
-                    importAccountSubscriptions()
                     return@launch
                 }
 
@@ -100,23 +99,8 @@ class YoutubeLoginViewModel
 
         fun importAccountSubscriptions() {
             importScope.launch {
-                val body =
-                    runCatching { com.pebblify.youtube.innertube.YouTube.accountChannelsFeed() }
-                        .getOrElse { error ->
-                            android.util.Log.w(
-                                "PebbleAuth",
-                                "FEchannels failed: ${error.javaClass.simpleName}: ${error.message}",
-                            )
-                            return@launch
-                        }
-                android.util.Log.w("PebbleAuth", "FEchannels returned ${body.length} chars")
-                val channels = parseSubscribedChannels(body)
-                if (channels.isEmpty()) {
-                    android.util.Log.w("PebbleAuth", "no channels parsed from FEchannels")
-                    return@launch
-                }
-                android.util.Log.w("PebbleAuth", "importing ${channels.size} subscribed channels")
-                runCatching { subscriptions.subscribeAll(channels) }
+                val synced = accountLibrary.sync()
+                android.util.Log.w("PebbleAuth", "account sync: channels and uploads imported=$synced")
             }
         }
 
@@ -198,29 +182,23 @@ class YoutubeLoginViewModel
         }
 
         fun signOut() {
-            viewModelScope.launch { preferences.setYoutubeSessionCookie("") }
+            viewModelScope.launch {
+                preferences.setYoutubeSessionCookie("")
+                preferences.setYoutubeDataSyncId("")
+                preferences.setYoutubeAuthUser("0")
+                // The profile's own copy too: it is what start-up restores, so leaving it in place
+                // would sign the reader back in on the next launch.
+                runCatching {
+                    val running = ActiveProfile.get(appContext)
+                    ActiveProfile.registry(appContext).setYoutubeSession(
+                        id = running.id,
+                        cookie = "",
+                        dataSyncId = "",
+                        authUser = "",
+                    )
+                }
+                YoutubeSession.apply("")
+            }
         }
     }
 
-/**
- * Reads the channels out of the account's FEchannels response.
- *
- * Shape-based rather than path-based, for the same reason the switcher parser is: the renderer names
- * move, but a channel id is always `UC` and 22 characters, and the name sits beside it.
- */
-private fun parseSubscribedChannels(body: String): List<com.pebblify.youtube.data.local.ChannelSubscription> {
-    val ids = Regex("\"channelId\"\\s*:\\s*\"(UC[\\w-]{22})\"").findAll(body).map { it.groupValues[1] }.toList()
-    if (ids.isEmpty()) return emptyList()
-    val names =
-        Regex("\"title\"\\s*:\\s*\\{[^}]*\"(?:simpleText|content)\"\\s*:\\s*\"([^\"]{1,80})\"")
-            .findAll(body)
-            .map { it.groupValues[1] }
-            .toList()
-    return ids.distinct().mapIndexed { index, id ->
-        com.pebblify.youtube.data.local.ChannelSubscription(
-            channelId = id,
-            channelName = names.getOrNull(index) ?: id,
-            channelThumbnail = "",
-        )
-    }
-}

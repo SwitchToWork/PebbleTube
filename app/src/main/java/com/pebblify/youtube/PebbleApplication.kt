@@ -10,6 +10,7 @@ import coil3.PlatformContext
 import coil3.SingletonImageLoader
 import dagger.hilt.android.HiltAndroidApp
 import com.pebblify.youtube.applock.AppLock
+import com.pebblify.youtube.data.account.AccountLibrary
 import com.pebblify.youtube.data.contentfilter.MembersOnlyFilter
 import com.pebblify.youtube.data.contentfilter.aislist.AiListRepository
 import com.pebblify.youtube.data.local.PlayerPreferences
@@ -59,6 +60,7 @@ import com.pebblify.youtube.utils.contentYouTubeLocale
 import com.pebblify.youtube.utils.potoken.VisitorIdentityStore
 import com.pebblify.youtube.utils.potoken.WebPoTokenSession
 import com.pebblify.youtube.ui.pebble.PebbleIconWarmup
+import com.pebblify.youtube.ui.screens.account.YoutubeSession
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -139,6 +141,9 @@ class PebbleApplication :
     lateinit var heapSampler: HeapSampler
 
     @Inject
+    lateinit var accountLibrary: AccountLibrary
+
+    @Inject
     lateinit var deviceTier: DeviceTier
 
     @Inject
@@ -182,6 +187,11 @@ class PebbleApplication :
         DiscordPresenceRuntime.initialize(this, okHttpClient)
 
         val playerPreferences = PlayerPreferences(this)
+
+        // The Google session the reader signed in with last run, on the client before anything
+        // asks YouTube a question. Without it every launch browsed as a guest until the account
+        // screen was opened, which is why a signed-in install showed no account data.
+        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch { restoreYoutubeSession(playerPreferences) }
 
         // Install crash handler for real-time monitoring
         PebbleCrashHandler.install(this)
@@ -309,6 +319,40 @@ class PebbleApplication :
                 Log.w(TAG, "Subscription thumbnail repair failed: ${e.message}")
             }
         }
+    }
+
+    /**
+     * Puts the stored session back on the client at start-up.
+     *
+     * A profile carries its own session, and a profile that has one wins: after a switch the
+     * global store still holds the previous profile's account, and applying that would sign the
+     * new profile in as the wrong one. The same order the sign-in screen's view model uses.
+     */
+    private suspend fun restoreYoutubeSession(preferences: PlayerPreferences) {
+        val profileSession =
+            runCatching {
+                val running = ActiveProfile.get(this)
+                ActiveProfile.registry(this).youtubeSessionOf(running.id)
+            }.getOrNull()
+        if (profileSession != null && profileSession.hasYoutubeSession) {
+            YoutubeSession.apply(
+                cookie = profileSession.youtubeCookie,
+                dataSyncId = profileSession.youtubeDataSyncId,
+                authUser = profileSession.youtubeAuthUser.ifBlank { "0" },
+            )
+            Log.d(TAG, "restored the profile's YouTube session")
+        } else {
+            runCatching {
+                YoutubeSession.apply(
+                    cookie = preferences.youtubeSessionCookie.first(),
+                    dataSyncId = preferences.youtubeDataSyncId.first(),
+                    authUser = preferences.youtubeAuthUser.first(),
+                )
+            }.onFailure { Log.w(TAG, "could not restore the YouTube session: ${it.message}") }
+        }
+        // The account's own channels and uploads, into the stores Subscriptions and Home read.
+        // Signed out, sync() returns at once.
+        runCatching { accountLibrary.sync() }.onFailure { Log.w(TAG, "account sync failed: ${it.message}") }
     }
 
     private fun applyProxyConfig(

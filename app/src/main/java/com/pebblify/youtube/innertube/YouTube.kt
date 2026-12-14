@@ -369,7 +369,10 @@ object YouTube {
                     query = query.takeIf { continuation == null },
                     params = params?.takeIf { continuation == null },
                     continuation = continuation,
-                    anonymous = true,
+                    // Signed in, the search is the account's own: results follow what it watches,
+                    // and a session-less search is what YouTube answers with a consent wall or an
+                    // empty page for some visitors. Signed out this is a guest search either way.
+                    anonymous = !useLoginForBrowse,
                     includeVisitorData = true,
                 ).parsedBody<JsonObject>()
                 .toSearchResultsPage()
@@ -1756,12 +1759,11 @@ object YouTube {
                 return@runCatching homeContinuation(continuation).getOrThrow()
             }
 
-            // A signed-in reader gets the account's own home, asked for by the web client. The music
-            // home is a different feed entirely and never carries the account's videos.
-            val signedIn = useLoginForBrowse
-            val effectiveBrowseId = if (signedIn && browseId == "FEmusic_home") "FEwhat_to_watch" else browseId
-            val effectiveClient = if (signedIn) YouTubeClient.WEB else currentMusicClient()
-            val response = innerTube.browse(effectiveClient, browseId = effectiveBrowseId, params = params).parsedBody<BrowseResponse>()
+            // Signed in or not, the music home is FEmusic_home asked of the music client: with the
+            // session it answers the account's own home, and every shelf is a music one. Asking for
+            // FEwhat_to_watch as the WEB client returned video shelves, which the music parsers
+            // below drop — so a signed-in reader saw an empty Home instead of their own.
+            val response = innerTube.browse(currentMusicClient(), browseId = browseId, params = params).parsedBody<BrowseResponse>()
             val continuation =
                 response.contents
                     ?.singleColumnBrowseResultsRenderer
@@ -1908,12 +1910,11 @@ object YouTube {
         params: String?,
     ): Result<BrowseResult> =
         runCatching {
-            // A signed-in reader gets the account's own home, asked for by the web client. The music
-            // home is a different feed entirely and never carries the account's videos.
-            val signedIn = useLoginForBrowse
-            val effectiveBrowseId = if (signedIn && browseId == "FEmusic_home") "FEwhat_to_watch" else browseId
-            val effectiveClient = if (signedIn) YouTubeClient.WEB else currentMusicClient()
-            val response = innerTube.browse(effectiveClient, browseId = effectiveBrowseId, params = params).parsedBody<BrowseResponse>()
+            // Signed in or not, the music home is FEmusic_home asked of the music client: with the
+            // session it answers the account's own home, and every shelf is a music one. Asking for
+            // FEwhat_to_watch as the WEB client returned video shelves, which the music parsers
+            // below drop — so a signed-in reader saw an empty Home instead of their own.
+            val response = innerTube.browse(currentMusicClient(), browseId = browseId, params = params).parsedBody<BrowseResponse>()
             BrowseResult(
                 title =
                     response.header

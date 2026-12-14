@@ -29,6 +29,8 @@ import io.ktor.client.statement.bodyAsText
 import io.ktor.http.*
 import io.ktor.serialization.kotlinx.json.*
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.buildJsonObject
@@ -51,6 +53,13 @@ private val TIMED_COMMENTS_FILTER =
             putJsonObject("commentsFilter") { put("sortBy", "SORT_BY_TIMED") }
         }
     }
+
+// The identity values youtube.com's own page reports, read as flat strings. A key that moves reads
+// as absent, which is the same as not having asked.
+private val CONFIG_LOGGED_IN = Regex("\"LOGGED_IN\"\\s*:\\s*(true|false)")
+private val CONFIG_SESSION_INDEX = Regex("\"SESSION_INDEX\"\\s*:\\s*\"?(\\d+)")
+private val CONFIG_DELEGATED_SESSION_ID = Regex("\"DELEGATED_SESSION_ID\"\\s*:\\s*\"([^\"]+)\"")
+private val CONFIG_CHANNEL_ID = Regex("\"CHANNEL_ID\"\\s*:\\s*\"([^\"]+)\"")
 
 /**
  * Provide access to InnerTube endpoints.
@@ -94,10 +103,19 @@ class InnerTube {
 
     /** The brand channel, when the account has one. */
     var pageId: String? = null
+
+    /** The cookie [ensureSessionScope] has already read, whatever the answer was. */
+    @Volatile
+    private var sessionScopeCookie: String? = null
+
+    private val sessionScopeLock = Mutex()
+
     var cookie: String? = null
         set(value) {
             field = value
             cookieMap = if (value == null) emptyMap() else parseCookieString(value)
+            // A new cookie is a new identity: the old answer must not be reused.
+            sessionScopeCookie = null
         }
     private var cookieMap = emptyMap<String, String>()
 
@@ -118,6 +136,111 @@ class InnerTube {
         }
 
     var useLoginForBrowse: Boolean = false
+
+    /**
+     * Which login of the cookie jar, and which channel, the stored session acts as.
+     *
+     * A cookie is not an account. One Google login carries every account the browser has ever
+     * signed into, plus every brand channel under them, and nothing in the cookie says which one
+     * is meant. youtube.com's own page says so in its `ytcfg`, and the app has to send that answer
+     * back as `X-Goog-AuthUser` and `X-Goog-PageId`. An app that skips this step does not make an
+     * ambiguous request; it makes one about u/0, whoever that is, which YouTube answers as a guest.
+     */
+    private class SessionScope(
+        val loggedIn: Boolean,
+        val authUser: String,
+        val pageId: String?,
+        val channelId: String?,
+    )
+
+    /**
+     * Reads the session's identity, once per cookie, before a signed request goes out.
+     *
+     * Fails open: an unreadable page leaves every request exactly as it was. What it must never do
+     * is invent a channel id, because Google answers an identity it cannot tie to the session with
+     * a guest response.
+     */
+    suspend fun ensureSessionScope() {
+        val session = cookie ?: return
+        if (sessionScopeCookie == session) return
+        sessionScopeLock.withLock {
+            if (sessionScopeCookie == session) return
+            val scope =
+                runCatching { fetchSessionScope(session) }
+                    .onFailure { Log.w(TAG, "could not read the session scope: ${it.message}") }
+                    .getOrNull()
+            // A login can change while the page is in flight; never install the old answer.
+            if (cookie != session) return
+            // Once per cookie even when the read fails, or a dead cookie would be re-read on every
+            // request the app makes.
+            sessionScopeCookie = session
+            if (scope == null || !scope.loggedIn) {
+                if (scope != null) Log.w(TAG, "the page served a signed-out shell; not scoping requests")
+                return
+            }
+            // Only what the sign-in screen could not read: it saw the page the login landed on,
+            // which is more specific than this fetch.
+            val unreadLogin = dataSyncId.isNullOrBlank()
+            if (authUser.isNullOrBlank() || (authUser == "0" && unreadLogin && scope.authUser != "0")) {
+                // Its "0" beside no channel is a default, not an answer: the page carries the
+                // login that the jar opened at. On a jar with more than one login, u/0 is how
+                // every request quietly became a guest request.
+                authUser = scope.authUser
+            }
+            if (pageId.isNullOrBlank()) pageId = scope.pageId
+            if (unreadLogin) dataSyncId = scope.pageId ?: scope.channelId
+            Log.w(
+                "PebbleAuth",
+                "scope: authUser=$authUser page=${pageId ?: "none"} " +
+                    "channel=${dataSyncId?.take(6) ?: "none"}",
+            )
+        }
+    }
+
+    /** The homepage's `ytcfg`, fetched with the session, for its identity values. */
+    private suspend fun fetchSessionScope(session: String): SessionScope {
+        val html =
+            httpClient
+                .get("${YouTubeClient.ORIGIN_YOUTUBE}/") {
+                    header(HttpHeaders.UserAgent, YouTubeClient.USER_AGENT_WEB)
+                    header(HttpHeaders.AcceptLanguage, acceptLanguage(locale.hl))
+                    header(HttpHeaders.Cookie, session)
+                    sapisidOf(session)?.let { sid ->
+                        val now = System.currentTimeMillis() / 1000
+                        header(
+                            "Authorization",
+                            "SAPISIDHASH ${now}_${sha1("$now $sid ${YouTubeClient.ORIGIN_YOUTUBE}")}",
+                        )
+                    }
+                }.bodyAsText()
+        return SessionScope(
+            loggedIn = CONFIG_LOGGED_IN.find(html)?.groupValues?.get(1) == "true",
+            authUser = CONFIG_SESSION_INDEX.find(html)?.groupValues?.get(1).orEmpty().ifBlank { "0" },
+            pageId = CONFIG_DELEGATED_SESSION_ID.find(html)?.groupValues?.get(1)?.takeIf { it.startsWith("UC") },
+            channelId = CONFIG_CHANNEL_ID.find(html)?.groupValues?.get(1)?.takeIf { it.startsWith("UC") },
+        )
+    }
+
+    /** The cookie's signing secret under any of the three names Google uses. */
+    private fun sapisidOf(session: String): String? {
+        val jar = parseCookieString(session)
+        return jar["SAPISID"] ?: jar["__Secure-3PAPISID"] ?: jar["__Secure-1PAPISID"]
+    }
+
+    /**
+     * The stored session on a main-site request: the cookie, its signature, and which login and
+     * channel it acts as. Without it every `/browse` on www.youtube.com went out as a guest.
+     */
+    private fun HttpRequestBuilder.loginHeaders(origin: String) {
+        val session = cookie ?: return
+        header(HttpHeaders.Cookie, session)
+        sapisidOf(session)?.let { sid ->
+            val now = System.currentTimeMillis() / 1000
+            header("Authorization", "SAPISIDHASH ${now}_${sha1("$now $sid $origin")}")
+        }
+        authUser?.let { header("X-Goog-AuthUser", it) }
+        pageId?.let { header("X-Goog-PageId", it) }
+    }
 
     internal var webClients = WebClients(fetchServiceWorker = ::getServiceWorker)
 
@@ -294,23 +417,19 @@ class InnerTube {
      * session currently acts as — a cookie does not say that. Returns the raw body; the caller
      * picks out the page ids.
      */
-    suspend fun accountSwitcher(): String =
-        httpClient
+    suspend fun accountSwitcher(): String {
+        // Which login this is, before the switcher is asked: it answers with the channels of the
+        // login the request names, and an unnamed one resolves to u/0.
+        ensureSessionScope()
+        return httpClient
             .get("https://www.youtube.com/youtubei/v1/getAccountSwitcherEndpoint") {
                 headers {
                     append("X-Origin", "https://www.youtube.com")
                     append("Referer", "https://www.youtube.com/")
-                    cookie?.let { c ->
-                        append("cookie", c)
-                        append("X-Goog-AuthUser", authUser ?: "0")
-                        if ("SAPISID" in cookieMap) {
-                            val currentTime = System.currentTimeMillis() / 1000
-                            val sapisidHash = sha1("$currentTime ${cookieMap["SAPISID"]} https://www.youtube.com")
-                            append("Authorization", "SAPISIDHASH ${currentTime}_$sapisidHash")
-                        }
-                    }
                 }
+                loginHeaders(YouTubeClient.ORIGIN_YOUTUBE)
             }.body<String>()
+    }
 
     suspend fun search(
         client: YouTubeClient,
@@ -428,6 +547,10 @@ class InnerTube {
                     append("Referer", YouTubeClient.REFERER_YOUTUBE)
                     requestVisitorData?.let { append("X-Goog-Visitor-Id", it) }
                 }
+                // A channel tab, a comment section and a reel are all asked here. Signed, the
+                // answer is the account's own: watch progress, the channels it follows, the feed
+                // it sees. Unsigned, every one of them was a guest's page.
+                loginHeaders(YouTubeClient.ORIGIN_YOUTUBE)
                 contentType(ContentType.Application.Json)
                 userAgent(client.userAgent)
                 parameter("prettyPrint", false)
@@ -711,8 +834,11 @@ class InnerTube {
     /** The channels the account subscribes to. */
     suspend fun accountChannelsFeed(): String = accountFeed("FEchannels")
 
-    private suspend fun accountFeed(browseId: String): String =
-        httpClient
+    private suspend fun accountFeed(browseId: String): String {
+        // The account these feeds belong to, read from the page first: an unread login is u/0, and
+        // a brand channel's channels and subscriptions live under its own page id.
+        ensureSessionScope()
+        return httpClient
             .post("https://www.youtube.com/youtubei/v1/browse") {
                 // The origin has to match the host, or YouTube answers 400 "Origin doesn't match Host".
                 ytClient(YouTubeClient.WEB, setLogin = true, apiUrl = YouTubeClient.API_URL_YOUTUBE)
@@ -726,6 +852,7 @@ class InnerTube {
                 )
                 parameter("prettyPrint", false)
             }.body<String>()
+    }
 
     suspend fun browse(
         client: YouTubeClient,
@@ -735,25 +862,23 @@ class InnerTube {
         setLogin: Boolean = false,
         formData: BrowseBody.FormData? = null,
     ) = withRetry {
-        // A signed-in reader needs a client that accepts cookie auth. Sending the session under a
-        // client that does not support login is the same as sending nothing: YouTube answers guest.
-        val effectiveClient =
-            if (setLogin || useLoginForBrowse) YouTubeClient.WEB else client
+        // A signed request keeps the client the caller asked for. WEB_REMIX and WEB both accept a
+        // login, and the signing below adds the cookie to either. Replacing the client with WEB was
+        // what emptied every music page for a signed-in reader: WEB answers with video renderers
+        // (shelfRenderer, videoRenderer), and the music pages only parse music ones.
         val signed = setLogin || useLoginForBrowse
-        // Signed browse is a web-client request and must go to the YouTube host, with the matching
-        // origin; the music host with a web client is the pairing YouTube refuses.
-        val url = if (signed) "${YouTubeClient.API_URL_YOUTUBE}browse" else "browse"
-        httpClient.post(url) {
-            ytClient(effectiveClient, setLogin = signed, apiUrl = if (signed) YouTubeClient.API_URL_YOUTUBE else null)
+        if (signed) ensureSessionScope()
+        httpClient.post("browse") {
+            ytClient(client, setLogin = signed)
             setBody(
                 BrowseBody(
                     context =
-                        effectiveClient.toContext(
+                        client.toContext(
                             locale,
                             visitorData,
                             // A channel id, or nothing. An account number here is what a music
-                            // client accepts; the WEB client refuses it and answers as a guest.
-                            if ((setLogin || useLoginForBrowse) && dataSyncId?.startsWith("UC") == true) dataSyncId else null,
+                            // client accepts; the video clients refuse it and answer as a guest.
+                            if (signed && dataSyncId?.startsWith("UC") == true) dataSyncId else null,
                         ),
                     browseId = browseId,
                     params = params,
@@ -820,6 +945,7 @@ class InnerTube {
     private fun HttpRequestBuilder.webYouTubeHeaders(
         client: YouTubeClient,
         visitor: String? = visitorData,
+        signed: Boolean = true,
     ) {
         headers {
             append("X-Goog-Api-Format-Version", "1")
@@ -829,6 +955,9 @@ class InnerTube {
             append("Referer", "https://www.youtube.com/")
             visitor?.let { append("X-Goog-Visitor-Id", it) }
         }
+        // The watch page is where the session shows: the like state, the account's own sidebar.
+        // A guest sends nothing here because there is no cookie to send.
+        if (signed) loginHeaders(YouTubeClient.ORIGIN_YOUTUBE)
         contentType(ContentType.Application.Json)
         userAgent(client.userAgent)
         parameter("prettyPrint", false)
@@ -942,7 +1071,9 @@ class InnerTube {
     ) = withRetry {
         val client = webClients.live(YouTubeClient.WEB)
         httpClient.post("https://www.youtube.com/youtubei/v1/next") {
-            webYouTubeHeaders(client, visitor = null)
+            // Unsigned on purpose, like the missing visitor id: a mix personalised for the account
+            // can leave out the video the mix is named after.
+            webYouTubeHeaders(client, visitor = null, signed = false)
             setBody(
                 NextBody(
                     context = client.toContext(locale, null, null),
