@@ -356,6 +356,21 @@ class InnerTube {
                         append(HttpHeaders.Origin, YouTubeClient.ORIGIN_YOUTUBE)
                         append("Referer", YouTubeClient.ORIGIN_YOUTUBE)
                         append(HttpHeaders.Cookie, "SOCS=CAE=")
+                    } else if (useLoginForBrowse && cookie != null) {
+                        // The web search endpoint has its own header block, so the session has to be
+                        // added here too or Search stays a guest while every other tab is signed in.
+                        append(HttpHeaders.Origin, YouTubeClient.ORIGIN_YOUTUBE)
+                        append("Referer", YouTubeClient.ORIGIN_YOUTUBE)
+                        append(HttpHeaders.Cookie, cookie!!)
+                        val sid =
+                            cookieMap["SAPISID"]
+                                ?: cookieMap["__Secure-3PAPISID"]
+                                ?: cookieMap["__Secure-1PAPISID"]
+                        if (sid != null) {
+                            val now = System.currentTimeMillis() / 1000
+                            append("Authorization", "SAPISIDHASH ${now}_${sha1("$now $sid ${YouTubeClient.ORIGIN_YOUTUBE}")}")
+                        }
+                        authUser?.let { append("X-Goog-AuthUser", it) }
                     } else {
                         append("X-Origin", YouTubeClient.ORIGIN_YOUTUBE)
                         append("Referer", YouTubeClient.REFERER_YOUTUBE)
