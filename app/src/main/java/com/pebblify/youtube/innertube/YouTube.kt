@@ -210,6 +210,9 @@ object YouTube {
     /** The account's own and saved playlists. */
     suspend fun accountPlaylistsFeed(): String = innerTube.accountPlaylistsFeed()
 
+    /** One playlist, by its PL id. */
+    suspend fun accountPlaylistFeed(playlistId: String): String = innerTube.accountPlaylistFeed(playlistId)
+
     /** The library page: watch later, liked, and the playlists beside them. */
     suspend fun accountLibraryFeed(): String = innerTube.accountLibraryFeed()
 

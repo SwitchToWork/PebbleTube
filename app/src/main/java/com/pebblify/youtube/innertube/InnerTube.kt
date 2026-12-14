@@ -1016,6 +1016,9 @@ class InnerTube {
     /** The account's own and saved playlists. */
     suspend fun accountPlaylistsFeed(): String = accountFeed("FEplaylist_aggregation")
 
+    /** One playlist, by its PL id, asked the way the account feed is asked. */
+    suspend fun accountPlaylistFeed(playlistId: String): String = accountFeed("VL$playlistId")
+
     /** The library page: watch later, liked, and the playlists beside them. */
     suspend fun accountLibraryFeed(): String = accountFeed("FElibrary")
 

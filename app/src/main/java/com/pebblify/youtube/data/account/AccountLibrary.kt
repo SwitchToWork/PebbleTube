@@ -33,8 +33,12 @@ class AccountLibrary
         private val subscriptionFeed: SubscriptionFeedRepository,
         private val viewHistory: ViewHistory,
         private val likedVideos: LikedVideosRepository,
+        private val playlists: com.pebblify.youtube.data.local.PlaylistRepository,
     ) {
         private val syncLock = Mutex()
+
+        /** Enough to cover a normal library without hammering the endpoint on every sync. */
+        private const val MAX_PLAYLISTS = 20
 
         /** One account page, kept for [PAGE_TTL_MS] so a screen that re-reads it does not refetch it. */
         private class CachedPage(
@@ -61,6 +65,7 @@ class AccountLibrary
                 try {
                     importChannels()
                     importUploads()
+                    importPlaylists()
                     if (System.currentTimeMillis() - libraryImportedAt > LIBRARY_IMPORT_INTERVAL_MS) {
                         val history = importHistory()
                         val likes = importLikes()
@@ -151,6 +156,42 @@ class AccountLibrary
             viewHistory.bulkSaveHistoryEntries(entries)
             Log.w(TAG, "imported ${entries.size} history entries")
             return entries.size
+        }
+
+        /**
+         * The account's own playlists, into the local playlists the Library screen reads.
+         *
+         * Asked as `VL<id>` through the account feed, not the music playlist endpoint: this is a
+         * YouTube fork, and the music page returns songs, not the videos a playlist holds.
+         */
+        suspend fun importPlaylists(): Int {
+            val body =
+                runCatching { YouTube.accountPlaylistsFeed() }.getOrElse { error ->
+                    Log.w(TAG, "FEplaylist_aggregation failed: ${error.javaClass.simpleName}: ${error.message}")
+                    return 0
+                }
+            val ids =
+                Regex("\"playlistId\"\\s*:\\s*\"(PL[\\w-]{10,})\"")
+                    .findAll(body)
+                    .map { it.groupValues[1] }
+                    .distinct()
+                    .take(MAX_PLAYLISTS)
+                    .toList()
+            if (ids.isEmpty()) {
+                Log.w(TAG, "FEplaylist_aggregation listed no playlists")
+                return 0
+            }
+            var imported = 0
+            for (id in ids) {
+                val videos =
+                    runCatching { accountFeedVideos(YouTube.accountPlaylistFeed(id)) }
+                        .onFailure { Log.w(TAG, "playlist $id failed: ${it.javaClass.simpleName}") }
+                        .getOrDefault(emptyList())
+                if (videos.isEmpty()) continue
+                imported += playlists.importIntoFixedList(id, videos)
+            }
+            Log.w(TAG, "imported $imported videos across ${ids.size} playlists")
+            return imported
         }
 
         /** The account's liked videos, into the local likes the Library screen reads. */
