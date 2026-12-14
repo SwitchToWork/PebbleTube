@@ -712,7 +712,8 @@ class InnerTube {
     private suspend fun accountFeed(browseId: String): String =
         httpClient
             .post("https://www.youtube.com/youtubei/v1/browse") {
-                ytClient(YouTubeClient.WEB, setLogin = true)
+                // The origin has to match the host, or YouTube answers 400 "Origin doesn't match Host".
+                ytClient(YouTubeClient.WEB, setLogin = true, apiUrl = YouTubeClient.API_URL_YOUTUBE)
                 setBody(
                     BrowseBody(
                         context = YouTubeClient.WEB.toContext(locale, visitorData, dataSyncId),
@@ -736,8 +737,12 @@ class InnerTube {
         // client that does not support login is the same as sending nothing: YouTube answers guest.
         val effectiveClient =
             if (setLogin || useLoginForBrowse) YouTubeClient.WEB else client
-        httpClient.post("browse") {
-            ytClient(effectiveClient, setLogin = setLogin || useLoginForBrowse)
+        val signed = setLogin || useLoginForBrowse
+        // Signed browse is a web-client request and must go to the YouTube host, with the matching
+        // origin; the music host with a web client is the pairing YouTube refuses.
+        val url = if (signed) "${YouTubeClient.API_URL_YOUTUBE}browse" else "browse"
+        httpClient.post(url) {
+            ytClient(effectiveClient, setLogin = signed, apiUrl = if (signed) YouTubeClient.API_URL_YOUTUBE else null)
             setBody(
                 BrowseBody(
                     context =
