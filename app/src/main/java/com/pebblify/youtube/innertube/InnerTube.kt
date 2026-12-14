@@ -427,11 +427,24 @@ class InnerTube {
         setLogin: Boolean = false,
         apiUrl: String? = null,
     ) {
+        val useMobileSite = url.host == "m.youtube.com" || apiUrl?.startsWith("https://m.youtube.com") == true
         val useMainSite =
-            (apiUrl != null && apiUrl != YouTubeClient.API_URL_YOUTUBE_MUSIC) ||
-                url.host == "www.youtube.com"
-        val origin = if (useMainSite) YouTubeClient.ORIGIN_YOUTUBE else YouTubeClient.ORIGIN_YOUTUBE_MUSIC
-        val referer = if (useMainSite) YouTubeClient.REFERER_YOUTUBE else YouTubeClient.REFERER_YOUTUBE_MUSIC
+            !useMobileSite && (
+                (apiUrl != null && apiUrl != YouTubeClient.API_URL_YOUTUBE_MUSIC) ||
+                    url.host == "www.youtube.com"
+            )
+        val origin =
+            when {
+                useMobileSite -> "https://m.youtube.com"
+                useMainSite -> YouTubeClient.ORIGIN_YOUTUBE
+                else -> YouTubeClient.ORIGIN_YOUTUBE_MUSIC
+            }
+        val referer =
+            when {
+                useMobileSite -> "https://m.youtube.com/"
+                useMainSite -> YouTubeClient.REFERER_YOUTUBE
+                else -> YouTubeClient.REFERER_YOUTUBE_MUSIC
+            }
         contentType(ContentType.Application.Json)
         headers {
             append("X-Goog-Api-Format-Version", "1")
@@ -482,17 +495,29 @@ class InnerTube {
      */
     suspend fun accountMenuWeb(): io.ktor.client.statement.HttpResponse {
         ensureSessionScope()
-        val effective = accountClientVersion?.let { YouTubeClient.WEB.copy(clientVersion = it) } ?: YouTubeClient.WEB
-        return httpClient.post("https://www.youtube.com/youtubei/v1/account/account_menu") {
+        val webClient = accountClientVersion?.let { YouTubeClient.WEB.copy(clientVersion = it) } ?: YouTubeClient.WEB
+        val webResp = postAccountMenuHost("https://www.youtube.com", YouTubeClient.API_URL_YOUTUBE, webClient)
+        if (webResp.status.isSuccess()) return webResp
+        val mobileClient = accountClientVersion?.let { YouTubeClient.MWEB.copy(clientVersion = it) } ?: YouTubeClient.MWEB
+        val mobileResp = postAccountMenuHost("https://m.youtube.com", "https://m.youtube.com/youtubei/v1/", mobileClient)
+        return if (mobileResp.status.isSuccess()) mobileResp else webResp
+    }
+
+    private suspend fun postAccountMenuHost(
+        hostOrigin: String,
+        apiUrl: String,
+        client: YouTubeClient,
+    ): io.ktor.client.statement.HttpResponse =
+        httpClient.post("$hostOrigin/youtubei/v1/account/account_menu") {
             expectSuccess = false
-            ytClient(effective, setLogin = true, apiUrl = YouTubeClient.API_URL_YOUTUBE)
+            ytClient(client, setLogin = true, apiUrl = apiUrl)
             accountVisitorData?.let { headers.remove("X-Goog-Visitor-Id"); header("X-Goog-Visitor-Id", it) }
             header("X-Youtube-Bootstrap-Logged-In", "true")
             val cleanSyncId = dataSyncId?.substringBefore("||")?.trim()?.ifEmpty { null }
             val brandOrChannel = pageId?.takeIf { it.isNotBlank() } ?: cleanSyncId?.takeIf { it.startsWith("UC") || it.all(Char::isDigit) }
             setBody(
                 AccountMenuBody(
-                    (if (brandOrChannel != null) effective.copy(loginSupported = true) else effective).toContext(
+                    (if (brandOrChannel != null) client.copy(loginSupported = true) else client).toContext(
                         locale,
                         accountVisitorData ?: visitorData,
                         brandOrChannel,
@@ -502,7 +527,6 @@ class InnerTube {
             parameter("prettyPrint", false)
             accountApiKey?.let { parameter("key", it) }
         }
-    }
 
     suspend fun accountSwitcher(): String = accountMenuWeb().bodyAsText()
 

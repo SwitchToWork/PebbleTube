@@ -69,14 +69,15 @@ fun sha1(str: String): String = MessageDigest.getInstance("SHA-1").digest(str.to
 
 fun parseCookieString(cookie: String): Map<String, String> =
     cookie
-        .split("; ")
-        .filter { it.isNotEmpty() }
-        .mapNotNull { part ->
+        .split(';')
+        .mapNotNull { raw ->
+            val part = raw.trim()
+            if (part.isEmpty()) return@mapNotNull null
             val splitIndex = part.indexOf('=')
-            if (splitIndex == -1) {
+            if (splitIndex <= 0) {
                 null
             } else {
-                part.substring(0, splitIndex) to part.substring(splitIndex + 1)
+                part.substring(0, splitIndex).trim() to part.substring(splitIndex + 1).trim()
             }
         }.toMap()
 

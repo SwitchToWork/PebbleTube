@@ -2683,11 +2683,29 @@ object YouTube {
                     it.menuRenderer()?.header?.activeAccountHeaderRenderer?.toAccountInfo()
                 }
 
+            var webDiag: String? = null
             if (!innerTube.cookie.isNullOrBlank()) {
-                val webInfo = runCatching { parseMenu(innerTube.accountMenuWeb().body()) }.getOrNull()
-                if (webInfo != null) return@runCatching webInfo
+                val webAttempt =
+                    runCatching {
+                        val resp = innerTube.accountMenuWeb()
+                        val bodyText = resp.body<String>()
+                        val parsed = kotlinx.serialization.json.Json { ignoreUnknownKeys = true; explicitNulls = false }
+                            .decodeFromString<AccountMenuResponse>(bodyText)
+                        parseMenu(parsed) ?: run {
+                            webDiag = "web ${resp.status.value} (empty header): ${bodyText.take(250)}"
+                            null
+                        }
+                    }.onFailure { err ->
+                        webDiag = "web error: ${err.message}"
+                    }.getOrNull()
+                if (webAttempt != null) return@runCatching webAttempt
             }
-            parseMenu(innerTube.accountMenu(currentMusicClient()).body())!!
+            runCatching {
+                parseMenu(innerTube.accountMenu(currentMusicClient()).body())!!
+            }.getOrElse { musicErr ->
+                val detail = listOfNotNull(webDiag, musicErr.message).joinToString(" | ")
+                throw IllegalStateException(detail.ifBlank { "account_menu failed" }, musicErr)
+            }
         }
 
     suspend fun getMediaInfo(videoId: String): Result<MediaInfo> =
