@@ -697,6 +697,31 @@ class InnerTube {
         }
     }
 
+    /**
+     * The account's own home feed. `FEwhat_to_watch` is the id the web client asks for; without it
+     * the response is the generic shelf, signed in or not.
+     */
+    suspend fun accountHomeFeed(): String = accountFeed("FEwhat_to_watch")
+
+    /** The account's subscription videos. */
+    suspend fun accountSubscriptionsFeed(): String = accountFeed("FEsubscriptions")
+
+    /** The channels the account subscribes to. */
+    suspend fun accountChannelsFeed(): String = accountFeed("FEchannels")
+
+    private suspend fun accountFeed(browseId: String): String =
+        httpClient
+            .post("https://www.youtube.com/youtubei/v1/browse") {
+                ytClient(YouTubeClient.WEB, setLogin = true)
+                setBody(
+                    BrowseBody(
+                        context = YouTubeClient.WEB.toContext(locale, visitorData, dataSyncId),
+                        browseId = browseId,
+                    ),
+                )
+                parameter("prettyPrint", false)
+            }.body<String>()
+
     suspend fun browse(
         client: YouTubeClient,
         browseId: String? = null,
