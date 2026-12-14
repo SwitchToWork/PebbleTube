@@ -173,6 +173,7 @@ class AccountLibrary
                     Log.w(TAG, "FEplaylist_aggregation failed: ${error.javaClass.simpleName}: ${error.message}")
                     return 0
                 }
+            Log.w(TAG, "playlists page: ${body.length} chars")
             val titles = playlistTitles(body)
             val ids = titles.keys.toList().take(maxPlaylists)
             if (ids.isEmpty()) {
@@ -219,7 +220,7 @@ class AccountLibrary
          * shorts list uses — so the title has to come off the same page as the id.
          */
         private fun playlistTitles(body: String): Map<String, String> {
-            val ids = Regex("\"playlistId\"\\s*:\\s*\"(PL[\\w-]{10,})\"").findAll(body).toList()
+            val ids = Regex("\"(PL[A-Za-z0-9_-]{10,})\"").findAll(body).toList()
             val titlePattern =
                 Regex("\"title\"\\s*:\\s*\\{[^}]*?\"(?:simpleText|content)\"\\s*:\\s*\"([^\"]{1,80})\"")
             val result = LinkedHashMap<String, String>()
