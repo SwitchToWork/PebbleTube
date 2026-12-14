@@ -98,7 +98,13 @@ class YoutubeLoginViewModel
             viewModelScope.launch {
                 val body =
                     runCatching { com.pebblify.youtube.innertube.YouTube.accountChannelsFeed() }
-                        .getOrElse { return@launch }
+                        .getOrElse { error ->
+                            android.util.Log.w(
+                                "PebbleAuth",
+                                "FEchannels failed: ${error.javaClass.simpleName}: ${error.message}",
+                            )
+                            return@launch
+                        }
                 android.util.Log.w("PebbleAuth", "FEchannels returned ${body.length} chars")
                 val channels = parseSubscribedChannels(body)
                 if (channels.isEmpty()) {
