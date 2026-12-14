@@ -14,6 +14,7 @@ import com.pebblify.youtube.data.shorts.ShortsContentFilter
 import com.pebblify.youtube.data.stats.RecapPeriod
 import com.pebblify.youtube.data.stats.RecapReadiness
 import com.pebblify.youtube.data.video.VideoDownloadManager
+import com.pebblify.youtube.utils.PerformanceDispatcher
 import com.pebblify.youtube.ui.components.library.LIBRARY_SHELF_ITEM_LIMIT
 import com.pebblify.youtube.ui.components.library.LibraryMediaItem
 import com.pebblify.youtube.ui.components.library.LibrarySection
@@ -70,6 +71,7 @@ class LibraryViewModel
         playerPreferences: PlayerPreferences,
         private val recapReadiness: RecapReadiness,
         notesRepository: NotesRepository,
+        private val accountLibrary: com.pebblify.youtube.data.account.AccountLibrary,
     ) : ViewModel() {
         private val sharing = SharingStarted.WhileSubscribed(stopTimeoutMillis = 5_000L)
 
@@ -86,6 +88,10 @@ class LibraryViewModel
 
         init {
             viewModelScope.launch { _recapReady.value = runCatching { recapReadiness.readyPeriod() }.getOrNull() }
+            // Signed in, the account's own likes are copied in before this screen is read.
+            if (accountLibrary.hasSession()) {
+                viewModelScope.launch(PerformanceDispatcher.networkIO) { accountLibrary.sync() }
+            }
         }
 
         /** The waiting recap was opened or dismissed; it is not offered again. */

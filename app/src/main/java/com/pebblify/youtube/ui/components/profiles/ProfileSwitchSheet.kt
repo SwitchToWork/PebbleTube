@@ -139,8 +139,21 @@ internal fun ProfileSwitchSheet(
         )
         // The account, in the place Pebblify puts it: the sheet you switch profiles from.
         val accountViewModel: YoutubeLoginViewModel = hiltViewModel()
+        val accountSignedIn by accountViewModel.signedIn.collectAsStateWithLifecycle()
         val accountLine by accountViewModel.diagnostics.collectAsStateWithLifecycle()
-        if (accountLine.isNotBlank()) {
+        val accountInfo by accountViewModel.accountInfo.collectAsStateWithLifecycle()
+        LaunchedEffect(accountSignedIn) {
+            if (accountSignedIn) accountViewModel.loadChannels()
+        }
+        if (accountLine.isNotBlank() || accountInfo != null) {
+            val accountTitle =
+                accountInfo?.let { info ->
+                    listOfNotNull(
+                        info.name.takeIf { it.isNotBlank() },
+                        info.channelHandle?.takeIf { it.isNotBlank() },
+                    ).joinToString(" · ")
+                }?.takeIf { it.isNotBlank() } ?: stringResource(R.string.account_use)
+            val accountSubtitle = accountInfo?.email?.takeIf { it.isNotBlank() } ?: accountLine
             Spacer(Modifier.height(GroupSpacing))
             QuickActionsGroup(
                 title = null,
@@ -148,8 +161,8 @@ internal fun ProfileSwitchSheet(
                     listOf(
                         QuickActionRow("account.use") { shape ->
                             PebbleTubeNavRow(
-                                title = stringResource(R.string.account_use),
-                                supportingText = accountLine,
+                                title = accountTitle,
+                                supportingText = accountSubtitle,
                                 onClick = {
                                     accountViewModel.applyStoredSession()
                                     sheet.close()

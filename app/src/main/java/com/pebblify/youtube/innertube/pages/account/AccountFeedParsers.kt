@@ -19,7 +19,7 @@ private val VIDEO_RENDERERS =
     listOf("videoRenderer", "gridVideoRenderer", "lockupViewModel", "shortsLockupViewModel", "reelItemRenderer")
 
 /** The renderers a channel row arrives under on FEchannels. */
-private val CHANNEL_RENDERERS = listOf("channelRenderer", "gridChannelRenderer", "lockupViewModel")
+private val CHANNEL_RENDERERS = listOf("channelRenderer", "gridChannelRenderer", "compactChannelRenderer", "lockupViewModel")
 
 /**
  * Every video on a page YouTube answers for the signed-in account — FEsubscriptions,
@@ -34,7 +34,6 @@ internal fun accountFeedVideos(body: String): List<Video> =
         .mapNotNull { node -> node.firstItem(VIDEO_RENDERERS)?.videoOrNull() }
         .filter { it.id.isNotBlank() }
         .distinctBy { it.id }
-        .toList()
 
 /**
  * The channels a signed-in FEchannels page lists, with the names and avatars the page reports.
@@ -45,9 +44,7 @@ internal fun accountFeedChannels(body: String): List<ChannelSubscription> =
     accountFeedNodes(body)
         .mapNotNull { node -> (node.firstItem(CHANNEL_RENDERERS) as? FeedItem.RelatedChannelItem)?.channel }
         .filter { it.id.isNotBlank() }
-        .toList()
         .distinctBy { it.id }
-        .toList()
         .map { channel ->
             ChannelSubscription(
                 channelId = channel.id,

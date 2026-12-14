@@ -3,8 +3,9 @@ package com.pebblify.youtube.innertube
 /**
  * One channel a login carries.
  *
- * [pageId] is the brand channel; it is null for the account's own channel, which is exactly the
- * distinction `X-Goog-PageId` needs. [dataSyncId] is the account id sent as `onBehalfOfUser`.
+ * [pageId] is the brand channel (numeric delegated page ID); it is null for the account's own
+ * channel, which is exactly the distinction `X-Goog-PageId` needs. [dataSyncId] is the channel/
+ * account id sent as `onBehalfOfUser`.
  */
 data class AccountChannel(
     val name: String,
@@ -14,24 +15,31 @@ data class AccountChannel(
 )
 
 /**
- * Reads the channels out of YouTube's account-switcher response.
+ * Reads the channels out of YouTube's account-menu / account-switcher response.
  *
  * Deliberately tolerant rather than path-based: the switcher's JSON has moved twice and a strict
- * walk breaks silently on the third move. The ids it needs have a shape of their own — `UC` and 22
- * characters — so they are found by shape, and the name nearest each one is taken with it.
+ * walk breaks silently on the third move.
  */
 internal fun parseAccountChannels(body: String): List<AccountChannel> {
-    val channelIds = Regex("\"(?:pageId|externalChannelId|browseId)\"\\s*:\\s*\"(UC[\\w-]{22})\"")
-        .findAll(body)
-        .map { it.groupValues[1] }
-        .distinct()
-        .toList()
+    val channelIds =
+        Regex("\"(?:externalChannelId|browseId)\"\\s*:\\s*\"(UC[\\w-]{22})\"")
+            .findAll(body)
+            .map { it.groupValues[1] }
+            .distinct()
+            .toList()
     if (channelIds.isEmpty()) return emptyList()
 
-    val names = Regex("\"accountName\"\\s*:\\s*\\{[^}]*\"(?:simpleText|content)\"\\s*:\\s*\"([^\"]{1,80})\"")
-        .findAll(body)
-        .map { it.groupValues[1] }
-        .toList()
+    val names =
+        Regex("\"accountName\"\\s*:\\s*\\{[^}]*\"(?:simpleText|content)\"\\s*:\\s*\"([^\"]{1,80})\"")
+            .findAll(body)
+            .map { it.groupValues[1] }
+            .toList()
+
+    val pageIds =
+        Regex("\"pageId\"\\s*:\\s*\"(\\d+)\"")
+            .findAll(body)
+            .map { it.groupValues[1] }
+            .toList()
 
     val selectedId =
         Regex("\"isSelected\"\\s*:\\s*true[\\s\\S]{0,400}?\"(UC[\\w-]{22})\"")
@@ -42,9 +50,9 @@ internal fun parseAccountChannels(body: String): List<AccountChannel> {
     return channelIds.mapIndexed { index, id ->
         AccountChannel(
             name = names.getOrNull(index) ?: id,
-            pageId = id,
+            pageId = pageIds.getOrNull(index),
             dataSyncId = id,
-            selected = id == selectedId,
+            selected = id == selectedId || (selectedId == null && index == 0),
         )
     }
 }

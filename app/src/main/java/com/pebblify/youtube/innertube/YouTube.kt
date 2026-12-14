@@ -213,6 +213,12 @@ object YouTube {
     /** The account's subscription videos. */
     suspend fun accountSubscriptionsFeed(): String = innerTube.accountSubscriptionsFeed()
 
+    /** The account's watch history. */
+    suspend fun accountHistoryFeed(): String = innerTube.accountHistoryFeed()
+
+    /** The account's liked videos. */
+    suspend fun accountLikedVideosFeed(): String = innerTube.accountLikedVideosFeed()
+
     var cookie: String?
         get() = innerTube.cookie
         set(value) {
@@ -2672,14 +2678,16 @@ object YouTube {
 
     suspend fun accountInfo(): Result<AccountInfo> =
         runCatching {
-            innerTube
-                .accountMenu(currentMusicClient())
-                .body<AccountMenuResponse>()
-                .actions[0]
-                .openPopupAction.popup.multiPageMenuRenderer
-                .header
-                ?.activeAccountHeaderRenderer
-                ?.toAccountInfo()!!
+            fun parseMenu(resp: AccountMenuResponse): AccountInfo? =
+                resp.actions.firstNotNullOfOrNull {
+                    it.menuRenderer()?.header?.activeAccountHeaderRenderer?.toAccountInfo()
+                }
+
+            if (!innerTube.cookie.isNullOrBlank()) {
+                val webInfo = runCatching { parseMenu(innerTube.accountMenuWeb().body()) }.getOrNull()
+                if (webInfo != null) return@runCatching webInfo
+            }
+            parseMenu(innerTube.accountMenu(currentMusicClient()).body())!!
         }
 
     suspend fun getMediaInfo(videoId: String): Result<MediaInfo> =

@@ -32,6 +32,7 @@ class HistoryViewModelTest {
     private val youTubeRepository: YouTubeRepository = mockk(relaxed = true)
     private val videoDao: VideoDao = mockk(relaxed = true)
     private val watchHistoryDao: WatchHistoryDao = mockk(relaxed = true)
+    private val accountLibrary: com.pebblify.youtube.data.account.AccountLibrary = mockk(relaxed = true)
 
     @Before
     fun setUp() {
@@ -72,6 +73,7 @@ class HistoryViewModelTest {
                     ShortsContentFilter(flowOf(true)),
                     ShortsQueueHandoff(),
                     HiddenContentStore(CoroutineScope(Dispatchers.Unconfined)),
+                    accountLibrary,
                 )
             testDispatcher.scheduler.advanceUntilIdle()
 
@@ -95,6 +97,7 @@ class HistoryViewModelTest {
                     ShortsContentFilter(flowOf(true)),
                     ShortsQueueHandoff(),
                     HiddenContentStore(CoroutineScope(Dispatchers.Unconfined)),
+                    accountLibrary,
                 )
             viewModel.clearHistory()
             testDispatcher.scheduler.advanceUntilIdle()
@@ -116,6 +119,7 @@ class HistoryViewModelTest {
                     ShortsContentFilter(flowOf(true)),
                     ShortsQueueHandoff(),
                     HiddenContentStore(CoroutineScope(Dispatchers.Unconfined)),
+                    accountLibrary,
                 )
             viewModel.removeFromHistory("vid_123")
             testDispatcher.scheduler.advanceUntilIdle()

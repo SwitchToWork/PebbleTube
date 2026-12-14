@@ -87,8 +87,10 @@ class SubscriptionsViewModel
             hasStarted = true
 
             // Signed in, the account's own channels and uploads fill this screen: the list from
-            // FEchannels and the rows from FEsubscriptions. Signed out, sync() returns at once.
-            viewModelScope.launch(PerformanceDispatcher.networkIO) { accountLibrary.sync() }
+            // FEchannels and the rows from FEsubscriptions.
+            if (accountLibrary.hasSession()) {
+                viewModelScope.launch(PerformanceDispatcher.networkIO) { accountLibrary.sync() }
+            }
 
             val subscriptions =
                 subscriptionRepository

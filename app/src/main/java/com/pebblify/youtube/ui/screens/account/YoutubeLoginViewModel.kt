@@ -4,16 +4,17 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.pebblify.youtube.data.local.PlayerPreferences
 import com.pebblify.youtube.data.profile.ActiveProfile
-import dagger.hilt.android.lifecycle.HiltViewModel
 import com.pebblify.youtube.innertube.AccountChannel
 import com.pebblify.youtube.innertube.YouTube
+import com.pebblify.youtube.innertube.models.AccountInfo
 import com.pebblify.youtube.innertube.parseAccountChannels
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -29,11 +30,14 @@ class YoutubeLoginViewModel
         private val homeFeedCache: com.pebblify.youtube.data.local.HomeFeedCacheRepository,
         @dagger.hilt.android.qualifiers.ApplicationContext private val appContext: android.content.Context,
     ) : ViewModel() {
-        /** True once a session with a SAPISID in it is stored. */
+        /** True once a session with a signing secret (or access token) is stored. */
         val signedIn: StateFlow<Boolean> =
-            preferences.youtubeSessionCookie
-                .map { YoutubeSession.isSignedIn(it) }
-                .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+            combine(
+                preferences.youtubeSessionCookie,
+                preferences.youtubeAccessToken,
+            ) { cookie, token ->
+                YoutubeSession.isSignedIn(cookie) || token.isNotBlank()
+            }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
 
         /**
          * What is actually stored, in one line. Without it, "signed in but no data" is a guess:
@@ -45,23 +49,27 @@ class YoutubeLoginViewModel
                 preferences.youtubeDataSyncId,
                 preferences.youtubeAuthUser,
             ) { cookie, dataSyncId, authUser ->
-                val hasSapisid = "SAPISID" in cookie
+                val hasSapisid = hasApiSid(cookie)
                 val channel = dataSyncId.substringBefore("||").ifBlank { "none" }
-                val clientCookie = com.pebblify.youtube.innertube.YouTube.cookie
-                val browse = com.pebblify.youtube.innertube.YouTube.useLoginForBrowse
+                val clientCookie = YouTube.cookie
+                val browse = YouTube.useLoginForBrowse
                 "cookie ${cookie.length} chars · SAPISID ${if (hasSapisid) "yes" else "no"} · " +
                     "channel $channel · u/${authUser} · " +
-                    // What the client actually holds right now, so the answer does not depend on
-                    // catching a log line inside the report's window.
                     "client=${clientCookie?.length ?: 0} browse=$browse"
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), "")
+
+        private val _accountInfo = MutableStateFlow<AccountInfo?>(null)
+        val accountInfo: StateFlow<AccountInfo?> = _accountInfo.asStateFlow()
+
+        private val _statusMessage = MutableStateFlow<String?>(null)
+        val statusMessage: StateFlow<String?> = _statusMessage.asStateFlow()
+
+        private val importScope =
+            kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.IO)
 
         init {
             // Apply whatever was saved last run before the first request goes out.
             viewModelScope.launch {
-                // A profile that carries a session wins: after a switch, the global store still holds
-                // the previous profile's account, and applying that would sign the new profile in as
-                // the wrong one.
                 val profileSession =
                     runCatching {
                         val running = ActiveProfile.get(appContext)
@@ -72,34 +80,41 @@ class YoutubeLoginViewModel
                         cookie = profileSession.youtubeCookie,
                         dataSyncId = profileSession.youtubeDataSyncId,
                         authUser = profileSession.youtubeAuthUser.ifBlank { "0" },
+                        pageId = profileSession.youtubePageId,
                     )
+                    importAccountSubscriptions(force = false)
+                    loadChannels()
                     return@launch
                 }
 
+                val accessToken = preferences.youtubeAccessToken.first()
                 combine(
                     preferences.youtubeSessionCookie,
                     preferences.youtubeDataSyncId,
                     preferences.youtubeAuthUser,
                 ) { cookie, dataSyncId, authUser -> Triple(cookie, dataSyncId, authUser) }
                     .collect { (cookie, dataSyncId, authUser) ->
-                        YoutubeSession.apply(cookie, dataSyncId, authUser)
-                        importAccountSubscriptions()
+                        val effectiveToken = if (cookie.isBlank()) accessToken else ""
+                        YoutubeSession.apply(
+                            cookie = cookie,
+                            dataSyncId = dataSyncId,
+                            authUser = authUser,
+                            accessToken = effectiveToken,
+                        )
+                        if (YoutubeSession.isSignedIn(cookie) || effectiveToken.isNotBlank()) {
+                            importAccountSubscriptions(force = false)
+                            loadChannels()
+                        } else {
+                            _accountInfo.value = null
+                            _channels.value = emptyList()
+                        }
                     }
             }
         }
 
-        /**
-         * Brings the account's channels into the local store.
-         *
-         * The subscription tab is built from per-channel RSS, so it can only show channels the app
-         * knows about. Signing in is the moment to learn them: FEchannels is the account's own list.
-         */
-        private val importScope =
-            kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.IO)
-
-        fun importAccountSubscriptions() {
+        fun importAccountSubscriptions(force: Boolean = false) {
             importScope.launch {
-                val synced = accountLibrary.sync()
+                val synced = accountLibrary.sync(force = force)
                 android.util.Log.w("PebbleAuth", "account sync: channels and uploads imported=$synced")
             }
         }
@@ -107,11 +122,15 @@ class YoutubeLoginViewModel
         /** Applies the stored session again — what the profile sheet's button does. */
         fun applyStoredSession() {
             viewModelScope.launch {
+                val cookie = preferences.youtubeSessionCookie.first()
+                val token = preferences.youtubeAccessToken.first()
                 YoutubeSession.apply(
-                    cookie = preferences.youtubeSessionCookie.first(),
+                    cookie = cookie,
                     dataSyncId = preferences.youtubeDataSyncId.first(),
                     authUser = preferences.youtubeAuthUser.first(),
+                    accessToken = if (cookie.isBlank()) token else "",
                 )
+                importAccountSubscriptions(force = true)
             }
         }
 
@@ -120,23 +139,51 @@ class YoutubeLoginViewModel
         val channels: StateFlow<List<AccountChannel>> = _channels.asStateFlow()
 
         fun loadChannels() {
-            viewModelScope.launch {
+            if (!accountLibrary.hasSession()) return
+            viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+                YouTube.accountInfo()
+                    .onSuccess { info ->
+                        _accountInfo.value = info
+                        _statusMessage.value = null
+                    }
+                    .onFailure { err ->
+                        android.util.Log.w("PebbleAuth", "accountInfo failed: ${err.message}")
+                        _statusMessage.value = "Account info error: ${err.message ?: err::class.simpleName}"
+                    }
                 runCatching { parseAccountChannels(YouTube.accountSwitcher()) }
                     .onSuccess { _channels.value = it }
+                    .onFailure { err -> android.util.Log.w("PebbleAuth", "accountSwitcher failed: ${err.message}") }
             }
         }
 
         /** Acts as [channel] from here on, and remembers the choice. */
         fun selectChannel(channel: AccountChannel) {
             viewModelScope.launch {
-                preferences.setYoutubeDataSyncId(channel.dataSyncId.orEmpty())
+                val cookie = preferences.youtubeSessionCookie.first()
+                val authUser = preferences.youtubeAuthUser.first()
+                val dataSyncId = channel.dataSyncId.orEmpty()
+                val pageId = channel.pageId.orEmpty()
+                preferences.setYoutubeDataSyncId(dataSyncId)
                 YoutubeSession.apply(
-                    cookie = preferences.youtubeSessionCookie.first(),
-                    dataSyncId = channel.dataSyncId.orEmpty(),
-                    authUser = preferences.youtubeAuthUser.first(),
+                    cookie = cookie,
+                    dataSyncId = dataSyncId,
+                    authUser = authUser,
+                    pageId = pageId,
                 )
-                YouTube.pageId = channel.pageId
-                _channels.value = _channels.value.map { it.copy(selected = it.pageId == channel.pageId) }
+                runCatching {
+                    val running = ActiveProfile.get(appContext)
+                    ActiveProfile.registry(appContext).setYoutubeSession(
+                        id = running.id,
+                        cookie = cookie,
+                        dataSyncId = dataSyncId,
+                        authUser = authUser,
+                        pageId = pageId,
+                    )
+                }
+                _channels.value = _channels.value.map { it.copy(selected = it.dataSyncId == channel.dataSyncId) }
+                runCatching { homeFeedCache.clearAll() }
+                importAccountSubscriptions(force = true)
+                loadChannels()
             }
         }
 
@@ -146,37 +193,38 @@ class YoutubeLoginViewModel
             authUser: String = "0",
             clientVersion: String = "",
             visitorData: String = "",
+            pageId: String = "",
+            onSaved: () -> Unit = {},
         ) {
-            viewModelScope.launch {
-                preferences.setYoutubeSessionCookie(cookie)
-                preferences.setYoutubeDataSyncId(dataSyncId)
-                preferences.setYoutubeAuthUser(authUser)
-                // Applied right here, not on the next launch: signing in should start using the
-                // account at once, without the reader having to pick it again from the sheet.
+            importScope.launch {
+                // Do not override YouTube.clientVersionOverride globally with WebView's clientVersion:
+                // Android WebView often lands on m.youtube.com (MWEB), whose version breaks WEB/WEB_REMIX.
+                YouTube.clientVersionOverride = null
+                YouTube.visitorData = visitorData.ifBlank { null }
                 YoutubeSession.apply(
                     cookie = cookie,
                     dataSyncId = dataSyncId,
                     authUser = authUser,
                     accessToken = "",
+                    pageId = pageId,
                 )
-                // The feed on screen was fetched as a guest. Clearing it is what makes the app ask
-                // again — with the session this time — instead of showing the cached guest response.
-                runCatching { homeFeedCache.clearAll() }
-                importAccountSubscriptions()
-                com.pebblify.youtube.innertube.YouTube.clientVersionOverride = clientVersion.ifBlank { null }
-                // The page's own visitor id, bound to this session: better than an anonymous one.
-                com.pebblify.youtube.innertube.YouTube.visitorData = visitorData.ifBlank { null }
-                // And onto the profile running right now, so the account belongs to it rather than
-                // to the app — which is what lets the sheet switch between accounts later.
+                preferences.setYoutubeSessionCookie(cookie)
+                preferences.setYoutubeDataSyncId(dataSyncId)
+                preferences.setYoutubeAuthUser(authUser)
                 runCatching {
-                    val context = appContext ?: return@runCatching
-                    val running = ActiveProfile.get(context)
-                    ActiveProfile.registry(context).setYoutubeSession(
+                    val running = ActiveProfile.get(appContext)
+                    ActiveProfile.registry(appContext).setYoutubeSession(
                         id = running.id,
                         cookie = cookie,
                         dataSyncId = dataSyncId,
                         authUser = authUser,
+                        pageId = pageId,
                     )
+                }
+                runCatching { homeFeedCache.clearAll() }
+                importAccountSubscriptions(force = true)
+                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
+                    onSaved()
                 }
             }
         }
@@ -186,8 +234,7 @@ class YoutubeLoginViewModel
                 preferences.setYoutubeSessionCookie("")
                 preferences.setYoutubeDataSyncId("")
                 preferences.setYoutubeAuthUser("0")
-                // The profile's own copy too: it is what start-up restores, so leaving it in place
-                // would sign the reader back in on the next launch.
+                preferences.setYoutubeAccessToken("")
                 runCatching {
                     val running = ActiveProfile.get(appContext)
                     ActiveProfile.registry(appContext).setYoutubeSession(
@@ -195,10 +242,12 @@ class YoutubeLoginViewModel
                         cookie = "",
                         dataSyncId = "",
                         authUser = "",
+                        pageId = "",
                     )
                 }
+                _accountInfo.value = null
+                _channels.value = emptyList()
                 YoutubeSession.apply("")
             }
         }
     }
-

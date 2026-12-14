@@ -339,14 +339,18 @@ class PebbleApplication :
                 cookie = profileSession.youtubeCookie,
                 dataSyncId = profileSession.youtubeDataSyncId,
                 authUser = profileSession.youtubeAuthUser.ifBlank { "0" },
+                pageId = profileSession.youtubePageId,
             )
             Log.d(TAG, "restored the profile's YouTube session")
         } else {
             runCatching {
+                val cookie = preferences.youtubeSessionCookie.first()
+                val token = if (cookie.isBlank()) preferences.youtubeAccessToken.first() else ""
                 YoutubeSession.apply(
-                    cookie = preferences.youtubeSessionCookie.first(),
+                    cookie = cookie,
                     dataSyncId = preferences.youtubeDataSyncId.first(),
                     authUser = preferences.youtubeAuthUser.first(),
+                    accessToken = token,
                 )
             }.onFailure { Log.w(TAG, "could not restore the YouTube session: ${it.message}") }
         }

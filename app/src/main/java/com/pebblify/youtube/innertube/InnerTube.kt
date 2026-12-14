@@ -61,6 +61,12 @@ private val CONFIG_SESSION_INDEX = Regex("\"SESSION_INDEX\"\\s*:\\s*\"?(\\d+)")
 private val CONFIG_DELEGATED_SESSION_ID = Regex("\"DELEGATED_SESSION_ID\"\\s*:\\s*\"([^\"]+)\"")
 private val CONFIG_CHANNEL_ID = Regex("\"CHANNEL_ID\"\\s*:\\s*\"([^\"]+)\"")
 
+// The web client's own numbers. An authenticated session belongs to the client the cookie was made
+// for: YouTube answers a version it did not hand out with the guest page, however good the cookie.
+private val CONFIG_CLIENT_VERSION = Regex("\"INNERTUBE_CLIENT_VERSION\"\\s*:\\s*\"([^\"]+)\"")
+private val CONFIG_API_KEY = Regex("\"INNERTUBE_API_KEY\"\\s*:\\s*\"([^\"]+)\"")
+private val CONFIG_VISITOR_DATA = Regex("\"VISITOR_DATA\"\\s*:\\s*\"([^\"]+)\"")
+
 /**
  * Provide access to InnerTube endpoints.
  * For making HTTP requests, not parsing response.
@@ -151,7 +157,20 @@ class InnerTube {
         val authUser: String,
         val pageId: String?,
         val channelId: String?,
+        val clientVersion: String? = null,
+        val apiKey: String? = null,
+        val visitorData: String? = null,
     )
+
+    /** The web client the session was made for, as the account pages must ask it. */
+    @Volatile
+    private var accountClientVersion: String? = null
+
+    @Volatile
+    private var accountApiKey: String? = null
+
+    @Volatile
+    private var accountVisitorData: String? = null
 
     /**
      * Reads the session's identity, once per cookie, before a signed request goes out.
@@ -189,6 +208,11 @@ class InnerTube {
             }
             if (pageId.isNullOrBlank()) pageId = scope.pageId
             if (unreadLogin) dataSyncId = scope.pageId ?: scope.channelId
+            // The client version, key and visitor the page reported: the account pages ask with
+            // those, so their answers can never depend on a version this app made up.
+            accountClientVersion = scope.clientVersion
+            accountApiKey = scope.apiKey
+            accountVisitorData = scope.visitorData
             Log.w(
                 "PebbleAuth",
                 "scope: authUser=$authUser page=${pageId ?: "none"} " +
@@ -199,25 +223,45 @@ class InnerTube {
 
     /** The homepage's `ytcfg`, fetched with the session, for its identity values. */
     private suspend fun fetchSessionScope(session: String): SessionScope {
+        val webScope = fetchSessionScopeFrom(session, YouTubeClient.ORIGIN_YOUTUBE, YouTubeClient.USER_AGENT_WEB)
+        if (webScope.loggedIn) return webScope
+        val mobileScope =
+            runCatching {
+                fetchSessionScopeFrom(session, "https://m.youtube.com", YouTubeClient.USER_AGENT_MWEB)
+            }.getOrNull()
+        return if (mobileScope?.loggedIn == true) mobileScope else webScope
+    }
+
+    private suspend fun fetchSessionScopeFrom(
+        session: String,
+        origin: String,
+        userAgent: String,
+    ): SessionScope {
         val html =
             httpClient
-                .get("${YouTubeClient.ORIGIN_YOUTUBE}/") {
-                    header(HttpHeaders.UserAgent, YouTubeClient.USER_AGENT_WEB)
+                .get("$origin/") {
+                    header(HttpHeaders.UserAgent, userAgent)
                     header(HttpHeaders.AcceptLanguage, acceptLanguage(locale.hl))
+                    header(HttpHeaders.Origin, origin)
                     header(HttpHeaders.Cookie, session)
-                    sapisidOf(session)?.let { sid ->
-                        val now = System.currentTimeMillis() / 1000
-                        header(
-                            "Authorization",
-                            "SAPISIDHASH ${now}_${sha1("$now $sid ${YouTubeClient.ORIGIN_YOUTUBE}")}",
-                        )
+                    sapisidAuthorizationHeader(parseCookieString(session), origin)?.let { auth ->
+                        header("Authorization", auth)
                     }
+                    authUser?.let { header("X-Goog-AuthUser", it) }
+                    pageId?.let { header("X-Goog-PageId", it) }
                 }.bodyAsText()
         return SessionScope(
             loggedIn = CONFIG_LOGGED_IN.find(html)?.groupValues?.get(1) == "true",
             authUser = CONFIG_SESSION_INDEX.find(html)?.groupValues?.get(1).orEmpty().ifBlank { "0" },
-            pageId = CONFIG_DELEGATED_SESSION_ID.find(html)?.groupValues?.get(1)?.takeIf { it.startsWith("UC") },
+            // A brand channel's delegated id is a number, not a UC id: `102756761179`, not `UC...`.
+            // Rejecting it left every request about the personal account instead of the channel.
+            pageId =
+                CONFIG_DELEGATED_SESSION_ID.find(html)?.groupValues?.get(1)
+                    ?.takeIf { it.isNotBlank() && it != "null" },
             channelId = CONFIG_CHANNEL_ID.find(html)?.groupValues?.get(1)?.takeIf { it.startsWith("UC") },
+            clientVersion = CONFIG_CLIENT_VERSION.find(html)?.groupValues?.get(1),
+            apiKey = CONFIG_API_KEY.find(html)?.groupValues?.get(1),
+            visitorData = CONFIG_VISITOR_DATA.find(html)?.groupValues?.get(1),
         )
     }
 
@@ -228,15 +272,39 @@ class InnerTube {
     }
 
     /**
+     * Builds YouTube's Authorization header carrying SAPISIDHASH, SAPISID1PHASH, and SAPISID3PHASH
+     * for whichever signing cookies are present. Modern logins often omit SAPISID and set only
+     * __Secure-1PAPISID / __Secure-3PAPISID, which require SAPISID1PHASH / SAPISID3PHASH.
+     */
+    private fun sapisidAuthorizationHeader(
+        jar: Map<String, String>,
+        origin: String,
+    ): String? {
+        val now = System.currentTimeMillis() / 1000
+        val parts =
+            buildList {
+                jar["SAPISID"]?.takeIf { it.isNotEmpty() }?.let { sid ->
+                    add("SAPISIDHASH ${now}_${sha1("$now $sid $origin")}")
+                }
+                jar["__Secure-1PAPISID"]?.takeIf { it.isNotEmpty() }?.let { sid ->
+                    add("SAPISID1PHASH ${now}_${sha1("$now $sid $origin")}")
+                }
+                jar["__Secure-3PAPISID"]?.takeIf { it.isNotEmpty() }?.let { sid ->
+                    add("SAPISID3PHASH ${now}_${sha1("$now $sid $origin")}")
+                }
+            }
+        return parts.takeIf { it.isNotEmpty() }?.joinToString(" ")
+    }
+
+    /**
      * The stored session on a main-site request: the cookie, its signature, and which login and
      * channel it acts as. Without it every `/browse` on www.youtube.com went out as a guest.
      */
     private fun HttpRequestBuilder.loginHeaders(origin: String) {
         val session = cookie ?: return
         header(HttpHeaders.Cookie, session)
-        sapisidOf(session)?.let { sid ->
-            val now = System.currentTimeMillis() / 1000
-            header("Authorization", "SAPISIDHASH ${now}_${sha1("$now $sid $origin")}")
+        sapisidAuthorizationHeader(parseCookieString(session), origin)?.let { auth ->
+            header("Authorization", auth)
         }
         authUser?.let { header("X-Goog-AuthUser", it) }
         pageId?.let { header("X-Goog-PageId", it) }
@@ -369,6 +437,7 @@ class InnerTube {
             append("X-Goog-Api-Format-Version", "1")
             append("X-YouTube-Client-Name", client.clientId)
             append("X-YouTube-Client-Version", clientVersionOverride ?: client.clientVersion)
+            append(HttpHeaders.Origin, origin)
             append("X-Origin", origin)
             append("Referer", referer)
             visitorData?.let { append("X-Goog-Visitor-Id", it) }
@@ -391,14 +460,8 @@ class InnerTube {
                     append("cookie", cookie)
                     // Modern logins often carry only the __Secure variants, so the secret is taken
                     // from whichever name is present rather than SAPISID alone.
-                    val sid =
-                        cookieMap["SAPISID"]
-                            ?: cookieMap["__Secure-3PAPISID"]
-                            ?: cookieMap["__Secure-1PAPISID"]
-                            ?: return@let
-                    val currentTime = System.currentTimeMillis() / 1000
-                    val sapisidHash = sha1("$currentTime $sid $origin")
-                    append("Authorization", "SAPISIDHASH ${currentTime}_$sapisidHash")
+                    val authHeader = sapisidAuthorizationHeader(cookieMap, origin) ?: return@let
+                    append("Authorization", authHeader)
                     // Which login, and which channel of it. Without these YouTube resolves the
                     // session to whichever account sits at index 0 and answers as a guest.
                     authUser?.let { append("X-Goog-AuthUser", it) }
@@ -417,19 +480,31 @@ class InnerTube {
      * session currently acts as — a cookie does not say that. Returns the raw body; the caller
      * picks out the page ids.
      */
-    suspend fun accountSwitcher(): String {
-        // Which login this is, before the switcher is asked: it answers with the channels of the
-        // login the request names, and an unnamed one resolves to u/0.
+    suspend fun accountMenuWeb(): io.ktor.client.statement.HttpResponse {
         ensureSessionScope()
-        return httpClient
-            .get("https://www.youtube.com/youtubei/v1/getAccountSwitcherEndpoint") {
-                headers {
-                    append("X-Origin", "https://www.youtube.com")
-                    append("Referer", "https://www.youtube.com/")
-                }
-                loginHeaders(YouTubeClient.ORIGIN_YOUTUBE)
-            }.body<String>()
+        val effective = accountClientVersion?.let { YouTubeClient.WEB.copy(clientVersion = it) } ?: YouTubeClient.WEB
+        return httpClient.post("https://www.youtube.com/youtubei/v1/account/account_menu") {
+            expectSuccess = false
+            ytClient(effective, setLogin = true, apiUrl = YouTubeClient.API_URL_YOUTUBE)
+            accountVisitorData?.let { headers.remove("X-Goog-Visitor-Id"); header("X-Goog-Visitor-Id", it) }
+            header("X-Youtube-Bootstrap-Logged-In", "true")
+            val cleanSyncId = dataSyncId?.substringBefore("||")?.trim()?.ifEmpty { null }
+            val brandOrChannel = pageId?.takeIf { it.isNotBlank() } ?: cleanSyncId?.takeIf { it.startsWith("UC") || it.all(Char::isDigit) }
+            setBody(
+                AccountMenuBody(
+                    (if (brandOrChannel != null) effective.copy(loginSupported = true) else effective).toContext(
+                        locale,
+                        accountVisitorData ?: visitorData,
+                        brandOrChannel,
+                    ),
+                ),
+            )
+            parameter("prettyPrint", false)
+            accountApiKey?.let { parameter("key", it) }
+        }
     }
+
+    suspend fun accountSwitcher(): String = accountMenuWeb().bodyAsText()
 
     suspend fun search(
         client: YouTubeClient,
@@ -483,13 +558,8 @@ class InnerTube {
                         append(HttpHeaders.Origin, YouTubeClient.ORIGIN_YOUTUBE)
                         append("Referer", YouTubeClient.ORIGIN_YOUTUBE)
                         append(HttpHeaders.Cookie, cookie!!)
-                        val sid =
-                            cookieMap["SAPISID"]
-                                ?: cookieMap["__Secure-3PAPISID"]
-                                ?: cookieMap["__Secure-1PAPISID"]
-                        if (sid != null) {
-                            val now = System.currentTimeMillis() / 1000
-                            append("Authorization", "SAPISIDHASH ${now}_${sha1("$now $sid ${YouTubeClient.ORIGIN_YOUTUBE}")}")
+                        sapisidAuthorizationHeader(cookieMap, YouTubeClient.ORIGIN_YOUTUBE)?.let { auth ->
+                            append("Authorization", auth)
                         }
                         authUser?.let { append("X-Goog-AuthUser", it) }
                     } else {
@@ -834,25 +904,82 @@ class InnerTube {
     /** The channels the account subscribes to. */
     suspend fun accountChannelsFeed(): String = accountFeed("FEchannels")
 
+    /** The account's watch history, newest first. */
+    suspend fun accountHistoryFeed(): String = accountFeed("FEhistory")
+
+    /** The account's liked videos: the `LL` playlist, which the web client browses as `VLLL`. */
+    suspend fun accountLikedVideosFeed(): String = accountFeed("VLLL")
+
     private suspend fun accountFeed(browseId: String): String {
         // The account these feeds belong to, read from the page first: an unread login is u/0, and
         // a brand channel's channels and subscriptions live under its own page id.
         ensureSessionScope()
-        return httpClient
-            .post("https://www.youtube.com/youtubei/v1/browse") {
+        val web = postAccountBrowse(YouTubeClient.WEB, browseId)
+        if (web.listsRows()) return web
+        // A signed WEB page that lists no row at all is an answer about the client, not about the
+        // account: the same cookie on the mobile web client returns the rows. The first body is
+        // kept as the result when neither answers, so a caller never loses the error it carried.
+        val mobile = postAccountBrowse(YouTubeClient.MWEB, browseId)
+        return if (mobile.listsRows()) mobile else web
+    }
+
+    /** One browse of an account page, with the status and the start of the body logged when it is bare. */
+    private suspend fun postAccountBrowse(
+        client: YouTubeClient,
+        browseId: String,
+    ): String {
+        // The page's own version, not the app's pinned one: an authenticated session belongs to the
+        // client the cookie was made for, and a version YouTube never handed out is answered guest.
+        val effective =
+            if (client == YouTubeClient.WEB && accountClientVersion != null) {
+                client.copy(clientVersion = accountClientVersion!!)
+            } else {
+                client
+            }
+        val response =
+            httpClient.post("https://www.youtube.com/youtubei/v1/browse") {
+                expectSuccess = false
                 // The origin has to match the host, or YouTube answers 400 "Origin doesn't match Host".
-                ytClient(YouTubeClient.WEB, setLogin = true, apiUrl = YouTubeClient.API_URL_YOUTUBE)
+                ytClient(effective, setLogin = true, apiUrl = YouTubeClient.API_URL_YOUTUBE)
+                accountVisitorData?.let { headers.remove("X-Goog-Visitor-Id"); header("X-Goog-Visitor-Id", it) }
+                // What the site sends about its own session. Without it the rows come back in the
+                // guest state even when the account is named correctly.
+                header("X-Youtube-Bootstrap-Logged-In", "true")
                 setBody(
                     BrowseBody(
-                        context = YouTubeClient.WEB.toContext(locale, visitorData, dataSyncId),
+                        context =
+                            (if (!(pageId ?: dataSyncId?.substringBefore("||")?.trim()).isNullOrBlank()) effective.copy(loginSupported = true) else effective).toContext(
+                                locale,
+                                accountVisitorData ?: visitorData,
+                                pageId?.takeIf { it.isNotBlank() } ?: dataSyncId?.substringBefore("||")?.trim()?.takeIf { it.isNotBlank() },
+                            ),
                         browseId = browseId,
                         params = null,
                         continuation = null,
                     ),
                 )
                 parameter("prettyPrint", false)
-            }.body<String>()
+                accountApiKey?.let { parameter("key", it) }
+            }
+        val body = response.bodyAsText()
+        if (!response.status.isSuccess() || !body.listsRows()) {
+            Log.w(
+                "PebbleAuth",
+                "browse $browseId via ${client.clientName} -> ${response.status.value}, " +
+                    "${body.length} chars: ${body.take(280)}",
+            )
+        }
+        return body
     }
+
+    /** True when a body carries at least one row the account parsers can read. */
+    private fun String.listsRows(): Boolean =
+        "videoRenderer" in this ||
+            "gridVideoRenderer" in this ||
+            "lockupViewModel" in this ||
+            "channelRenderer" in this ||
+            "compactChannelRenderer" in this ||
+            "playlistRenderer" in this
 
     suspend fun browse(
         client: YouTubeClient,

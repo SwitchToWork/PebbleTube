@@ -42,6 +42,7 @@ internal val FEED_ITEM_PARSERS: Map<String, FeedItemParser> =
         "gridPlaylistRenderer" to FeedItemParser { node, _ -> node.toPlaylistRendererItem() },
         "gridChannelRenderer" to FeedItemParser { node, _ -> node.toChannelRendererItem() },
         "channelRenderer" to FeedItemParser { node, _ -> node.toChannelRendererItem() },
+        "compactChannelRenderer" to FeedItemParser { node, _ -> node.toChannelRendererItem() },
         "channelVideoPlayerRenderer" to FeedItemParser { node, owner -> node.toTrailerItem(owner) },
         "gridShowRenderer" to FeedItemParser { node, _ -> node.toShowItem() },
         "postRenderer" to FeedItemParser { node, owner -> node.toPostItem(owner) },

@@ -1,7 +1,11 @@
 package com.pebblify.youtube.data.account
 
 import android.util.Log
+import com.pebblify.youtube.data.local.LikedVideoInfo
+import com.pebblify.youtube.data.local.LikedVideosRepository
 import com.pebblify.youtube.data.local.SubscriptionRepository
+import com.pebblify.youtube.data.local.VideoHistoryEntry
+import com.pebblify.youtube.data.local.ViewHistory
 import com.pebblify.youtube.data.model.Video
 import com.pebblify.youtube.data.subscriptions.SubscriptionFeedRepository
 import com.pebblify.youtube.innertube.YouTube
@@ -9,6 +13,7 @@ import com.pebblify.youtube.innertube.pages.account.accountFeedChannels
 import com.pebblify.youtube.innertube.pages.account.accountFeedVideos
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -26,6 +31,8 @@ class AccountLibrary
     constructor(
         private val subscriptions: SubscriptionRepository,
         private val subscriptionFeed: SubscriptionFeedRepository,
+        private val viewHistory: ViewHistory,
+        private val likedVideos: LikedVideosRepository,
     ) {
         private val syncLock = Mutex()
 
@@ -37,24 +44,44 @@ class AccountLibrary
 
         private val pages = java.util.concurrent.ConcurrentHashMap<String, CachedPage>()
 
+        /** When history and likes were last copied in. Both lists grow slowly and cost two requests. */
+        @Volatile
+        private var libraryImportedAt = 0L
+
+        /** True when a signed-in session is on the client, so a [sync] would do something. */
+        fun hasSession(): Boolean = YouTube.useLoginForBrowse && (!YouTube.cookie.isNullOrBlank() || !YouTube.accessToken.isNullOrBlank())
+
         /** Imports the account's channels and their recent uploads. */
-        suspend fun sync(): Boolean {
-            if (!YouTube.useLoginForBrowse || YouTube.cookie.isNullOrBlank()) return false
-            // Two syncs would only duplicate each other's writes, and both are called at start-up.
-            if (!syncLock.tryLock()) return false
-            // A sync is the moment to look again: the pages below were read under the old cookie.
-            pages.clear()
-            return try {
-                importChannels()
-                importUploads()
-                true
-            } catch (error: kotlinx.coroutines.CancellationException) {
-                throw error
-            } catch (error: Exception) {
-                Log.w(TAG, "account sync failed: ${error::class.simpleName}: ${error.message}")
-                false
-            } finally {
-                syncLock.unlock()
+        suspend fun sync(force: Boolean = false): Boolean {
+            if (!hasSession()) return false
+            if (!force && !syncLock.tryLock()) return false
+            val runSync: suspend () -> Boolean = {
+                pages.clear()
+                if (force) libraryImportedAt = 0L
+                try {
+                    importChannels()
+                    importUploads()
+                    if (System.currentTimeMillis() - libraryImportedAt > LIBRARY_IMPORT_INTERVAL_MS) {
+                        val history = importHistory()
+                        val likes = importLikes()
+                        if (history > 0 || likes > 0) libraryImportedAt = System.currentTimeMillis()
+                    }
+                    true
+                } catch (error: kotlinx.coroutines.CancellationException) {
+                    throw error
+                } catch (error: Exception) {
+                    Log.w(TAG, "account sync failed: ${error::class.simpleName}: ${error.message}")
+                    false
+                }
+            }
+            return if (force) {
+                syncLock.withLock { runSync() }
+            } else {
+                try {
+                    runSync()
+                } finally {
+                    syncLock.unlock()
+                }
             }
         }
 
@@ -72,7 +99,7 @@ class AccountLibrary
             browseId: String,
             fetch: suspend () -> String,
         ): List<Video> {
-            if (!YouTube.useLoginForBrowse || YouTube.cookie.isNullOrBlank()) return emptyList()
+            if (!hasSession()) return emptyList()
             val now = System.currentTimeMillis()
             pages[browseId]?.takeIf { now - it.readAt < PAGE_TTL_MS }?.let { return it.videos }
             val videos =
@@ -85,6 +112,76 @@ class AccountLibrary
                 pages[browseId] = CachedPage(videos, now)
             }
             return videos
+        }
+
+        /**
+         * The account's watch history, into the History screen's table.
+         *
+         * Rows the app already holds are kept as they are: an import has no playback position, and
+         * overwriting a real one with zero would lose the place the viewer stopped at.
+         */
+        suspend fun importHistory(): Int {
+            val body =
+                runCatching { YouTube.accountHistoryFeed() }.getOrElse { error ->
+                    Log.w(TAG, "FEhistory failed: ${error.javaClass.simpleName}: ${error.message}")
+                    return 0
+                }
+            val videos = accountFeedVideos(body)
+            if (videos.isEmpty()) {
+                Log.w(TAG, "FEhistory listed no videos")
+                return 0
+            }
+            val now = System.currentTimeMillis()
+            val entries =
+                videos.mapIndexed { index, video ->
+                    VideoHistoryEntry(
+                        videoId = video.id,
+                        position = 0L,
+                        duration = video.duration * 1000L,
+                        // The page lists newest first. Its dates are coarse ("3 days ago"), so the
+                        // position breaks ties instead of leaving the order to chance.
+                        timestamp = (video.timestamp.takeIf { it > 0L } ?: now) - index * 1_000L,
+                        title = video.title,
+                        thumbnailUrl = video.thumbnailUrl,
+                        channelName = video.channelName,
+                        channelId = video.channelId,
+                        isShort = video.isShort,
+                    )
+                }
+            viewHistory.bulkSaveHistoryEntries(entries)
+            Log.w(TAG, "imported ${entries.size} history entries")
+            return entries.size
+        }
+
+        /** The account's liked videos, into the local likes the Library screen reads. */
+        suspend fun importLikes(): Int {
+            val body =
+                runCatching { YouTube.accountLikedVideosFeed() }.getOrElse { error ->
+                    Log.w(TAG, "VLLL failed: ${error.javaClass.simpleName}: ${error.message}")
+                    return 0
+                }
+            val videos = accountFeedVideos(body)
+            if (videos.isEmpty()) {
+                Log.w(TAG, "VLLL listed no videos")
+                return 0
+            }
+            val now = System.currentTimeMillis()
+            val likes =
+                videos.mapIndexed { index, video ->
+                    LikedVideoInfo(
+                        videoId = video.id,
+                        title = video.title,
+                        thumbnail = video.thumbnailUrl,
+                        channelName = video.channelName,
+                        // Newest like first on the page; the date keeps that order in the list.
+                        likedAt = (video.timestamp.takeIf { it > 0L } ?: now) - index * 1_000L,
+                        channelId = video.channelId,
+                        durationSeconds = video.duration,
+                    )
+                }
+            val added = likedVideos.importLikes(likes)
+            Log.w(TAG, "imported ${added.size} likes of ${likes.size} on the page")
+            return added.size
         }
 
         /**
@@ -140,5 +237,8 @@ class AccountLibrary
 
             /** A signed-in home page is worth reusing for a few screens' worth of reads. */
             const val PAGE_TTL_MS = 3L * 60L * 1000L
+
+            /** History and likes are two extra requests; half an hour is often enough for them. */
+            const val LIBRARY_IMPORT_INTERVAL_MS = 30L * 60L * 1000L
         }
     }

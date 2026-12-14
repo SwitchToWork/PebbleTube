@@ -20,37 +20,38 @@ fun hasApiSid(cookie: String): Boolean =
         name in API_SID_NAMES && value.isNotEmpty()
     }
 
-/** A channel id, or the identity half of `account||identity`. Anything else is not an identity. */
-private fun looksLikeIdentity(value: String): Boolean =
-    value.isNotBlank() && (value.matches(Regex("UC[\\w-]{22}")) || "||" in value)
-
 object YoutubeSession {
     fun apply(
         cookie: String,
         dataSyncId: String = "",
         authUser: String = "0",
         accessToken: String = "",
+        pageId: String = "",
     ) {
         // The token wins when there is one: it is the newer, Google-sanctioned credential, and the
         // request layer sends exactly one of the two.
-        YouTube.accessToken = accessToken.trim().ifEmpty { null }
+        val trimmedToken = accessToken.trim()
+        YouTube.accessToken = trimmedToken.ifEmpty { null }
         val trimmed = cookie.trim()
         YouTube.cookie = trimmed.ifEmpty { null }
-        YouTube.useLoginForBrowse = trimmed.isNotEmpty()
-        // Which channel the cookie acts as. A value that is neither a channel id nor the identity
-        // half of `account||identity` is dropped rather than sent: a malformed onBehalfOfUser gets a
-        // guest response even when the cookie is perfect, which is worse than sending none.
-        YouTube.dataSyncId = dataSyncId.trim().ifEmpty { null }
-        // Which login of that account. Pebblify sends a brand channel's page id here too, but only
-        // from a source that names it; guessing it from DATASYNC_ID would send a header describing
-        // an account/channel pair that does not exist, which fails harder than omitting it.
+        YouTube.useLoginForBrowse = trimmed.isNotEmpty() || trimmedToken.isNotEmpty()
+        // Which channel the cookie acts as.
+        val trimmedDataSyncId = dataSyncId.trim().ifEmpty { null }
+        YouTube.dataSyncId = trimmedDataSyncId
+        // Which login of that account, and delegated brand page id if any.
+        // A numeric dataSyncId (e.g. 21-digit Brand Account ID) IS the delegated X-Goog-PageId.
         YouTube.authUser = authUser.trim().ifEmpty { "0" }
+        val normalizedDataSyncId = trimmedDataSyncId?.substringBefore("||")?.trim()?.ifEmpty { null }
+        val resolvedPageId =
+            pageId.trim().ifEmpty { null }
+                ?: normalizedDataSyncId?.takeIf { it.all(Char::isDigit) }
+        YouTube.pageId = resolvedPageId
         android.util.Log.w(
             "PebbleAuth",
-            "applied: cookie=${trimmed.length} sapisid=${"SAPISID" in trimmed} " +
-                "channel=${dataSyncId.take(12)} authUser=$authUser login=${trimmed.isNotEmpty()}",
+            "applied: cookie=${trimmed.length} sapisid=${hasApiSid(trimmed)} " +
+                "token=${trimmedToken.isNotEmpty()} channel=${trimmedDataSyncId?.take(12).orEmpty()} " +
+                "pageId=${resolvedPageId?.take(12).orEmpty()} authUser=$authUser login=${YouTube.useLoginForBrowse}",
         )
-        YouTube.pageId = null
     }
 
     fun isSignedIn(cookie: String): Boolean = cookie.isNotBlank() && hasApiSid(cookie)

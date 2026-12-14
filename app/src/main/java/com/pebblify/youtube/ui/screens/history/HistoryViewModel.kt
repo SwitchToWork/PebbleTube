@@ -75,6 +75,7 @@ class HistoryViewModel
         private val shortsContentFilter: ShortsContentFilter,
         private val shortsQueueHandoff: ShortsQueueHandoff,
         hiddenContent: HiddenContentStore,
+        private val accountLibrary: com.pebblify.youtube.data.account.AccountLibrary,
     ) : ViewModel() {
         private val isEnriching = AtomicBoolean(false)
         private val attemptedEnrichment = HashSet<String>()
@@ -137,6 +138,11 @@ class HistoryViewModel
                 .stateIn(viewModelScope, sharing, emptyList())
 
         init {
+            // Signed in, the account's own history is copied into this table first.
+            if (accountLibrary.hasSession()) {
+                viewModelScope.launch(PerformanceDispatcher.networkIO) { accountLibrary.sync() }
+            }
+
             viewModelScope.launch {
                 shortsContentFilter.enabled.collect { enabled ->
                     _uiState.update { it.copy(shortsEnabled = enabled) }

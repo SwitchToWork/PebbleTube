@@ -2,6 +2,8 @@ package com.pebblify.youtube.ui.screens.account
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.pebblify.youtube.data.account.AccountLibrary
+import com.pebblify.youtube.data.local.HomeFeedCacheRepository
 import com.pebblify.youtube.data.local.PlayerPreferences
 import com.pebblify.youtube.innertube.DeviceSignIn
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -25,6 +27,8 @@ class DeviceSignInViewModel
     @Inject
     constructor(
         private val preferences: PlayerPreferences,
+        private val accountLibrary: AccountLibrary,
+        private val homeFeedCache: HomeFeedCacheRepository,
         @dagger.hilt.android.qualifiers.ApplicationContext private val appContext: android.content.Context,
     ) : ViewModel() {
         private val _state = MutableStateFlow(DeviceSignInState())
@@ -51,6 +55,9 @@ class DeviceSignInViewModel
                     val token = withContext(Dispatchers.IO) { DeviceSignIn.pollToken(device.deviceCode) }
                     if (token != null) {
                         preferences.setYoutubeAccessToken(token)
+                        YoutubeSession.apply(cookie = "", accessToken = token)
+                        runCatching { homeFeedCache.clearAll() }
+                        withContext(Dispatchers.IO) { accountLibrary.sync(force = true) }
                         _state.value = _state.value.copy(status = "Signed in.")
                         return@launch
                     }

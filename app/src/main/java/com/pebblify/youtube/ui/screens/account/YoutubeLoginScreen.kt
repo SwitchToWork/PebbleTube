@@ -1,6 +1,7 @@
 package com.pebblify.youtube.ui.screens.account
 
 import android.annotation.SuppressLint
+import android.net.Uri
 import android.webkit.CookieManager
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -29,16 +30,15 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.hilt.navigation.compose.hiltViewModel
-import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.jsonObject
-import kotlinx.serialization.json.jsonPrimitive
-import kotlinx.serialization.json.contentOrNull
 import com.pebblify.youtube.R
 import com.pebblify.youtube.ui.components.shared.PebbleActionButton
 import com.pebblify.youtube.ui.pebble.pebble
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 
 const val YOUTUBE_LOGIN_ROUTE = "youtube_login"
-
 
 /** The value Innertube accepts as `onBehalfOfUser`: the identity half of `account||identity`. */
 private fun normalizeDataSyncId(raw: String): String {
@@ -49,11 +49,12 @@ private fun normalizeDataSyncId(raw: String): String {
 
 private const val IDENTITY_PROBE =
     "(function(){try{var c=window.ytcfg;" +
+        "if(!c||typeof c.get!=='function'){return '{}'}" +
         "return JSON.stringify({" +
         "pageId:c.get('DELEGATED_SESSION_ID')||''," +
         "channelId:c.get('PAGE_ID')||c.get('CHANNEL_ID')||''," +
         "dataSyncId:c.get('DATASYNC_ID')||''," +
-        "authUser:c.get('SESSION_INDEX')||'0'," +
+        "authUser:String(c.get('SESSION_INDEX')!=null?c.get('SESSION_INDEX'):'0')," +
         "clientVersion:c.get('INNERTUBE_CLIENT_VERSION')||''," +
         "visitorData:c.get('VISITOR_DATA')||''," +
         "loggedIn:String(!!c.get('LOGGED_IN'))})" +
@@ -63,27 +64,41 @@ private const val IDENTITY_PROBE =
 private data class PageIdentity(
     val loggedIn: Boolean,
     val channelId: String,
+    val pageId: String,
     val authUser: String,
     val clientVersion: String,
     val visitorData: String,
 )
 
 private fun parseIdentity(raw: String?): PageIdentity {
-    val json = raw?.let { runCatching { Json.parseToJsonElement(it.trim('"').replace("\\\"", "\"")).jsonObject }.getOrNull() }
-    fun field(key: String) = json?.get(key)?.jsonPrimitive?.contentOrNull.orEmpty()
-    val channel =
-        field("pageId").ifBlank { field("channelId") }.ifBlank {
-            normalizeDataSyncId(field("dataSyncId"))
+    val json =
+        raw?.let { encoded ->
+            runCatching {
+                val element = Json.parseToJsonElement(encoded)
+                val inner =
+                    if (element is kotlinx.serialization.json.JsonPrimitive && element.isString) {
+                        element.content
+                    } else {
+                        encoded
+                    }
+                Json.parseToJsonElement(inner).jsonObject
+            }.getOrNull()
         }
+    fun field(key: String) = json?.get(key)?.jsonPrimitive?.contentOrNull.orEmpty()
+    val delegatedPageId = field("pageId").takeIf { it.isNotBlank() && it != "null" }.orEmpty()
+    val channel =
+        field("channelId").ifBlank {
+            normalizeDataSyncId(field("dataSyncId"))
+        }.ifBlank { delegatedPageId }
     return PageIdentity(
         loggedIn = field("loggedIn") == "true",
         channelId = channel,
+        pageId = delegatedPageId,
         authUser = field("authUser").ifBlank { "0" },
         clientVersion = field("clientVersion"),
         visitorData = field("visitorData"),
     )
 }
-
 
 /** Google's own sign-in page, pointed back at YouTube rather than YouTube Music. */
 private const val LOGIN_URL =
@@ -92,13 +107,51 @@ private const val LOGIN_URL =
         "&continue=https%3A%2F%2Fwww.youtube.com%2F"
 
 private const val YOUTUBE_ORIGIN = "https://www.youtube.com"
-private const val GOOGLE_ORIGIN = "https://www.google.com"
+private const val YOUTUBE_MOBILE_ORIGIN = "https://m.youtube.com"
+
+private fun isYouTubeUrl(url: String?): Boolean {
+    val host = url?.let { runCatching { Uri.parse(it).host?.lowercase() }.getOrNull() } ?: return false
+    return host == "youtube.com" || host.endsWith(".youtube.com")
+}
+
+/**
+ * Collects cookies from YouTube origins only (never mixing google.com cookies which can have
+ * different SID/SAPISID values and invalidate SAPISIDHASH), deduplicated by cookie name.
+ */
+private fun collectYoutubeCookies(currentUrl: String?): String {
+    val jar = CookieManager.getInstance()
+    jar.flush()
+    val origins =
+        buildList {
+            if (isYouTubeUrl(currentUrl)) add(currentUrl!!)
+            add(YOUTUBE_ORIGIN)
+            add(YOUTUBE_MOBILE_ORIGIN)
+        }.distinct()
+    val merged = LinkedHashMap<String, String>()
+    for (origin in origins) {
+        val raw = jar.getCookie(origin) ?: continue
+        for (part in raw.split(';')) {
+            val trimmed = part.trim()
+            val eq = trimmed.indexOf('=')
+            if (eq <= 0) continue
+            val name = trimmed.substring(0, eq).trim()
+            val value = trimmed.substring(eq + 1).trim()
+            if (name.isNotEmpty() && name !in merged) {
+                merged[name] = value
+            }
+        }
+    }
+    return merged.entries.joinToString("; ") { (k, v) -> "$k=$v" }
+}
 
 /** A session read off the page, waiting for the reader to say yes. */
 private data class CapturedSession(
     val cookie: String,
     val dataSyncId: String,
+    val pageId: String,
     val authUser: String,
+    val clientVersion: String,
+    val visitorData: String,
 )
 
 /**
@@ -120,32 +173,26 @@ fun YoutubeLoginScreen(
     var captured by remember { mutableStateOf<CapturedSession?>(null) }
     var webView by remember { mutableStateOf<WebView?>(null) }
 
-    // Reads the session on demand, whatever page the browser is on. The automatic capture only
-    // fires on a youtube.com page that already carries SAPISID; after a sign-in that lands anywhere
-    // else there was no way to ask for it, which is what "no button to import" was.
     fun importSession() {
         val view = webView ?: return
-        val jar = CookieManager.getInstance()
-        jar.flush()
-        val cookie =
-            listOfNotNull(view.url, GOOGLE_ORIGIN, YOUTUBE_ORIGIN)
-                .mapNotNull { origin -> jar.getCookie(origin) }
-                .distinct()
-                .joinToString("; ")
+        val cookie = collectYoutubeCookies(view.url)
         android.util.Log.w("PebbleAuth", "manual import: ${cookie.length} chars, hasApiSid=${hasApiSid(cookie)}")
+        if (!hasApiSid(cookie)) return
         view.evaluateJavascript(IDENTITY_PROBE) { raw ->
             android.util.Log.w("PebbleAuth", "identity probe: $raw")
             val identity = parseIdentity(raw)
             android.util.Log.w("PebbleAuth", "manual import: loggedIn=${identity.loggedIn}")
-            if (!identity.loggedIn) return@evaluateJavascript
+            // Proceed whenever SAPISID/__Secure-*PAPISID is present even if mobile ytcfg didn't
+            // report LOGGED_IN yet; InnerTube.ensureSessionScope() will resolve the full scope.
             viewModel.saveSession(
-                cookie,
-                identity.channelId,
-                identity.authUser,
-                identity.clientVersion,
-                identity.visitorData,
+                cookie = cookie,
+                dataSyncId = identity.channelId,
+                authUser = identity.authUser,
+                clientVersion = identity.clientVersion,
+                visitorData = identity.visitorData,
+                pageId = identity.pageId,
+                onSaved = onClose,
             )
-            onClose()
         }
     }
 
@@ -162,17 +209,8 @@ fun YoutubeLoginScreen(
                         object : WebViewClient() {
                             override fun onPageFinished(view: WebView, url: String) {
                                 android.util.Log.w("PebbleAuth", "page finished: $url")
-                                if (!url.startsWith(YOUTUBE_ORIGIN)) return
-                                // The jar lags the page; a read before the flush sees half of it.
-                                val jar = CookieManager.getInstance()
-                                jar.flush()
-                                // The page's own origin first: that is where the session lives, and a
-                                // redirect can leave it somewhere other than the two fixed origins.
-                                val cookie =
-                                    listOfNotNull(url, GOOGLE_ORIGIN, YOUTUBE_ORIGIN)
-                                        .mapNotNull { origin -> jar.getCookie(origin) }
-                                        .distinct()
-                                        .joinToString("; ")
+                                if (!isYouTubeUrl(url)) return
+                                val cookie = collectYoutubeCookies(url)
                                 android.util.Log.w(
                                     "PebbleAuth",
                                     "cookie ${cookie.length} chars, hasApiSid=${hasApiSid(cookie)}",
@@ -180,11 +218,15 @@ fun YoutubeLoginScreen(
                                 if (!hasApiSid(cookie)) return
                                 view.evaluateJavascript(IDENTITY_PROBE) { raw ->
                                     val identity = parseIdentity(raw)
+                                    if (!identity.loggedIn) return@evaluateJavascript
                                     captured =
                                         CapturedSession(
                                             cookie = cookie,
                                             dataSyncId = identity.channelId,
+                                            pageId = identity.pageId,
                                             authUser = identity.authUser,
+                                            clientVersion = identity.clientVersion,
+                                            visitorData = identity.visitorData,
                                         )
                                 }
                             }
@@ -235,10 +277,17 @@ fun YoutubeLoginScreen(
                         onClick = {
                             android.util.Log.w(
                                 "PebbleAuth",
-                                "confirmed: channel=${session.dataSyncId} authUser=${session.authUser}",
+                                "confirmed: channel=${session.dataSyncId} pageId=${session.pageId} authUser=${session.authUser}",
                             )
-                            viewModel.saveSession(session.cookie, session.dataSyncId, session.authUser)
-                            onClose()
+                            viewModel.saveSession(
+                                cookie = session.cookie,
+                                dataSyncId = session.dataSyncId,
+                                authUser = session.authUser,
+                                clientVersion = session.clientVersion,
+                                visitorData = session.visitorData,
+                                pageId = session.pageId,
+                                onSaved = onClose,
+                            )
                         },
                     ) {
                         Text(stringResource(R.string.account_sign_in_use))

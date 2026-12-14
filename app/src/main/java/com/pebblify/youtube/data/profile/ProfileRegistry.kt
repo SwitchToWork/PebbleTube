@@ -40,7 +40,7 @@ data class Profile(
     val youtubePageId: String = "",
 ) {
     /** True when this profile carries a signed-in account. */
-    val hasYoutubeSession: Boolean get() = youtubeCookie.isNotBlank() && "SAPISID" in youtubeCookie
+    val hasYoutubeSession: Boolean get() = youtubeCookie.isNotBlank() && ("SAPISID" in youtubeCookie || "__Secure-3PAPISID" in youtubeCookie || "__Secure-1PAPISID" in youtubeCookie)
 }
 
 /** The name to show: Default's is blank until it is renamed, and shows the localized "Default". */
