@@ -34,6 +34,7 @@ internal fun accountFeedVideos(body: String): List<Video> =
         .mapNotNull { node -> node.firstItem(VIDEO_RENDERERS)?.videoOrNull() }
         .filter { it.id.isNotBlank() }
         .distinctBy { it.id }
+        .toList()
 
 /**
  * The channels a signed-in FEchannels page lists, with the names and avatars the page reports.
@@ -44,7 +45,9 @@ internal fun accountFeedChannels(body: String): List<ChannelSubscription> =
     accountFeedNodes(body)
         .mapNotNull { node -> (node.firstItem(CHANNEL_RENDERERS) as? FeedItem.RelatedChannelItem)?.channel }
         .filter { it.id.isNotBlank() }
+        .toList()
         .distinctBy { it.id }
+        .toList()
         .map { channel ->
             ChannelSubscription(
                 channelId = channel.id,
