@@ -1042,6 +1042,45 @@ class InnerTube {
     }
 
     /** One browse of an account page, with the status and the start of the body logged when it is bare. */
+    /**
+     * The account's own menu: display name, handle, email and avatar.
+     *
+     * A different path from browse, so it gets its own post rather than a parameter on accountFeed.
+     */
+    suspend fun accountMenuFeed(): String {
+        ensureSessionScope()
+        val effective =
+            if (accountClientVersion != null) {
+                YouTubeClient.WEB.copy(clientVersion = accountClientVersion!!)
+            } else {
+                YouTubeClient.WEB
+            }
+        return httpClient
+            .post("https://www.youtube.com/youtubei/v1/account/account_menu") {
+                expectSuccess = false
+                ytClient(effective, setLogin = true, apiUrl = YouTubeClient.API_URL_YOUTUBE)
+                accountVisitorData?.let {
+                    headers.remove("X-Goog-Visitor-Id")
+                    header("X-Goog-Visitor-Id", it)
+                }
+                header("X-Youtube-Bootstrap-Logged-In", "true")
+                setBody(
+                    BrowseBody(
+                        context =
+                            effective.copy(loginSupported = true).toContext(
+                                locale,
+                                accountVisitorData ?: visitorData,
+                                pageId?.takeIf { it.isNotBlank() },
+                            ),
+                        browseId = "",
+                        params = null,
+                        continuation = null,
+                    ),
+                )
+                parameter("prettyPrint", false)
+            }.body<String>()
+    }
+
     private suspend fun postAccountBrowse(
         client: YouTubeClient,
         browseId: String,
