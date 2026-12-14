@@ -233,6 +233,31 @@ class AccountLibrary
             return result
         }
 
+        /**
+         * The account's own picture, as `accountPhoto` in the account menu.
+         *
+         * Walked rather than read by path: the menu nests differently between builds, but the photo
+         * and the name always travel in the same object.
+         */
+        suspend fun accountAvatar(): String? {
+            val body =
+                runCatching { YouTube.accountMenuFeed() }
+                    .onFailure { Log.w(TAG, "account menu failed: ${it.javaClass.simpleName}: ${it.message}") }
+                    .getOrNull()
+                    ?: return null
+            val photo =
+                Regex(
+                    "\"accountPhoto\"\\s*:\\s*\\{\\s*\"thumbnails\"\\s*:\\s*\\[(.*?)\\]",
+                    RegexOption.DOT_MATCHES_ALL,
+                ).find(body)?.groupValues?.get(1)
+            val url =
+                photo?.let {
+                    Regex("\"url\"\\s*:\\s*\"([^\"]+)\"").findAll(it).lastOrNull()?.groupValues?.get(1)
+                }?.replace("\\/", "/")
+            Log.w(TAG, "account avatar: ${url ?: "none"} (menu ${body.length} chars)")
+            return url
+        }
+
         /** The account's liked videos, into the local likes the Library screen reads. */
         suspend fun importLikes(): Int {
             val body =
