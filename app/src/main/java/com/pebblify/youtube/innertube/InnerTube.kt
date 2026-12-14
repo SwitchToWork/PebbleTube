@@ -744,7 +744,9 @@ class InnerTube {
                         effectiveClient.toContext(
                             locale,
                             visitorData,
-                            if (setLogin || useLoginForBrowse) dataSyncId else null,
+                            // A channel id, or nothing. An account number here is what a music
+                            // client accepts; the WEB client refuses it and answers as a guest.
+                            if ((setLogin || useLoginForBrowse) && dataSyncId?.startsWith("UC") == true) dataSyncId else null,
                         ),
                     browseId = browseId,
                     params = params,
