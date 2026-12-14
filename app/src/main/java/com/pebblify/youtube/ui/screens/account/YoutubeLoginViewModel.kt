@@ -73,6 +73,7 @@ class YoutubeLoginViewModel
                         dataSyncId = profileSession.youtubeDataSyncId,
                         authUser = profileSession.youtubeAuthUser.ifBlank { "0" },
                     )
+                    importAccountSubscriptions()
                     return@launch
                 }
 
