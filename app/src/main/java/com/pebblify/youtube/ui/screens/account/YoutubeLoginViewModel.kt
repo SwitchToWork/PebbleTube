@@ -45,8 +45,13 @@ class YoutubeLoginViewModel
             ) { cookie, dataSyncId, authUser ->
                 val hasSapisid = "SAPISID" in cookie
                 val channel = dataSyncId.substringBefore("||").ifBlank { "none" }
+                val clientCookie = com.pebblify.youtube.innertube.YouTube.cookie
+                val browse = com.pebblify.youtube.innertube.YouTube.useLoginForBrowse
                 "cookie ${cookie.length} chars · SAPISID ${if (hasSapisid) "yes" else "no"} · " +
-                    "channel $channel · u/${authUser}"
+                    "channel $channel · u/${authUser} · " +
+                    // What the client actually holds right now, so the answer does not depend on
+                    // catching a log line inside the report's window.
+                    "client=${clientCookie?.length ?: 0} browse=$browse"
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), "")
 
         init {
