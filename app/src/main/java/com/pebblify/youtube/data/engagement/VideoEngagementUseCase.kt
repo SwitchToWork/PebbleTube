@@ -146,6 +146,10 @@ class VideoEngagementUseCase
                     durationSeconds = video.duration,
                 ),
             )
+            // The local store is what the app reads back; the account only learns about the like if
+            // the request is actually sent.
+            runCatching { com.pebblify.youtube.innertube.YouTube.likeVideo(video.id, true) }
+                .onFailure { Log.w(TAG, "like did not reach the account: ${it.javaClass.simpleName}") }
             onApplied()
             videoStats.onAction(LedgerAction.LIKE)
             if (signalVideo == null) return
@@ -162,6 +166,8 @@ class VideoEngagementUseCase
             onApplied: () -> Unit = {},
         ) {
             likedVideosRepository.dislikeVideo(videoId)
+            runCatching { com.pebblify.youtube.innertube.YouTube.likeVideo(videoId, false) }
+                .onFailure { Log.w(TAG, "unlike did not reach the account: ${it.javaClass.simpleName}") }
             onApplied()
             videoStats.onDislike(
                 DislikedVideo(
