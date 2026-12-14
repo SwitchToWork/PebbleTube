@@ -38,7 +38,7 @@ class AccountLibrary
         private val syncLock = Mutex()
 
         /** Enough to cover a normal library without hammering the endpoint on every sync. */
-        private const val MAX_PLAYLISTS = 20
+        private val maxPlaylists = 20
 
         /** One account page, kept for [PAGE_TTL_MS] so a screen that re-reads it does not refetch it. */
         private class CachedPage(
@@ -176,7 +176,7 @@ class AccountLibrary
                     .findAll(body)
                     .map { it.groupValues[1] }
                     .distinct()
-                    .take(MAX_PLAYLISTS)
+                    .take(maxPlaylists)
                     .toList()
             if (ids.isEmpty()) {
                 Log.w(TAG, "FEplaylist_aggregation listed no playlists")
