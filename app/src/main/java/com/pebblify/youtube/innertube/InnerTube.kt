@@ -250,7 +250,7 @@ class InnerTube {
             // A signed-in reader gets the credential whatever client this request uses. The
             // loginSupported flag was dropping it silently on the browse clients, which is why a
             // stored session produced a guest feed.
-            if (setLogin) {
+            if (setLogin || accessToken != null || cookie != null) {
                 // A token signs the request on its own; a cookie signs it with SAPISIDHASH. One or
                 // the other, never both — a request carrying two credentials is a request Google
                 // refuses.
