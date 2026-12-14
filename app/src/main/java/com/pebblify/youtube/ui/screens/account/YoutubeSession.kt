@@ -41,10 +41,7 @@ object YoutubeSession {
         // Which login of that account, and delegated brand page id if any.
         // A numeric dataSyncId (e.g. 21-digit Brand Account ID) IS the delegated X-Goog-PageId.
         YouTube.authUser = authUser.trim().ifEmpty { "0" }
-        val normalizedDataSyncId = trimmedDataSyncId?.substringBefore("||")?.trim()?.ifEmpty { null }
-        val resolvedPageId =
-            pageId.trim().ifEmpty { null }
-                ?: normalizedDataSyncId?.takeIf { it.all(Char::isDigit) }
+        val resolvedPageId = pageId.trim().ifEmpty { null }
         YouTube.pageId = resolvedPageId
         android.util.Log.w(
             "PebbleAuth",

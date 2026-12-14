@@ -287,7 +287,7 @@ class InnerTube {
         jar: Map<String, String>,
         origin: String,
         userSessionId: String? = null,
-        multiScheme: Boolean = false,
+        multiScheme: Boolean = true,
     ): String? {
         val now = System.currentTimeMillis() / 1000
         val cleanUser = userSessionId?.substringBefore("||")?.trim()?.takeIf { it.isNotEmpty() }
@@ -525,7 +525,7 @@ class InnerTube {
         client: YouTubeClient,
     ): io.ktor.client.statement.HttpResponse {
         val cleanSyncId = dataSyncId?.substringBefore("||")?.trim()?.ifEmpty { null }
-        val brandOrChannel = pageId?.takeIf { it.isNotBlank() } ?: cleanSyncId?.takeIf { it.startsWith("UC") || it.all(Char::isDigit) }
+        val brandOrChannel = pageId?.takeIf { it.isNotBlank() }
         suspend fun send(authOverride: String? = null): io.ktor.client.statement.HttpResponse =
             httpClient.post("$hostOrigin/youtubei/v1/account/account_menu") {
                 expectSuccess = false
@@ -550,14 +550,18 @@ class InnerTube {
             }
         val first = send()
         if (first.status.value != 401) return first
+        sapisidAuthorizationHeader(cookieMap, hostOrigin, userSessionId = null, multiScheme = false)?.let { auth ->
+            val retrySingle = send(auth)
+            if (retrySingle.status.isSuccess()) return retrySingle
+        }
         if (cleanSyncId != null) {
-            sapisidAuthorizationHeader(cookieMap, hostOrigin, userSessionId = cleanSyncId, multiScheme = false)?.let { auth ->
-                val retryUser = send(auth)
-                if (retryUser.status.isSuccess()) return retryUser
-            }
             sapisidAuthorizationHeader(cookieMap, hostOrigin, userSessionId = cleanSyncId, multiScheme = true)?.let { auth ->
-                val retryMulti = send(auth)
-                if (retryMulti.status.isSuccess()) return retryMulti
+                val retryMultiU = send(auth)
+                if (retryMultiU.status.isSuccess()) return retryMultiU
+            }
+            sapisidAuthorizationHeader(cookieMap, hostOrigin, userSessionId = cleanSyncId, multiScheme = false)?.let { auth ->
+                val retrySingleU = send(auth)
+                if (retrySingleU.status.isSuccess()) return retrySingleU
             }
         }
         return first
@@ -1007,10 +1011,10 @@ class InnerTube {
                 setBody(
                     BrowseBody(
                         context =
-                            (if (!(pageId ?: dataSyncId?.substringBefore("||")?.trim()).isNullOrBlank()) effective.copy(loginSupported = true) else effective).toContext(
+                            effective.copy(loginSupported = true).toContext(
                                 locale,
                                 accountVisitorData ?: visitorData,
-                                pageId?.takeIf { it.isNotBlank() } ?: dataSyncId?.substringBefore("||")?.trim()?.takeIf { it.isNotBlank() },
+                                pageId?.takeIf { it.isNotBlank() },
                             ),
                         browseId = browseId,
                         params = null,
