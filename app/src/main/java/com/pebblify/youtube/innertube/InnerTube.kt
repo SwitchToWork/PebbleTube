@@ -465,7 +465,13 @@ class InnerTube {
         headers {
             append("X-Goog-Api-Format-Version", "1")
             append("X-YouTube-Client-Name", client.clientId)
-            append("X-YouTube-Client-Version", clientVersionOverride ?: client.clientVersion)
+            val effectiveClientVersion =
+                if (client.clientName == "WEB" || client.clientName == "MWEB") {
+                    client.clientVersion
+                } else {
+                    clientVersionOverride ?: client.clientVersion
+                }
+            append("X-YouTube-Client-Version", effectiveClientVersion)
             append(HttpHeaders.Origin, origin)
             append("X-Origin", origin)
             append("Referer", referer)
@@ -610,7 +616,13 @@ class InnerTube {
             httpClient.post("https://www.youtube.com/youtubei/v1/search") {
                 headers {
                     append("X-YouTube-Client-Name", client.clientId)
-                    append("X-YouTube-Client-Version", clientVersionOverride ?: client.clientVersion)
+                    val effectiveClientVersion =
+                if (client.clientName == "WEB" || client.clientName == "MWEB") {
+                    client.clientVersion
+                } else {
+                    clientVersionOverride ?: client.clientVersion
+                }
+            append("X-YouTube-Client-Version", effectiveClientVersion)
                     if (anonymous) {
                         append(HttpHeaders.Origin, YouTubeClient.ORIGIN_YOUTUBE)
                         append("Referer", YouTubeClient.ORIGIN_YOUTUBE)
@@ -675,7 +687,13 @@ class InnerTube {
             httpClient.post("https://www.youtube.com/youtubei/v1/$path") {
                 headers {
                     append("X-YouTube-Client-Name", client.clientId)
-                    append("X-YouTube-Client-Version", clientVersionOverride ?: client.clientVersion)
+                    val effectiveClientVersion =
+                if (client.clientName == "WEB" || client.clientName == "MWEB") {
+                    client.clientVersion
+                } else {
+                    clientVersionOverride ?: client.clientVersion
+                }
+            append("X-YouTube-Client-Version", effectiveClientVersion)
                     append("X-Origin", YouTubeClient.ORIGIN_YOUTUBE)
                     append("Referer", YouTubeClient.REFERER_YOUTUBE)
                     requestVisitorData?.let { append("X-Goog-Visitor-Id", it) }
@@ -892,7 +910,13 @@ class InnerTube {
             headers {
                 append("X-Goog-Api-Format-Version", "1")
                 append("X-YouTube-Client-Name", client.clientId)
-                append("X-YouTube-Client-Version", clientVersionOverride ?: client.clientVersion)
+                val effectiveClientVersion =
+                if (client.clientName == "WEB" || client.clientName == "MWEB") {
+                    client.clientVersion
+                } else {
+                    clientVersionOverride ?: client.clientVersion
+                }
+            append("X-YouTube-Client-Version", effectiveClientVersion)
                 append("X-Origin", "https://www.youtube.com")
                 append("Referer", "https://www.youtube.com/")
                 visitorData?.let { append("X-Goog-Visitor-Id", it) }
@@ -1140,7 +1164,13 @@ class InnerTube {
         headers {
             append("X-Goog-Api-Format-Version", "1")
             append("X-YouTube-Client-Name", client.clientId)
-            append("X-YouTube-Client-Version", clientVersionOverride ?: client.clientVersion)
+            val effectiveClientVersion =
+                if (client.clientName == "WEB" || client.clientName == "MWEB") {
+                    client.clientVersion
+                } else {
+                    clientVersionOverride ?: client.clientVersion
+                }
+            append("X-YouTube-Client-Version", effectiveClientVersion)
             append("X-Origin", "https://www.youtube.com")
             append("Referer", "https://www.youtube.com/")
             visitor?.let { append("X-Goog-Visitor-Id", it) }
