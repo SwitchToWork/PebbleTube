@@ -125,8 +125,9 @@ class PlaylistRepository
         suspend fun importIntoFixedList(
             playlistId: String,
             videos: List<Video>,
+            name: String? = null,
         ): Int {
-            ensureFixedPlaylist(playlistId)
+            ensureFixedPlaylist(playlistId, name)
             val present = playlistDao.getVideoIdsInPlaylist(playlistId).toHashSet()
             val added = videos.filter { present.add(it.id) }
             if (added.isEmpty()) return 0
@@ -141,13 +142,13 @@ class PlaylistRepository
             return added.size
         }
 
-        private suspend fun ensureFixedPlaylist(playlistId: String) {
+        private suspend fun ensureFixedPlaylist(playlistId: String, name: String? = null) {
             if (playlistDao.getPlaylist(playlistId) != null) return
             val watchLater = playlistId == WATCH_LATER_ID
             playlistDao.insertPlaylist(
                 PlaylistEntity(
                     id = playlistId,
-                    name = if (watchLater) "Watch Later" else "Saved Shorts",
+                    name = name ?: if (watchLater) "Watch Later" else "Saved Shorts",
                     description = if (watchLater) "Your watch later list" else "Your saved shorts",
                     thumbnailUrl = "",
                     isPrivate = true,
