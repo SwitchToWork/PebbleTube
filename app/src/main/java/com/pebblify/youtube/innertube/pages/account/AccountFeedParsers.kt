@@ -34,6 +34,7 @@ internal fun accountFeedVideos(body: String): List<Video> =
         .mapNotNull { node -> node.firstItem(VIDEO_RENDERERS)?.videoOrNull() }
         .filter { it.id.isNotBlank() }
         .distinctBy { it.id }
+        .toList()
 
 /**
  * The channels a signed-in FEchannels page lists, with the names and avatars the page reports.
@@ -52,6 +53,7 @@ internal fun accountFeedChannels(body: String): List<ChannelSubscription> =
                 channelThumbnail = channel.thumbnailUrl,
             )
         }
+        .toList()
 
 /** Every object in the page, so a renderer can be found without knowing where it sits. */
 private fun accountFeedNodes(body: String): Sequence<JsonObject> {
