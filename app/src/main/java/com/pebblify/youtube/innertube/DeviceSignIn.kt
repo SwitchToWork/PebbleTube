@@ -35,7 +35,10 @@ object DeviceSignIn {
     private const val TOKEN_URL = "https://www.youtube.com/o/oauth2/token"
     // The scope and model name a TV client sends; anything else is refused by the device endpoint.
     private const val SCOPE = "http://gdata.youtube.com https://www.googleapis.com/auth/youtube-paid-content"
-    private const val MODEL_NAME = "ytlr::"
+    private const val DEVICE_MODEL = "ytlr::"
+    private const val TV_UA =
+        "Mozilla/5.0 (ChromiumStylePlatform) Cobalt/25.lts.30.1034943-gold (unlike Gecko), " +
+            "Unknown_TV_Unknown_0/Unknown (Unknown, Unknown)"
     private const val GRANT_DEVICE = "http://oauth.net/grant_type/device/1.0"
     private const val GRANT_REFRESH = "refresh_token"
 
@@ -52,12 +55,16 @@ object DeviceSignIn {
         val body =
             """{"client_id":"${BuildConfig.YOUTUBE_OAUTH_CLIENT_ID}",""" +
                 """"device_id":"$deviceId",""" +
-                """"model_name":"$MODEL_NAME","scope":"$SCOPE"}"""
+                """"device_model":"$DEVICE_MODEL","scope":"$SCOPE"}"""
         val request =
             Request
                 .Builder()
                 .url(CODE_URL)
                 .post(body.toRequestBody(mediaType))
+                // The TV endpoint answers only a request that looks like the TV app.
+                .header("User-Agent", TV_UA)
+                .header("Origin", "https://www.youtube.com")
+                .header("Referer", "https://www.youtube.com/tv")
                 .build()
         val (code, text) =
             runCatching {
@@ -92,6 +99,9 @@ object DeviceSignIn {
                 .Builder()
                 .url(TOKEN_URL)
                 .post(body.toRequestBody(mediaType))
+                .header("User-Agent", TV_UA)
+                .header("Origin", "https://www.youtube.com")
+                .header("Referer", "https://www.youtube.com/tv")
                 .build()
         val text = http.get().newCall(request).execute().use { it.body?.string().orEmpty() }
         val root = runCatching { json.parseToJsonElement(text).jsonObject }.getOrNull() ?: return null
@@ -111,6 +121,9 @@ object DeviceSignIn {
                 .Builder()
                 .url(TOKEN_URL)
                 .post(body.toRequestBody(mediaType))
+                .header("User-Agent", TV_UA)
+                .header("Origin", "https://www.youtube.com")
+                .header("Referer", "https://www.youtube.com/tv")
                 .build()
         val text = http.get().newCall(request).execute().use { it.body?.string().orEmpty() }
         val root = runCatching { json.parseToJsonElement(text).jsonObject }.getOrNull() ?: return null
