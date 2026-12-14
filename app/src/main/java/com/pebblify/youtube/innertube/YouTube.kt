@@ -2692,7 +2692,7 @@ object YouTube {
                         val parsed = kotlinx.serialization.json.Json { ignoreUnknownKeys = true; explicitNulls = false }
                             .decodeFromString<AccountMenuResponse>(bodyText)
                         parseMenu(parsed) ?: run {
-                            webDiag = "web ${resp.status.value} (empty header): ${bodyText.take(250)}"
+                            webDiag = "${innerTube.authDiagSummary()} | web ${resp.status.value}: ${bodyText.take(220)}"
                             null
                         }
                     }.onFailure { err ->

@@ -265,6 +265,13 @@ class InnerTube {
         )
     }
 
+    fun authDiagSummary(): String {
+        val keys = cookieMap.keys.sorted().joinToString(",")
+        val auth = sapisidAuthorizationHeader(cookieMap, YouTubeClient.ORIGIN_YOUTUBE)
+        val authTag = auth?.substringBefore('_') ?: "none"
+        return "keys=[$keys] auth=$authTag page=${pageId ?: "none"} u=${authUser ?: "none"} ver=${accountClientVersion ?: "default"}"
+    }
+
     /** The cookie's signing secret under any of the three names Google uses. */
     private fun sapisidOf(session: String): String? {
         val jar = parseCookieString(session)
