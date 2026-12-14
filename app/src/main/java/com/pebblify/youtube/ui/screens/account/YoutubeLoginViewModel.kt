@@ -94,8 +94,11 @@ class YoutubeLoginViewModel
          * The subscription tab is built from per-channel RSS, so it can only show channels the app
          * knows about. Signing in is the moment to learn them: FEchannels is the account's own list.
          */
+        private val importScope =
+            kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.IO)
+
         fun importAccountSubscriptions() {
-            viewModelScope.launch {
+            importScope.launch {
                 val body =
                     runCatching { com.pebblify.youtube.innertube.YouTube.accountChannelsFeed() }
                         .getOrElse { error ->
