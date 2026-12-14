@@ -97,8 +97,12 @@ class YoutubeLoginViewModel
                 val body =
                     runCatching { com.pebblify.youtube.innertube.YouTube.accountChannelsFeed() }
                         .getOrElse { return@launch }
+                android.util.Log.w("PebbleAuth", "FEchannels returned ${body.length} chars")
                 val channels = parseSubscribedChannels(body)
-                if (channels.isEmpty()) return@launch
+                if (channels.isEmpty()) {
+                    android.util.Log.w("PebbleAuth", "no channels parsed from FEchannels")
+                    return@launch
+                }
                 android.util.Log.w("PebbleAuth", "importing ${channels.size} subscribed channels")
                 runCatching { subscriptions.subscribeAll(channels) }
             }
