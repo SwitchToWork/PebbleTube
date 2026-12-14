@@ -220,7 +220,11 @@ class AccountLibrary
          * shorts list uses — so the title has to come off the same page as the id.
          */
         private fun playlistTitles(body: String): Map<String, String> {
-            val ids = Regex("\"(PL[A-Za-z0-9_-]{10,})\"").findAll(body).toList()
+            val ids =
+                Regex("\"((?:PL|VL|UU|OL)[A-Za-z0-9_-]{10,})\"")
+                    .findAll(body)
+                    .distinctBy { normalisePlaylistId(it.groupValues[1]) }
+                    .toList()
             val titlePattern =
                 Regex("\"title\"\\s*:\\s*\\{[^}]*?\"(?:simpleText|content)\"\\s*:\\s*\"([^\"]{1,80})\"")
             val result = LinkedHashMap<String, String>()
@@ -231,7 +235,8 @@ class AccountLibrary
                 val end = ids.getOrNull(index + 1)?.range?.first ?: minOf(body.length, start + 600)
                 val chunk = body.substring(start, minOf(end, body.length))
                 val title = titlePattern.find(chunk)?.groupValues?.get(1)
-                result[match.groupValues[1]] = title ?: match.groupValues[1]
+                val id = normalisePlaylistId(match.groupValues[1])
+                result[id] = title ?: id
             }
             return result
         }
@@ -260,6 +265,10 @@ class AccountLibrary
             Log.w(TAG, "account avatar: ${url ?: "none"} (menu ${body.length} chars)")
             return url
         }
+
+        /** A browsed id carries a VL prefix; the store keys on the id itself. */
+        private fun normalisePlaylistId(raw: String): String =
+            if (raw.startsWith("VL")) raw.removePrefix("VL") else raw
 
         /** The account's liked videos, into the local likes the Library screen reads. */
         suspend fun importLikes(): Int {
