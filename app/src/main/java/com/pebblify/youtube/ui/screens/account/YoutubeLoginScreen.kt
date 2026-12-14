@@ -128,6 +128,7 @@ private fun collectYoutubeCookies(currentUrl: String?): String {
             add(YOUTUBE_MOBILE_ORIGIN)
             add("https://youtube.com")
             add("https://music.youtube.com")
+            add("https://accounts.youtube.com")
         }.distinct()
     val merged = LinkedHashMap<String, String>()
     for (origin in origins) {

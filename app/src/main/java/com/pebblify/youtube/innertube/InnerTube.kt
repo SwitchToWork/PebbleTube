@@ -279,17 +279,29 @@ class InnerTube {
     private fun sapisidAuthorizationHeader(
         jar: Map<String, String>,
         origin: String,
+        userSessionId: String? = null,
+        multiScheme: Boolean = false,
     ): String? {
         val now = System.currentTimeMillis() / 1000
-        jar["SAPISID"]?.takeIf { it.isNotEmpty() }?.let { sid ->
-            return "SAPISIDHASH ${now}_${sha1("$now $sid $origin")}"
+        val cleanUser = userSessionId?.substringBefore("||")?.trim()?.takeIf { it.isNotEmpty() }
+        fun hash(sid: String): String =
+            if (cleanUser != null) {
+                "${now}_${sha1("$cleanUser $now $sid $origin")}_u"
+            } else {
+                "${now}_${sha1("$now $sid $origin")}"
+            }
+        if (multiScheme) {
+            val parts =
+                buildList {
+                    jar["SAPISID"]?.takeIf { it.isNotEmpty() }?.let { add("SAPISIDHASH ${hash(it)}") }
+                    jar["__Secure-1PAPISID"]?.takeIf { it.isNotEmpty() }?.let { add("SAPISID1PHASH ${hash(it)}") }
+                    jar["__Secure-3PAPISID"]?.takeIf { it.isNotEmpty() }?.let { add("SAPISID3PHASH ${hash(it)}") }
+                }
+            return parts.takeIf { it.isNotEmpty() }?.joinToString(" ")
         }
-        jar["__Secure-3PAPISID"]?.takeIf { it.isNotEmpty() }?.let { sid ->
-            return "SAPISIDHASH ${now}_${sha1("$now $sid $origin")}"
-        }
-        jar["__Secure-1PAPISID"]?.takeIf { it.isNotEmpty() }?.let { sid ->
-            return "SAPISID1PHASH ${now}_${sha1("$now $sid $origin")}"
-        }
+        jar["SAPISID"]?.takeIf { it.isNotEmpty() }?.let { return "SAPISIDHASH ${hash(it)}" }
+        jar["__Secure-3PAPISID"]?.takeIf { it.isNotEmpty() }?.let { return "SAPISIDHASH ${hash(it)}" }
+        jar["__Secure-1PAPISID"]?.takeIf { it.isNotEmpty() }?.let { return "SAPISID1PHASH ${hash(it)}" }
         return null
     }
 
@@ -504,26 +516,45 @@ class InnerTube {
         hostOrigin: String,
         apiUrl: String,
         client: YouTubeClient,
-    ): io.ktor.client.statement.HttpResponse =
-        httpClient.post("$hostOrigin/youtubei/v1/account/account_menu") {
-            expectSuccess = false
-            ytClient(client, setLogin = true, apiUrl = apiUrl)
-            accountVisitorData?.let { headers.remove("X-Goog-Visitor-Id"); header("X-Goog-Visitor-Id", it) }
-            header("X-Youtube-Bootstrap-Logged-In", "true")
-            val cleanSyncId = dataSyncId?.substringBefore("||")?.trim()?.ifEmpty { null }
-            val brandOrChannel = pageId?.takeIf { it.isNotBlank() } ?: cleanSyncId?.takeIf { it.startsWith("UC") || it.all(Char::isDigit) }
-            setBody(
-                AccountMenuBody(
-                    (if (brandOrChannel != null) client.copy(loginSupported = true) else client).toContext(
-                        locale,
-                        accountVisitorData ?: visitorData,
-                        brandOrChannel,
+    ): io.ktor.client.statement.HttpResponse {
+        val cleanSyncId = dataSyncId?.substringBefore("||")?.trim()?.ifEmpty { null }
+        val brandOrChannel = pageId?.takeIf { it.isNotBlank() } ?: cleanSyncId?.takeIf { it.startsWith("UC") || it.all(Char::isDigit) }
+        suspend fun send(authOverride: String? = null): io.ktor.client.statement.HttpResponse =
+            httpClient.post("$hostOrigin/youtubei/v1/account/account_menu") {
+                expectSuccess = false
+                ytClient(client, setLogin = true, apiUrl = apiUrl)
+                authOverride?.let {
+                    headers.remove("Authorization")
+                    header("Authorization", it)
+                }
+                accountVisitorData?.let { headers.remove("X-Goog-Visitor-Id"); header("X-Goog-Visitor-Id", it) }
+                header("X-Youtube-Bootstrap-Logged-In", "true")
+                setBody(
+                    AccountMenuBody(
+                        (if (brandOrChannel != null) client.copy(loginSupported = true) else client).toContext(
+                            locale,
+                            accountVisitorData ?: visitorData,
+                            brandOrChannel,
+                        ),
                     ),
-                ),
-            )
-            parameter("prettyPrint", false)
-            accountApiKey?.let { parameter("key", it) }
+                )
+                parameter("prettyPrint", false)
+                accountApiKey?.let { parameter("key", it) }
+            }
+        val first = send()
+        if (first.status.value != 401) return first
+        if (cleanSyncId != null) {
+            sapisidAuthorizationHeader(cookieMap, hostOrigin, userSessionId = cleanSyncId, multiScheme = false)?.let { auth ->
+                val retryUser = send(auth)
+                if (retryUser.status.isSuccess()) return retryUser
+            }
+            sapisidAuthorizationHeader(cookieMap, hostOrigin, userSessionId = cleanSyncId, multiScheme = true)?.let { auth ->
+                val retryMulti = send(auth)
+                if (retryMulti.status.isSuccess()) return retryMulti
+            }
         }
+        return first
+    }
 
     suspend fun accountSwitcher(): String = accountMenuWeb().bodyAsText()
 
