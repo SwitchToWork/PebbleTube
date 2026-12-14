@@ -204,6 +204,15 @@ object YouTube {
     /** The channels this login carries, straight from YouTube. Empty when signed out. */
     suspend fun accountSwitcher(): String = innerTube.accountSwitcher()
 
+    /** The channels this account subscribes to. */
+    suspend fun accountChannelsFeed(): String = innerTube.accountChannelsFeed()
+
+    /** The account's own home feed. */
+    suspend fun accountHomeFeed(): String = innerTube.accountHomeFeed()
+
+    /** The account's subscription videos. */
+    suspend fun accountSubscriptionsFeed(): String = innerTube.accountSubscriptionsFeed()
+
     var cookie: String?
         get() = innerTube.cookie
         set(value) {

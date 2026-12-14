@@ -717,6 +717,8 @@ class InnerTube {
                     BrowseBody(
                         context = YouTubeClient.WEB.toContext(locale, visitorData, dataSyncId),
                         browseId = browseId,
+                        params = null,
+                        continuation = null,
                     ),
                 )
                 parameter("prettyPrint", false)
