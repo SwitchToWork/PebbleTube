@@ -218,11 +218,19 @@ class AccountLibrary
          */
         private fun playlistTitles(body: String): Map<String, String> {
             val ids = Regex("\"playlistId\"\\s*:\\s*\"(PL[\\w-]{10,})\"").findAll(body).toList()
-            val names = Regex("\"title\"\\s*:\\s*\\{[^}]*?\"(?:simpleText|content)\"\\s*:\\s*\"([^\"]{1,80})\"").findAll(body).map { it.groupValues[1] }.toList()
-            return ids.mapIndexedNotNull { index, match ->
-                val id = match.groupValues[1]
-                id to (names.getOrNull(index) ?: id)
-            }.toMap()
+            val titlePattern =
+                Regex("\"title\"\\s*:\\s*\\{[^}]*?\"(?:simpleText|content)\"\\s*:\\s*\"([^\"]{1,80})\"")
+            val result = LinkedHashMap<String, String>()
+            ids.forEachIndexed { index, match ->
+                // The title has to come from the same stretch of page as the id. Pairing the nth
+                // title with the nth id drifts the moment a row carries one without the other.
+                val start = match.range.last + 1
+                val end = ids.getOrNull(index + 1)?.range?.first ?: minOf(body.length, start + 600)
+                val chunk = body.substring(start, minOf(end, body.length))
+                val title = titlePattern.find(chunk)?.groupValues?.get(1)
+                result[match.groupValues[1]] = title ?: match.groupValues[1]
+            }
+            return result
         }
 
         /** The account's liked videos, into the local likes the Library screen reads. */
