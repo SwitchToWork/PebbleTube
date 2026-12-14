@@ -66,6 +66,7 @@ class AccountLibrary
                     importChannels()
                     importUploads()
                     importPlaylists()
+                    importWatchLater()
                     if (System.currentTimeMillis() - libraryImportedAt > LIBRARY_IMPORT_INTERVAL_MS) {
                         val history = importHistory()
                         val likes = importLikes()
@@ -192,6 +193,26 @@ class AccountLibrary
             }
             Log.w(TAG, "imported $imported videos across ${ids.size} playlists")
             return imported
+        }
+
+        /**
+         * The account's Watch Later, into the local list the save button writes to.
+         *
+         * The list was local-only: saving in the app never reached the account, and a video saved on
+         * youtube.com never arrived. Asked as `VLWL`, the account's own Watch Later playlist.
+         */
+        suspend fun importWatchLater(): Int {
+            val videos =
+                runCatching { accountFeedVideos(YouTube.accountPlaylistFeed("WL")) }
+                    .onFailure { Log.w(TAG, "VLWL failed: ${it.javaClass.simpleName}: ${it.message}") }
+                    .getOrDefault(emptyList())
+            if (videos.isEmpty()) {
+                Log.w(TAG, "VLWL listed no videos")
+                return 0
+            }
+            val added = playlists.importIntoFixedList(com.pebblify.youtube.data.local.PlaylistRepository.WATCH_LATER_ID, videos)
+            Log.w(TAG, "imported $added watch later videos of ${videos.size}")
+            return added
         }
 
         /** The account's liked videos, into the local likes the Library screen reads. */
