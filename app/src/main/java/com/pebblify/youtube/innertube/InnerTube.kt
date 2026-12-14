@@ -236,7 +236,9 @@ class InnerTube {
         setLogin: Boolean = false,
         apiUrl: String? = null,
     ) {
-        val useMainSite = apiUrl != null && apiUrl != YouTubeClient.API_URL_YOUTUBE_MUSIC
+        val useMainSite =
+            (apiUrl != null && apiUrl != YouTubeClient.API_URL_YOUTUBE_MUSIC) ||
+                url.host == "www.youtube.com"
         val origin = if (useMainSite) YouTubeClient.ORIGIN_YOUTUBE else YouTubeClient.ORIGIN_YOUTUBE_MUSIC
         val referer = if (useMainSite) YouTubeClient.REFERER_YOUTUBE else YouTubeClient.REFERER_YOUTUBE_MUSIC
         contentType(ContentType.Application.Json)
