@@ -25,6 +25,7 @@ class YoutubeLoginViewModel
     @Inject
     constructor(
         private val preferences: PlayerPreferences,
+        private val subscriptions: com.pebblify.youtube.data.local.SubscriptionRepository,
         @dagger.hilt.android.qualifiers.ApplicationContext private val appContext: android.content.Context,
     ) : ViewModel() {
         /** True once a session with a SAPISID in it is stored. */
@@ -85,6 +86,24 @@ class YoutubeLoginViewModel
             }
         }
 
+        /**
+         * Brings the account's channels into the local store.
+         *
+         * The subscription tab is built from per-channel RSS, so it can only show channels the app
+         * knows about. Signing in is the moment to learn them: FEchannels is the account's own list.
+         */
+        fun importAccountSubscriptions() {
+            viewModelScope.launch {
+                val body =
+                    runCatching { com.pebblify.youtube.innertube.YouTube.accountChannelsFeed() }
+                        .getOrElse { return@launch }
+                val channels = parseSubscribedChannels(body)
+                if (channels.isEmpty()) return@launch
+                android.util.Log.w("PebbleAuth", "importing ${channels.size} subscribed channels")
+                runCatching { subscriptions.subscribeAll(channels) }
+            }
+        }
+
         /** Applies the stored session again — what the profile sheet's button does. */
         fun applyStoredSession() {
             viewModelScope.launch {
@@ -140,6 +159,7 @@ class YoutubeLoginViewModel
                     authUser = authUser,
                     accessToken = "",
                 )
+                importAccountSubscriptions()
                 com.pebblify.youtube.innertube.YouTube.clientVersionOverride = clientVersion.ifBlank { null }
                 // The page's own visitor id, bound to this session: better than an anonymous one.
                 com.pebblify.youtube.innertube.YouTube.visitorData = visitorData.ifBlank { null }
@@ -162,3 +182,26 @@ class YoutubeLoginViewModel
             viewModelScope.launch { preferences.setYoutubeSessionCookie("") }
         }
     }
+
+/**
+ * Reads the channels out of the account's FEchannels response.
+ *
+ * Shape-based rather than path-based, for the same reason the switcher parser is: the renderer names
+ * move, but a channel id is always `UC` and 22 characters, and the name sits beside it.
+ */
+private fun parseSubscribedChannels(body: String): List<com.pebblify.youtube.data.local.ChannelSubscription> {
+    val ids = Regex("\"channelId\"\\s*:\\s*\"(UC[\\w-]{22})\"").findAll(body).map { it.groupValues[1] }.toList()
+    if (ids.isEmpty()) return emptyList()
+    val names =
+        Regex("\"title\"\\s*:\\s*\\{[^}]*\"(?:simpleText|content)\"\\s*:\\s*\"([^\"]{1,80})\"")
+            .findAll(body)
+            .map { it.groupValues[1] }
+            .toList()
+    return ids.distinct().mapIndexed { index, id ->
+        com.pebblify.youtube.data.local.ChannelSubscription(
+            channelId = id,
+            channelName = names.getOrNull(index) ?: id,
+            channelThumbnail = "",
+        )
+    }
+}
