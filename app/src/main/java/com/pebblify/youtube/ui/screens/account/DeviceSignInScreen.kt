@@ -60,6 +60,23 @@ fun DeviceSignInScreen(
             modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(pal.card).padding(24.dp),
         )
         Text(text = state.status, style = MaterialTheme.typography.bodyMedium, color = pal.muted)
+        // The TV flow does not redirect: the code is typed at this address on another device. A
+        // button saves the reader copying it out of the screen.
+        val context = androidx.compose.ui.platform.LocalContext.current
+        PebbleActionButton(
+            text = stringResource(R.string.device_sign_in_open),
+            onClick = {
+                runCatching {
+                    context.startActivity(
+                        android.content.Intent(
+                            android.content.Intent.ACTION_VIEW,
+                            android.net.Uri.parse("https://www.youtube.com/activate"),
+                        ),
+                    )
+                }
+            },
+            modifier = Modifier.fillMaxWidth(),
+        )
         PebbleActionButton(
             text = stringResource(R.string.device_sign_in_close),
             onClick = onClose,

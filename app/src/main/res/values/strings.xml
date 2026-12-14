@@ -5848,4 +5848,5 @@
     <string name="device_sign_in_waiting">Getting a code…</string>
     <string name="device_sign_in_close">Close</string>
     <string name="account_import_session">Use the signed-in session</string>
+    <string name="device_sign_in_open">Open youtube.com/activate</string>
 </resources>
