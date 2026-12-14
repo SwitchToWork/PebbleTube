@@ -202,6 +202,8 @@ class YoutubeLoginViewModel
             onSaved: () -> Unit = {},
         ) {
             importScope.launch {
+                val finished =
+                    kotlinx.coroutines.withTimeoutOrNull(25_000) {
                 // Do not override YouTube.clientVersionOverride globally with WebView's clientVersion:
                 // Android WebView often lands on m.youtube.com (MWEB), whose version breaks WEB/WEB_REMIX.
                 YouTube.clientVersionOverride = null
@@ -230,6 +232,12 @@ class YoutubeLoginViewModel
                 importAccountSubscriptions(force = true)
                 kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
                     onSaved()
+                }
+                        true
+                    }
+                if (finished == null) {
+                    android.util.Log.w("PebbleAuth", "sign-in timed out after 25s")
+                    kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) { onSaved() }
                 }
             }
         }
