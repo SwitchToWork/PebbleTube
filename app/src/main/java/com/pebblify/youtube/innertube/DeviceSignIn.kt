@@ -59,7 +59,14 @@ object DeviceSignIn {
                 .url(CODE_URL)
                 .post(body.toRequestBody(mediaType))
                 .build()
-        val text = http.get().newCall(request).execute().use { it.body?.string().orEmpty() }
+        val (code, text) =
+            runCatching {
+                http.get().newCall(request).execute().use { it.code to it.body?.string().orEmpty() }
+            }.getOrElse { error ->
+                android.util.Log.w("PebbleAuth", "device code request failed: ${error.message}")
+                return null
+            }
+        android.util.Log.w("PebbleAuth", "device code response $code: ${text.take(300)}")
         val root = runCatching { json.parseToJsonElement(text).jsonObject }.getOrNull() ?: return null
         return DeviceCode(
             userCode = root.str("user_code") ?: return null,
