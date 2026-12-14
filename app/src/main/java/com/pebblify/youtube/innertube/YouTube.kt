@@ -1747,7 +1747,12 @@ object YouTube {
                 return@runCatching homeContinuation(continuation).getOrThrow()
             }
 
-            val response = innerTube.browse(currentMusicClient(), browseId = browseId, params = params).parsedBody<BrowseResponse>()
+            // A signed-in reader gets the account's own home, asked for by the web client. The music
+            // home is a different feed entirely and never carries the account's videos.
+            val signedIn = useLoginForBrowse
+            val effectiveBrowseId = if (signedIn && browseId == "FEmusic_home") "FEwhat_to_watch" else browseId
+            val effectiveClient = if (signedIn) YouTubeClient.WEB else currentMusicClient()
+            val response = innerTube.browse(effectiveClient, browseId = effectiveBrowseId, params = params).parsedBody<BrowseResponse>()
             val continuation =
                 response.contents
                     ?.singleColumnBrowseResultsRenderer
@@ -1894,7 +1899,12 @@ object YouTube {
         params: String?,
     ): Result<BrowseResult> =
         runCatching {
-            val response = innerTube.browse(currentMusicClient(), browseId = browseId, params = params).parsedBody<BrowseResponse>()
+            // A signed-in reader gets the account's own home, asked for by the web client. The music
+            // home is a different feed entirely and never carries the account's videos.
+            val signedIn = useLoginForBrowse
+            val effectiveBrowseId = if (signedIn && browseId == "FEmusic_home") "FEwhat_to_watch" else browseId
+            val effectiveClient = if (signedIn) YouTubeClient.WEB else currentMusicClient()
+            val response = innerTube.browse(effectiveClient, browseId = effectiveBrowseId, params = params).parsedBody<BrowseResponse>()
             BrowseResult(
                 title =
                     response.header
