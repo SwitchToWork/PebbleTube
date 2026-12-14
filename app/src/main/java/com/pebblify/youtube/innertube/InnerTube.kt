@@ -705,12 +705,16 @@ class InnerTube {
         setLogin: Boolean = false,
         formData: BrowseBody.FormData? = null,
     ) = withRetry {
+        // A signed-in reader needs a client that accepts cookie auth. Sending the session under a
+        // client that does not support login is the same as sending nothing: YouTube answers guest.
+        val effectiveClient =
+            if ((setLogin || useLoginForBrowse) && !client.loginSupported) YouTubeClient.ANDROID else client
         httpClient.post("browse") {
-            ytClient(client, setLogin = setLogin || useLoginForBrowse)
+            ytClient(effectiveClient, setLogin = setLogin || useLoginForBrowse)
             setBody(
                 BrowseBody(
                     context =
-                        client.toContext(
+                        effectiveClient.toContext(
                             locale,
                             visitorData,
                             if (setLogin || useLoginForBrowse) dataSyncId else null,
