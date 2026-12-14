@@ -69,9 +69,11 @@ jobs:
           ./gradlew :app:assembleGithubRelease --stacktrace --console=plain
           -PyoutubeOauthClientId="$YOUTUBE_OAUTH_CLIENT_ID"
           -PyoutubeOauthClientSecret="$YOUTUBE_OAUTH_CLIENT_SECRET"
+          -PpebbleBuildTag="${GITHUB_SHA:0:7}"
         env:
           YOUTUBE_OAUTH_CLIENT_ID: ${{ secrets.YOUTUBE_OAUTH_CLIENT_ID }}
           YOUTUBE_OAUTH_CLIENT_SECRET: ${{ secrets.YOUTUBE_OAUTH_CLIENT_SECRET }}
+          GITHUB_SHA: ${{ github.sha }}
           STORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
