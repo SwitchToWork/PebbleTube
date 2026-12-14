@@ -49,11 +49,16 @@ class YoutubeLoginViewModel
                 preferences.youtubeDataSyncId,
                 preferences.youtubeAuthUser,
             ) { cookie, dataSyncId, authUser ->
+                val jar = com.pebblify.youtube.innertube.utils.parseCookieString(cookie)
                 val hasSapisid = hasApiSid(cookie)
+                val hasSid = !jar["SID"].isNullOrEmpty()
+                val has3Psid = !jar["__Secure-3PSID"].isNullOrEmpty()
+                val hasLoginInfo = !jar["LOGIN_INFO"].isNullOrEmpty()
                 val channel = dataSyncId.substringBefore("||").ifBlank { "none" }
                 val clientCookie = YouTube.cookie
                 val browse = YouTube.useLoginForBrowse
                 "cookie ${cookie.length} chars · SAPISID ${if (hasSapisid) "yes" else "no"} · " +
+                    "SID=${if (hasSid) "y" else "n"} 3PSID=${if (has3Psid) "y" else "n"} LOGIN=${if (hasLoginInfo) "y" else "n"} · " +
                     "channel $channel · u/${authUser} · " +
                     "client=${clientCookie?.length ?: 0} browse=$browse"
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), "")

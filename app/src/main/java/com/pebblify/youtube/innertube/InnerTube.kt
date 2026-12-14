@@ -281,19 +281,16 @@ class InnerTube {
         origin: String,
     ): String? {
         val now = System.currentTimeMillis() / 1000
-        val parts =
-            buildList {
-                jar["SAPISID"]?.takeIf { it.isNotEmpty() }?.let { sid ->
-                    add("SAPISIDHASH ${now}_${sha1("$now $sid $origin")}")
-                }
-                jar["__Secure-1PAPISID"]?.takeIf { it.isNotEmpty() }?.let { sid ->
-                    add("SAPISID1PHASH ${now}_${sha1("$now $sid $origin")}")
-                }
-                jar["__Secure-3PAPISID"]?.takeIf { it.isNotEmpty() }?.let { sid ->
-                    add("SAPISID3PHASH ${now}_${sha1("$now $sid $origin")}")
-                }
-            }
-        return parts.takeIf { it.isNotEmpty() }?.joinToString(" ")
+        jar["SAPISID"]?.takeIf { it.isNotEmpty() }?.let { sid ->
+            return "SAPISIDHASH ${now}_${sha1("$now $sid $origin")}"
+        }
+        jar["__Secure-3PAPISID"]?.takeIf { it.isNotEmpty() }?.let { sid ->
+            return "SAPISIDHASH ${now}_${sha1("$now $sid $origin")}"
+        }
+        jar["__Secure-1PAPISID"]?.takeIf { it.isNotEmpty() }?.let { sid ->
+            return "SAPISID1PHASH ${now}_${sha1("$now $sid $origin")}"
+        }
+        return null
     }
 
     /**
@@ -470,7 +467,7 @@ class InnerTube {
                     "signed request: client=${client.clientId} cookie=${cookie?.length ?: 0}",
                 )
                 cookie?.let { cookie ->
-                    append("cookie", cookie)
+                    append(HttpHeaders.Cookie, cookie)
                     // Modern logins often carry only the __Secure variants, so the secret is taken
                     // from whichever name is present rather than SAPISID alone.
                     val authHeader = sapisidAuthorizationHeader(cookieMap, origin) ?: return@let
