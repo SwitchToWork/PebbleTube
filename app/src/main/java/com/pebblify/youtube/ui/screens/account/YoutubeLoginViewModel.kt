@@ -83,6 +83,7 @@ class YoutubeLoginViewModel
                 ) { cookie, dataSyncId, authUser -> Triple(cookie, dataSyncId, authUser) }
                     .collect { (cookie, dataSyncId, authUser) ->
                         YoutubeSession.apply(cookie, dataSyncId, authUser)
+                        importAccountSubscriptions()
                     }
             }
         }
