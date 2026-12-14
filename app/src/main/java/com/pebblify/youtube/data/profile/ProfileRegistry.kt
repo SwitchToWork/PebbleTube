@@ -55,6 +55,8 @@ data class ProfileAvatar(
     val kind: String = INITIAL,
     val emoji: String = "",
     val photoVersion: Long = 0L,
+    /** The account's own picture, when this profile is signed in. A URL, not a stored file. */
+    val photoUrl: String = "",
 ) {
     companion object {
         const val INITIAL = "initial"

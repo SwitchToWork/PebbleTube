@@ -48,8 +48,19 @@ fun ProfileAvatar(
         contentColor = tones.content,
     ) {
         Box(contentAlignment = Alignment.Center) {
-            when (profile.avatar.kind) {
-                ProfileAvatar.PHOTO -> {
+            when {
+                // The account's picture arrives as a URL; a picked photo is a file. Either way the
+                // circle shows the reader rather than their initial.
+                profile.avatar.photoUrl.isNotBlank() -> {
+                    AsyncImage(
+                        model = profile.avatar.photoUrl,
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                }
+
+                profile.avatar.kind == ProfileAvatar.PHOTO -> {
                     val request = remember(profile.id, profile.avatar.photoVersion) { profilePhotoRequest(context, profile) }
                     AsyncImage(
                         model = request,
@@ -59,7 +70,7 @@ fun ProfileAvatar(
                     )
                 }
 
-                ProfileAvatar.EMOJI -> {
+                profile.avatar.kind == ProfileAvatar.EMOJI -> {
                     Text(profile.avatar.emoji.ifBlank { initial }, style = textStyleFor(size))
                 }
 
