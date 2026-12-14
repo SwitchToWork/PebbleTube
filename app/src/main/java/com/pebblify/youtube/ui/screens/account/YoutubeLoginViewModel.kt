@@ -91,12 +91,13 @@ class YoutubeLoginViewModel
                     // The picture belongs to the account, so it goes on the running profile —
                     // that is what the avatar circle reads.
                     runCatching {
-                        val url = preferences.youtubeAvatar.first()
-                        if (url.isNotBlank()) {
-                            val running = com.pebblify.youtube.data.profile.ActiveProfile.get(appContext)
-                            com.pebblify.youtube.data.profile.ActiveProfile
-                                .registry(appContext)
-                                .setYoutubeAvatar(running.id, url)
+                        preferences.youtubeAvatar.collect { url ->
+                            if (url.isNotBlank()) {
+                                val running = com.pebblify.youtube.data.profile.ActiveProfile.get(appContext)
+                                com.pebblify.youtube.data.profile.ActiveProfile
+                                    .registry(appContext)
+                                    .setYoutubeAvatar(running.id, url)
+                            }
                         }
                     }
                     loadChannels()
@@ -122,12 +123,13 @@ class YoutubeLoginViewModel
                     // The picture belongs to the account, so it goes on the running profile —
                     // that is what the avatar circle reads.
                     runCatching {
-                        val url = preferences.youtubeAvatar.first()
-                        if (url.isNotBlank()) {
-                            val running = com.pebblify.youtube.data.profile.ActiveProfile.get(appContext)
-                            com.pebblify.youtube.data.profile.ActiveProfile
-                                .registry(appContext)
-                                .setYoutubeAvatar(running.id, url)
+                        preferences.youtubeAvatar.collect { url ->
+                            if (url.isNotBlank()) {
+                                val running = com.pebblify.youtube.data.profile.ActiveProfile.get(appContext)
+                                com.pebblify.youtube.data.profile.ActiveProfile
+                                    .registry(appContext)
+                                    .setYoutubeAvatar(running.id, url)
+                            }
                         }
                     }
                             loadChannels()
