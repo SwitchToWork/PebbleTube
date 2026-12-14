@@ -241,6 +241,24 @@ class ProfileRegistry internal constructor(
         }
     }
 
+    /** Records the account's own picture on [id], so the avatar circle shows the reader. */
+    suspend fun setYoutubeAvatar(id: String, url: String) {
+        store.updateData { stored ->
+            val complete = stored.completed(newId, now)
+            if (complete.profiles.none { it.id == id }) return@updateData complete
+            complete.copy(
+                profiles =
+                    complete.profiles.map { profile ->
+                        if (profile.id != id) {
+                            profile
+                        } else {
+                            profile.copy(avatar = profile.avatar.copy(photoUrl = url))
+                        }
+                    },
+            )
+        }
+    }
+
     /** The session [id] carries, or null when it is a local profile. */
     suspend fun youtubeSessionOf(id: String): Profile? =
         store.data.first().completed(newId, now).profiles.firstOrNull { it.id == id }
