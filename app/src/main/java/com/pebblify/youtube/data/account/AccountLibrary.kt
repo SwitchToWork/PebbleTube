@@ -34,6 +34,7 @@ class AccountLibrary
         private val viewHistory: ViewHistory,
         private val likedVideos: LikedVideosRepository,
         private val playlists: com.pebblify.youtube.data.local.PlaylistRepository,
+        private val preferences: com.pebblify.youtube.data.local.PlayerPreferences,
     ) {
         private val syncLock = Mutex()
 
@@ -67,6 +68,7 @@ class AccountLibrary
                     importUploads()
                     importPlaylists()
                     importWatchLater()
+                    accountAvatar()?.let { preferences.setYoutubeAvatar(it) }
                     if (System.currentTimeMillis() - libraryImportedAt > LIBRARY_IMPORT_INTERVAL_MS) {
                         val history = importHistory()
                         val likes = importLikes()

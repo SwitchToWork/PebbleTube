@@ -471,6 +471,7 @@ class PlayerPreferences(
 
         /** Which Google login this session is: u/0, u/1, ... Without it YouTube picks the wrong one. */
         val YOUTUBE_AUTH_USER = stringPreferencesKey("youtube_auth_user")
+        val YOUTUBE_AVATAR = stringPreferencesKey("youtube_avatar_url")
 
         /** The token the device-authorisation flow returns. A second kind of credential beside the cookie. */
         val YOUTUBE_ACCESS_TOKEN = stringPreferencesKey("youtube_access_token")
@@ -4353,6 +4354,16 @@ class PlayerPreferences(
             preferences[Keys.YOUTUBE_ACCESS_TOKEN] = token
         }
     }
+
+    /** The account's own picture, so the chip shows the reader rather than an initial. */
+    suspend fun setYoutubeAvatar(url: String) {
+        context.playerPreferencesDataStore.edit { preferences ->
+            preferences[Keys.YOUTUBE_AVATAR] = url
+        }
+    }
+
+    val youtubeAvatar: Flow<String> =
+        context.playerPreferencesDataStore.data.map { it[Keys.YOUTUBE_AVATAR].orEmpty() }
 
     suspend fun setYoutubeAuthUser(authUser: String) {
         context.playerPreferencesDataStore.edit { preferences ->
