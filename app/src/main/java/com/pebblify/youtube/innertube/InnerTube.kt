@@ -1014,6 +1014,12 @@ class InnerTube {
     /** The channels the account subscribes to. */
     suspend fun accountChannelsFeed(): String = accountFeed("FEchannels")
 
+    /** The account's own and saved playlists. */
+    suspend fun accountPlaylistsFeed(): String = accountFeed("FEplaylist_aggregation")
+
+    /** The library page: watch later, liked, and the playlists beside them. */
+    suspend fun accountLibraryFeed(): String = accountFeed("FElibrary")
+
     /** The account's watch history, newest first. */
     suspend fun accountHistoryFeed(): String = accountFeed("FEhistory")
 

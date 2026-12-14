@@ -207,6 +207,12 @@ object YouTube {
     /** The channels this account subscribes to. */
     suspend fun accountChannelsFeed(): String = innerTube.accountChannelsFeed()
 
+    /** The account's own and saved playlists. */
+    suspend fun accountPlaylistsFeed(): String = innerTube.accountPlaylistsFeed()
+
+    /** The library page: watch later, liked, and the playlists beside them. */
+    suspend fun accountLibraryFeed(): String = innerTube.accountLibraryFeed()
+
     /** The account's own home feed. */
     suspend fun accountHomeFeed(): String = innerTube.accountHomeFeed()
 
