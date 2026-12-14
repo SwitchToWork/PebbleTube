@@ -248,7 +248,7 @@ class InnerTube {
                         header("Authorization", auth)
                     }
                     authUser?.let { header("X-Goog-AuthUser", it) }
-                    pageId?.let { header("X-Goog-PageId", it) }
+                    pageId?.takeIf { it.startsWith("UC") }?.let { header("X-Goog-PageId", it) }
                 }.bodyAsText()
         return SessionScope(
             loggedIn = CONFIG_LOGGED_IN.find(html)?.groupValues?.get(1) == "true",
