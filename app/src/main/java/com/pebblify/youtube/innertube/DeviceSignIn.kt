@@ -34,7 +34,7 @@ object DeviceSignIn {
     private const val CODE_URL = "https://www.youtube.com/o/oauth2/device/code"
     private const val TOKEN_URL = "https://www.youtube.com/o/oauth2/token"
     // The scope and model name a TV client sends; anything else is refused by the device endpoint.
-    private const val SCOPE = "http://gdata.youtube.com https://www.googleapis.com/auth/youtube-paid-content"
+    private const val SCOPE = "https://www.googleapis.com/auth/youtube"
     private const val DEVICE_MODEL = "ytlr::"
     private const val TV_UA =
         "Mozilla/5.0 (ChromiumStylePlatform) Cobalt/25.lts.30.1034943-gold (unlike Gecko), " +
