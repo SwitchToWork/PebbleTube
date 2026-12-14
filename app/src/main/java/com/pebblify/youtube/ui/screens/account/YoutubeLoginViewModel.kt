@@ -26,6 +26,7 @@ class YoutubeLoginViewModel
     constructor(
         private val preferences: PlayerPreferences,
         private val subscriptions: com.pebblify.youtube.data.local.SubscriptionRepository,
+        private val homeFeedCache: com.pebblify.youtube.data.local.HomeFeedCacheRepository,
         @dagger.hilt.android.qualifiers.ApplicationContext private val appContext: android.content.Context,
     ) : ViewModel() {
         /** True once a session with a SAPISID in it is stored. */
@@ -163,6 +164,9 @@ class YoutubeLoginViewModel
                     authUser = authUser,
                     accessToken = "",
                 )
+                // The feed on screen was fetched as a guest. Clearing it is what makes the app ask
+                // again — with the session this time — instead of showing the cached guest response.
+                runCatching { homeFeedCache.clearAll() }
                 importAccountSubscriptions()
                 com.pebblify.youtube.innertube.YouTube.clientVersionOverride = clientVersion.ifBlank { null }
                 // The page's own visitor id, bound to this session: better than an anonymous one.
