@@ -22,7 +22,6 @@ import io.ktor.client.call.body
 import io.ktor.client.engine.okhttp.*
 import io.ktor.client.plugins.*
 import io.ktor.client.statement.HttpResponse
-import io.ktor.client.plugins.ResponseObserver
 import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.compression.*
 import io.ktor.client.plugins.contentnegotiation.*
@@ -373,8 +372,8 @@ class InnerTube {
         HttpClient(OkHttp) {
             expectSuccess = true
 
-            install(ResponseObserver) {
-                onResponse { response ->
+            HttpResponseValidator {
+                validateResponse { response ->
                     runCatching { absorbSetCookies(response) }
                 }
             }
