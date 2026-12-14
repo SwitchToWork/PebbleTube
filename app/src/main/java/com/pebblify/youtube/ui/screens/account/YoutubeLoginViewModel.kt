@@ -88,6 +88,17 @@ class YoutubeLoginViewModel
                         pageId = profileSession.youtubePageId,
                     )
                     importAccountSubscriptions(force = false)
+                    // The picture belongs to the account, so it goes on the running profile —
+                    // that is what the avatar circle reads.
+                    runCatching {
+                        val url = preferences.youtubeAvatar.first()
+                        if (url.isNotBlank()) {
+                            val running = com.pebblify.youtube.data.profile.ActiveProfile.get(appContext)
+                            com.pebblify.youtube.data.profile.ActiveProfile
+                                .registry(appContext)
+                                .setYoutubeAvatar(running.id, url)
+                        }
+                    }
                     loadChannels()
                     return@launch
                 }
@@ -108,6 +119,17 @@ class YoutubeLoginViewModel
                         )
                         if (YoutubeSession.isSignedIn(cookie) || effectiveToken.isNotBlank()) {
                             importAccountSubscriptions(force = false)
+                    // The picture belongs to the account, so it goes on the running profile —
+                    // that is what the avatar circle reads.
+                    runCatching {
+                        val url = preferences.youtubeAvatar.first()
+                        if (url.isNotBlank()) {
+                            val running = com.pebblify.youtube.data.profile.ActiveProfile.get(appContext)
+                            com.pebblify.youtube.data.profile.ActiveProfile
+                                .registry(appContext)
+                                .setYoutubeAvatar(running.id, url)
+                        }
+                    }
                             loadChannels()
                         } else {
                             _accountInfo.value = null
