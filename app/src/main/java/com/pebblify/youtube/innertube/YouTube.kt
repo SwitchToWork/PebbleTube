@@ -2701,7 +2701,7 @@ object YouTube {
                 if (webAttempt != null) return@runCatching webAttempt
             }
             runCatching {
-                parseMenu(innerTube.accountMenu(currentMusicClient()).body())!!
+                parseMenu(innerTube.accountMenu(currentMusicClient()).body()) ?: throw IllegalStateException("music account_menu returned empty header")
             }.getOrElse { musicErr ->
                 val detail = listOfNotNull(webDiag, musicErr.message).joinToString(" | ")
                 throw IllegalStateException(detail.ifBlank { "account_menu failed" }, musicErr)

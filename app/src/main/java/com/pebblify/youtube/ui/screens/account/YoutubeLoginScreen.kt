@@ -103,8 +103,8 @@ private fun parseIdentity(raw: String?): PageIdentity {
 /** Google's own sign-in page, pointed back at YouTube rather than YouTube Music. */
 private const val LOGIN_URL =
     "https://accounts.google.com/ServiceLogin" +
-        "?service=youtube&passive=true" +
-        "&continue=https%3A%2F%2Fwww.youtube.com%2F"
+        "?ltmpl=music&service=youtube&passive=true" +
+        "&continue=https%3A%2F%2Fwww.youtube.com%2Fsignin%3Faction_handle_signin%3Dtrue%26next%3Dhttps%253A%252F%252Fmusic.youtube.com%252F"
 
 private const val YOUTUBE_ORIGIN = "https://www.youtube.com"
 private const val YOUTUBE_MOBILE_ORIGIN = "https://m.youtube.com"
