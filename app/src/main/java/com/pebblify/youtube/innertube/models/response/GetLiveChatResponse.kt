@@ -20,6 +20,48 @@ data class GetLiveChatResponse(
     data class LiveChatContinuation(
         val continuations: List<Continuation> = emptyList(),
         val actions: List<Action> = emptyList(),
+        /** Present only where the reader may write; a members-only or read-only chat omits it. */
+        val actionPanel: ActionPanel? = null,
+    ) {
+        /** The send params this stream expects, or null when the reader cannot send. */
+        fun sendParams(): String? =
+            actionPanel
+                ?.liveChatMessageInputRenderer
+                ?.sendButton
+                ?.buttonRenderer
+                ?.command
+                ?.liveChatMessageAction?
+                ?.params
+    }
+
+    @Serializable
+    data class ActionPanel(
+        val liveChatMessageInputRenderer: LiveChatMessageInputRenderer? = null,
+    )
+
+    @Serializable
+    data class LiveChatMessageInputRenderer(
+        val sendButton: SendButton? = null,
+    )
+
+    @Serializable
+    data class SendButton(
+        val buttonRenderer: ButtonRenderer? = null,
+    )
+
+    @Serializable
+    data class ButtonRenderer(
+        val command: Command? = null,
+    )
+
+    @Serializable
+    data class Command(
+        val liveChatMessageAction: LiveChatMessageAction? = null,
+    )
+
+    @Serializable
+    data class LiveChatMessageAction(
+        val params: String? = null,
     )
 
     @Serializable
