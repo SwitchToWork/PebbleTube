@@ -182,9 +182,6 @@ class HomeViewModel
 
         fun selectChip(key: String) = chipFeeds.select(key)
 
-        /** Whether a signed-in session is on the client, for the sign-in card. */
-        fun isSignedIn(): Boolean = accountLibrary.hasSession()
-
         fun refreshSelectedChip() = chipFeeds.refreshSelected()
 
         fun enrichChipVideo(video: Video) = chipFeeds.enrichVisible(video)
