@@ -109,6 +109,37 @@ fun WhatsNewScreen(
             contentPadding = PaddingValues(horizontal = 24.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
+            // What arrived in this release, before the switches: the account work is the story of
+            // 1.0.4, and a reader should see it even if they never open a setting.
+            item(key = "account_highlights") {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    listOf(
+                        "Your account, connected" to
+                            "Sign in once. Your subscriptions, Watch Later, liked videos, history and " +
+                            "playlists are imported, and your picture shows in the profile chip.",
+                        "Changes reach YouTube" to
+                            "Subscribing, liking, adding to a playlist and commenting now happen on your " +
+                            "account, not just on this device.",
+                        "Comments and live chat" to
+                            "Post a comment, answer one, like or remove it — and write in a live chat " +
+                            "while you watch.",
+                        "Search history" to
+                            "The searches you made on youtube.com appear in the search box, newest first.",
+                    ).forEach { (title, body) ->
+                        Column {
+                            androidx.compose.material3.Text(
+                                text = title,
+                                style = androidx.compose.material3.MaterialTheme.typography.titleSmall,
+                            )
+                            androidx.compose.material3.Text(
+                                text = body,
+                                style = androidx.compose.material3.MaterialTheme.typography.bodyMedium,
+                                color = androidx.compose.material3.MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                }
+            }
             items(entries) { entry ->
                 when (entry) {
                     is WhatsNewEntry.ClassicDesign -> EntryRow(

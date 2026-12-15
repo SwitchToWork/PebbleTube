@@ -75,8 +75,8 @@ android {
                 ?: ""
         buildConfigField("String", "YOUTUBE_OAUTH_CLIENT_ID", "\"$oauthId\"")
         buildConfigField("String", "YOUTUBE_OAUTH_CLIENT_SECRET", "\"$oauthSecret\"")
-        versionCode = 3
-        versionName = "1.0.3"
+        versionCode = 4
+        versionName = "1.0.4"
         // Every build has carried the same version, so neither the reader nor a bug report can say
         // which build is installed. The commit it came from is appended.
         (project.findProperty("pebbleBuildTag") as? String)?.takeIf { it.isNotBlank() }?.let {

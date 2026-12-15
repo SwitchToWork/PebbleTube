@@ -1,6 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings.account
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
@@ -81,12 +82,28 @@ internal fun AccountScreen(
                     statusMessage?.takeIf { it.isNotBlank() }?.let { add(it) }
                     if (diagnostics.isNotBlank()) add(diagnostics)
                 }.joinToString("\n\n")
-            Text(
-                text = details,
-                style = MaterialTheme.typography.bodyMedium,
-                color = pal.muted,
+            androidx.compose.foundation.layout.Row(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp),
-            )
+                verticalAlignment = androidx.compose.ui.Alignment.Top,
+            ) {
+                // An account page with nothing but text reads like an error report; the mark says
+                // whose account this is before the words do.
+                androidx.compose.material3.Icon(
+                    imageVector = com.pebblify.youtube.ui.pebble.PebblifyIcons.Person,
+                    contentDescription = null,
+                    tint = if (signedIn) pal.accent else pal.muted,
+                    modifier =
+                        Modifier
+                            .padding(end = 12.dp)
+                            .size(24.dp),
+                )
+                Text(
+                    text = details,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = pal.muted,
+                    modifier = Modifier.weight(1f),
+                )
+            }
         }
         if (channels.isNotEmpty()) {
             group(key = "account.channels", header = R.string.account_channels) {
