@@ -264,11 +264,15 @@ internal fun VideoStage(
 
     // One radius for the layer and the surface: the surface rounds itself, but the letterbox black
     // behind it stayed square, which is what showed in the corners.
+    val stageCornerDensity = androidx.compose.ui.platform.LocalDensity.current
     val stageCornerDp =
         when {
             isMinimized && !localIsInPipMode -> MINI_PLAYER_CORNER_RADIUS_DP / playerSheetState.miniVisualScale
+            // Fullscreen is the whole screen and picture-in-picture belongs to the system.
             session.isFullscreenShown || localIsInPipMode -> 0f
-            else -> INLINE_PLAYER_CORNER_RADIUS_DP
+            // Follow the collapse: a fixed radius is cropped by the shrinking bounds, which is what
+            // squared the bottom edge while scrolling.
+            else -> with(stageCornerDensity) { playerSheetState.morphCornerRadiusPx().toDp().value }
         }
 
     Box(modifier = gestureModifier) {
