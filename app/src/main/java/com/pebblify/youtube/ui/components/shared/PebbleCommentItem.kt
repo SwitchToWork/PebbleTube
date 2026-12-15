@@ -233,6 +233,37 @@ fun PebbleCommentItem(
 
                 CommentEngagementRow(comment = comment)
 
+                // Only where the comment carries its own token: a comment you cannot answer, or one
+                // that is not yours, shows nothing rather than a button that would be refused.
+                if (comment.replyParams != null || comment.actionParams != null) {
+                    Row(
+                        modifier = Modifier.padding(top = 2.dp),
+                        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                    ) {
+                        if (comment.replyParams != null) {
+                            onReply?.let { reply ->
+                                androidx.compose.material3.TextButton(onClick = { reply(comment) }) {
+                                    androidx.compose.material3.Text("Reply")
+                                }
+                            }
+                        }
+                        if (comment.actionParams != null) {
+                            onAction?.let { act ->
+                                androidx.compose.material3.TextButton(
+                                    onClick = { act(comment, "ACTION_LIKE_COMMENT") },
+                                ) {
+                                    androidx.compose.material3.Text("Like")
+                                }
+                                androidx.compose.material3.TextButton(
+                                    onClick = { act(comment, "ACTION_DELETE_COMMENT") },
+                                ) {
+                                    androidx.compose.material3.Text("Delete")
+                                }
+                            }
+                        }
+                    }
+                }
+
                 // YouTube's Timed list gives no way to load a comment's replies, so nothing to open.
                 if (comment.replyCount > 0 && (comment.continuationToken != null || comment.replies.isNotEmpty())) {
                     RepliesToggle(

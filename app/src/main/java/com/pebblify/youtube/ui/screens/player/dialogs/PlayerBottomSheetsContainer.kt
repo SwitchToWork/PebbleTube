@@ -106,6 +106,18 @@ internal fun PlayerBottomSheetsContainer(
             listState = screenState.commentsListState,
             threadState = screenState.commentThreads,
             isDisabled = commentsUiState.isDisabled,
+            onAction = { comment, action ->
+                val params = comment.actionParams
+                if (params != null) {
+                    commentScope.launch {
+                        runCatching {
+                            com.pebblify.youtube.innertube.YouTube.performCommentAction(comment.id, params, action)
+                        }.onFailure {
+                            android.util.Log.w("PebbleTube", "comment action failed: ${it.javaClass.simpleName}")
+                        }
+                    }
+                }
+            },
             onSubmit = { text ->
                 commentScope.launch {
                     val params =
