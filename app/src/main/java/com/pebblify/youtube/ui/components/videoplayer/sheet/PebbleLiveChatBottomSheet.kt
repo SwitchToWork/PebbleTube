@@ -1,6 +1,8 @@
 package com.pebblify.youtube.ui.components.videoplayer.sheet
 
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -27,6 +29,8 @@ fun PebbleLiveChatBottomSheet(
     onSheetProgressChange: (Float) -> Unit = {},
     modifier: Modifier = Modifier,
     isReplay: Boolean = false,
+    /** Called with the typed text when the reader sends a message. Null hides the field. */
+    onSend: ((String) -> Unit)? = null,
 ) {
     val sheetState = rememberFlowBottomSheetState()
     PebbleBottomSheet(
@@ -47,6 +51,7 @@ fun PebbleLiveChatBottomSheet(
             )
         },
     ) {
+        androidx.compose.foundation.layout.Column(modifier = Modifier.fillMaxSize()) {
         LiveChatList(
             messages = messages,
             isLoading = isLoading,
@@ -56,5 +61,46 @@ fun PebbleLiveChatBottomSheet(
                     .weight(1f),
             contentPadding = PaddingValues(vertical = 8.dp),
         )
+            onSend?.let { send -> LiveChatComposer(onSend = send) }
+        }
+    }
+}
+
+/**
+ * The field a chat message is typed in.
+ *
+ * Under the list, so the keyboard lifts the messages rather than covering what is being written.
+ */
+@Composable
+private fun LiveChatComposer(
+    onSend: (String) -> Unit,
+) {
+    var text by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf("") }
+    androidx.compose.foundation.layout.Row(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .then(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)),
+        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+    ) {
+        androidx.compose.material3.OutlinedTextField(
+            value = text,
+            onValueChange = { text = it },
+            modifier = Modifier.weight(1f),
+            placeholder = { androidx.compose.material3.Text("Say something") },
+            maxLines = 3,
+        )
+        androidx.compose.material3.TextButton(
+            onClick = {
+                val trimmed = text.trim()
+                if (trimmed.isNotEmpty()) {
+                    onSend(trimmed)
+                    text = ""
+                }
+            },
+            enabled = text.isNotBlank(),
+        ) {
+            androidx.compose.material3.Text("Send")
+        }
     }
 }
