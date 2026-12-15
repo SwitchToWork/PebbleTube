@@ -5826,6 +5826,8 @@
     <string name="onboarding_btn_developer">Developer page</string>
     <string name="whats_new_title">What\'s new in %1$s</string>
     <string name="whats_new_subtitle">The new things in this build, ready to try. Flip anything on and it stays on.</string>
+    <string name="account_sign_in_card_title">Sign in to YouTube</string>
+    <string name="account_sign_in_card_body">Your subscriptions, Watch Later, history and playlists, in the app.</string>
     <string name="whats_new_done">Done</string>
     <string name="whats_new_adaptive_title">Adaptive player size</string>
     <string name="whats_new_adaptive_body">Let a tall video take a taller player inline instead of a fixed 16:9 frame.</string>
