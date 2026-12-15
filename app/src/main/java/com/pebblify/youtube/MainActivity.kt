@@ -73,6 +73,9 @@ class MainActivity : ComponentActivity() {
     lateinit var originalTitles: OriginalTitleRepository
 
     @Inject
+    lateinit var accountLibrary: com.pebblify.youtube.data.account.AccountLibrary
+
+    @Inject
     lateinit var deArrow: DeArrowRepository
 
     @Inject
@@ -152,6 +155,21 @@ class MainActivity : ComponentActivity() {
 
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(AppLanguageManager.wrapContext(newBase, AppLanguageManager.resolveLanguageTag(newBase)))
+    }
+
+    /**
+     * Coming back from anywhere — including the YouTube app — re-reads the account.
+     *
+     * Without this the app only synced on a cold start, so a subscription made elsewhere did not
+     * appear until the process was killed.
+     */
+    override fun onResume() {
+        super.onResume()
+        if (!accountLibrary.hasSession()) return
+        lifecycleScope.launch {
+            runCatching { accountLibrary.sync(force = true) }
+                .onFailure { android.util.Log.w("PebbleTube", "resume sync failed: ${it.javaClass.simpleName}") }
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
