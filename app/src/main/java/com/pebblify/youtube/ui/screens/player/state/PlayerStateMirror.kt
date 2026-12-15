@@ -41,11 +41,14 @@ internal fun VideoPlayerUiState.applyLiveChat(
     messages: List<LiveChatMessage>,
     isLoading: Boolean,
     isAvailable: Boolean,
+    /** This stream's send params, or null where it cannot be written to. */
+    sendParams: String? = null,
 ): VideoPlayerUiState =
     copy(
         liveChatMessages = messages,
         isLiveChatLoading = isLoading,
         isLiveChatAvailable = isAvailable,
+        liveChatSendParams = sendParams,
     )
 
 /**
