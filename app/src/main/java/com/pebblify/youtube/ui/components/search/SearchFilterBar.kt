@@ -51,7 +51,15 @@ fun SearchFilterBar(
     // are rounded instead of meeting the screen edge square.
     // The shared card, not a copy of it: the search row and the home row are then the same element,
     // including how they behave in the classic design.
-    com.pebblify.youtube.ui.components.shared.PebbleChipRowCard(modifier = modifier) {
+    com.pebblify.youtube.ui.components.shared.PebbleChipRowCard(
+        modifier = modifier,
+        shape =
+            androidx.compose.foundation.shape.RoundedCornerShape(
+                bottomStart = com.pebblify.youtube.ui.pebble.PebbleDim.card,
+                bottomEnd = com.pebblify.youtube.ui.pebble.PebbleDim.card,
+            ),
+        topGutter = 0.dp,
+    ) {
     LazyRow(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(ChipSpacing),

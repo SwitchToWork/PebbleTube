@@ -55,8 +55,17 @@ fun SearchTopBar(
         modifier =
             modifier
                 .fillMaxWidth()
-                .padding(horizontal = com.pebblify.youtube.ui.components.shared.ChipRowGutter, vertical = SearchBarCardGutter)
-                .clip(androidx.compose.foundation.shape.RoundedCornerShape(com.pebblify.youtube.ui.pebble.PebbleDim.card))
+                .padding(
+                    start = com.pebblify.youtube.ui.components.shared.ChipRowGutter,
+                    end = com.pebblify.youtube.ui.components.shared.ChipRowGutter,
+                    top = SearchBarCardGutter,
+                )
+                .clip(
+                    androidx.compose.foundation.shape.RoundedCornerShape(
+                        topStart = com.pebblify.youtube.ui.pebble.PebbleDim.card,
+                        topEnd = com.pebblify.youtube.ui.pebble.PebbleDim.card,
+                    ),
+                )
                 .background(com.pebblify.youtube.ui.pebble.pebble.card),
     ) {
     Row(
