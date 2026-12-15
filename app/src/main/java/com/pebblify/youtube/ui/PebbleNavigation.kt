@@ -102,6 +102,7 @@ fun NavGraphBuilder.flowAppGraph(
 
     page("home") {
         HomeScreen(
+            onSignIn = { navController.navigate(YOUTUBE_LOGIN_ROUTE) { launchSingleTop = true } },
             onVideoClick = { video ->
                 navController.openVideoOrShorts(video, disableShortsPlayer) {
                     playerViewModel.playVideo(it)

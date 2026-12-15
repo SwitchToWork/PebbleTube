@@ -30,6 +30,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
@@ -85,6 +87,7 @@ fun HomeScreen(
     onOpenPreview: (Video, positionMs: Long) -> Unit,
     onShortClick: (ShortsQueueSource) -> Unit,
     onSearchClick: () -> Unit,
+    onSignIn: () -> Unit = {},
     showSearchAction: Boolean = true,
     onNavigateToHistory: () -> Unit = {},
     onOpenShortsFeed: () -> Unit = {},
@@ -213,6 +216,15 @@ fun HomeScreen(
                         }
                     },
                 )
+                // Where a signed-out reader actually lands. In Settings the offer was found only by
+                // people already looking for it.
+                var signInCardShown by remember { mutableStateOf(true) }
+                if (signInCardShown && !com.pebblify.youtube.data.account.AccountLibrary.hasSession()) {
+                    com.pebblify.youtube.ui.components.shared.PebbleSignInCard(
+                        onSignIn = onSignIn,
+                        onDismiss = { signInCardShown = false },
+                    )
+                }
                 if (homeFeedEnabled && chips.chips.size > 1) {
                     HomeChipRow(
                         state = chips,
