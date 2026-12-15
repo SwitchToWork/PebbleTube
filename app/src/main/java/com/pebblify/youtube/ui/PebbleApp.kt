@@ -225,6 +225,9 @@ fun PebbleApp(
     androidx.compose.runtime.LaunchedEffect(currentEntry?.destination?.route) {
         accountSync.syncNow()
     }
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        accountSync.startPolling()
+    }
     val statusBarHero = remember { StatusBarHeroState() }
     val currentTab = currentEntry?.flowTab()
     val ownerTab = rememberOwnerFlowTab(navController, defaultTab, navigationTabs)
