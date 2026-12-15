@@ -2195,7 +2195,7 @@ object YouTube {
         if (add) {
             innerTube.addToPlaylist(currentMusicClient(), playlistId, videoId)
         } else {
-            innerTube.removeFromPlaylist(currentMusicClient(), playlistId, videoId)
+            innerTube.removeFromPlaylist(currentMusicClient(), playlistId, videoId, "")
         }
     }
 

@@ -1537,6 +1537,123 @@ class InnerTube {
         )
     }
 
+    /**
+     * The video's own `createCommentParams`, taken from its watch page.
+     *
+     * Read off the raw body rather than through the model: the value sits deep in the watch-next
+     * tree and moves between builds, but the key is stable.
+     */
+    suspend fun commentParams(
+        client: YouTubeClient,
+        videoId: String,
+    ): String? {
+        val body =
+            runCatching {
+                httpClient
+                    .post("next") {
+                        ytClient(client, setLogin = true)
+                        setBody(
+                            NextBody(
+                                context = client.toContext(locale, visitorData, dataSyncId),
+                                videoId = videoId,
+                                playlistId = null,
+                                playlistSetVideoId = null,
+                                index = null,
+                                params = null,
+                                continuation = null,
+                            ),
+                        )
+                    }.body<String>()
+            }.getOrNull() ?: return null
+        return Regex("\"createCommentParams\"\\s*:\\s*\"([^\"]+)\"")
+            .find(body)?.groupValues?.get(1)
+    }
+
+    /** Posts [text] on a video, with that video's own createCommentParams. */
+    suspend fun createComment(
+        client: YouTubeClient,
+        params: String,
+        text: String,
+    ) = httpClient.post("comment/create_comment") {
+        ytClient(client, setLogin = true)
+        setBody(
+            com.pebblify.youtube.innertube.models.body.CreateCommentBody(
+                context = client.toContext(locale, visitorData, dataSyncId),
+                commentText = text,
+                createCommentParams = params,
+            ),
+        )
+    }
+
+    /** Answers a comment, given that comment's own createReplyParams. */
+    suspend fun createCommentReply(
+        client: YouTubeClient,
+        params: String,
+        text: String,
+    ) = httpClient.post("comment/create_comment_reply") {
+        ytClient(client, setLogin = true)
+        setBody(
+            com.pebblify.youtube.innertube.models.body.CreateCommentReplyBody(
+                context = client.toContext(locale, visitorData, dataSyncId),
+                commentText = text,
+                createReplyParams = params,
+            ),
+        )
+    }
+
+    /** Likes, unlikes or removes a comment, with that comment's own action params. */
+    suspend fun performCommentAction(
+        client: YouTubeClient,
+        commentId: String,
+        params: String,
+        action: String,
+    ) = httpClient.post("comment/perform_comment_action") {
+        ytClient(client, setLogin = true)
+        setBody(
+            com.pebblify.youtube.innertube.models.body.CommentActionBody(
+                context = client.toContext(locale, visitorData, dataSyncId),
+                actions =
+                    listOf(
+                        com.pebblify.youtube.innertube.models.body.CommentActionBody.Action(
+                            action = action,
+                            commentActionParams =
+                                com.pebblify.youtube.innertube.models.body.CommentActionBody.CommentActionParams(
+                                    commentId = commentId,
+                                    params = params,
+                                ),
+                        ),
+                    ),
+            ),
+        )
+    }
+
+    /** Sends one message into a live chat, with that stream's own send params. */
+    suspend fun sendLiveChatMessage(
+        client: YouTubeClient,
+        params: String,
+        text: String,
+    ) = httpClient.post("live_chat/send_message") {
+        ytClient(client, setLogin = true)
+        setBody(
+            kotlinx.serialization.json.buildJsonObject {
+                put(
+                    "context",
+                    kotlinx.serialization.json.Json.encodeToJsonElement(
+                        com.pebblify.youtube.innertube.models.Context.serializer(),
+                        client.toContext(locale, visitorData, dataSyncId),
+                    ),
+                )
+                put("params", kotlinx.serialization.json.JsonPrimitive(params))
+                put(
+                    "richMessage",
+                    kotlinx.serialization.json.buildJsonObject {
+                        put("text", kotlinx.serialization.json.JsonPrimitive(text))
+                    },
+                )
+            },
+        )
+    }
+
     suspend fun subscribeChannel(
         client: YouTubeClient,
         channelId: String,
