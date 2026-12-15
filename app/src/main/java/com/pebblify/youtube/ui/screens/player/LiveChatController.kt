@@ -40,6 +40,10 @@ internal class LiveChatController(
     private val _isAvailable = MutableStateFlow(false)
     val isAvailable: StateFlow<Boolean> = _isAvailable.asStateFlow()
 
+    /** This stream's send params; null on read-only, members-only and replay chats. */
+    private val _sendParams = MutableStateFlow<String?>(null)
+    val sendParams: StateFlow<String?> = _sendParams.asStateFlow()
+
     private var videoId: String? = null
     private var enabled = true
     private var panelVisible = false
