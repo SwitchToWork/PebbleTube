@@ -27,6 +27,8 @@ class LiveChatRepository
             val messages: List<LiveChatMessage>,
             val nextContinuation: String?,
             val timeoutMs: Long,
+            /** Null where the stream cannot be written to. */
+            val sendParams: String? = null,
         )
 
         suspend fun initialContinuation(videoId: String): String? =
@@ -58,7 +60,7 @@ class LiveChatRepository
                 val next = continuationObj?.token()
                 val timeout = pollDelayMs(continuationObj?.timeoutMs())
                 val messages = cont.actions.mapNotNull { it.addChatItemAction?.item?.toMessage() }
-                LiveChatPage(messages = messages, nextContinuation = next, timeoutMs = timeout)
+                LiveChatPage(messages = messages, nextContinuation = next, timeoutMs = timeout, sendParams = cont.sendParams())
             }
 
         /** A message of a finished stream's chat, and when in the video it was sent. */
