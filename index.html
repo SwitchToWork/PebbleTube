@@ -33,7 +33,9 @@
 .stat{background:var(--card);border-radius:var(--r-md);border:1px solid var(--hair);padding:22px 24px;text-align:center}
 .stat .n{font-size:34px;font-weight:700;letter-spacing:-1px;color:var(--accent);line-height:1.1}
 .stat .l{color:var(--muted);font-size:13.5px;margin-top:6px}
-.avatar{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:22px;color:var(--accent-ink);background:linear-gradient(160deg,#C6E3A2,var(--accent));margin-bottom:14px}
+.avatar{width:76px;height:76px;border-radius:50%;object-fit:cover;display:block;margin-bottom:14px;border:2px solid var(--hair)}
+.avatar-sm{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1px solid var(--hair)}
+.head{display:flex;align-items:center;gap:12px}
 .dev{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
 @media(prefers-reduced-motion:reduce){.wash::before,.wash::after,.mark{animation:none}.reveal{opacity:1;transform:none;transition:none}}
 html{scroll-behavior:smooth}
@@ -240,16 +242,22 @@ footer .row a:hover{color:var(--ink)}
   <p class="sub reveal">Who makes it, and where to find them.</p>
   <div class="dev">
     <div class="card reveal">
-      <div class="avatar">B</div>
+      <img class="avatar" src="dev-avatar.jpg" alt="BonkerUnkil (Bonki)">
       <h3>BonkerUnkil (Bonki)</h3>
       <p>Developer. Prompt engineering, Android debugging and the UI/UX design of PebbleTube.</p>
       <p style="margin-top:12px">Owned by <strong>MockUpToAlive</strong>.</p>
     </div>
     <div class="card reveal">
-      <h3>Support channel</h3>
-      <p>Questions, bug reports and release notes are answered here.</p>
-      <p style="margin-top:12px"><a href="https://t.me/WorkFluentlySupport">@WorkFluentlySupport</a> on Telegram</p>
-      <p style="margin-top:10px;color:var(--muted);font-size:14px"><span id="tg-count">— members</span></p>
+      <div class="head">
+        <img class="avatar-sm" id="tg-photo" alt="MockUpToAlive Support"
+             src="https://cdn5.telesco.pe/file/c0odT00MGhkaoAIokI6oRSnBwL-Z6LIDkR9UyV6UI3eRlhFcIeRu77MsLVjG2m-wb7FtTnB1Fec3Pm9acVtSKwkkiwXtzkX151lRB53DaBhLpTMvCvWEJSz5UOan7AVOR7VkaKw8Ii2I1nHgvb6I1SmjIwXfmBEsZqUncpKCPiq-MRJTQA4is5QeJ9kNbwlgSGQdKtAtR3sDaP9zLYycUiWMQFcCGuBPXJ4Q-epquK9oAZUTavj0avRG2bnnIfN_swHY9Q-Nm80X83TbJXk6lBmrHij_AwCuL31AXbLSi-dDRtVSYssASDEndvXRFLGAUvrXIwa7BvEoIUzwv8eWGQ.jpg">
+        <div>
+          <h3 style="margin:0">MockUpToAlive Support</h3>
+          <p style="margin:2px 0 0"><a href="https://t.me/WorkFluentlySupport">@WorkFluentlySupport</a></p>
+        </div>
+      </div>
+      <p style="margin-top:14px">Questions, bug reports and release notes are answered here.</p>
+      <p style="margin-top:10px;color:var(--muted);font-size:14px"><span id="tg-count">24 members</span> · <span id="tg-online">7 online</span></p>
     </div>
     <div class="card reveal">
       <h3>The project</h3>
@@ -319,6 +327,12 @@ async function telegram() {
     const m = t.match(/([\d\s.,]+)\s*(subscribers|members)/i);
     const el = document.getElementById('tg-count');
     if (m && el) el.textContent = m[1].trim() + ' ' + m[2].toLowerCase();
+    const on = t.match(/([\d\s.,]+)\s*online/i);
+    const oe = document.getElementById('tg-online');
+    if (on && oe) oe.textContent = on[1].trim() + ' online';
+    const ph = t.match(/https:\/\/cdn\d*\.telesco\.pe\/[^\s)"']+/);
+    const pe = document.getElementById('tg-photo');
+    if (ph && pe) pe.src = ph[0];
   } catch (_) {}
 }
 downloads(); repo(); telegram();
