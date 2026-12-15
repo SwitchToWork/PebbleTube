@@ -17,6 +17,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.background
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -122,6 +123,15 @@ internal fun VideoInfoSection(
         modifier =
             modifier
                 .fillMaxWidth()
+                // The block under the player is a container like the cards below it: its top corners
+                // are rounded so it does not meet the video in a hard line.
+                .clip(
+                    androidx.compose.foundation.shape.RoundedCornerShape(
+                        topStart = com.pebblify.youtube.ui.pebble.PebbleDim.card,
+                        topEnd = com.pebblify.youtube.ui.pebble.PebbleDim.card,
+                    ),
+                )
+                .background(com.pebblify.youtube.ui.pebble.pebble.card)
                 .padding(vertical = InfoPadding),
     ) {
         // ============ TITLE SECTION ============
