@@ -6,6 +6,7 @@ import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.unit.dp
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -259,6 +260,15 @@ internal fun VideoStage(
     val configuration = LocalConfiguration.current
     val firstFrameVideoId by playerManager.firstFrameVideoId.collectAsStateWithLifecycle()
 
+    // One radius for the layer and the surface: the surface rounds itself, but the letterbox black
+    // behind it stayed square, which is what showed in the corners.
+    val stageCornerDp =
+        when {
+            isMinimized && !localIsInPipMode -> MINI_PLAYER_CORNER_RADIUS_DP / playerSheetState.miniVisualScale
+            session.isFullscreenShown || localIsInPipMode -> 0f
+            else -> INLINE_PLAYER_CORNER_RADIUS_DP
+        }
+
     Box(modifier = gestureModifier) {
         // Zoomable layer: video + subtitles scale together with the pinch transform
         Box(
@@ -266,6 +276,10 @@ internal fun VideoStage(
                 Modifier
                     .fillMaxSize()
                     .clipToBounds()
+                    .graphicsLayer {
+                        shape = RoundedCornerShape(stageCornerDp.dp)
+                        clip = true
+                    }
                     .graphicsLayer {
                         if (!isMinimized) {
                             scaleX = screenState.zoomScale
@@ -280,14 +294,7 @@ internal fun VideoStage(
                 resizeMode = resizeMode,
                 modifier = Modifier.fillMaxSize(),
                 onVideoAspectRatioChanged = onDecodedVideoAspectRatioChanged,
-                cornerRadiusDp =
-                    when {
-                        isMinimized && !localIsInPipMode -> MINI_PLAYER_CORNER_RADIUS_DP / playerSheetState.miniVisualScale
-                        // Fullscreen is the whole screen and picture-in-picture belongs to the
-                        // system, so both stay square. The inline player keeps a card's corner.
-                        session.isFullscreenShown || localIsInPipMode -> 0f
-                        else -> INLINE_PLAYER_CORNER_RADIUS_DP
-                    },
+                cornerRadiusDp = stageCornerDp,
                 ambientMode = prefs.ambientModeEnabled && !isMinimized && !localIsInPipMode,
                 ambientFrames = session.ambient.frames,
                 ambientGlow = session.ambient.glow,
