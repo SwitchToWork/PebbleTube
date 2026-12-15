@@ -128,7 +128,7 @@ internal fun VideoInfoSection(
                         topEnd = com.pebblify.youtube.ui.pebble.PebbleDim.card,
                     ),
                 )
-                .background(com.pebblify.youtube.ui.pebble.pebble.card)
+                .background(androidx.compose.ui.graphics.Color.Black)
                 .padding(vertical = InfoPadding),
     ) {
         // ============ TITLE SECTION ============
