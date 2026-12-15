@@ -1612,6 +1612,38 @@ class InnerTube {
             ?.get(1)
     }
 
+    /**
+     * Sends one message into a live chat.
+     *
+     * [params] is the stream's own send params, taken from the live chat seed; a message sent with
+     * another stream's params is refused.
+     */
+    suspend fun sendLiveChatMessage(
+        client: YouTubeClient,
+        params: String,
+        text: String,
+    ) = httpClient.post("live_chat/send_message") {
+        ytClient(client, setLogin = true)
+        setBody(
+            kotlinx.serialization.json.buildJsonObject {
+                put(
+                    "context",
+                    kotlinx.serialization.json.Json.encodeToJsonElement(
+                        com.pebblify.youtube.innertube.models.Context.serializer(),
+                        client.toContext(locale, visitorData, dataSyncId),
+                    ),
+                )
+                put("params", kotlinx.serialization.json.JsonPrimitive(params))
+                put(
+                    "richMessage",
+                    kotlinx.serialization.json.buildJsonObject {
+                        put("text", kotlinx.serialization.json.JsonPrimitive(text))
+                    },
+                )
+            },
+        )
+    }
+
     suspend fun createComment(
         client: YouTubeClient,
         params: String,

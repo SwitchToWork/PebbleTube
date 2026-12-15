@@ -2196,6 +2196,12 @@ object YouTube {
     }
 
     /** Posts a comment on a video, given that video's own createCommentParams. */
+    /** Sends one message into a live chat, with that stream's own send params. */
+    suspend fun sendLiveChatMessage(
+        params: String,
+        text: String,
+    ) = runCatching { innerTube.sendLiveChatMessage(currentMusicClient(), params, text) }
+
     suspend fun createComment(
         params: String,
         text: String,
