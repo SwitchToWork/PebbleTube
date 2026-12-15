@@ -73,6 +73,8 @@ data class VideoPlayerUiState(
     val isLive: Boolean = false,
     val isLiveChatAvailable: Boolean = false,
     val liveChatMessages: List<LiveChatMessage> = emptyList(),
+    /** Null when this stream cannot be written to: read-only, members-only, or replay. */
+    val liveChatSendParams: String? = null,
     val isLiveChatLoading: Boolean = false,
     val watchHeader: WatchPageHeader? = null,
 ) {

@@ -134,6 +134,19 @@ internal fun PlayerBottomSheetsContainer(
             onSheetProgressChange = onMediaSheetProgressChange,
             onDismiss = { screenState.closeSheet() },
             isReplay = !uiState.isLive,
+            // No field where the stream cannot be written to: the params are absent on read-only,
+            // members-only and replay chats.
+            onSend = uiState.liveChatSendParams?.let { params ->
+                { text: String ->
+                    commentScope.launch {
+                        runCatching {
+                            com.pebblify.youtube.innertube.YouTube.sendLiveChatMessage(params, text)
+                        }.onFailure {
+                            android.util.Log.w("PebbleTube", "chat send failed: ${it.javaClass.simpleName}")
+                        }
+                    }
+                }
+            },
         )
     }
 
