@@ -81,6 +81,10 @@ data class Playlist(
 
 data class Comment(
     val id: String,
+    /** This comment's own reply token, absent when the reader cannot answer it. */
+    val replyParams: String? = null,
+    /** This comment's own action token, for liking or removing it. */
+    val actionParams: String? = null,
     val author: String,
     val authorThumbnail: String,
     val text: String,

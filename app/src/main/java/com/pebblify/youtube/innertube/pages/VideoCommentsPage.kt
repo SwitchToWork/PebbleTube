@@ -255,10 +255,21 @@ private fun JsonObject.toVideoComment(
                 ?.get("commentRenderer")
                 .objectOrNull()
                 ?.toLegacyComment(repliesRenderer)
+    // The tokens sit in whichever renderer this comment arrived as, so they are read off the whole
+    // comment rather than a fixed path: the key is stable, its position is not.
+    val tokens = this.toString()
+    val replyParams =
+        Regex("\"createReplyParams\"\\s*:\\s*\"([^\"]+)\"").find(tokens)?.groupValues?.get(1)
+    val actionParams =
+        Regex("\"commentActionParams\"\\s*:\\s*\\{[^}]*?\"params\"\\s*:\\s*\"([^\"]+)\"")
+            .find(tokens)
+            ?.groupValues
+            ?.get(1)
+    val withTokens = comment?.copy(replyParams = replyParams, actionParams = actionParams)
     return if (this["renderingPriority"].stringOrNull() == PINNED_RENDERING_PRIORITY) {
-        comment?.copy(isPinned = true)
+        withTokens?.copy(isPinned = true)
     } else {
-        comment
+        withTokens
     }
 }
 
