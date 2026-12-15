@@ -74,6 +74,8 @@ internal fun PlayerBottomSheetsContainer(
         }
     }
 
+    val commentScope = androidx.compose.runtime.rememberCoroutineScope()
+
     // Comments Bottom Sheet
     if (screenState.activeSheet == PlayerSheet.Comments() && commentsEnabled && !hostedInSidePanel) {
         PebbleCommentsBottomSheet(
@@ -104,6 +106,22 @@ internal fun PlayerBottomSheetsContainer(
             listState = screenState.commentsListState,
             threadState = screenState.commentThreads,
             isDisabled = commentsUiState.isDisabled,
+            onSubmit = { text ->
+                commentScope.launch {
+                    val params =
+                        runCatching { com.pebblify.youtube.innertube.YouTube.commentParams(video.id) }
+                            .getOrNull()
+                    if (params == null) {
+                        android.util.Log.w("PebbleTube", "no createCommentParams for ${video.id}")
+                        return@launch
+                    }
+                    runCatching { com.pebblify.youtube.innertube.YouTube.createComment(params, text) }
+                        .onFailure {
+                            android.util.Log.w("PebbleTube", "comment failed: ${it.javaClass.simpleName}: ${it.message}")
+                        }
+                        .onSuccess { onLoadMoreComments(video.id) }
+                }
+            },
         )
     }
 

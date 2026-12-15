@@ -2202,6 +2202,10 @@ object YouTube {
         text: String,
     ) = runCatching { innerTube.sendLiveChatMessage(currentMusicClient(), params, text) }
 
+    /** The video's own createCommentParams, taken from its watch page. */
+    suspend fun commentParams(videoId: String): String? =
+        runCatching { innerTube.commentParams(currentMusicClient(), videoId) }.getOrNull()
+
     suspend fun createComment(
         params: String,
         text: String,
