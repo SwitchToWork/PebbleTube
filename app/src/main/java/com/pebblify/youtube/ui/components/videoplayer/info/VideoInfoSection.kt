@@ -122,6 +122,12 @@ internal fun VideoInfoSection(
         modifier =
             modifier
                 .fillMaxWidth()
+                .clip(
+                    androidx.compose.foundation.shape.RoundedCornerShape(
+                        topStart = com.pebblify.youtube.ui.pebble.PebbleDim.card,
+                        topEnd = com.pebblify.youtube.ui.pebble.PebbleDim.card,
+                    ),
+                )
                 .padding(vertical = InfoPadding),
     ) {
         // ============ TITLE SECTION ============
