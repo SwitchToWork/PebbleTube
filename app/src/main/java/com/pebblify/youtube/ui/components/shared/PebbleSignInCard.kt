@@ -1,9 +1,9 @@
 package com.pebblify.youtube.ui.components.shared
 
-androidx.compose.foundation.layout.height
-androidx.compose.foundation.layout.size
-androidx.compose.foundation.layout.width
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
