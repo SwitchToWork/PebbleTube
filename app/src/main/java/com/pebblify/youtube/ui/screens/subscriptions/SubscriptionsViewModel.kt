@@ -89,7 +89,7 @@ class SubscriptionsViewModel
             // Signed in, the account's own channels and uploads fill this screen: the list from
             // FEchannels and the rows from FEsubscriptions.
             if (accountLibrary.hasSession()) {
-                viewModelScope.launch(PerformanceDispatcher.networkIO) { accountLibrary.sync() }
+                viewModelScope.launch(PerformanceDispatcher.networkIO) { accountLibrary.sync(force = true) }
             }
 
             val subscriptions =
