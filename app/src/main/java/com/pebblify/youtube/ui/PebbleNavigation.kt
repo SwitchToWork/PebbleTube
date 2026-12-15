@@ -132,13 +132,10 @@ fun NavGraphBuilder.flowAppGraph(
     page(WHATS_NEW_ROUTE) {
         WhatsNewScreen(
             onDone = { navController.popBackStack() },
+            // The page offers the sign-in itself, not a walk to Settings to find it.
             onOpenAccount = {
                 navController.popBackStack()
-                val target =
-                    com.pebblify.youtube.ui.components.settings
-                        .SettingsTarget(com.pebblify.youtube.ui.components.settings.SettingsDestination.ACCOUNT)
-                        .encode()
-                navController.navigate("settings?target=$target")
+                navController.navigate(YOUTUBE_LOGIN_ROUTE) { launchSingleTop = true }
             },
         )
     }

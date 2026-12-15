@@ -121,17 +121,6 @@ internal fun AccountScreen(
             }
         }
         if (!signedIn) {
-            group(key = "account.device") {
-                row("account.device") { shape ->
-                    Button(
-                        onClick = onDeviceSignIn,
-                        shape = shape,
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
-                    ) {
-                        Text(stringResource(R.string.device_sign_in_title))
-                    }
-                }
-            }
             group(key = "account.paste") {
                 row("account.paste") { shape ->
                     OutlinedButton(

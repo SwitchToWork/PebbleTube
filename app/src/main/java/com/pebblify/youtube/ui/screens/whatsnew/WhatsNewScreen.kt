@@ -141,7 +141,7 @@ fun WhatsNewScreen(
                     }
                     Spacer(Modifier.height(4.dp))
                     PebbleActionButton(
-                        text = "Open my account",
+                        text = "Sign in with YouTube",
                         onClick = onOpenAccount,
                         leading = com.pebblify.youtube.ui.pebble.PebblifyIcons.Person,
                         modifier = Modifier.fillMaxWidth(),
