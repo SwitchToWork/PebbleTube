@@ -64,6 +64,10 @@ fun PebbleCommentItem(
     onUnfold: (String) -> Unit,
     onAvatarClick: (String) -> Unit = {},
     tint: MediaArtworkTint? = null,
+    /** Null where the reader cannot answer this comment. */
+    onReply: ((Comment) -> Unit)? = null,
+    /** Called with the action constant when the reader likes or removes this comment. */
+    onAction: ((Comment, String) -> Unit)? = null,
 ) {
     var isOverflowing by remember { mutableStateOf(false) }
     var isLoadingReplies by remember { mutableStateOf(false) }

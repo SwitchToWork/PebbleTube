@@ -56,6 +56,8 @@ fun PebbleCommentsList(
     timedFollow: CommentsTimedFollow? = null,
     threadState: CommentThreadState? = null,
     isDisabled: Boolean = false,
+    onReply: ((Comment) -> Unit)? = null,
+    onAction: ((Comment, String) -> Unit)? = null,
 ) {
     val threads = threadState ?: rememberCommentThreadState(selectedFilter)
     val latestOnLoadMore by rememberUpdatedState(onLoadMore)
@@ -146,6 +148,8 @@ fun PebbleCommentsList(
                         onLoadMoreReplies = onLoadMoreReplies,
                         onAuthorClick = onAuthorClick,
                         onAvatarClick = onAvatarClick,
+                        onReply = onReply,
+                        onAction = onAction,
                         isRepliesVisible = threads.isRepliesOpen(comment.id),
                         onToggleReplies = { threads.toggleReplies(comment.id) },
                         isExpanded = threads.isTextExpanded(comment.id),
