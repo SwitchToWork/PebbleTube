@@ -5,6 +5,8 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.background
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.unit.dp
 import androidx.compose.material3.MaterialTheme
@@ -275,11 +277,9 @@ internal fun VideoStage(
             modifier =
                 Modifier
                     .fillMaxSize()
-                    .clipToBounds()
+                    .clip(RoundedCornerShape(stageCornerDp.dp))
+                    .background(PlayerBackdrop)
                     .graphicsLayer {
-                        shape = RoundedCornerShape(stageCornerDp.dp)
-                        clip = true
-                    }
                     .graphicsLayer {
                         if (!isMinimized) {
                             scaleX = screenState.zoomScale
@@ -451,3 +451,6 @@ private fun rememberTwoFingerSpeedDrag(
 
 /** The inline player's corner: a card radius, at full width. */
 private const val INLINE_PLAYER_CORNER_RADIUS_DP = 28f
+
+/** The video's own black, so a rounded corner is not filled by the page colour. */
+private val PlayerBackdrop = androidx.compose.ui.graphics.Color.Black
