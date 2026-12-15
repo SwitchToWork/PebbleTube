@@ -48,6 +48,9 @@ import com.pebblify.youtube.utils.formatViewCount
 import com.pebblify.youtube.utils.toAnnotatedString
 
 @OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3ExpressiveApi::class)
+/** Only the two wedges outside the rounded corners show this. */
+private val CornerBlack = androidx.compose.ui.graphics.Color.Black
+
 @Composable
 internal fun VideoInfoSection(
     video: Video,
@@ -123,6 +126,7 @@ internal fun VideoInfoSection(
         modifier =
             modifier
                 .fillMaxWidth()
+                .background(CornerBlack)
                 .clip(
                     androidx.compose.foundation.shape.RoundedCornerShape(
                         topStart = com.pebblify.youtube.ui.pebble.PebbleDim.card,
