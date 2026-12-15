@@ -48,6 +48,9 @@ import com.pebblify.youtube.utils.formatViewCount
 import com.pebblify.youtube.utils.toAnnotatedString
 
 @OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3ExpressiveApi::class)
+/** Room for the video's own bottom corners to show above this block. */
+private val VideoBlockGap = 8.dp
+
 /** Only the two wedges outside the rounded corners show this. */
 private val CornerBlack = androidx.compose.ui.graphics.Color.Black
 
@@ -134,7 +137,7 @@ internal fun VideoInfoSection(
                     ),
                 )
                 .background(com.pebblify.youtube.ui.pebble.pebble.bg)
-                .padding(vertical = InfoPadding),
+                .padding(top = VideoBlockGap, bottom = InfoPadding),
     ) {
         // ============ TITLE SECTION ============
         val context = LocalContext.current
