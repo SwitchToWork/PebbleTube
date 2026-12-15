@@ -1661,7 +1661,12 @@ class InnerTube {
         ytClient(YouTubeClient.WEB, setLogin = true, apiUrl = YouTubeClient.API_URL_YOUTUBE)
         setBody(
             SubscribeBody(
-                context = YouTubeClient.WEB.toContext(locale, visitorData, dataSyncId),
+                context =
+                    YouTubeClient.WEB.copy(loginSupported = true).toContext(
+                        locale,
+                        accountVisitorData ?: visitorData,
+                        pageId?.takeIf { it.isNotBlank() },
+                    ),
                 channelIds = listOf(channelId),
             ),
         )
@@ -1674,7 +1679,12 @@ class InnerTube {
         ytClient(YouTubeClient.WEB, setLogin = true, apiUrl = YouTubeClient.API_URL_YOUTUBE)
         setBody(
             SubscribeBody(
-                context = YouTubeClient.WEB.toContext(locale, visitorData, dataSyncId),
+                context =
+                    YouTubeClient.WEB.copy(loginSupported = true).toContext(
+                        locale,
+                        accountVisitorData ?: visitorData,
+                        pageId?.takeIf { it.isNotBlank() },
+                    ),
                 channelIds = listOf(channelId),
             ),
         )
