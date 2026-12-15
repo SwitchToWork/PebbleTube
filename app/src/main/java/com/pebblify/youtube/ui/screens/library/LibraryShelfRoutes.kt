@@ -85,7 +85,6 @@ internal fun LibraryPlaylistsShelf(
         LibraryShelfPlaceholder(title = title, icon = section.icon)
         return
     }
-    if (videoPlaylists.isNullOrEmpty() && musicPlaylists.isNullOrEmpty()) return
 
     LibraryShelf(
         title = title,
