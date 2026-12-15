@@ -104,9 +104,23 @@ footer .row a:hover{color:var(--ink)}
 .grid .card:nth-child(4){transition-delay:.14s}
 .grid .card:nth-child(5){transition-delay:.18s}
 .grid .card:nth-child(6){transition-delay:.22s}
+
+/* Reading progress: a thin sage line at the very top, filling as the page is read. */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:40;transition:width .12s linear}
+/* The nav marks where you are. */
+.nav nav a.on{color:var(--accent-ink);background:var(--accent)}
+/* Cards tilt a little toward the pointer. */
+.tilt{transform-style:preserve-3d;will-change:transform}
+/* The mark answers the scroll. */
+.hero .mark{will-change:transform}
+@media(prefers-reduced-motion:reduce){
+  .progress{transition:none}
+  .tilt{transform:none!important}
+}
 </style>
 </head>
 <body>
+<div class="progress" id="progress"></div>
 <div class="wash"></div>
 <header><div class="wrap nav">
   <a class="brand" href="#top">
@@ -310,8 +324,8 @@ async function downloads() {
         const c = (x.assets || []).reduce((s, al) => s + (al.download_count || 0), 0);
         total += c; if (i === 0) latest = c;
       });
-      if (a) a.textContent = fmt(total);
-      if (b) b.textContent = fmt(latest);
+      countUp(a, total);
+      countUp(b, latest);
       return;
     }
   } catch (_) {}
@@ -351,6 +365,60 @@ async function telegram() {
   } catch (_) {}
 }
 downloads(); repo(); telegram();
+// The line at the top follows how far down the page you are.
+const bar = document.getElementById('progress');
+const onScroll = () => {
+  const h = document.documentElement;
+  const max = h.scrollHeight - h.clientHeight;
+  const pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+  if (bar) bar.style.width = pct + '%';
+  const mark = document.querySelector('.hero .mark');
+  if (mark) mark.style.transform = 'translateY(' + Math.min(h.scrollTop * 0.12, 40) + 'px)';
+};
+addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+// The nav underlines the section you are in.
+const links = [...document.querySelectorAll('.nav nav a, .tabbar a')];
+const ids = links.map((a) => a.getAttribute('href')).filter((h) => h && h.startsWith('#'));
+const spy = new IntersectionObserver((es) => {
+  es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const id = '#' + e.target.id;
+    links.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === id));
+  });
+}, { rootMargin: '-45% 0px -50% 0px' });
+ids.forEach((id) => { const el = document.querySelector(id); if (el) spy.observe(el); });
+
+// Figures count up instead of appearing.
+function countUp(el, to) {
+  if (!el || !isFinite(to)) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { el.textContent = fmt(to); return; }
+  const start = performance.now(), dur = 900;
+  const step = (now) => {
+    const t = Math.min((now - start) / dur, 1);
+    const eased = 1 - Math.pow(1 - t, 3);
+    el.textContent = fmt(Math.round(to * eased));
+    if (t < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+// Cards lean toward the pointer, then settle back.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('.card').forEach((c) => {
+    c.classList.add('tilt');
+    c.addEventListener('pointermove', (e) => {
+      const r = c.getBoundingClientRect();
+      const dx = (e.clientX - r.left) / r.width - .5;
+      const dy = (e.clientY - r.top) / r.height - .5;
+      c.style.transform = `perspective(700px) rotateY(${dx * 4}deg) rotateX(${-dy * 4}deg) translateY(-5px)`;
+    });
+    c.addEventListener('pointerleave', () => { c.style.transform = ''; });
+  });
+}
+
 const io = new IntersectionObserver((es) => {
   es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
 }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
