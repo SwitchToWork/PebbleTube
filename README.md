@@ -84,6 +84,10 @@ design. Owned by **MockUpToAlive**. Telegram: [@WorkFluentlySupport](https://t.m
 ([Flow-Tube/Flow](https://github.com/Flow-Tube/Flow)). Every feature under the design is theirs; the
 app would not exist without it.
 
+**YTXTube** — by **Koustubh** ([Koustubh12345/YTXTube](https://github.com/Koustubh12345/YTXTube)).
+The reference for the account work: how a session is held, how a request is signed, and how a
+subscription reaches YouTube.
+
 **Auris** — the Pebble design language, by **Convx Project**
 ([SwitchToWork/Auris](https://github.com/SwitchToWork/Auris)).
 
