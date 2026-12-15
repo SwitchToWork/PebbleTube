@@ -167,12 +167,20 @@ internal fun JsonElement.toVideoCommentsPage(ownVideoId: String?): VideoComments
         }
     val comments = mutableListOf<Comment>()
     var continuation: String? = null
+    // The tokens sit in separate entities keyed by entityKey, and a comment names the one it uses in
+    // toolbarSurfaceKey. Walking the comment alone never finds them.
+    val entities = mutableMapOf<String, JsonObject>()
+    this.walkObjects { obj ->
+        val key = obj["entityKey"].stringOrNull()
+        val payload = obj["payload"].objectOrNull()
+        if (!key.isNullOrBlank() && payload != null) entities[key] = payload
+    }
 
     items.forEach { item ->
         val entry = item.objectOrNull() ?: return@forEach
         val thread = entry["commentThreadRenderer"].objectOrNull()
         if (thread != null) {
-            thread.toVideoComment(mutations, ownVideoId)?.let(comments::add)
+            thread.toVideoComment(mutations, ownVideoId, entities)?.let(comments::add)
             return@forEach
         }
         if (continuation == null) {
@@ -231,6 +239,7 @@ internal fun JsonElement.toCommentRepliesPage(ownVideoId: String?): VideoComment
 private fun JsonObject.toVideoComment(
     mutations: Map<String, JsonElement?>,
     ownVideoId: String?,
+    entities: Map<String, JsonObject> = emptyMap(),
 ): Comment? {
     val rawViewModel = this["commentViewModel"].objectOrNull()
     val model =
@@ -257,7 +266,9 @@ private fun JsonObject.toVideoComment(
                 ?.toLegacyComment(repliesRenderer)
     // The tokens sit in whichever renderer this comment arrived as, so they are read off the whole
     // comment rather than a fixed path: the key is stable, its position is not.
-    val tokens = this.toString()
+    val toolbar =
+        model?.get("toolbarSurfaceKey").stringOrNull()?.let { entities[it] }
+    val tokens = (toolbar ?: this).toString()
     val replyParams =
         Regex("\"createReplyParams\"\\s*:\\s*\"([^\"]+)\"").find(tokens)?.groupValues?.get(1)
     val actionParams =
@@ -302,6 +313,19 @@ internal fun JsonObject.toSortOptions(): List<VideoCommentSort> =
  *
  * A first page splits its header and its threads across two commands; a later page carries one.
  */
+/** Every object in the tree, so an entity can be found without knowing where it sits. */
+private fun JsonElement.walkObjects(action: (JsonObject) -> Unit) {
+    when (this) {
+        is JsonObject -> {
+            action(this)
+            entries.forEach { (_, value) -> value.walkObjects(action) }
+        }
+
+        is kotlinx.serialization.json.JsonArray -> forEach { it.walkObjects(action) }
+        else -> Unit
+    }
+}
+
 private fun JsonElement.continuationItems(): List<JsonElement> =
     objectOrNull()
         ?.get("onResponseReceivedEndpoints")
