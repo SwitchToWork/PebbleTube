@@ -30,7 +30,7 @@ data class GetLiveChatResponse(
                 ?.sendButton
                 ?.buttonRenderer
                 ?.command
-                ?.liveChatMessageAction?
+                ?.liveChatMessageAction
                 ?.params
     }
 
