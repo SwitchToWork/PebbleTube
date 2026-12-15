@@ -10,8 +10,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.ui.pebble.PebbleDesign
-import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.unit.Dp
 import com.pebblify.youtube.ui.pebble.PebbleDim
 import com.pebblify.youtube.ui.pebble.pebble
 
@@ -22,9 +20,6 @@ import com.pebblify.youtube.ui.pebble.pebble
 @Composable
 fun PebbleChipRowCard(
     modifier: Modifier = Modifier,
-    shape: Shape = RoundedCornerShape(PebbleDim.card),
-    topGutter: Dp = ChipRowVerticalGutter,
-    bottomGutter: Dp = ChipRowVerticalGutter,
     content: @Composable () -> Unit,
 ) {
     if (PebbleDesign.classic) {
@@ -35,8 +30,8 @@ fun PebbleChipRowCard(
             modifier =
                 modifier
                     .fillMaxWidth()
-                    .padding(start = ChipRowGutter, end = ChipRowGutter, top = topGutter, bottom = bottomGutter)
-                    .clip(shape)
+                    .padding(horizontal = ChipRowGutter, vertical = ChipRowVerticalGutter)
+                    .clip(RoundedCornerShape(PebbleDim.card))
                     .background(pebble.card),
         ) {
             content()

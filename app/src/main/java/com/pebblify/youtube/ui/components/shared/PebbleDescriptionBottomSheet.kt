@@ -147,11 +147,7 @@ fun PebbleDescriptionBottomSheet(
         collapsedHeight = collapsedHeight,
         dismissible = enableVerticalDismiss,
         dismissOnOutsideTap = dismissOnOutsideTap,
-        shape =
-            androidx.compose.foundation.shape.RoundedCornerShape(
-            topStart = com.pebblify.youtube.ui.pebble.PebbleDim.card,
-            topEnd = com.pebblify.youtube.ui.pebble.PebbleDim.card,
-        ),
+        shape = RectangleShape,
         containerColor = pebble.card,
         onProgressChange = onSheetProgressChange,
         header = { dragModifier ->

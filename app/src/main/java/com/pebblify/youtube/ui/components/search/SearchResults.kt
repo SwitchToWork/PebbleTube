@@ -47,9 +47,6 @@ data class SearchResultActions(
     val onPostClick: (CommunityPost) -> Unit = {},
 )
 
-/** Clears the filter row so the first card's rounded top is whole. */
-private val SearchFeedTopGap = 12.dp
-
 @Composable
 fun SearchResults(
     pagingItems: LazyPagingItems<SearchResultItem>,
@@ -75,7 +72,7 @@ fun SearchResults(
         columns = plan.cells,
         state = gridState,
         modifier = modifier.fillMaxSize().dismissKeyboardOnPress(actions.dismissKeyboard),
-        contentPadding = plan.contentPadding(top = FeedGridTopPadding + SearchFeedTopGap, bottom = flowBottomContentPadding()),
+        contentPadding = plan.contentPadding(top = FeedGridTopPadding, bottom = flowBottomContentPadding()),
         verticalArrangement = Arrangement.spacedBy(plan.rowSpacing),
     ) {
         items(
