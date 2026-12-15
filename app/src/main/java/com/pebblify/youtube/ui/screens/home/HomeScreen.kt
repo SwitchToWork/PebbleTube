@@ -219,7 +219,7 @@ fun HomeScreen(
                 // Where a signed-out reader actually lands. In Settings the offer was found only by
                 // people already looking for it.
                 var signInCardShown by remember { mutableStateOf(true) }
-                if (signInCardShown && !com.pebblify.youtube.data.account.AccountLibrary.hasSession()) {
+                if (signInCardShown && !viewModel.isSignedIn()) {
                     com.pebblify.youtube.ui.components.shared.PebbleSignInCard(
                         onSignIn = onSignIn,
                         onDismiss = { signInCardShown = false },
