@@ -2195,6 +2195,12 @@ object YouTube {
         innerTube.editPlaylist(currentMusicClient(), playlistId, videoId, add)
     }
 
+    /** Posts a comment on a video, given that video's own createCommentParams. */
+    suspend fun createComment(
+        params: String,
+        text: String,
+    ) = runCatching { innerTube.createComment(currentMusicClient(), params, text) }
+
     suspend fun subscribeChannel(
         channelId: String,
         subscribe: Boolean,

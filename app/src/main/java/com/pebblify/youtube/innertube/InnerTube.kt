@@ -1571,6 +1571,27 @@ class InnerTube {
         )
     }
 
+    /**
+     * Posts [text] on a video.
+     *
+     * [params] is the video's own `createCommentParams`, taken from its watch page; it is what
+     * proves the comment belongs to that video, so it cannot be reused or invented.
+     */
+    suspend fun createComment(
+        client: YouTubeClient,
+        params: String,
+        text: String,
+    ) = httpClient.post("comment/create_comment") {
+        ytClient(client, setLogin = true)
+        setBody(
+            com.pebblify.youtube.innertube.models.body.CreateCommentBody(
+                context = client.toContext(locale, visitorData, dataSyncId),
+                commentText = text,
+                createCommentParams = params,
+            ),
+        )
+    }
+
     suspend fun subscribeChannel(
         client: YouTubeClient,
         channelId: String,
