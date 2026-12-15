@@ -29,10 +29,10 @@
 .btn.ghost:hover{transform:translateY(-2px)}
 .card{transition:transform .3s cubic-bezier(.22,1,.36,1),background .3s cubic-bezier(.22,1,.36,1)}
 .card:hover{transform:translateY(-5px) scale(1.012);background:var(--card2);box-shadow:0 16px 34px rgba(0,0,0,.32)}
-.stats{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:26px}
-.stat{background:var(--card);border-radius:var(--r-md);border:1px solid var(--hair);padding:22px 24px;text-align:center}
-.stat .n{font-size:34px;font-weight:700;letter-spacing:-1px;color:var(--accent);line-height:1.1}
-.stat .l{color:var(--muted);font-size:13.5px;margin-top:6px}
+.stats{display:grid;gap:10px;grid-template-columns:repeat(3,1fr);margin-bottom:26px}
+.stat{background:var(--card);border-radius:var(--r-md);border:1px solid var(--hair);padding:16px 10px;text-align:center;min-width:0}
+.stat .n{font-size:clamp(18px,5.4vw,30px);font-weight:700;letter-spacing:-.6px;color:var(--accent);line-height:1.15;overflow-wrap:anywhere}
+.stat .l{color:var(--muted);font-size:11.5px;margin-top:5px;line-height:1.25}
 .avatar{width:76px;height:76px;border-radius:50%;object-fit:cover;display:block;margin-bottom:14px;border:2px solid var(--hair)}
 .avatar-sm{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1px solid var(--hair)}
 .head{display:flex;align-items:center;gap:12px}
@@ -295,20 +295,35 @@ footer .row a:hover{color:var(--ink)}
 </div></footer>
 <script>
 const fmt = (n) => new Intl.NumberFormat('en-IN').format(n);
+function dropStat(el) {
+  const card = el && el.closest('.stat');
+  if (card) card.remove();
+}
 async function downloads() {
+  const a = document.getElementById('dl-count'), b = document.getElementById('dl-latest');
   try {
     const r = await fetch('https://api.github.com/repos/SwitchToWork/PebbleTube/releases?per_page=100');
-    if (!r.ok) return;
-    const rel = await r.json();
-    let total = 0, latest = 0;
-    rel.forEach((x, i) => {
-      const c = (x.assets || []).reduce((s, a) => s + (a.download_count || 0), 0);
-      total += c; if (i === 0) latest = c;
-    });
-    const a = document.getElementById('dl-count'), b = document.getElementById('dl-latest');
-    if (a) a.textContent = fmt(total);
-    if (b) b.textContent = fmt(latest);
+    if (r.ok) {
+      const rel = await r.json();
+      let total = 0, latest = 0;
+      rel.forEach((x, i) => {
+        const c = (x.assets || []).reduce((s, al) => s + (al.download_count || 0), 0);
+        total += c; if (i === 0) latest = c;
+      });
+      if (a) a.textContent = fmt(total);
+      if (b) b.textContent = fmt(latest);
+      return;
+    }
   } catch (_) {}
+  // Second source: the badge service, which is not rate limited the same way.
+  try {
+    const t = await fetch('https://img.shields.io/github/downloads/SwitchToWork/PebbleTube/total.json');
+    if (t.ok) {
+      const j = await t.json();
+      if (a && j.value) { a.textContent = j.value; dropStat(b); return; }
+    }
+  } catch (_) {}
+  dropStat(a); dropStat(b);
 }
 async function repo() {
   try {
