@@ -2192,7 +2192,11 @@ object YouTube {
         videoId: String,
         add: Boolean,
     ) = runCatching {
-        innerTube.editPlaylist(currentMusicClient(), playlistId, videoId, add)
+        if (add) {
+            innerTube.addToPlaylist(currentMusicClient(), playlistId, videoId)
+        } else {
+            innerTube.removeFromPlaylist(currentMusicClient(), playlistId, videoId)
+        }
     }
 
     /** Posts a comment on a video, given that video's own createCommentParams. */
