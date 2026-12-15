@@ -48,6 +48,8 @@ fun PebbleSignInCard(
                 text = stringResource(R.string.account_sign_in_card_title),
                 style = MaterialTheme.typography.titleSmall,
                 color = pebble.ink,
+                maxLines = 1,
+                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
             )
             Text(
                 text = stringResource(R.string.account_sign_in_card_body),
@@ -57,9 +59,10 @@ fun PebbleSignInCard(
             )
         }
         PebbleActionButton(
-            text = stringResource(R.string.account_sign_in),
+            text = stringResource(R.string.account_sign_in_short),
             onClick = onSignIn,
             leading = PebblifyIcons.Person,
+            modifier = Modifier.wrapContentWidth(),
         )
         androidx.compose.material3.IconButton(onClick = onDismiss) {
             androidx.compose.material3.Icon(

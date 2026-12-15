@@ -5835,6 +5835,7 @@
     <string name="whats_new_artwork_body">Tint the app from the thumbnail of what you are watching.</string>
     <string name="account_title">Account</string>
     <string name="account_sign_in">Sign in to YouTube</string>
+    <string name="account_sign_in_short">Sign in</string>
     <string name="account_sign_in_summary">Likes, subscriptions and history follow the account.</string>
     <string name="account_signed_in">Signed in</string>
     <string name="account_sign_out">Sign out</string>
