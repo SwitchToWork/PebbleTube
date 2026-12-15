@@ -157,21 +157,6 @@ class MainActivity : ComponentActivity() {
         super.attachBaseContext(AppLanguageManager.wrapContext(newBase, AppLanguageManager.resolveLanguageTag(newBase)))
     }
 
-    /**
-     * Coming back from anywhere — including the YouTube app — re-reads the account.
-     *
-     * Without this the app only synced on a cold start, so a subscription made elsewhere did not
-     * appear until the process was killed.
-     */
-    override fun onResume() {
-        super.onResume()
-        if (!accountLibrary.hasSession()) return
-        lifecycleScope.launch {
-            runCatching { accountLibrary.sync(force = true) }
-                .onFailure { android.util.Log.w("PebbleTube", "resume sync failed: ${it.javaClass.simpleName}") }
-        }
-    }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         splashController.install(installSplashScreen())
 
@@ -381,6 +366,14 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        // Coming back from anywhere — including the YouTube app — re-reads the account, or a change
+        // made elsewhere waits for a cold start.
+        if (accountLibrary.hasSession()) {
+            lifecycleScope.launch {
+                runCatching { accountLibrary.sync(force = true) }
+                    .onFailure { android.util.Log.w("PebbleTube", "resume sync failed: ${it.javaClass.simpleName}") }
+            }
+        }
         PebbleCrashHandler.recordPhase("activity", "onResume pip=$isInPictureInPictureMode")
         videoLifecycleLog("onResume")
         // GlobalPlayerState outlives this Activity, so an instance destroyed straight out of PiP
