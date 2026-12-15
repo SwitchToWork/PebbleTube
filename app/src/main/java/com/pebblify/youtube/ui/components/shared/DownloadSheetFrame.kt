@@ -99,7 +99,11 @@ internal fun DownloadSheetFrame(
         collapsedHeight = slot.collapsedHeight,
         dismissible = !slot.asSidePanel,
         dismissOnOutsideTap = false,
-        shape = RectangleShape,
+        shape =
+            androidx.compose.foundation.shape.RoundedCornerShape(
+            topStart = com.pebblify.youtube.ui.pebble.PebbleDim.card,
+            topEnd = com.pebblify.youtube.ui.pebble.PebbleDim.card,
+        ),
         containerColor = pebble.card,
         onProgressChange = slot.onProgressChange,
         header = { dragModifier ->
