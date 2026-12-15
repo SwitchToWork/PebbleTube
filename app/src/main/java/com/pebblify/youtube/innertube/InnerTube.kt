@@ -1117,6 +1117,42 @@ class InnerTube {
             .toList()
     }
 
+    /**
+     * A write to the account, built exactly like the account's own reads.
+     *
+     * The page's client version, its visitor id, and the bootstrap header are what separate a signed
+     * request from a guest one; without them YouTube answers success and changes nothing.
+     */
+    private suspend fun postAccountAction(
+        path: String,
+        build: (com.pebblify.youtube.innertube.models.Context) -> Any,
+    ) = httpClient.post("https://www.youtube.com/youtubei/v1/$path") {
+        expectSuccess = false
+        val effective =
+            if (accountClientVersion != null) {
+                YouTubeClient.WEB.copy(clientVersion = accountClientVersion!!)
+            } else {
+                YouTubeClient.WEB
+            }
+        ytClient(effective, setLogin = true, apiUrl = YouTubeClient.API_URL_YOUTUBE)
+        accountVisitorData?.let {
+            headers.remove("X-Goog-Visitor-Id")
+            header("X-Goog-Visitor-Id", it)
+        }
+        header("X-Youtube-Bootstrap-Logged-In", "true")
+        setBody(
+            build(
+                effective.copy(loginSupported = true).toContext(
+                    locale,
+                    accountVisitorData ?: visitorData,
+                    pageId?.takeIf { it.isNotBlank() },
+                ),
+            ),
+        )
+        parameter("prettyPrint", false)
+        accountApiKey?.let { parameter("key", it) }
+    }
+
     private suspend fun postAccountBrowse(
         client: YouTubeClient,
         browseId: String,
@@ -1657,37 +1693,15 @@ class InnerTube {
     suspend fun subscribeChannel(
         client: YouTubeClient,
         channelId: String,
-    ) = httpClient.post("https://www.youtube.com/youtubei/v1/subscription/subscribe") {
-        ytClient(YouTubeClient.WEB, setLogin = true, apiUrl = YouTubeClient.API_URL_YOUTUBE)
-        setBody(
-            SubscribeBody(
-                context =
-                    YouTubeClient.WEB.copy(loginSupported = true).toContext(
-                        locale,
-                        accountVisitorData ?: visitorData,
-                        pageId?.takeIf { it.isNotBlank() },
-                    ),
-                channelIds = listOf(channelId),
-            ),
-        )
+    ) = postAccountAction("subscription/subscribe") { context ->
+        SubscribeBody(context = context, channelIds = listOf(channelId))
     }
 
     suspend fun unsubscribeChannel(
         client: YouTubeClient,
         channelId: String,
-    ) = httpClient.post("https://www.youtube.com/youtubei/v1/subscription/unsubscribe") {
-        ytClient(YouTubeClient.WEB, setLogin = true, apiUrl = YouTubeClient.API_URL_YOUTUBE)
-        setBody(
-            SubscribeBody(
-                context =
-                    YouTubeClient.WEB.copy(loginSupported = true).toContext(
-                        locale,
-                        accountVisitorData ?: visitorData,
-                        pageId?.takeIf { it.isNotBlank() },
-                    ),
-                channelIds = listOf(channelId),
-            ),
-        )
+    ) = postAccountAction("subscription/unsubscribe") { context ->
+        SubscribeBody(context = context, channelIds = listOf(channelId))
     }
 
     suspend fun likePlaylist(
