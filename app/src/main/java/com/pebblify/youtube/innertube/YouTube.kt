@@ -2206,6 +2206,12 @@ object YouTube {
     suspend fun commentParams(videoId: String): String? =
         runCatching { innerTube.commentParams(currentMusicClient(), videoId) }.getOrNull()
 
+    /** Answers a comment, given that comment's own createReplyParams. */
+    suspend fun createCommentReply(
+        params: String,
+        text: String,
+    ) = runCatching { innerTube.createCommentReply(currentMusicClient(), params, text) }
+
     suspend fun createComment(
         params: String,
         text: String,

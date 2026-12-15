@@ -1659,6 +1659,22 @@ class InnerTube {
         )
     }
 
+    /** Answers a comment, given that comment's own createReplyParams. */
+    suspend fun createCommentReply(
+        client: YouTubeClient,
+        params: String,
+        text: String,
+    ) = httpClient.post("comment/create_comment_reply") {
+        ytClient(client, setLogin = true)
+        setBody(
+            com.pebblify.youtube.innertube.models.body.CreateCommentReplyBody(
+                context = client.toContext(locale, visitorData, dataSyncId),
+                commentText = text,
+                createReplyParams = params,
+            ),
+        )
+    }
+
     suspend fun subscribeChannel(
         client: YouTubeClient,
         channelId: String,
