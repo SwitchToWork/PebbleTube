@@ -122,6 +122,14 @@ internal fun VideoInfoSection(
         modifier =
             modifier
                 .fillMaxWidth()
+                // Corners only. No background: a surface here showed as a lighter layer over the
+                // page.
+                .clip(
+                    androidx.compose.foundation.shape.RoundedCornerShape(
+                        topStart = com.pebblify.youtube.ui.pebble.PebbleDim.card,
+                        topEnd = com.pebblify.youtube.ui.pebble.PebbleDim.card,
+                    ),
+                )
                 .padding(vertical = InfoPadding),
     ) {
         // ============ TITLE SECTION ============
