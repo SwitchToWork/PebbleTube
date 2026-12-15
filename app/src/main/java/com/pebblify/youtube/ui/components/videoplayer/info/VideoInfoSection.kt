@@ -17,6 +17,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.background
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -47,6 +48,9 @@ import com.pebblify.youtube.utils.formatViewCount
 import com.pebblify.youtube.utils.toAnnotatedString
 
 @OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3ExpressiveApi::class)
+/** The player's own black, so the rounded corner is not filled by the page colour. */
+private val InfoBackdrop = androidx.compose.ui.graphics.Color.Black
+
 @Composable
 internal fun VideoInfoSection(
     video: Video,
@@ -128,6 +132,7 @@ internal fun VideoInfoSection(
                         topEnd = com.pebblify.youtube.ui.pebble.PebbleDim.card,
                     ),
                 )
+                .background(InfoBackdrop)
                 .padding(vertical = InfoPadding),
     ) {
         // ============ TITLE SECTION ============
