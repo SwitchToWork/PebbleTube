@@ -158,6 +158,35 @@ class SearchHistoryRepository
         }
 
         /**
+         * Reads Google Takeout's `search-history.json` and keeps what it holds.
+         *
+         * Takeout names the query in `title` and the moment in `time`; a row without a query is a
+         * page visit, not a search, so it is skipped.
+         */
+        suspend fun importTakeout(
+            json: String,
+            scope: SearchHistoryScope,
+        ): Int {
+            val rows =
+                runCatching { org.json.JSONArray(json) }.getOrElse { error ->
+                    android.util.Log.w("PebbleTube", "takeout: not a JSON array: ${error.message}")
+                    return 0
+                }
+            val items = ArrayList<SearchHistoryItem>(rows.length())
+            for (index in 0 until rows.length()) {
+                val row = rows.optJSONObject(index) ?: continue
+                val query = row.optString("title").trim()
+                if (query.isEmpty()) continue
+                val when_ = runCatching {
+                    java.time.Instant.parse(row.optString("time"))
+                }.getOrNull()?.toEpochMilli() ?: System.currentTimeMillis()
+                items += SearchHistoryItem(query = query, timestamp = when_)
+            }
+            android.util.Log.w("PebbleTube", "takeout: ${items.size} searches read")
+            return importSearches(items, scope)
+        }
+
+        /**
          * Adds searches from another app's export to the ones kept, newest first, each query once and
          * no more than the viewer's limit. Returns how many of [items] are kept; nothing is added while
          * search history is off, and searches older than an auto-delete window are left out.
