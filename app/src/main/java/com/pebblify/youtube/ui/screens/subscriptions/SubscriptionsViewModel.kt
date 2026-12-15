@@ -523,6 +523,8 @@ class SubscriptionsViewModel
         fun unsubscribe(channelId: String) {
             viewModelScope.launch(PerformanceDispatcher.diskIO) {
                 subscriptionRepository.unsubscribe(channelId)
+                runCatching { com.pebblify.youtube.innertube.YouTube.unsubscribeChannel(channelId) }
+                    .onFailure { android.util.Log.w("PebbleTube", "unsubscribe did not reach the account: ${it.javaClass.simpleName}") }
             }
         }
 
@@ -578,6 +580,10 @@ class SubscriptionsViewModel
         fun subscribeChannel(channel: ChannelSubscription) {
             viewModelScope.launch(PerformanceDispatcher.diskIO) {
                 subscriptionRepository.subscribe(channel)
+                // The local list is what the app reads back; the account only learns about the
+                // subscription if the request is actually sent.
+                runCatching { com.pebblify.youtube.innertube.YouTube.subscribeChannel(channel.channelId) }
+                    .onFailure { android.util.Log.w("PebbleTube", "subscribe did not reach the account: ${it.javaClass.simpleName}") }
             }
         }
     }
