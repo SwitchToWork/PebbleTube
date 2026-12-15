@@ -280,7 +280,6 @@ internal fun VideoStage(
                     .clip(RoundedCornerShape(stageCornerDp.dp))
                     .background(PlayerBackdrop)
                     .graphicsLayer {
-                    .graphicsLayer {
                         if (!isMinimized) {
                             scaleX = screenState.zoomScale
                             scaleY = screenState.zoomScale
