@@ -1675,6 +1675,32 @@ class InnerTube {
         )
     }
 
+    /** Likes, unlikes or removes a comment, with that comment's own action params. */
+    suspend fun performCommentAction(
+        client: YouTubeClient,
+        commentId: String,
+        params: String,
+        action: String,
+    ) = httpClient.post("comment/perform_comment_action") {
+        ytClient(client, setLogin = true)
+        setBody(
+            com.pebblify.youtube.innertube.models.body.CommentActionBody(
+                context = client.toContext(locale, visitorData, dataSyncId),
+                actions =
+                    listOf(
+                        com.pebblify.youtube.innertube.models.body.CommentActionBody.Action(
+                            action = action,
+                            commentActionParams =
+                                com.pebblify.youtube.innertube.models.body.CommentActionBody.CommentActionParams(
+                                    commentId = commentId,
+                                    params = params,
+                                ),
+                        ),
+                    ),
+            ),
+        )
+    }
+
     suspend fun subscribeChannel(
         client: YouTubeClient,
         channelId: String,

@@ -2212,6 +2212,13 @@ object YouTube {
         text: String,
     ) = runCatching { innerTube.createCommentReply(currentMusicClient(), params, text) }
 
+    /** Likes, unlikes or removes a comment. */
+    suspend fun performCommentAction(
+        commentId: String,
+        params: String,
+        action: String,
+    ) = runCatching { innerTube.performCommentAction(currentMusicClient(), commentId, params, action) }
+
     suspend fun createComment(
         params: String,
         text: String,
