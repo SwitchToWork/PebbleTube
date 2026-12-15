@@ -47,6 +47,9 @@ data class SearchResultActions(
     val onPostClick: (CommunityPost) -> Unit = {},
 )
 
+/** Enough for the first card to clear the filter row, so its rounded top is whole. */
+private val SearchFeedTopGap = 10.dp
+
 @Composable
 fun SearchResults(
     pagingItems: LazyPagingItems<SearchResultItem>,
