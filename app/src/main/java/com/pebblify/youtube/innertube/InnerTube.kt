@@ -1577,6 +1577,41 @@ class InnerTube {
      * [params] is the video's own `createCommentParams`, taken from its watch page; it is what
      * proves the comment belongs to that video, so it cannot be reused or invented.
      */
+    /**
+     * The video's own `createCommentParams`, taken from its watch page.
+     *
+     * Read off the raw body rather than through the model: the value sits deep in the watch-next
+     * tree and moves between builds, but the key is stable, so it is walked for like the account
+     * menu's photo.
+     */
+    suspend fun commentParams(
+        client: YouTubeClient,
+        videoId: String,
+    ): String? {
+        val body =
+            runCatching {
+                httpClient
+                    .post("next") {
+                        ytClient(client, setLogin = true)
+                        setBody(
+                            NextBody(
+                                context = client.toContext(locale, visitorData, dataSyncId),
+                                videoId = videoId,
+                                playlistId = null,
+                                playlistSetVideoId = null,
+                                index = null,
+                                params = null,
+                                continuation = null,
+                            ),
+                        )
+                    }.body<String>()
+            }.getOrNull() ?: return null
+        return Regex("\"createCommentParams\"\\s*:\\s*\"([^\"]+)\"")
+            .find(body)
+            ?.groupValues
+            ?.get(1)
+    }
+
     suspend fun createComment(
         client: YouTubeClient,
         params: String,
