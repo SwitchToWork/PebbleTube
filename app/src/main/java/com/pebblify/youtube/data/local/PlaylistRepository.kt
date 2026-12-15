@@ -93,6 +93,11 @@ class PlaylistRepository
         }
 
         suspend fun addToWatchLater(video: Video) {
+            runCatching {
+                com.pebblify.youtube.innertube.YouTube.editPlaylist("WL", video.id, add = true)
+            }.onFailure {
+                android.util.Log.w("PlaylistRepository", "watch later add did not reach the account: ${it.javaClass.simpleName}")
+            }
             try {
                 android.util.Log.d("PlaylistRepository", "Adding video to Watch Later: ${video.id}")
                 ensureFixedPlaylist(WATCH_LATER_ID)
@@ -158,6 +163,11 @@ class PlaylistRepository
         }
 
         suspend fun removeFromWatchLater(videoId: String) {
+            runCatching {
+                com.pebblify.youtube.innertube.YouTube.editPlaylist("WL", videoId, add = false)
+            }.onFailure {
+                android.util.Log.w("PlaylistRepository", "watch later remove did not reach the account: ${it.javaClass.simpleName}")
+            }
             playlistDao.removeVideoFromPlaylist(WATCH_LATER_ID, videoId)
         }
 

@@ -47,6 +47,12 @@ class LikedVideosRepository private constructor(
      * Like a video
      */
     suspend fun likeVideo(videoInfo: LikedVideoInfo) {
+        // Sent from here so every caller reaches the account, not only the one that remembered to.
+        runCatching {
+            com.pebblify.youtube.innertube.YouTube.likeVideo(videoInfo.videoId, like = true)
+        }.onFailure {
+            android.util.Log.w("LikedVideosRepository", "like did not reach the account: ${it.javaClass.simpleName}")
+        }
         dataStore.edit { preferences ->
             // A like re-applied by sync or a restore carries less than an enriched record already holds.
             val stored = preferences[videoKey(videoInfo.videoId)]?.let(::deserializeVideo)
@@ -73,6 +79,11 @@ class LikedVideosRepository private constructor(
      * Dislike a video (removes like if exists)
      */
     suspend fun dislikeVideo(videoId: String) {
+        runCatching {
+            com.pebblify.youtube.innertube.YouTube.likeVideo(videoId, like = false)
+        }.onFailure {
+            android.util.Log.w("LikedVideosRepository", "unlike did not reach the account: ${it.javaClass.simpleName}")
+        }
         dataStore.edit { preferences ->
             preferences[likeStateKey(videoId)] = "DISLIKED"
 
