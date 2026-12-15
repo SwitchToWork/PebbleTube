@@ -218,6 +218,13 @@ fun PebbleApp(
     OfflineMonitor(context, networkOnline, snackbarHostState, currentRoute, openDownloads)
 
     val currentEntry by navController.currentBackStackEntryAsState()
+
+    // The app keeps a local copy of the account, so moving between screens is when it is re-read.
+    // Without this a change made on youtube.com only arrived on a cold start.
+    val accountSync = androidx.hilt.navigation.compose.hiltViewModel<com.pebblify.youtube.data.account.AccountSyncViewModel>()
+    androidx.compose.runtime.LaunchedEffect(currentEntry?.destination?.route) {
+        accountSync.syncNow()
+    }
     val statusBarHero = remember { StatusBarHeroState() }
     val currentTab = currentEntry?.flowTab()
     val ownerTab = rememberOwnerFlowTab(navController, defaultTab, navigationTabs)
