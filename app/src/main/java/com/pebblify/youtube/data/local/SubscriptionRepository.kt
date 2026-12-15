@@ -60,6 +60,8 @@ class SubscriptionRepository private constructor(
     suspend fun subscribe(channel: ChannelSubscription) {
         runCatching {
             com.pebblify.youtube.innertube.YouTube.subscribeChannel(channel.channelId, subscribe = true)
+        }.onSuccess {
+            com.pebblify.youtube.data.account.AccountSyncSignal.request()
         }.onFailure {
             android.util.Log.w("SubscriptionRepository", "subscribe did not reach the account: ${it.javaClass.simpleName}")
         }
@@ -120,6 +122,8 @@ class SubscriptionRepository private constructor(
     suspend fun unsubscribe(channelId: String) {
         runCatching {
             com.pebblify.youtube.innertube.YouTube.subscribeChannel(channelId, subscribe = false)
+        }.onSuccess {
+            com.pebblify.youtube.data.account.AccountSyncSignal.request()
         }.onFailure {
             android.util.Log.w("SubscriptionRepository", "unsubscribe did not reach the account: ${it.javaClass.simpleName}")
         }

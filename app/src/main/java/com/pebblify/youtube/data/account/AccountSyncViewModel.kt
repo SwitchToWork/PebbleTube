@@ -22,6 +22,16 @@ class AccountSyncViewModel
     ) : ViewModel() {
         private var lastSyncAt = 0L
 
+        init {
+            // A write asks for a read, so its knock-on effect lands without the reader doing anything.
+            viewModelScope.launch {
+                AccountSyncSignal.requests.collect {
+                    lastSyncAt = 0L
+                    syncNow()
+                }
+            }
+        }
+
         fun syncNow() {
             if (!accountLibrary.hasSession()) return
             val now = System.currentTimeMillis()
