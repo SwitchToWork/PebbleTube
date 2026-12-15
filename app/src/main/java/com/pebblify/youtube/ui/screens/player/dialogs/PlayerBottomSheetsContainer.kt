@@ -112,6 +112,7 @@ internal fun PlayerBottomSheetsContainer(
             threadState = screenState.commentThreads,
             isDisabled = commentsUiState.isDisabled,
             onReply = { comment -> replyTarget = comment },
+            replyingTo = replyTarget?.author,
             onAction = { comment, action ->
                 val params = comment.actionParams
                 if (params != null) {

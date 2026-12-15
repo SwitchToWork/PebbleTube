@@ -73,6 +73,8 @@ fun PebbleCommentsBottomSheet(
     onReply: ((Comment) -> Unit)? = null,
     /** Called with the action constant when the reader likes or removes a comment. */
     onAction: ((Comment, String) -> Unit)? = null,
+    /** The author being answered, shown above the field so the destination is not a surprise. */
+    replyingTo: String? = null,
 ) {
     val sheetState = rememberFlowBottomSheetState()
     val tint = rememberMediaArtworkTint(artworkUrl)
@@ -130,7 +132,7 @@ fun PebbleCommentsBottomSheet(
                     .fillMaxWidth()
                     .weight(1f),
         )
-            onSubmit?.let { send -> CommentComposer(onSend = send) }
+            onSubmit?.let { send -> CommentComposer(onSend = send, replyingTo = replyingTo) }
         }
     }
 }
@@ -144,15 +146,26 @@ fun PebbleCommentsBottomSheet(
 @Composable
 private fun CommentComposer(
     onSend: (String) -> Unit,
+    replyingTo: String? = null,
 ) {
     var text by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf("") }
-    androidx.compose.foundation.layout.Row(
+    androidx.compose.foundation.layout.Column(
         modifier =
             Modifier
                 .fillMaxWidth()
                 .then(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)),
-        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
     ) {
+        replyingTo?.let { author ->
+            androidx.compose.material3.Text(
+                text = "Replying to $author",
+                style = androidx.compose.material3.MaterialTheme.typography.labelSmall,
+                color = androidx.compose.material3.MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(bottom = 4.dp),
+            )
+        }
+        androidx.compose.foundation.layout.Row(
+            verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+        ) {
         androidx.compose.material3.OutlinedTextField(
             value = text,
             onValueChange = { text = it },
@@ -171,6 +184,7 @@ private fun CommentComposer(
             enabled = text.isNotBlank(),
         ) {
             androidx.compose.material3.Text("Send")
+        }
         }
     }
 }
