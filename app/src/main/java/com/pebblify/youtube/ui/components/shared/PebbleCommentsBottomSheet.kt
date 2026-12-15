@@ -69,6 +69,10 @@ fun PebbleCommentsBottomSheet(
     isDisabled: Boolean = false,
     /** Called with the typed text when the reader sends a comment. Null hides the composer. */
     onSubmit: ((String) -> Unit)? = null,
+    /** Null where the reader cannot answer a comment. */
+    onReply: ((Comment) -> Unit)? = null,
+    /** Called with the action constant when the reader likes or removes a comment. */
+    onAction: ((Comment, String) -> Unit)? = null,
 ) {
     val sheetState = rememberFlowBottomSheetState()
     val tint = rememberMediaArtworkTint(artworkUrl)
@@ -112,6 +116,8 @@ fun PebbleCommentsBottomSheet(
             onLoadMoreReplies = onLoadMoreReplies,
             onAuthorClick = onAuthorClick,
             onAvatarClick = onAvatarClick,
+            onReply = onReply,
+            onAction = onAction,
             isLoadingMore = isLoadingMore,
             onLoadMore = onLoadMore,
             hasMore = hasMore,

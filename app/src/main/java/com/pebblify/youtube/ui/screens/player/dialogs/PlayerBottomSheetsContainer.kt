@@ -75,6 +75,11 @@ internal fun PlayerBottomSheetsContainer(
     }
 
     val commentScope = androidx.compose.runtime.rememberCoroutineScope()
+    // Replying reuses the one composer: the target decides whether the text becomes a comment or an
+    // answer to it.
+    var replyTarget by androidx.compose.runtime.remember {
+        androidx.compose.runtime.mutableStateOf<com.pebblify.youtube.data.model.Comment?>(null)
+    }
 
     // Comments Bottom Sheet
     if (screenState.activeSheet == PlayerSheet.Comments() && commentsEnabled && !hostedInSidePanel) {
@@ -106,6 +111,7 @@ internal fun PlayerBottomSheetsContainer(
             listState = screenState.commentsListState,
             threadState = screenState.commentThreads,
             isDisabled = commentsUiState.isDisabled,
+            onReply = { comment -> replyTarget = comment },
             onAction = { comment, action ->
                 val params = comment.actionParams
                 if (params != null) {
@@ -119,7 +125,20 @@ internal fun PlayerBottomSheetsContainer(
                 }
             },
             onSubmit = { text ->
+                val target = replyTarget
+                replyTarget = null
                 commentScope.launch {
+                    if (target != null) {
+                        val replyParams = target.replyParams
+                        if (replyParams != null) {
+                            runCatching {
+                                com.pebblify.youtube.innertube.YouTube.createCommentReply(replyParams, text)
+                            }.onFailure {
+                                android.util.Log.w("PebbleTube", "reply failed: ${it.javaClass.simpleName}")
+                            }.onSuccess { onLoadMoreComments(video.id) }
+                        }
+                        return@launch
+                    }
                     val params =
                         runCatching { com.pebblify.youtube.innertube.YouTube.commentParams(video.id) }
                             .getOrNull()
