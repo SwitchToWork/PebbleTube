@@ -30,7 +30,7 @@ import com.pebblify.youtube.ui.pebble.pebble
  * where the app is opened.
  */
 /** Small enough to sit inside the card without dwarfing it. */
-private val CardButtonHeight = 40.dp
+private val CardButtonHeight = 34.dp
 
 @Composable
 fun PebbleSignInCard(
@@ -67,7 +67,7 @@ fun PebbleSignInCard(
         androidx.compose.material3.Button(
             onClick = onSignIn,
             shape = RoundedCornerShape(percent = 50),
-            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp, vertical = 0.dp),
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 0.dp),
             modifier = Modifier.height(CardButtonHeight),
             colors =
                 androidx.compose.material3.ButtonDefaults.buttonColors(
@@ -78,12 +78,12 @@ fun PebbleSignInCard(
             androidx.compose.material3.Icon(
                 imageVector = PebblifyIcons.Person,
                 contentDescription = null,
-                modifier = Modifier.size(18.dp),
+                modifier = Modifier.size(15.dp),
             )
             androidx.compose.foundation.layout.Spacer(Modifier.width(6.dp))
             Text(
                 text = stringResource(R.string.account_sign_in_short),
-                style = MaterialTheme.typography.labelLarge,
+                style = MaterialTheme.typography.labelMedium,
                 maxLines = 1,
             )
         }
