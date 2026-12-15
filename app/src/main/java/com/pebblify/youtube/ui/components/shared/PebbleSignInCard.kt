@@ -1,5 +1,8 @@
 package com.pebblify.youtube.ui.components.shared
 
+androidx.compose.foundation.layout.height
+androidx.compose.foundation.layout.size
+androidx.compose.foundation.layout.width
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -26,6 +29,9 @@ import com.pebblify.youtube.ui.pebble.pebble
  * Hidden in Settings, the account page was found only by people already looking for it; this puts it
  * where the app is opened.
  */
+/** Small enough to sit inside the card without dwarfing it. */
+private val CardButtonHeight = 40.dp
+
 @Composable
 fun PebbleSignInCard(
     onSignIn: () -> Unit,
@@ -58,11 +64,29 @@ fun PebbleSignInCard(
                 maxLines = 1,
             )
         }
-        PebbleActionButton(
-            text = stringResource(R.string.account_sign_in_short),
+        androidx.compose.material3.Button(
             onClick = onSignIn,
-            leading = PebblifyIcons.Person,
-        )
+            shape = RoundedCornerShape(percent = 50),
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp, vertical = 0.dp),
+            modifier = Modifier.height(CardButtonHeight),
+            colors =
+                androidx.compose.material3.ButtonDefaults.buttonColors(
+                    containerColor = pebble.accent,
+                    contentColor = pebble.onAccent,
+                ),
+        ) {
+            androidx.compose.material3.Icon(
+                imageVector = PebblifyIcons.Person,
+                contentDescription = null,
+                modifier = Modifier.size(18.dp),
+            )
+            androidx.compose.foundation.layout.Spacer(Modifier.width(6.dp))
+            Text(
+                text = stringResource(R.string.account_sign_in_short),
+                style = MaterialTheme.typography.labelLarge,
+                maxLines = 1,
+            )
+        }
         androidx.compose.material3.IconButton(onClick = onDismiss) {
             androidx.compose.material3.Icon(
                 imageVector = PebblifyIcons.Close,
