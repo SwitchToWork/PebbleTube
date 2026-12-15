@@ -213,6 +213,9 @@ object YouTube {
     /** The account's own menu: name, handle, email and avatar. */
     suspend fun accountMenuFeed(): String = innerTube.accountMenuFeed()
 
+    /** The account's own search history, as the web search box lists it. */
+    suspend fun accountSearchHistory(): List<String> = innerTube.accountSearchHistory()
+
     /** One playlist, by its PL id. */
     suspend fun accountPlaylistFeed(playlistId: String): String = innerTube.accountPlaylistFeed(playlistId)
 

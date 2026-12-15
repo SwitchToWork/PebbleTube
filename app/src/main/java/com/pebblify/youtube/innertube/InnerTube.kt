@@ -1081,6 +1081,42 @@ class InnerTube {
             }.body<String>()
     }
 
+    /**
+     * The account's own search history.
+     *
+     * Not an InnerTube call: the web box reads it from `complete/search`, authenticated by the
+     * session cookies alone, with a `tok` taken from a signed-in page's `PSUGGEST_TOKEN`.
+     */
+    suspend fun accountSearchHistory(): List<String> {
+        ensureSessionScope()
+        val page =
+            runCatching {
+                httpClient.get("https://www.youtube.com/account") {
+                    cookie?.let { header(HttpHeaders.Cookie, it) }
+                }.body<String>()
+            }.getOrNull() ?: return emptyList()
+        val token =
+            Regex("\"PSUGGEST_TOKEN\"\\s*:\\s*\"([^\"]+)\"").find(page)?.groupValues?.get(1)
+                ?: return emptyList()
+        val body =
+            runCatching {
+                httpClient.get(
+                    "https://www.youtube.com/complete/search" +
+                        "?ds=yt&hl=en&client=youtube&gs_ri=youtube&tok=$token&q=&cp=0",
+                ) {
+                    cookie?.let { header(HttpHeaders.Cookie, it) }
+                }.body<String>()
+            }.getOrNull() ?: return emptyList()
+        // Each item is [query, type, [subtypes], extras]; history is type 35 with subtype 39, and
+        // plain suggestions are type 0, so the subtype is what separates them.
+        return Regex("\\[\"([^\"]+)\",\\s*35,\\s*\\[([0-9,]+)\\]")
+            .findAll(body)
+            .filter { match -> "39" in match.groupValues[2].split(',') }
+            .map { it.groupValues[1] }
+            .distinct()
+            .toList()
+    }
+
     private suspend fun postAccountBrowse(
         client: YouTubeClient,
         browseId: String,
