@@ -340,6 +340,10 @@ class PlaylistRepository
             playlistDao.deletePlaylist(playlistId)
         }
 
+        /** Watch Later is `WL`; a playlist the account owns keeps a `PL` id. */
+        private fun isAccountPlaylist(playlistId: String): Boolean =
+            playlistId == "WL" || playlistId.startsWith("PL")
+
         suspend fun addVideoToPlaylist(
             playlistId: String,
             video: Video,
@@ -360,6 +364,17 @@ class PlaylistRepository
             try {
                 videoDao.mergeMetadata(videos.map(::normalizedEntity))
                 playlistDao.appendPlaylistVideos(targetPlaylistId, videos.map { it.id }, videos.first().thumbnailUrl)
+                // A playlist that exists on the account is the account's: the local copy has to be
+                // told to it, or the video never arrives on youtube.com.
+                if (isAccountPlaylist(targetPlaylistId)) {
+                    videos.forEach { video ->
+                        runCatching {
+                            com.pebblify.youtube.innertube.YouTube.editPlaylist(targetPlaylistId, video.id, add = true)
+                        }.onFailure {
+                            android.util.Log.w("PlaylistRepository", "add did not reach the account: ${it.javaClass.simpleName}")
+                        }
+                    }
+                }
             } catch (e: Exception) {
                 android.util.Log.e("PlaylistRepository", "Failed to add to playlist $targetPlaylistId", e)
                 throw e
@@ -371,6 +386,13 @@ class PlaylistRepository
             videoId: String,
         ) {
             playlistDao.removeVideoFromPlaylist(playlistId, videoId)
+            if (isAccountPlaylist(playlistId)) {
+                runCatching {
+                    com.pebblify.youtube.innertube.YouTube.editPlaylist(playlistId, videoId, add = false)
+                }.onFailure {
+                    android.util.Log.w("PlaylistRepository", "remove did not reach the account: ${it.javaClass.simpleName}")
+                }
+            }
             val newThumb = playlistDao.getFirstVideoThumbnail(playlistId) ?: ""
             playlistDao.updatePlaylistThumbnail(playlistId, newThumb)
         }
