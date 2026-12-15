@@ -13,6 +13,29 @@
   --r-lg:28px; --r-md:22px; --r-sm:16px; --max:1080px;
 }
 *{box-sizing:border-box}
+.wash{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:var(--bg)}
+.wash::before,.wash::after{content:"";position:absolute;border-radius:46% 54% 58% 42%/52% 44% 56% 48%;background:var(--card);opacity:.55}
+.wash::before{width:78vmax;height:78vmax;left:-26vmax;top:-34vmax;animation:drift 34s cubic-bezier(.22,1,.36,1) infinite alternate}
+.wash::after{width:64vmax;height:64vmax;right:-24vmax;bottom:-28vmax;opacity:.4;animation:drift 42s cubic-bezier(.22,1,.36,1) infinite alternate-reverse}
+@keyframes drift{from{transform:translate3d(0,0,0) rotate(0)}to{transform:translate3d(4vmax,3vmax,0) rotate(12deg)}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+.mark{animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.btn{transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s cubic-bezier(.22,1,.36,1),background .28s cubic-bezier(.22,1,.36,1)}
+.btn.primary{background:linear-gradient(180deg,#C6E3A2,var(--accent));box-shadow:0 14px 34px rgba(169,206,127,.22)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 20px 44px rgba(169,206,127,.3)}
+.btn.primary:active{transform:translateY(0) scale(.985)}
+.btn.ghost:hover{transform:translateY(-2px)}
+.card{transition:transform .3s cubic-bezier(.22,1,.36,1),background .3s cubic-bezier(.22,1,.36,1)}
+.card:hover{transform:translateY(-3px);background:var(--card2)}
+.stats{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:26px}
+.stat{background:var(--card);border-radius:var(--r-md);border:1px solid var(--hair);padding:22px 24px;text-align:center}
+.stat .n{font-size:34px;font-weight:700;letter-spacing:-1px;color:var(--accent);line-height:1.1}
+.stat .l{color:var(--muted);font-size:13.5px;margin-top:6px}
+.avatar{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:22px;color:var(--accent-ink);background:linear-gradient(160deg,#C6E3A2,var(--accent));margin-bottom:14px}
+.dev{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+@media(prefers-reduced-motion:reduce){.wash::before,.wash::after,.mark{animation:none}.reveal{opacity:1;transform:none;transition:none}}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--accent);text-decoration:none}
@@ -67,6 +90,7 @@ footer .row a:hover{color:var(--ink)}
 </style>
 </head>
 <body>
+<div class="wash"></div>
 <header><div class="wrap nav">
   <a class="brand" href="#top">
     <svg viewBox="0 0 108 108" aria-hidden="true"><rect width="108" height="108" fill="#E9EDE2"/><path fill="#4C6B2F" d="M54,31.5 C68.5,30.6 80,41.2 80,54 C80,67.1 68.2,76.4 54,76.4 C39.6,76.4 28,67.1 28,54.2 C28,41.4 39.8,32.4 54,31.5 Z"/><path fill="#EFF2E8" d="M49.2,44.8 C49.2,43.7 50.4,43 51.4,43.6 L63.6,53.2 C64.4,53.8 64.4,54.9 63.6,55.5 L51.4,64.9 C50.4,65.5 49.2,64.8 49.2,63.7 Z"/></svg>
@@ -76,6 +100,7 @@ footer .row a:hover{color:var(--ink)}
     <a href="#features">Features</a>
     <a href="#download">Download</a>
     <a href="#changelog">Changelog</a>
+    <a href="#about">About</a>
     <a href="#credits">Credits</a>
   </nav>
 </div></header>
@@ -108,6 +133,12 @@ footer .row a:hover{color:var(--ink)}
 <section id="download"><div class="wrap">
   <h2>Download</h2>
   <p class="sub">Android 8.0 and later. Install the APK directly — no store needed.</p>
+  <div class="stats reveal">
+    <div class="stat"><div class="n" id="dl-count">—</div><div class="l">Total downloads</div></div>
+    <div class="stat"><div class="n" id="dl-latest">—</div><div class="l">On the latest release</div></div>
+    <div class="stat"><div class="n">1.0.4</div><div class="l">Current version</div></div>
+  </div>
+
   <div class="dl">
     <div class="card">
       <h3>Latest release</h3>
@@ -189,6 +220,31 @@ footer .row a:hover{color:var(--ink)}
   </details>
 </div></section>
 
+<section id="about"><div class="wrap">
+  <h2 class="reveal">About</h2>
+  <p class="sub reveal">Who makes it, and where to find them.</p>
+  <div class="dev">
+    <div class="card reveal">
+      <div class="avatar">B</div>
+      <h3>BonkerUnkil (Bonki)</h3>
+      <p>Developer. Prompt engineering, Android debugging and the UI/UX design of PebbleTube.</p>
+      <p style="margin-top:12px">Owned by <strong>MockUpToAlive</strong>.</p>
+    </div>
+    <div class="card reveal">
+      <h3>Support channel</h3>
+      <p>Questions, bug reports and release notes are answered here.</p>
+      <p style="margin-top:12px"><a href="https://t.me/WorkFluentlySupport">@WorkFluentlySupport</a> on Telegram</p>
+      <p style="margin-top:10px;color:var(--muted);font-size:14px"><span id="tg-count">— members</span></p>
+    </div>
+    <div class="card reveal">
+      <h3>The project</h3>
+      <p>Source, issues and every release live on GitHub.</p>
+      <p style="margin-top:12px"><a href="https://github.com/SwitchToWork/PebbleTube">SwitchToWork/PebbleTube</a></p>
+      <p style="margin-top:10px;color:var(--muted);font-size:14px"><span id="gh-stars">—</span> stars · <span id="gh-forks">—</span> forks</p>
+    </div>
+  </div>
+</div></section>
+
 <section id="credits"><div class="wrap">
   <h2>Credits</h2>
   <p class="sub">PebbleTube stands on other people's work.</p>
@@ -214,5 +270,47 @@ footer .row a:hover{color:var(--ink)}
   </div>
   <p style="margin:14px 0 0;max-width:640px">Not affiliated with, endorsed by or sponsored by YouTube or Google. PebbleTube is an independent client; YouTube is a trademark of Google LLC.</p>
 </div></footer>
+<script>
+const fmt = (n) => new Intl.NumberFormat('en-IN').format(n);
+async function downloads() {
+  try {
+    const r = await fetch('https://api.github.com/repos/SwitchToWork/PebbleTube/releases?per_page=100');
+    if (!r.ok) return;
+    const rel = await r.json();
+    let total = 0, latest = 0;
+    rel.forEach((x, i) => {
+      const c = (x.assets || []).reduce((s, a) => s + (a.download_count || 0), 0);
+      total += c; if (i === 0) latest = c;
+    });
+    const a = document.getElementById('dl-count'), b = document.getElementById('dl-latest');
+    if (a) a.textContent = fmt(total);
+    if (b) b.textContent = fmt(latest);
+  } catch (_) {}
+}
+async function repo() {
+  try {
+    const r = await fetch('https://api.github.com/repos/SwitchToWork/PebbleTube');
+    if (!r.ok) return;
+    const j = await r.json();
+    document.getElementById('gh-stars').textContent = fmt(j.stargazers_count);
+    document.getElementById('gh-forks').textContent = fmt(j.forks_count);
+  } catch (_) {}
+}
+async function telegram() {
+  try {
+    const r = await fetch('https://r.jina.ai/https://t.me/WorkFluentlySupport');
+    if (!r.ok) return;
+    const t = await r.text();
+    const m = t.match(/([\d\s.,]+)\s*(subscribers|members)/i);
+    const el = document.getElementById('tg-count');
+    if (m && el) el.textContent = m[1].trim() + ' ' + m[2].toLowerCase();
+  } catch (_) {}
+}
+downloads(); repo(); telegram();
+const io = new IntersectionObserver((es) => {
+  es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+</script>
 </body>
 </html>
