@@ -3,6 +3,36 @@
 Everything that has shipped in PebbleTube. The app reads the same notes from
 `app/src/main/assets/changelog/`, under Settings → About → Changelog.
 
+## 1.0.4 — 2026-12-15
+
+The release where the account actually works.
+
+### Your account, connected
+
+- **Sign in holds.** The session is captured from every YouTube origin, signed with the secure
+  hashes, and refreshed from the cookies YouTube hands back — so it no longer expires quietly.
+- **Subscriptions arrive.** The channels you follow are imported, and the Subscriptions tab fills
+  from them.
+- **Your library is here.** Watch Later, liked videos, watch history and your own playlists are
+  imported on sign-in and on every launch.
+- **Your avatar shows.** The account picture replaces the initial in the profile chip.
+- **Search history comes with it.** What you searched on youtube.com appears in the search box,
+  newest first.
+
+### Changes reach YouTube
+
+- Subscribing, unsubscribing, liking and unliking now reach your account, not just this device.
+- Adding a video to a playlist, and editing a playlist, is sent to YouTube.
+- Comments can be posted, answered, liked and removed.
+- Live chat can be read and written in while you watch.
+
+### Fixes
+
+- The playlists shelf in the Library no longer hides itself when empty, so an empty shelf and an
+  unwired one are no longer indistinguishable.
+- Signing in clears the guest feed the app had already fetched.
+- A slow sign-in closes after 25 seconds instead of waiting forever.
+
 ## 1.0.3 — 2026-12-13
 
 Everything since 1.0.1, plus a first pass at signing in.
