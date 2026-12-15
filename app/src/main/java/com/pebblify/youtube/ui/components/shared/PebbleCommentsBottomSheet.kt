@@ -88,7 +88,11 @@ fun PebbleCommentsBottomSheet(
         expandedHeight = expandedHeight ?: defaultSheetExpandedHeight(),
         collapsedHeight = collapsedHeight,
         dismissOnOutsideTap = dismissOnOutsideTap,
-        shape = RectangleShape,
+        shape =
+            androidx.compose.foundation.shape.RoundedCornerShape(
+            topStart = com.pebblify.youtube.ui.pebble.PebbleDim.card,
+            topEnd = com.pebblify.youtube.ui.pebble.PebbleDim.card,
+        ),
         containerColor = pebble.card,
         onProgressChange = onSheetProgressChange,
         header = { dragModifier ->
