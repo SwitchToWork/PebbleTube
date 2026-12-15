@@ -66,6 +66,8 @@ fun PebbleCommentsBottomSheet(
     listState: LazyListState = rememberLazyListState(),
     threadState: CommentThreadState? = null,
     isDisabled: Boolean = false,
+    /** Called with the typed text when the reader sends a comment. Null hides the composer. */
+    onSubmit: ((String) -> Unit)? = null,
 ) {
     val sheetState = rememberFlowBottomSheetState()
     val tint = rememberMediaArtworkTint(artworkUrl)
@@ -96,6 +98,9 @@ fun PebbleCommentsBottomSheet(
             )
         },
     ) {
+        androidx.compose.foundation.layout.Column(
+            modifier = Modifier.fillMaxSize(),
+        ) {
         PebbleCommentsList(
             comments = comments,
             isLoading = isLoading,
@@ -118,6 +123,48 @@ fun PebbleCommentsBottomSheet(
                     .fillMaxWidth()
                     .weight(1f),
         )
+            onSubmit?.let { send -> CommentComposer(onSend = send) }
+        }
+    }
+}
+
+/**
+ * The field a comment is typed in.
+ *
+ * Sits under the list rather than over it, so the keyboard pushes the list up instead of covering
+ * what is being written.
+ */
+@Composable
+private fun CommentComposer(
+    onSend: (String) -> Unit,
+) {
+    var text by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf("") }
+    androidx.compose.foundation.layout.Row(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .then(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)),
+        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+    ) {
+        androidx.compose.material3.OutlinedTextField(
+            value = text,
+            onValueChange = { text = it },
+            modifier = Modifier.weight(1f),
+            placeholder = { androidx.compose.material3.Text("Add a comment") },
+            maxLines = 4,
+        )
+        androidx.compose.material3.TextButton(
+            onClick = {
+                val trimmed = text.trim()
+                if (trimmed.isNotEmpty()) {
+                    onSend(trimmed)
+                    text = ""
+                }
+            },
+            enabled = text.isNotBlank(),
+        ) {
+            androidx.compose.material3.Text("Send")
+        }
     }
 }
 
