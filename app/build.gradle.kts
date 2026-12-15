@@ -77,11 +77,6 @@ android {
         buildConfigField("String", "YOUTUBE_OAUTH_CLIENT_SECRET", "\"$oauthSecret\"")
         versionCode = 4
         versionName = "1.0.4"
-        // Every build has carried the same version, so neither the reader nor a bug report can say
-        // which build is installed. The commit it came from is appended.
-        (project.findProperty("pebbleBuildTag") as? String)?.takeIf { it.isNotBlank() }?.let {
-            versionNameSuffix = "-$it"
-        }
 
         buildConfigField("int", "NIGHTLY_RUN", "0")
         buildConfigField("String", "APP_LANGUAGE_TAGS", "\"${(listOf("en") + translatedLocaleTags()).joinToString(",")}\"")
@@ -169,7 +164,6 @@ android {
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"
-            versionNameSuffix = "-debug"
             buildConfigField("String", "UPDATE_CHANNEL", "\"stable\"")
             isDebuggable = true
             isMinifyEnabled = false

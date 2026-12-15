@@ -90,7 +90,7 @@ jobs:
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: PebbleTube
+          name: PebbleTube-1.0.4-final
           path: dist/PebbleTube.apk
           if-no-files-found: error
           retention-days: 30

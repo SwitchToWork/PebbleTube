@@ -37,6 +37,8 @@ import com.pebblify.youtube.ui.components.settings.SettingsDestination
 internal fun destinationIcon(destination: SettingsDestination): ImageVector =
     when (destination.root) {
         SettingsDestination.HOME -> PebblifyIcons.Settings
+        // The account row had no mark, so it read as a label rather than a page.
+        SettingsDestination.ACCOUNT -> Icons.Filled.AccountCircle
         SettingsDestination.TASTE -> Icons.Filled.Psychology
         SettingsDestination.APPEARANCE -> PebblifyIcons.Palette
         SettingsDestination.LANGUAGE_REGION -> PebblifyIcons.Globe

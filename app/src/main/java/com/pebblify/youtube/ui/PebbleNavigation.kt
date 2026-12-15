@@ -130,7 +130,17 @@ fun NavGraphBuilder.flowAppGraph(
     }
 
     page(WHATS_NEW_ROUTE) {
-        WhatsNewScreen(onDone = { navController.popBackStack() })
+        WhatsNewScreen(
+            onDone = { navController.popBackStack() },
+            onOpenAccount = {
+                navController.popBackStack()
+                val target =
+                    com.pebblify.youtube.ui.components.settings
+                        .SettingsTarget(com.pebblify.youtube.ui.components.settings.SettingsDestination.ACCOUNT)
+                        .encode()
+                navController.navigate("settings?target=$target")
+            },
+        )
     }
 
     page(YOUTUBE_LOGIN_ROUTE) {

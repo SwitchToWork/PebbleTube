@@ -55,6 +55,7 @@ const val WHATS_NEW_ROUTE = "whats_new"
 @Composable
 fun WhatsNewScreen(
     onDone: () -> Unit,
+    onOpenAccount: () -> Unit = {},
     viewModel: WhatsNewViewModel = hiltViewModel(),
 ) {
     val pal = pebble
@@ -138,6 +139,13 @@ fun WhatsNewScreen(
                             )
                         }
                     }
+                    Spacer(Modifier.height(4.dp))
+                    PebbleActionButton(
+                        text = "Open my account",
+                        onClick = onOpenAccount,
+                        leading = com.pebblify.youtube.ui.pebble.PebblifyIcons.Person,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
                 }
             }
             items(entries) { entry ->

@@ -33,11 +33,9 @@ class WhatsNewViewModel
                 preferences.adaptivePlayerSizeEnabled,
                 preferences.artworkThemeEnabled,
             ) { classic, adaptive, artwork ->
-                listOf(
-                    WhatsNewEntry.ClassicDesign(classic),
-                    WhatsNewEntry.AdaptivePlayerSize(adaptive),
-                    WhatsNewEntry.ArtworkTheme(artwork),
-                )
+                // 1.0.4 is an account release. The three switches shipped in 1.0.1 and are not news
+                // here; they stay in Settings, where they belong.
+                emptyList<WhatsNewEntry>()
             }.stateIn(
                 scope = viewModelScope,
                 started = kotlinx.coroutines.flow.SharingStarted.WhileSubscribed(5_000),
