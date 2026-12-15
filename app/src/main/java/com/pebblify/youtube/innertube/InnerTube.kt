@@ -1657,11 +1657,11 @@ class InnerTube {
     suspend fun subscribeChannel(
         client: YouTubeClient,
         channelId: String,
-    ) = httpClient.post("subscription/subscribe") {
-        ytClient(client, setLogin = true)
+    ) = httpClient.post("https://www.youtube.com/youtubei/v1/subscription/subscribe") {
+        ytClient(YouTubeClient.WEB, setLogin = true, apiUrl = YouTubeClient.API_URL_YOUTUBE)
         setBody(
             SubscribeBody(
-                context = client.toContext(locale, visitorData, dataSyncId),
+                context = YouTubeClient.WEB.toContext(locale, visitorData, dataSyncId),
                 channelIds = listOf(channelId),
             ),
         )
@@ -1670,11 +1670,11 @@ class InnerTube {
     suspend fun unsubscribeChannel(
         client: YouTubeClient,
         channelId: String,
-    ) = httpClient.post("subscription/unsubscribe") {
-        ytClient(client, setLogin = true)
+    ) = httpClient.post("https://www.youtube.com/youtubei/v1/subscription/unsubscribe") {
+        ytClient(YouTubeClient.WEB, setLogin = true, apiUrl = YouTubeClient.API_URL_YOUTUBE)
         setBody(
             SubscribeBody(
-                context = client.toContext(locale, visitorData, dataSyncId),
+                context = YouTubeClient.WEB.toContext(locale, visitorData, dataSyncId),
                 channelIds = listOf(channelId),
             ),
         )
