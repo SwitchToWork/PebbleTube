@@ -72,7 +72,7 @@ fun SearchResults(
         columns = plan.cells,
         state = gridState,
         modifier = modifier.fillMaxSize().dismissKeyboardOnPress(actions.dismissKeyboard),
-        contentPadding = plan.contentPadding(top = FeedGridTopPadding + SearchFeedTopGap, bottom = flowBottomContentPadding()),
+        contentPadding = plan.contentPadding(top = FeedGridTopPadding, bottom = flowBottomContentPadding()),
         verticalArrangement = Arrangement.spacedBy(plan.rowSpacing),
     ) {
         items(
