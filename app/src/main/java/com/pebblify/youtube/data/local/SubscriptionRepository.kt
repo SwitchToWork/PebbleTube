@@ -58,6 +58,11 @@ class SubscriptionRepository private constructor(
      * Subscribe to a channel
      */
     suspend fun subscribe(channel: ChannelSubscription) {
+        runCatching {
+            com.pebblify.youtube.innertube.YouTube.subscribeChannel(channel.channelId, subscribe = true)
+        }.onFailure {
+            android.util.Log.w("SubscriptionRepository", "subscribe did not reach the account: ${it.javaClass.simpleName}")
+        }
         context.subscriptionsDataStore.edit { preferences ->
             val safeChannel = channel.withPreservedThumbnail(preferences)
 
@@ -113,6 +118,11 @@ class SubscriptionRepository private constructor(
      * Unsubscribe from a channel
      */
     suspend fun unsubscribe(channelId: String) {
+        runCatching {
+            com.pebblify.youtube.innertube.YouTube.subscribeChannel(channelId, subscribe = false)
+        }.onFailure {
+            android.util.Log.w("SubscriptionRepository", "unsubscribe did not reach the account: ${it.javaClass.simpleName}")
+        }
         val now = System.currentTimeMillis()
         context.subscriptionsDataStore.edit { preferences ->
             preferences.remove(channelKey(channelId))
