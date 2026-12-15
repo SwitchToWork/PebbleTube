@@ -2186,6 +2186,15 @@ object YouTube {
         }
     }
 
+    /** Adds or removes one video in a playlist the account owns. */
+    suspend fun editPlaylist(
+        playlistId: String,
+        videoId: String,
+        add: Boolean,
+    ) = runCatching {
+        innerTube.editPlaylist(currentMusicClient(), playlistId, videoId, add)
+    }
+
     suspend fun subscribeChannel(
         channelId: String,
         subscribe: Boolean,

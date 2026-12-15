@@ -1537,6 +1537,40 @@ class InnerTube {
         )
     }
 
+    /**
+     * Adds or removes one video in a playlist the account owns.
+     *
+     * Watch Later is `WL`; a personal playlist keeps its own id.
+     */
+    suspend fun editPlaylist(
+        client: YouTubeClient,
+        playlistId: String,
+        videoId: String,
+        add: Boolean,
+    ) = httpClient.post("browse/edit_playlist") {
+        ytClient(client, setLogin = true)
+        setBody(
+            com.pebblify.youtube.innertube.models.body.EditPlaylistBody(
+                context = client.toContext(locale, visitorData, dataSyncId),
+                playlistId = playlistId,
+                actions =
+                    listOf(
+                        if (add) {
+                            com.pebblify.youtube.innertube.models.body.EditPlaylistBody.Action(
+                                action = com.pebblify.youtube.innertube.models.body.EditPlaylistBody.Action.ADD,
+                                addedVideoId = videoId,
+                            )
+                        } else {
+                            com.pebblify.youtube.innertube.models.body.EditPlaylistBody.Action(
+                                action = com.pebblify.youtube.innertube.models.body.EditPlaylistBody.Action.REMOVE,
+                                removedVideoId = videoId,
+                            )
+                        },
+                    ),
+            ),
+        )
+    }
+
     suspend fun subscribeChannel(
         client: YouTubeClient,
         channelId: String,
