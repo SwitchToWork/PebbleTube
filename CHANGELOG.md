@@ -3,6 +3,33 @@
 Everything that has shipped in PebbleTube. The app reads the same notes from
 `app/src/main/assets/changelog/`, under Settings → About → Changelog.
 
+## 1.0.4.1 — 2026-12-16
+
+The account working in both directions, and the player tidied.
+
+### Changes reach YouTube
+
+- Subscribing, unsubscribing, liking and unliking now reach your account, sent from the repository so
+  every screen is covered rather than one button.
+- Watch Later and playlists: adding and removing a video is sent to YouTube.
+- Comments can be posted, answered, liked and removed; live chat can be written in.
+
+### Your library arrives
+
+- Subscriptions, Watch Later, liked videos, history and playlists are imported on sign-in and
+  re-read when the app opens, returns to the foreground, or moves between screens.
+
+### Signing in
+
+- A card on Home offers the sign-in where the app is opened, with a short button and a dismiss cross.
+- The deprecated code sign-in is gone from the account page.
+
+### The player
+
+- The video keeps all four rounded corners; a gap now separates it from the block below, which used
+  to sit on the curve and hide the bottom two.
+- The Description, Comments, sleep timer and download sheets are rounded at the top.
+
 ## 1.0.4 — 2026-12-15
 
 The release where the account actually works.

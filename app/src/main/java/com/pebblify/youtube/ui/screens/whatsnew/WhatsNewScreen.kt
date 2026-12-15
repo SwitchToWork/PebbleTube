@@ -115,17 +115,18 @@ fun WhatsNewScreen(
             item(key = "account_highlights") {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     listOf(
-                        "Your account, connected" to
-                            "Sign in once. Your subscriptions, Watch Later, liked videos, history and " +
-                            "playlists are imported, and your picture shows in the profile chip.",
-                        "Changes reach YouTube" to
-                            "Subscribing, liking, adding to a playlist and commenting now happen on your " +
-                            "account, not just on this device.",
-                        "Comments and live chat" to
-                            "Post a comment, answer one, like or remove it — and write in a live chat " +
-                            "while you watch.",
-                        "Search history" to
-                            "The searches you made on youtube.com appear in the search box, newest first.",
+                        "Your account, working both ways" to
+                            "Subscribing, unsubscribing, liking, Watch Later, playlists, comments " +
+                            "and live chat all reach YouTube now — not just this device.",
+                        "Your library arrives" to
+                            "Subscriptions, Watch Later, liked videos, history and your playlists are " +
+                            "imported, and re-read when you open the app or move between screens.",
+                        "Signing in is easy to find" to
+                            "A card on Home offers it, and the button opens Google's own login. The " +
+                            "code sign-in that never worked is gone.",
+                        "The player, tidied" to
+                            "The video keeps all four rounded corners, and the Description and " +
+                            "Comments sheets are rounded at the top like everything else.",
                     ).forEach { (title, body) ->
                         Column {
                             androidx.compose.material3.Text(
