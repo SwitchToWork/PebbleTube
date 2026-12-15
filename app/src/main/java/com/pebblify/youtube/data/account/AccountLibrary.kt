@@ -35,6 +35,7 @@ class AccountLibrary
         private val likedVideos: LikedVideosRepository,
         private val playlists: com.pebblify.youtube.data.local.PlaylistRepository,
         private val preferences: com.pebblify.youtube.data.local.PlayerPreferences,
+        private val searchHistory: com.pebblify.youtube.data.local.SearchHistoryRepository,
     ) {
         private val syncLock = Mutex()
 
@@ -69,6 +70,7 @@ class AccountLibrary
                     importPlaylists()
                     importWatchLater()
                     accountAvatar()?.let { preferences.setYoutubeAvatar(it) }
+                    importAccountSearchHistory()
                     if (System.currentTimeMillis() - libraryImportedAt > LIBRARY_IMPORT_INTERVAL_MS) {
                         val history = importHistory()
                         val likes = importLikes()
@@ -275,6 +277,37 @@ class AccountLibrary
         /** A browsed id carries a VL prefix; the store keys on the id itself. */
         private fun normalisePlaylistId(raw: String): String =
             if (raw.startsWith("VL")) raw.removePrefix("VL") else raw
+
+        /**
+         * The account's own search history, into the searches the search box lists.
+         *
+         * Read from `complete/search` rather than a feed, so the strings arrive without timestamps;
+         * they are kept newest-first in the order YouTube lists them.
+         */
+        suspend fun importAccountSearchHistory(): Int {
+            val queries =
+                runCatching { YouTube.accountSearchHistory() }
+                    .onFailure { Log.w(TAG, "search history failed: ${it.javaClass.simpleName}: ${it.message}") }
+                    .getOrDefault(emptyList())
+            if (queries.isEmpty()) {
+                Log.w(TAG, "search history listed nothing")
+                return 0
+            }
+            val now = System.currentTimeMillis()
+            val items =
+                queries.mapIndexed { index, query ->
+                    com.pebblify.youtube.data.local.SearchHistoryItem(
+                        query = query,
+                        timestamp = now - index * 1_000L,
+                    )
+                }
+            val kept = searchHistory.importSearches(
+                items,
+                com.pebblify.youtube.data.local.SearchHistoryScope.VIDEO,
+            )
+            Log.w(TAG, "imported $kept of ${items.size} searches")
+            return kept
+        }
 
         /** The account's liked videos, into the local likes the Library screen reads. */
         suspend fun importLikes(): Int {
