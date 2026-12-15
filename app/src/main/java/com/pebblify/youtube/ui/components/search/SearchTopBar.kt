@@ -2,8 +2,6 @@ package com.pebblify.youtube.ui.components.search
 
 import com.pebblify.youtube.ui.pebble.PebblifyIcons
 
-import androidx.compose.foundation.background
-import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -51,16 +49,8 @@ fun SearchTopBar(
     actions: (@Composable () -> Unit)? = null,
     privateKeyboard: Boolean = false,
 ) {
-    androidx.compose.foundation.layout.Box(
-        modifier =
-            modifier
-                .fillMaxWidth()
-                .padding(horizontal = com.pebblify.youtube.ui.components.shared.ChipRowGutter, vertical = SearchBarCardGutter)
-                .clip(androidx.compose.foundation.shape.RoundedCornerShape(com.pebblify.youtube.ui.pebble.PebbleDim.card))
-                .background(com.pebblify.youtube.ui.pebble.pebble.card),
-    ) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = BarHorizontalPadding, vertical = BarVerticalPadding),
+        modifier = modifier.fillMaxWidth().padding(horizontal = BarHorizontalPadding, vertical = BarVerticalPadding),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(ItemSpacing),
     ) {
@@ -92,11 +82,7 @@ fun SearchTopBar(
 
         actions?.invoke()
     }
-    }
 }
-
-/** The gap above and below the header card, matching the row beneath it. */
-private val SearchBarCardGutter = 6.dp
 
 /** The filter and layout affordances, shown only once results are on screen. */
 @Composable
