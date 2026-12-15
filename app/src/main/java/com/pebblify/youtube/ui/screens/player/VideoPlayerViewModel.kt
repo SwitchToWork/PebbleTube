@@ -250,9 +250,25 @@ class VideoPlayerViewModel
 
             playerPreferences.liveChatEnabled.onEach(liveChat::setEnabled).launchIn(viewModelScope)
 
-            combine(liveChat.messages, liveChat.isLoading, liveChat.isAvailable, ::Triple)
-                .onEach { (messages, isLoading, isAvailable) ->
-                    _uiState.update { it.applyLiveChat(messages, isLoading, isAvailable) }
+            combine(
+                liveChat.messages,
+                liveChat.isLoading,
+                liveChat.isAvailable,
+                liveChat.sendParams,
+            ) { messages, isLoading, isAvailable, sendParams ->
+                listOf(messages, isLoading, isAvailable, sendParams)
+            }
+                .onEach { values ->
+                    @Suppress("UNCHECKED_CAST")
+                    val messages = values[0] as List<com.pebblify.youtube.data.model.LiveChatMessage>
+                    _uiState.update {
+                        it.applyLiveChat(
+                            messages = messages,
+                            isLoading = values[1] as Boolean,
+                            isAvailable = values[2] as Boolean,
+                            sendParams = values[3] as String?,
+                        )
+                    }
                 }.launchIn(viewModelScope)
 
             recovery.collectPlayerEvents()

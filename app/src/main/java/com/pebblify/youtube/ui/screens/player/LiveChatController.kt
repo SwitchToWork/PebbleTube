@@ -187,6 +187,9 @@ internal class LiveChatController(
                     }
                     consecutiveFailures = 0
 
+                    // The stream says whether it can be written to; a read-only, members-only or
+                    // replay chat carries no send params.
+                    _sendParams.value = page.sendParams
                     val fresh = page.messages.filter { seen.add(it.id) }
                     val visibleFresh =
                         if (isInitialPage) {
