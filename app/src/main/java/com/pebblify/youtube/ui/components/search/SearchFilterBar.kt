@@ -53,8 +53,13 @@ fun SearchFilterBar(
         modifier =
             modifier
                 .fillMaxWidth()
-                .padding(horizontal = RowGutter, vertical = RowVerticalGutter)
-                .clip(RoundedCornerShape(PebbleDim.card))
+                .padding(start = RowGutter, end = RowGutter, bottom = RowVerticalGutter)
+                .clip(
+                    RoundedCornerShape(
+                        bottomStart = PebbleDim.card,
+                        bottomEnd = PebbleDim.card,
+                    ),
+                )
                 .background(pebble.card),
     ) {
     LazyRow(
