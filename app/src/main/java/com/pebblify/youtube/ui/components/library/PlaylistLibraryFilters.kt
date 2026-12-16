@@ -67,7 +67,7 @@ internal fun PlaylistLibraryFilterRow(
 LazyRow(
         modifier = Modifier.fillMaxWidth(),
         contentPadding = FilterRowPadding,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         items(
             items = if (showKinds) MediaKind.entries else emptyList(),
