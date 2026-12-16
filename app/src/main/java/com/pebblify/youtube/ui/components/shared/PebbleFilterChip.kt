@@ -103,7 +103,7 @@ internal fun PebbleChip(
                 )
                 .padding(horizontal = ChipSidePadding, vertical = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(7.dp),
+        horizontalArrangement = Arrangement.spacedBy(7.dp, Alignment.CenterHorizontally),
     ) {
         Text(
             text = label,

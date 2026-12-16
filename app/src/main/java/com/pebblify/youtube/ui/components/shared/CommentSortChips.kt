@@ -1,5 +1,6 @@
 package com.pebblify.youtube.ui.components.shared
 
+import androidx.compose.ui.Alignment
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -38,7 +39,7 @@ fun CommentSortChips(
     Column(modifier = modifier) {
         Row(
             modifier = Modifier.horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(ChipSpacing),
+            horizontalArrangement = Arrangement.spacedBy(ChipSpacing, Alignment.CenterHorizontally),
         ) {
             CommentSortFilter.entries.forEach { filter ->
                 val index = filter.menuIndex

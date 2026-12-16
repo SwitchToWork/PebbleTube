@@ -6,6 +6,7 @@
 
 package com.pebblify.youtube.ui.components.music.detail
 
+import androidx.compose.ui.Alignment
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -87,7 +88,7 @@ internal fun ArtistAbout(
                     modifier = Modifier.padding(16.dp),
                 ) {
                     figures.chunked(2).forEach { pair ->
-                        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally)) {
                             pair.forEach { figure -> FigureCell(figure, Modifier.weight(1f)) }
                             if (pair.size == 1) Spacer(modifier = Modifier.weight(1f))
                         }

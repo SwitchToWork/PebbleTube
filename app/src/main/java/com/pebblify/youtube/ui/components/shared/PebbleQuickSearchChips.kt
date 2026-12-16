@@ -1,5 +1,6 @@
 package com.pebblify.youtube.ui.components.shared
 
+import androidx.compose.ui.Alignment
 import com.pebblify.youtube.ui.pebble.PebblifyIcons
 
 import androidx.compose.foundation.layout.Arrangement
@@ -29,7 +30,7 @@ fun PebbleQuickSearchChips(
     if (searches.isEmpty()) return
     FlowRow(
         modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(ChipSpacing),
+        horizontalArrangement = Arrangement.spacedBy(ChipSpacing, Alignment.CenterHorizontally),
     ) {
         searches.forEach { search ->
             SuggestionChip(

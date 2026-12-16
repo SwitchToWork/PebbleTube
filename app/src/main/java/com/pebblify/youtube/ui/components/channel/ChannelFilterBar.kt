@@ -124,7 +124,7 @@ internal fun ChannelFilterBar(
                 // Air inside the card, so it is taller than the chips it holds. Without it the
                 // card and the chips are the same height and the container stops reading as one.
                 contentPadding = PaddingValues(horizontal = 8.dp, vertical = ChannelChipInset),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
             ) {
                 items(
                     items = controls,

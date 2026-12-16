@@ -6,6 +6,7 @@
 
 package com.pebblify.youtube.ui.components.music.detail
 
+import androidx.compose.ui.Alignment
 import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.FlowRow
@@ -33,7 +34,7 @@ internal fun ArtistGenres(
     onGenreClick: ((String) -> Unit)?,
 ) {
     FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
         modifier =
             Modifier
                 .fillMaxWidth()
@@ -55,7 +56,7 @@ internal fun ArtistGenres(
 internal fun ArtistLinks(links: List<ArtistLink>) {
     val uriHandler = LocalUriHandler.current
     FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
         modifier =
             Modifier
                 .fillMaxWidth()

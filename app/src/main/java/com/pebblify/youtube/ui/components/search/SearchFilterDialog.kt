@@ -117,7 +117,7 @@ fun SearchFilterDialog(
                     )
                     FlowRow(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(ChipSpacing),
+                        horizontalArrangement = Arrangement.spacedBy(ChipSpacing, Alignment.CenterHorizontally),
                         verticalArrangement = Arrangement.spacedBy(ChipSpacing),
                     ) {
                         SearchFeature.entries.forEach { feature ->

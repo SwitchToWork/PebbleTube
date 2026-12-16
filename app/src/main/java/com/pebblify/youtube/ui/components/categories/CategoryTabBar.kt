@@ -49,7 +49,7 @@ internal fun CategoryTabBar(
 LazyRow(
         state = rowState,
         modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(ChipSpacing),
+        horizontalArrangement = Arrangement.spacedBy(ChipSpacing, Alignment.CenterHorizontally),
         contentPadding = PaddingValues(horizontal = RowHorizontalPadding),
         verticalAlignment = Alignment.CenterVertically,
     ) {

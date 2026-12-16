@@ -68,7 +68,7 @@ fun PebblePillSection(
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(SectionSpacing)) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(HeaderSpacing),
+            horizontalArrangement = Arrangement.spacedBy(HeaderSpacing, Alignment.CenterHorizontally),
         ) {
             Icon(
                 imageVector = icon,
@@ -98,7 +98,7 @@ fun PebblePillSection(
             }
         }
         FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(PillSpacing),
+            horizontalArrangement = Arrangement.spacedBy(PillSpacing, Alignment.CenterHorizontally),
             verticalArrangement = Arrangement.spacedBy(PillSpacing),
             content = content,
         )

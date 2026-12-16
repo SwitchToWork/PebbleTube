@@ -64,7 +64,7 @@ internal fun ChannelTabRow(
                 )
                 .horizontalScroll(rememberScrollState())
                 .padding(horizontal = 8.dp, vertical = ChannelChipInset),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         tabs.forEachIndexed { index, title ->

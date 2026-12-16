@@ -59,7 +59,7 @@ internal fun RemovableTopicChips(
     @StringRes removeDescription: Int,
     onRemove: (String) -> Unit,
 ) {
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(ChipSpacing)) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(ChipSpacing, Alignment.CenterHorizontally)) {
         topics.forEach { topic ->
             InputChip(
                 selected = false,
@@ -82,7 +82,7 @@ internal fun TopicSuggestionChips(
     topics: List<String>,
     onClick: (String) -> Unit,
 ) {
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(ChipSpacing)) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(ChipSpacing, Alignment.CenterHorizontally)) {
         topics.forEach { topic ->
             SuggestionChip(
                 onClick = { onClick(topic) },
@@ -115,7 +115,7 @@ internal fun TopicInput(
                 .fillMaxWidth()
                 .padding(top = InputTopPadding),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(InputSpacing),
+        horizontalArrangement = Arrangement.spacedBy(InputSpacing, Alignment.CenterHorizontally),
     ) {
         OutlinedTextField(
             value = text,
