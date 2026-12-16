@@ -55,7 +55,7 @@ internal fun HomeChipRow(
                 .fillMaxWidth()
                 .height(ChipRowHeight),
         contentPadding = PaddingValues(horizontal = ChipRowPadding),
-        horizontalArrangement = Arrangement.spacedBy(ChipSpacing),
+        horizontalArrangement = Arrangement.spacedBy(ChipSpacing, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         items(state.chips, key = { it.key }) { chip ->
