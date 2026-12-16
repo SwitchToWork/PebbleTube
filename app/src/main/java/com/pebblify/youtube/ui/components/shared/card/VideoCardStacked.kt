@@ -200,7 +200,7 @@ internal fun stackedThumbnailShape(
     fullBleed: Boolean,
 ): Shape =
     when {
-        fullBleed -> RectangleShape
+        fullBleed -> MaterialTheme.shapes.large
         dense -> MaterialTheme.shapes.medium
         else -> MaterialTheme.shapes.large
     }
