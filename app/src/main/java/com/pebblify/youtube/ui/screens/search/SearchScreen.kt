@@ -153,7 +153,11 @@ fun SearchScreen(
     // Back leaves the screen, but a query typed over a finished search returns to that search first.
     BackHandler(enabled = state.isTyping && uiState.query.isNotBlank()) { state.stopTyping() }
 
-    Surface(modifier = modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+    Surface(
+        modifier = modifier.fillMaxSize(),
+        shape = androidx.compose.foundation.shape.RoundedCornerShape(com.pebblify.youtube.ui.pebble.PebbleDim.card),
+        color = MaterialTheme.colorScheme.background,
+    ) {
         Column(modifier = Modifier.fillMaxSize()) {
             SearchTopBar(
                 textFieldState = state.textFieldState,
