@@ -53,6 +53,12 @@ enum class PebbleGlobalActionsMode {
  *   default, so the bar ends with three global actions rather than four.
  */
 @OptIn(ExperimentalMaterial3Api::class)
+/** The page headers carry the same corner as everything under them. */
+private val BarCorner =
+    androidx.compose.foundation.shape.RoundedCornerShape(com.pebblify.youtube.ui.pebble.PebbleDim.card)
+
+private val BarGutter = 8.dp
+
 @Composable
 fun PebbleTubeTopBar(
     title: String,
@@ -106,7 +112,12 @@ fun PebbleTubeTopBar(
     TopAppBar(
         // A bar that sits flush on the content below it makes the page look pushed into the top of
         // the window. A few dp of air is the difference between a title and a lid.
-        modifier = modifier.padding(bottom = PebbleTopBarDefaults.BarToContentSpacing),
+        modifier =
+            modifier
+                .padding(horizontal = BarGutter)
+                .clip(BarCorner)
+                .background(com.pebblify.youtube.ui.pebble.pebble.card)
+                .padding(bottom = PebbleTopBarDefaults.BarToContentSpacing),
         title = title,
         navigationIcon = {
             when {
