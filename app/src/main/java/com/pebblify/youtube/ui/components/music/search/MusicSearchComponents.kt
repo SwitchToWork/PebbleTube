@@ -67,7 +67,7 @@ fun MusicSearchBar(
                     .fillMaxWidth()
                     .padding(horizontal = BarHorizontalPadding, vertical = BarVerticalPadding),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(BarItemSpacing),
+            horizontalArrangement = Arrangement.spacedBy(BarItemSpacing, Alignment.CenterHorizontally),
         ) {
             IconButton(onClick = onBackClick) {
                 Icon(
@@ -116,7 +116,7 @@ fun SearchFilterChips(
                 .fillMaxWidth()
                 .padding(vertical = 8.dp),
         contentPadding = PaddingValues(horizontal = Dimensions.ContentPaddingHorizontal),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
     ) {
         items(filters, key = { it.value }) { filter ->
             val selected = activeFilter == filter

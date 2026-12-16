@@ -90,7 +90,7 @@ internal fun HistoryFilterRow(
 LazyRow(
         modifier = Modifier.fillMaxWidth(),
         contentPadding = FilterRowPadding,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
     ) {
         items(items = visibleFilters, key = { it.name }) { filter ->
             PebbleFilterChip(
@@ -355,7 +355,7 @@ internal fun ShortsHistoryRow(
 
     LazyRow(
         contentPadding = ShortsRowPadding,
-        horizontalArrangement = Arrangement.spacedBy(ShortCardDefaults.Spacing),
+        horizontalArrangement = Arrangement.spacedBy(ShortCardDefaults.Spacing, Alignment.CenterHorizontally),
     ) {
         items(
             items = rowVideos,

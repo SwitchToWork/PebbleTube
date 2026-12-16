@@ -122,7 +122,7 @@ private fun <T> MediaQualitySelectorCodecRow(
         Spacer(Modifier.width(12.dp))
         FlowRow(
             modifier = Modifier.weight(1f),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             codecOptions.forEach { option ->

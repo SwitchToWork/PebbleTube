@@ -84,7 +84,7 @@ internal fun SubscriptionsFeedHeader(
                         horizontal = GroupRowHorizontalPadding,
                         vertical = GroupRowVerticalPadding,
                     ),
-            horizontalArrangement = Arrangement.spacedBy(GroupChipSpacing),
+            horizontalArrangement = Arrangement.spacedBy(GroupChipSpacing, Alignment.CenterHorizontally),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (onPostsClick != null) {

@@ -81,7 +81,7 @@ internal fun EqQuickPanel(
         PanelRow(shape = flowRowGroupShape(2, ROWS)) {
             LazyRow(
                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
             ) {
                 items(state.userPresets, key = { it.id }) { preset ->
                     PebbleFilterChip(

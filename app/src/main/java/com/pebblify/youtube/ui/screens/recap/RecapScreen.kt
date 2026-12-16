@@ -1,5 +1,6 @@
 package com.pebblify.youtube.ui.screens.recap
 
+import androidx.compose.ui.Alignment
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -82,7 +83,7 @@ internal fun RecapScreen(
                     bottom = flowBottomContentPadding(GridPadding),
                 ),
             verticalItemSpacing = GridSpacing,
-            horizontalArrangement = Arrangement.spacedBy(GridSpacing),
+            horizontalArrangement = Arrangement.spacedBy(GridSpacing, Alignment.CenterHorizontally),
         ) {
             when {
                 state.loading -> {
@@ -222,7 +223,7 @@ private fun RecapControls(
         })
         when (val period = state.period) {
             is RecapPeriod.Month -> {
-                LazyRow(horizontalArrangement = Arrangement.spacedBy(ControlSpacing)) {
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(ControlSpacing, Alignment.CenterHorizontally)) {
                     items(state.months, key = { it.toString() }) { month ->
                         PebbleFilterChip(
                             label = "${month.month.getDisplayName(TextStyle.SHORT_STANDALONE, locale)} ${month.year}",
@@ -234,7 +235,7 @@ private fun RecapControls(
             }
 
             is RecapPeriod.Year -> {
-                LazyRow(horizontalArrangement = Arrangement.spacedBy(ControlSpacing)) {
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(ControlSpacing, Alignment.CenterHorizontally)) {
                     items(state.years, key = { it }) { year ->
                         PebbleFilterChip(
                             label = year.toString(),

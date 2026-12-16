@@ -111,7 +111,7 @@ internal fun AudioControlCard(
             )
             Row(
                 modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(ChipSpacing),
+                horizontalArrangement = Arrangement.spacedBy(ChipSpacing, Alignment.CenterHorizontally),
             ) {
                 panels.forEach { option ->
                     PebbleFilterChip(
@@ -150,7 +150,7 @@ private fun AudioCardHeader(
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(SectionSpacing),
+        horizontalArrangement = Arrangement.spacedBy(SectionSpacing, Alignment.CenterHorizontally),
     ) {
         MediaThumbnail(
             videoId = video.id,

@@ -177,7 +177,7 @@ fun SubtitleCustomizer(
 
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(stringResource(R.string.subtitle_edge_style), style = MaterialTheme.typography.labelLarge)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)) {
                 SubtitleEdgeType.entries.forEach { type ->
                     PebbleFilterChip(
                         label = stringResource(type.labelRes),
