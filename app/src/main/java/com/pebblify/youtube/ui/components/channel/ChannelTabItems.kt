@@ -157,7 +157,7 @@ internal fun ChannelTabItems(
             state = listState,
             modifier = Modifier.fillMaxSize(),
             contentPadding = padding,
-            horizontalArrangement = Arrangement.spacedBy(if (isShorts, Alignment.CenterHorizontally) ShortCardDefaults.Spacing else 0.dp),
+            horizontalArrangement = Arrangement.spacedBy(if (isShorts) ShortCardDefaults.Spacing else 0.dp),
             verticalArrangement = Arrangement.spacedBy(if (isShorts) ShortCardDefaults.Spacing else plan.rowSpacing),
         ) {
             items(
