@@ -194,7 +194,8 @@ class AccountLibrary
                     runCatching { accountFeedVideos(YouTube.accountPlaylistFeed(id)) }
                         .onFailure { Log.w(TAG, "playlist $id failed: ${it.javaClass.simpleName}") }
                         .getOrDefault(emptyList())
-                if (videos.isEmpty()) continue
+                // Register the list even when it is empty: a playlist you have not filled yet is
+                // still one of your playlists, and skipping it made them look missing.
                 imported += playlists.importIntoFixedList(id, videos, titles[id])
             }
             Log.w(TAG, "imported $imported videos across ${ids.size} playlists")
