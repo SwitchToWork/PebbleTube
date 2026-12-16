@@ -1,5 +1,6 @@
 package com.pebblify.youtube.ui.screens.account
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.pebblify.youtube.data.local.PlayerPreferences
@@ -57,10 +58,14 @@ class YoutubeLoginViewModel
                 val channel = dataSyncId.substringBefore("||").ifBlank { "none" }
                 val clientCookie = YouTube.cookie
                 val browse = YouTube.useLoginForBrowse
-                "cookie ${cookie.length} chars · SAPISID ${if (hasSapisid) "yes" else "no"} · " +
-                    "SID=${if (hasSid) "y" else "n"} 3PSID=${if (has3Psid) "y" else "n"} LOGIN=${if (hasLoginInfo) "y" else "n"} · " +
-                    "channel $channel · u/${authUser} · " +
-                    "client=${clientCookie?.length ?: 0} browse=$browse"
+                // The cookie diagnostics are read by nothing the reader needs, and the line showed
+                // up under the profile in the switcher. Kept in the log instead.
+                Log.i(
+                    "YoutubeLogin",
+                    "session: cookie ${cookie.length} · sapisid=$hasSapisid sid=$hasSid 3psid=$has3Psid " +
+                        "login=$hasLoginInfo channel=$channel u/$authUser client=${clientCookie?.length ?: 0} browse=$browse",
+                )
+                ""
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), "")
 
         private val _accountInfo = MutableStateFlow<AccountInfo?>(null)
