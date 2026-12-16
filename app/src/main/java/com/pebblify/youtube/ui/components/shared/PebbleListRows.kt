@@ -77,7 +77,7 @@ fun PebbleSelectionRow(
         verticalAlignment = Alignment.CenterVertically,
         selected = selected,
         onClick = onClick,
-        shapes = ListItemDefaults.shapes(shape = shape),
+        shapes = ListItemDefaults.shapes(shape = rowShapeFor(shape)),
         modifier = modifier.fillMaxWidth(),
         enabled = enabled,
         supportingContent = rowSupportingContent(supportingText),
@@ -153,7 +153,7 @@ fun PebbleTubeNavRow(
         verticalAlignment = Alignment.CenterVertically,
         selected = selected,
         onClick = onClick,
-        shapes = ListItemDefaults.shapes(shape = shape),
+        shapes = ListItemDefaults.shapes(shape = rowShapeFor(shape)),
         modifier =
             modifier
                 .fillMaxWidth()
@@ -192,7 +192,7 @@ fun PebbleSwitchRow(
     SegmentedListItem(
         verticalAlignment = Alignment.CenterVertically,
         onClick = { onCheckedChange(!checked) },
-        shapes = ListItemDefaults.shapes(shape = shape),
+        shapes = ListItemDefaults.shapes(shape = rowShapeFor(shape)),
         modifier =
             modifier
                 .fillMaxWidth()
@@ -326,6 +326,11 @@ private fun rowColors(
 @Composable
 private fun groupedContainerColor(shape: Shape): Color =
     if (shape == RectangleShape) Color.Transparent else MaterialTheme.colorScheme.surface
+
+/** The corner a row draws with: the square sentinel is a spacing signal, not a style. */
+@Composable
+private fun rowShapeFor(shape: Shape): Shape =
+    if (shape == RectangleShape) MaterialTheme.shapes.medium else shape
 
 private fun rowHorizontalPadding(shape: Shape): Dp = if (shape == RectangleShape) RowHorizontalPadding else GroupedRowHorizontalPadding
 
