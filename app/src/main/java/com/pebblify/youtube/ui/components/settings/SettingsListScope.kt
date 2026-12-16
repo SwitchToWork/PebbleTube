@@ -40,7 +40,10 @@ class SettingsListScope internal constructor(
     ) {
         lazy.item(key = keys.add(key)) {
             SettingsColumnFrame(Modifier.padding(horizontal = SettingsHorizontalPadding)) {
-                SettingsHighlightFrame(key = key, shape = RectangleShape) { content() }
+                SettingsHighlightFrame(
+                    key = key,
+                    shape = androidx.compose.foundation.shape.RoundedCornerShape(com.pebblify.youtube.ui.pebble.PebbleDim.card),
+                ) { content() }
             }
         }
     }
