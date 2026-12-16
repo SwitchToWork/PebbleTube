@@ -90,6 +90,18 @@ class YoutubeLoginViewModel
                     importAccountSubscriptions(force = false)
                     // The picture belongs to the account, so it goes on the running profile —
                     // that is what the avatar circle reads.
+                    // The name belongs to the account too: without this the profile sheet said
+                    // "Default" while the account page showed the real name.
+                    runCatching {
+                        com.pebblify.youtube.innertube.YouTube.accountInfo().getOrNull()?.let { info ->
+                            if (info.name.isNotBlank()) {
+                                val running = com.pebblify.youtube.data.profile.ActiveProfile.get(appContext)
+                                com.pebblify.youtube.data.profile.ActiveProfile
+                                    .registry(appContext)
+                                    .setYoutubeName(running.id, info.name)
+                            }
+                        }
+                    }
                     runCatching {
                         preferences.youtubeAvatar.collect { url ->
                             if (url.isNotBlank()) {

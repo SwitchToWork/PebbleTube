@@ -241,6 +241,29 @@ class ProfileRegistry internal constructor(
         }
     }
 
+    /**
+     * Records the account's own name on [id], but only while the profile is still unnamed — a name
+     * the reader typed is theirs to keep.
+     */
+    suspend fun setYoutubeName(id: String, name: String) {
+        val trimmed = name.trim()
+        if (trimmed.isEmpty()) return
+        store.updateData { stored ->
+            val complete = stored.completed(newId, now)
+            if (complete.profiles.none { it.id == id }) return@updateData complete
+            complete.copy(
+                profiles =
+                    complete.profiles.map { profile ->
+                        if (profile.id != id || profile.name.isNotBlank()) {
+                            profile
+                        } else {
+                            profile.copy(name = trimmed)
+                        }
+                    },
+            )
+        }
+    }
+
     /** Records the account's own picture on [id], so the avatar circle shows the reader. */
     suspend fun setYoutubeAvatar(id: String, url: String) {
         store.updateData { stored ->
