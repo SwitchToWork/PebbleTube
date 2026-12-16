@@ -1,6 +1,7 @@
 package com.pebblify.youtube.ui.components.shared
 
 import androidx.compose.foundation.background
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -36,6 +37,10 @@ object MediaRowDefaults {
     const val SELECTION_ALPHA = 0.24f
 }
 
+/** The row's own corner, so a filled row does not end in a right angle. */
+private val MediaRowCorner =
+    androidx.compose.foundation.shape.RoundedCornerShape(com.pebblify.youtube.ui.pebble.PebbleDim.card)
+
 @Composable
 fun MediaRow(
     title: String,
@@ -65,6 +70,7 @@ fun MediaRow(
         modifier =
             modifier
                 .fillMaxWidth()
+                .clip(MediaRowCorner)
                 .background(background)
                 .then(
                     if (onClick != null || onLongClick != null) {
