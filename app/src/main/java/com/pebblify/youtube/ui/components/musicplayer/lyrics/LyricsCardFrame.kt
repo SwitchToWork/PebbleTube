@@ -38,7 +38,7 @@ internal fun LyricsFramedCard(
     card: @Composable (Shape) -> Unit,
 ) {
     when (frame) {
-        LyricsCardFrame.SQUARE -> Box(modifier) { card(RectangleShape) }
+        LyricsCardFrame.SQUARE -> Box(modifier) { card(androidx.compose.foundation.shape.RoundedCornerShape(com.pebblify.youtube.ui.pebble.PebbleDim.card)) }
         LyricsCardFrame.BACKDROP -> Box(modifier.background(backdrop).padding(BackdropMargin)) { card(MaterialTheme.shapes.extraLarge) }
         LyricsCardFrame.TRANSPARENT -> Box(modifier) { card(MaterialTheme.shapes.extraLarge) }
     }
