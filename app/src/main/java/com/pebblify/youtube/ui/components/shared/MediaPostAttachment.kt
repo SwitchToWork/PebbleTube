@@ -48,6 +48,9 @@ import com.pebblify.youtube.utils.YouTubeLink
 import com.pebblify.youtube.utils.formatDuration
 import com.pebblify.youtube.utils.formatViewCount
 
+/** A single post image is a card, so it carries the card's corner. */
+private val PostAttachmentCorner = MaterialTheme.shapes.medium
+
 @Composable
 fun MediaPostAttachment(
     attachment: PostAttachment,
@@ -108,7 +111,8 @@ private fun PostImages(
                         } else {
                             Modifier.heightIn(min = 120.dp, max = 520.dp)
                         },
-                    ).background(MaterialTheme.colorScheme.surfaceVariant)
+                    ).clip(PostAttachmentCorner)
+                    .background(MaterialTheme.colorScheme.surfaceVariant)
                     .clickable { fullSizeIndex = 0 },
             contentScale = if (compact) ContentScale.Crop else ContentScale.Fit,
         )
