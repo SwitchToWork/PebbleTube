@@ -145,7 +145,14 @@ fun <T> PebbleChoiceDialog(
                                 selected = option.value == selected,
                                 showSelectedContainer = false,
                                 // A full-width rectangle on the dialog's own colour showed no focus ring on TV (#2062).
-                                shape = if (dpad) MaterialTheme.shapes.large else RectangleShape,
+                                shape =
+                                    if (dpad) {
+                                        MaterialTheme.shapes.large
+                                    } else {
+                                        androidx.compose.foundation.shape.RoundedCornerShape(
+                                            com.pebblify.youtube.ui.pebble.PebbleDim.card,
+                                        )
+                                    },
                                 modifier = if (dpad && option.value == focusValue) Modifier.focusRequester(initialFocus) else Modifier,
                                 onClick = {
                                     onSelect(option.value)
