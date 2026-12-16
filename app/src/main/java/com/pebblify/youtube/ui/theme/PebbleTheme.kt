@@ -108,11 +108,11 @@ fun pebbleColorScheme(dark: Boolean, pitchBlack: Boolean = false): ColorScheme =
 fun pebbleShapes(): Shapes =
     remember {
         Shapes(
-            extraSmall = androidx.compose.foundation.shape.RoundedCornerShape(10.dp),
-            small = androidx.compose.foundation.shape.RoundedCornerShape(14.dp),
-            medium = androidx.compose.foundation.shape.RoundedCornerShape(18.dp),
-            large = androidx.compose.foundation.shape.RoundedCornerShape(22.dp),
-            extraLarge = androidx.compose.foundation.shape.RoundedCornerShape(28.dp),
+            extraSmall = androidx.compose.foundation.shape.RoundedCornerShape(14.dp),
+            small = androidx.compose.foundation.shape.RoundedCornerShape(18.dp),
+            medium = androidx.compose.foundation.shape.RoundedCornerShape(22.dp),
+            large = androidx.compose.foundation.shape.RoundedCornerShape(26.dp),
+            extraLarge = androidx.compose.foundation.shape.RoundedCornerShape(32.dp),
         )
     }
 
