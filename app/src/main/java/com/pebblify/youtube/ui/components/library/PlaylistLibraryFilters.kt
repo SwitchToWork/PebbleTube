@@ -1,5 +1,6 @@
 package com.pebblify.youtube.ui.components.library
 
+import androidx.compose.ui.Alignment
 import com.pebblify.youtube.ui.pebble.PebblifyIcons
 
 import androidx.compose.foundation.layout.Arrangement
@@ -67,7 +68,7 @@ internal fun PlaylistLibraryFilterRow(
 LazyRow(
         modifier = Modifier.fillMaxWidth(),
         contentPadding = FilterRowPadding,
-        horizontalArrangement = Arrangement.SpaceBetween,
+        horizontalArrangement = Arrangement.spacedBy(ChipSpacingForRow, Alignment.CenterHorizontally),
     ) {
         items(
             items = if (showKinds) MediaKind.entries else emptyList(),
@@ -149,3 +150,6 @@ private fun PlaylistOwnershipFilter.label(): String =
             PlaylistOwnershipFilter.Saved -> R.string.saved
         },
     )
+
+/** One gap for every chip row, so they line up across screens. */
+private val ChipSpacingForRow = 8.dp

@@ -59,7 +59,7 @@ fun SearchFilterBar(
     ) {
     LazyRow(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(ChipSpacing),
+        horizontalArrangement = Arrangement.spacedBy(ChipSpacingForRow, Alignment.CenterHorizontally),
         contentPadding = PaddingValues(horizontal = RowHorizontalPadding, vertical = RowInnerPadding),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -131,3 +131,6 @@ private val RowVerticalGutter = 6.dp
 
 /** Space inside the card, so the chips are not flush with its edges. */
 private val RowInnerPadding = 6.dp
+
+/** One gap for every chip row, so they line up across screens. */
+private val ChipSpacingForRow = 8.dp
