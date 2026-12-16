@@ -2,6 +2,8 @@ package com.pebblify.youtube.ui.components.search
 
 import com.pebblify.youtube.ui.pebble.PebblifyIcons
 
+import androidx.compose.foundation.background
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
