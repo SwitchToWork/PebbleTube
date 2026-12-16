@@ -1,5 +1,6 @@
 package com.pebblify.youtube.ui.components.shared
 
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -28,6 +29,10 @@ import com.pebblify.youtube.ui.theme.extendedColors
 private const val IMAGE_POLL_COLUMNS = 2
 
 /** A post's poll: a list of choices, or a grid of pictures when the creator gave each choice one. */
+/** A poll choice is a tile, so it carries a tile's corner. */
+private val PollChoiceCorner =
+    androidx.compose.foundation.shape.RoundedCornerShape(com.pebblify.youtube.ui.pebble.PebbleDim.card)
+
 @Composable
 internal fun MediaPostPoll(
     poll: PostAttachment.Poll,
@@ -96,6 +101,7 @@ private fun ImagePollChoice(
                 Modifier
                     .fillMaxWidth()
                     .aspectRatio(1f)
+                    .clip(PollChoiceCorner)
                     .background(MaterialTheme.colorScheme.surfaceVariant),
         )
         Column(
