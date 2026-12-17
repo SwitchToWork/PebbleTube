@@ -158,6 +158,9 @@ class PlaylistRepository
                     description = if (watchLater) "Your watch later list" else "Your saved shorts",
                     thumbnailUrl = "",
                     isPrivate = true,
+                    // A playlist imported from the account is a video playlist. Marked music, it is
+                    // filtered out of the Videos tab and appears nowhere the reader looks.
+                    isMusic = false,
                     // Not created in this app: `isUserCreated` defaults to true, and the Playlists
                     // screen lists only rows where it is false — so every imported playlist was
                     // stored and then never shown.
