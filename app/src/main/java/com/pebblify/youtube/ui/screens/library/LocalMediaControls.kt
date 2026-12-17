@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.screens.library
 
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.Alignment
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
@@ -26,27 +28,27 @@ internal fun LocalMediaFilterBar(
     onFiltersChange: ((LocalFilters) -> LocalFilters) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    PebbleChipRowCard {
-LazyRow(
-        modifier = modifier,
-        contentPadding = PaddingValues(horizontal = 16.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+    PebbleChipRowCard(fillWidth = false) {
+Row(
+        modifier = modifier.padding(PaddingValues(horizontal = 16.dp)),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        item(key = "all") {
+        run {
             PebbleFilterChip(
                 stringResource(R.string.local_view_all),
                 selected = view == LocalView.ALL,
                 onClick = { onViewChange(LocalView.ALL) },
             )
         }
-        item(key = "folders") {
+        run {
             PebbleFilterChip(
                 stringResource(R.string.local_view_folders),
                 selected = view == LocalView.FOLDERS,
                 onClick = { onViewChange(LocalView.FOLDERS) },
             )
         }
-        item(key = "sort") {
+        run {
             PebbleSortChip(
                 options = LocalSort.entries,
                 selected = filters.sort,
@@ -55,7 +57,7 @@ LazyRow(
                 onSelected = { sort -> onFiltersChange { it.copy(sort = sort) } },
             )
         }
-        item(key = "length") {
+        run {
             PebbleSortChip(
                 options = LengthFilter.entries,
                 selected = filters.length,
@@ -65,7 +67,7 @@ LazyRow(
             )
         }
         if (isVideos) {
-            item(key = "quality") {
+            run {
                 PebbleSortChip(
                     options = QualityFilter.entries,
                     selected = filters.quality,
@@ -74,14 +76,14 @@ LazyRow(
                     onSelected = { quality -> onFiltersChange { it.copy(quality = quality) } },
                 )
             }
-            item(key = "unwatched") {
+            run {
                 PebbleFilterChip(
                     stringResource(R.string.local_filter_unwatched),
                     selected = filters.unwatchedOnly,
                     onClick = { onFiltersChange { it.copy(unwatchedOnly = !it.unwatchedOnly) } },
                 )
             }
-            item(key = "portrait") {
+            run {
                 PebbleFilterChip(
                     stringResource(R.string.local_filter_portrait),
                     selected = filters.portraitOnly,
