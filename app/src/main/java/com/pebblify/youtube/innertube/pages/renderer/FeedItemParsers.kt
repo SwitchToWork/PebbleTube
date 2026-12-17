@@ -38,6 +38,9 @@ internal val FEED_ITEM_PARSERS: Map<String, FeedItemParser> =
         "reelItemRenderer" to FeedItemParser { node, owner -> node.toShortItem("reelItemRenderer", owner) },
         "videoRenderer" to FeedItemParser { node, owner -> node.toVideoRendererItem(owner) },
         "gridVideoRenderer" to FeedItemParser { node, owner -> node.toVideoRendererItem(owner) },
+        // A playlist's own page lists its contents this way, and the shape matches a video row, so
+        // the same parser reads it.
+        "playlistVideoRenderer" to FeedItemParser { node, owner -> node.toVideoRendererItem(owner) },
         "playlistRenderer" to FeedItemParser { node, _ -> node.toPlaylistRendererItem() },
         "gridPlaylistRenderer" to FeedItemParser { node, _ -> node.toPlaylistRendererItem() },
         "gridChannelRenderer" to FeedItemParser { node, _ -> node.toChannelRendererItem() },
