@@ -1551,26 +1551,20 @@ class InnerTube {
     suspend fun likeVideo(
         client: YouTubeClient,
         videoId: String,
-    ) = httpClient.post("like/like") {
-        ytClient(client, setLogin = true)
-        setBody(
-            LikeBody(
-                context = client.toContext(locale, visitorData, dataSyncId),
-                target = LikeBody.Target.VideoTarget(videoId),
-            ),
+    ) = postAccountAction("like/like") { context ->
+        LikeBody(
+            context = context,
+            target = LikeBody.Target.VideoTarget(videoId),
         )
     }
 
     suspend fun unlikeVideo(
         client: YouTubeClient,
         videoId: String,
-    ) = httpClient.post("like/removelike") {
-        ytClient(client, setLogin = true)
-        setBody(
-            LikeBody(
-                context = client.toContext(locale, visitorData, dataSyncId),
-                target = LikeBody.Target.VideoTarget(videoId),
-            ),
+    ) = postAccountAction("like/removelike") { context ->
+        LikeBody(
+            context = context,
+            target = LikeBody.Target.VideoTarget(videoId),
         )
     }
 
@@ -1712,26 +1706,20 @@ class InnerTube {
     suspend fun likePlaylist(
         client: YouTubeClient,
         playlistId: String,
-    ) = httpClient.post("like/like") {
-        ytClient(client, setLogin = true)
-        setBody(
-            LikeBody(
-                context = client.toContext(locale, visitorData, dataSyncId),
-                target = LikeBody.Target.PlaylistTarget(playlistId),
-            ),
+    ) = postAccountAction("like/like") { context ->
+        LikeBody(
+            context = context,
+            target = LikeBody.Target.PlaylistTarget(playlistId),
         )
     }
 
     suspend fun unlikePlaylist(
         client: YouTubeClient,
         playlistId: String,
-    ) = httpClient.post("like/removelike") {
-        ytClient(client, setLogin = true)
-        setBody(
-            LikeBody(
-                context = client.toContext(locale, visitorData, dataSyncId),
-                target = LikeBody.Target.PlaylistTarget(playlistId),
-            ),
+    ) = postAccountAction("like/removelike") { context ->
+        LikeBody(
+            context = context,
+            target = LikeBody.Target.PlaylistTarget(playlistId),
         )
     }
 
@@ -1739,17 +1727,14 @@ class InnerTube {
         client: YouTubeClient,
         playlistId: String,
         videoId: String,
-    ) = httpClient.post("browse/edit_playlist") {
-        ytClient(client, setLogin = true)
-        setBody(
-            EditPlaylistBody(
-                context = client.toContext(locale, visitorData, dataSyncId),
-                playlistId = playlistId.removePrefix("VL"),
-                actions =
-                    listOf(
-                        Action.AddVideoAction(addedVideoId = videoId),
-                    ),
-            ),
+    ) = postAccountAction("browse/edit_playlist") { context ->
+        EditPlaylistBody(
+            context = context,
+            playlistId = playlistId.removePrefix("VL"),
+            actions =
+                listOf(
+                    Action.AddVideoAction(addedVideoId = videoId),
+                ),
         )
     }
 
@@ -1757,17 +1742,14 @@ class InnerTube {
         client: YouTubeClient,
         playlistId: String,
         addPlaylistId: String,
-    ) = httpClient.post("browse/edit_playlist") {
-        ytClient(client, setLogin = true)
-        setBody(
-            EditPlaylistBody(
-                context = client.toContext(locale, visitorData, dataSyncId),
-                playlistId = playlistId.removePrefix("VL"),
-                actions =
-                    listOf(
-                        Action.AddPlaylistAction(addedFullListId = addPlaylistId),
-                    ),
-            ),
+    ) = postAccountAction("browse/edit_playlist") { context ->
+        EditPlaylistBody(
+            context = context,
+            playlistId = playlistId.removePrefix("VL"),
+            actions =
+                listOf(
+                    Action.AddPlaylistAction(addedFullListId = addPlaylistId),
+                ),
         )
     }
 
