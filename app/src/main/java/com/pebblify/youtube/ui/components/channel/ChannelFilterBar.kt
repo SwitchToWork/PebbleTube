@@ -118,18 +118,15 @@ internal fun ChannelFilterBar(
         // them and open scrolled past "Latest", so it starts over at the first control.
         val rowState = rememberSaveable(controls.isEmpty(), saver = LazyListState.Saver) { LazyListState() }
 
-        Box(modifier = Modifier.weight(1f)) {
-            LazyRow(
-                state = rowState,
+        Box(modifier = Modifier) {
+            Row(
                 // Air inside the card, so it is taller than the chips it holds. Without it the
                 // card and the chips are the same height and the container stops reading as one.
-                contentPadding = PaddingValues(horizontal = 8.dp, vertical = ChannelChipInset),
-                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                modifier = Modifier.padding(horizontal = 8.dp, vertical = ChannelChipInset),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                items(
-                    items = controls,
-                    key = { (groupIndex, optionIndex) -> "f_${groupIndex}_$optionIndex" },
-                ) { (groupIndex, optionIndex) ->
+                controls.forEach { (groupIndex, optionIndex) ->
                     val group = filterGroups[groupIndex]
                     val chosen = selected.getOrElse(groupIndex) { -1 }
                     if (optionIndex < 0) {
@@ -148,7 +145,7 @@ internal fun ChannelFilterBar(
                     }
                 }
                 if (watchState != null) {
-                    items(items = WATCH_CHIPS, key = { (state, _) -> "watch_${state.name.lowercase()}" }) { (state, label) ->
+                    WATCH_CHIPS.forEach { (state, label) ->
                         val chosen = watchState == state
                         PebbleFilterChip(
                             label = stringResource(label),
