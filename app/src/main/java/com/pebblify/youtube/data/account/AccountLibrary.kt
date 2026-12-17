@@ -230,7 +230,7 @@ class AccountLibrary
          */
         private fun playlistTitles(body: String): Map<String, String> {
             val ids =
-                Regex("((?:PL|VL|UU|OL)[A-Za-z0-9_-]{10,})")
+                Regex("\"((?:PL|VL|UU|OL)[A-Za-z0-9_-]{10,})\"")
                     .findAll(body)
                     .distinctBy { normalisePlaylistId(it.groupValues[1]) }
                     .toList()
