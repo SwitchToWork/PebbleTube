@@ -281,7 +281,9 @@ class AccountLibrary
         private fun isPlaylistId(raw: String): Boolean {
             val id = normalisePlaylistId(raw)
             return when {
-                id == "WL" || id == "LL" || id == "LM" -> true
+                // WL and LL are Watch Later and Liked, which have their own lists and their own
+                // importers. Taking them here listed them twice, under their raw ids.
+                id == "WL" || id == "LL" || id == "LM" -> false
                 id.startsWith("PL") -> id.length == 34
                 id.startsWith("UU") -> id.length == 24
                 id.startsWith("OL") -> id.length == 42
