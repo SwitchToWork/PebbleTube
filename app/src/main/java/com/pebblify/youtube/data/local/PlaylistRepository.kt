@@ -158,6 +158,10 @@ class PlaylistRepository
                     description = if (watchLater) "Your watch later list" else "Your saved shorts",
                     thumbnailUrl = "",
                     isPrivate = true,
+                    // Not created in this app: `isUserCreated` defaults to true, and the Playlists
+                    // screen lists only rows where it is false — so every imported playlist was
+                    // stored and then never shown.
+                    isUserCreated = false,
                     createdAt = System.currentTimeMillis(),
                 ),
             )
