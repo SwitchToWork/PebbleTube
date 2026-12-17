@@ -45,7 +45,6 @@ internal fun ChannelTabRow(
     Box(
         modifier =
             Modifier
-                .fillMaxWidth()
                 .padding(horizontal = 16.dp, vertical = ChannelCardGutter)
                 .clip(RoundedCornerShape(PebbleDim.card))
                 .background(pebble.card),
@@ -53,7 +52,6 @@ internal fun ChannelTabRow(
     Row(
         modifier =
             Modifier
-                .fillMaxWidth()
                 // A remote comes into the row on the open tab, not on whichever tab is nearest.
                 .then(
                     if (dpad) {

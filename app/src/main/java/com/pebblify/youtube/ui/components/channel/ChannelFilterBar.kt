@@ -75,7 +75,6 @@ internal fun ChannelFilterBar(
     Row(
         modifier =
             Modifier
-                .fillMaxWidth()
                 .padding(horizontal = 16.dp, vertical = ChannelCardGutter)
                 .clip(RoundedCornerShape(PebbleDim.card))
                 .background(pebble.card),
