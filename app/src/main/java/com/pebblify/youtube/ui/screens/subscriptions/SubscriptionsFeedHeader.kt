@@ -73,12 +73,12 @@ internal fun SubscriptionsFeedHeader(
 
         // The same card every other chip row in the app sits in, so this page's tabs read as the
         // same element as Home's, Search's and the channel's.
-        PebbleChipRowCard {
-        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        PebbleChipRowCard(fillWidth = false) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
         Row(
             modifier =
                 Modifier
-                    .weight(1f)
+                    .weight(1f, fill = false)
                     .horizontalScroll(rememberScrollState())
                     .padding(
                         horizontal = GroupRowHorizontalPadding,
