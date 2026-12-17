@@ -75,8 +75,8 @@ android {
                 ?: ""
         buildConfigField("String", "YOUTUBE_OAUTH_CLIENT_ID", "\"$oauthId\"")
         buildConfigField("String", "YOUTUBE_OAUTH_CLIENT_SECRET", "\"$oauthSecret\"")
-        versionCode = 5
-        versionName = "1.0.4.1"
+        versionCode = 6
+        versionName = "1.0.5"
 
         buildConfigField("int", "NIGHTLY_RUN", "0")
         buildConfigField("String", "APP_LANGUAGE_TAGS", "\"${(listOf("en") + translatedLocaleTags()).joinToString(",")}\"")

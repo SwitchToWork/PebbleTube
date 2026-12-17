@@ -1,5 +1,9 @@
 package com.pebblify.youtube.ui.screens.whatsnew
 
+import com.pebblify.youtube.ui.screens.settings.about.TELEGRAM_CHANNEL_URL
+import com.pebblify.youtube.ui.screens.settings.about.TELEGRAM_CHANNEL
+import com.pebblify.youtube.ui.screens.settings.about.TelegramChannelCard
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.foundation.background
 import com.pebblify.youtube.ui.screens.onboarding.onboardingBackdrop
 import com.pebblify.youtube.ui.screens.onboarding.OnboardingStep
@@ -59,6 +63,7 @@ fun WhatsNewScreen(
     viewModel: WhatsNewViewModel = hiltViewModel(),
 ) {
     val pal = pebble
+    val uriHandler = LocalUriHandler.current
     val entries by viewModel.entries.collectAsStateWithLifecycle()
 
     // Opening the page counts as having seen it. If it were marked only on Done, backing out would
@@ -112,6 +117,14 @@ fun WhatsNewScreen(
         ) {
             // What arrived in this release, before the switches: the account work is the story of
             // 1.0.4, and a reader should see it even if they never open a setting.
+            // The channel this release points at, with its own photo and member count, so a reader
+            // can join from the page that tells them what changed.
+            item(key = "whatsnew_telegram") {
+                TelegramChannelCard(
+                    handle = TELEGRAM_CHANNEL,
+                    onJoin = { uriHandler.openUri(TELEGRAM_CHANNEL_URL) },
+                )
+            }
             item(key = "account_highlights") {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     listOf(
