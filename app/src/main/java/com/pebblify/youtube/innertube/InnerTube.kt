@@ -1758,18 +1758,15 @@ class InnerTube {
         playlistId: String,
         videoId: String,
         setVideoId: String,
-    ) = httpClient.post("browse/edit_playlist") {
-        ytClient(client, setLogin = true)
-        setBody(
-            EditPlaylistBody(
-                context = client.toContext(locale, visitorData, dataSyncId),
-                playlistId = playlistId.removePrefix("VL"),
-                actions =
-                    listOf(
-                        Action.RemoveVideoAction(
-                            removedVideoId = videoId,
-                            setVideoId = setVideoId,
-                        ),
+    ) = postAccountAction("browse/edit_playlist") { context ->
+        EditPlaylistBody(
+            context = context,
+            playlistId = playlistId.removePrefix("VL"),
+            actions =
+                listOf(
+                    Action.RemoveVideoAction(
+                        removedVideoId = videoId,
+                        setVideoId = setVideoId,
                     ),
             ),
         )
@@ -1780,18 +1777,15 @@ class InnerTube {
         playlistId: String,
         setVideoId: String,
         successorSetVideoId: String?,
-    ) = httpClient.post("browse/edit_playlist") {
-        ytClient(client, setLogin = true)
-        setBody(
-            EditPlaylistBody(
-                context = client.toContext(locale, visitorData, dataSyncId),
-                playlistId = playlistId,
-                actions =
-                    listOf(
-                        Action.MoveVideoAction(
-                            movedSetVideoIdSuccessor = successorSetVideoId,
-                            setVideoId = setVideoId,
-                        ),
+    ) = postAccountAction("browse/edit_playlist") { context ->
+        EditPlaylistBody(
+            context = context,
+            playlistId = playlistId,
+            actions =
+                listOf(
+                    Action.MoveVideoAction(
+                        movedSetVideoIdSuccessor = successorSetVideoId,
+                        setVideoId = setVideoId,
                     ),
             ),
         )
@@ -1800,13 +1794,10 @@ class InnerTube {
     suspend fun createPlaylist(
         client: YouTubeClient,
         title: String,
-    ) = httpClient.post("playlist/create") {
-        ytClient(client, true)
-        setBody(
-            CreatePlaylistBody(
-                context = client.toContext(locale, visitorData, dataSyncId),
-                title = title,
-            ),
+    ) = postAccountAction("playlist/create") { context ->
+        CreatePlaylistBody(
+            context = context,
+            title = title,
         )
     }
 
@@ -1814,17 +1805,14 @@ class InnerTube {
         client: YouTubeClient,
         playlistId: String,
         name: String,
-    ) = httpClient.post("browse/edit_playlist") {
-        ytClient(client, setLogin = true)
-        setBody(
-            EditPlaylistBody(
-                context = client.toContext(locale, visitorData, dataSyncId),
-                playlistId = playlistId,
-                actions =
-                    listOf(
-                        Action.RenamePlaylistAction(
-                            playlistName = name,
-                        ),
+    ) = postAccountAction("browse/edit_playlist") { context ->
+        EditPlaylistBody(
+            context = context,
+            playlistId = playlistId,
+            actions =
+                listOf(
+                    Action.RenamePlaylistAction(
+                        playlistName = name,
                     ),
             ),
         )
@@ -1861,19 +1849,16 @@ class InnerTube {
         client: YouTubeClient,
         playlistId: String,
         blobId: String,
-    ) = httpClient.post("browse/edit_playlist") {
-        ytClient(client, setLogin = true)
-        setBody(
-            EditPlaylistBody(
-                context = client.toContext(locale, visitorData, dataSyncId),
-                playlistId = playlistId,
-                actions =
-                    listOf(
-                        Action.SetCustomThumbnailAction(
-                            addedCustomThumbnail =
-                                Action.SetCustomThumbnailAction.AddedCustomThumbnail(
-                                    playlistScottyEncryptedBlobId = blobId,
-                                ),
+    ) = postAccountAction("browse/edit_playlist") { context ->
+        EditPlaylistBody(
+            context = context,
+            playlistId = playlistId,
+            actions =
+                listOf(
+                    Action.SetCustomThumbnailAction(
+                        addedCustomThumbnail =
+                            Action.SetCustomThumbnailAction.AddedCustomThumbnail(
+                                playlistScottyEncryptedBlobId = blobId,
                         ),
                     ),
             ),
@@ -1883,16 +1868,13 @@ class InnerTube {
     suspend fun removeThumbnailPlaylist(
         client: YouTubeClient,
         playlistId: String,
-    ) = httpClient.post("browse/edit_playlist") {
-        ytClient(client, setLogin = true)
-        setBody(
-            EditPlaylistBody(
-                context = client.toContext(locale, visitorData, dataSyncId),
-                playlistId = playlistId,
-                actions =
-                    listOf(
-                        Action.RemoveCustomThumbnailAction(),
-                    ),
+    ) = postAccountAction("browse/edit_playlist") { context ->
+        EditPlaylistBody(
+            context = context,
+            playlistId = playlistId,
+            actions =
+                listOf(
+                    Action.RemoveCustomThumbnailAction(),
             ),
         )
     }
@@ -1900,14 +1882,10 @@ class InnerTube {
     suspend fun deletePlaylist(
         client: YouTubeClient,
         playlistId: String,
-    ) = httpClient.post("playlist/delete") {
-        println("deleting $playlistId")
-        ytClient(client, setLogin = true)
-        setBody(
-            PlaylistDeleteBody(
-                context = client.toContext(locale, visitorData, dataSyncId),
-                playlistId = playlistId,
-            ),
+    ) = postAccountAction("playlist/delete") { context ->
+        PlaylistDeleteBody(
+            context = context,
+            playlistId = playlistId,
         )
     }
 
