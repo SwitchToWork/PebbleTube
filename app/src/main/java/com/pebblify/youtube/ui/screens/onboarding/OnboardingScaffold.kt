@@ -75,7 +75,7 @@ internal fun OnboardingTopBar(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (!step.showsProgress) return@Row
-        Spacer(Modifier.weight(1f))
+        StepProgress(step, Modifier.weight(1f))
         TextButton(onClick = onSkip) { Text(stringResource(R.string.onboarding_btn_skip)) }
     }
 }
