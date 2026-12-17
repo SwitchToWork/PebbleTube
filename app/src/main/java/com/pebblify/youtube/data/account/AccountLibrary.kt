@@ -244,6 +244,7 @@ class AccountLibrary
             val root = runCatching { org.json.JSONObject(body) }.getOrNull() ?: return emptyMap()
             val found = LinkedHashMap<String, String>()
             walkForPlaylists(root, found)
+            Log.w(TAG, "playlists in a ${body.length}-char page: ${found.size}")
             return found
         }
 
@@ -254,8 +255,10 @@ class AccountLibrary
                         value.optString("playlistId")
                             .ifBlank { value.optString("contentId") }
                     if (raw.isNotBlank() && isPlaylistId(raw)) {
-                        val title = titleOf(value.opt("title"))
-                        if (title != null) out.putIfAbsent(normalisePlaylistId(raw), title)
+                        // A playlist without a title here is still a playlist: the id is validated,
+                        // and the name is corrected on the next pass. Dropping it lost the list.
+                        val id = normalisePlaylistId(raw)
+                        out.putIfAbsent(id, titleOf(value.opt("title")) ?: id)
                     }
                     for (key in value.keys()) walkForPlaylists(value.opt(key), out)
                 }
