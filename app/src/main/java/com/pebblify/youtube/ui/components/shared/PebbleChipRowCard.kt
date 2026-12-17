@@ -20,6 +20,8 @@ import com.pebblify.youtube.ui.pebble.pebble
 @Composable
 fun PebbleChipRowCard(
     modifier: Modifier = Modifier,
+    /** False makes the card hug its chips instead of spanning the screen. */
+    fillWidth: Boolean = true,
     content: @Composable () -> Unit,
 ) {
     if (PebbleDesign.classic) {
@@ -29,7 +31,7 @@ fun PebbleChipRowCard(
         Box(
             modifier =
                 modifier
-                    .fillMaxWidth()
+                    .then(if (fillWidth) Modifier.fillMaxWidth() else Modifier.wrapContentWidth())
                     .padding(horizontal = ChipRowGutter, vertical = ChipRowVerticalGutter)
                     .clip(RoundedCornerShape(PebbleDim.card))
                     .background(pebble.card),

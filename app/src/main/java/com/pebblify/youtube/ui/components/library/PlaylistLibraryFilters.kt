@@ -64,24 +64,23 @@ internal fun PlaylistLibraryFilterRow(
 ) {
     var ownershipExpanded by remember { mutableStateOf(false) }
 
-    PebbleChipRowCard {
-LazyRow(
-        modifier = Modifier.fillMaxWidth(),
-        contentPadding = FilterRowPadding,
-        horizontalArrangement = Arrangement.spacedBy(ChipSpacingForRow, Alignment.CenterHorizontally),
-    ) {
-        items(
-            items = if (showKinds) MediaKind.entries else emptyList(),
-            key = { it.name },
-        ) { kind ->
+    // The card hugs its chips: the row is as wide as what it holds, not the screen.
+    PebbleChipRowCard(fillWidth = false) {
+        Row(
+            modifier = Modifier.padding(FilterRowPadding),
+            horizontalArrangement = Arrangement.spacedBy(ChipSpacingForRow),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (showKinds) {
+                MediaKind.entries.forEach { kind ->
             PebbleFilterChip(
                 label = stringResource(kind.labelRes),
                 selected = selectedKind == kind,
                 onClick = { onKindSelected(kind) },
             )
-        }
+                }
+            }
 
-        item(key = "ownership-filter") {
             Box {
                 PebbleFilterChip(
                     label = selectedOwnership.label(),
@@ -115,9 +114,7 @@ LazyRow(
                     }
                 }
             }
-        }
 
-        item(key = "order") {
             PebbleSortChip(
                 options = PlaylistListOrder.entries,
                 selected = selectedOrder,
@@ -126,7 +123,6 @@ LazyRow(
                 onSelected = onOrderSelected,
             )
         }
-    }
     }
 }
 
