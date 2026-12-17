@@ -139,6 +139,7 @@ private fun scribblePath(variant: ScribbleVariant, width: Float, middle: Float):
                 up = !up
                 x += step
             }
+            path.lineTo(to, middle)
         }
 
         ScribbleVariant.Drift -> {
@@ -154,12 +155,12 @@ private fun scribblePath(variant: ScribbleVariant, width: Float, middle: Float):
     return path
 }
 
-private val LineHeight = 26.dp
+private val LineHeight = 34.dp
 private val LineGutter = 16.dp
-private val LineThickness = 3.2.dp
-private const val WaveAmplitude = 7f
-private const val CombAmplitude = 9f
-private const val ZigAmplitude = 9f
-private const val DriftAmplitude = 6f
+private val LineThickness = 3.6.dp
+private const val WaveAmplitude = 11f
+private const val CombAmplitude = 13f
+private const val ZigAmplitude = 13f
+private const val DriftAmplitude = 8f
 private const val TailFraction = 0.09f
-private const val LoopRadius = 9f
+private const val LoopRadius = 13f
