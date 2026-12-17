@@ -231,26 +231,60 @@ class AccountLibrary
          * A playlist that arrives without its name is stored as "Saved Shorts", which is the name the
          * shorts list uses — so the title has to come off the same page as the id.
          */
+        /**
+         * The account's playlists, read from the response's own renderers.
+         *
+         * A pattern over the page body cannot tell an id from a word: it accepted
+         * `PLAYLIST_EDIT_LIST_TYPE_QUEUE` and video titles as playlists, and paired a playlist with a
+         * title from somewhere else entirely. Walking the JSON takes the id and the title from the
+         * same object, which is what makes both correct.
+         */
         private fun playlistTitles(body: String): Map<String, String> {
-            val ids =
-                Regex("\"((?:PL|VL|UU|OL)[A-Za-z0-9_-]{10,})\"")
-                    .findAll(body)
-                    .distinctBy { normalisePlaylistId(it.groupValues[1]) }
-                    .toList()
-            val titlePattern =
-                Regex("\"title\"\\s*:\\s*\\{[^}]*?\"(?:simpleText|content)\"\\s*:\\s*\"([^\"]{1,80})\"")
-            val result = LinkedHashMap<String, String>()
-            ids.forEachIndexed { index, match ->
-                // The title has to come from the same stretch of page as the id. Pairing the nth
-                // title with the nth id drifts the moment a row carries one without the other.
-                val start = match.range.last + 1
-                val end = ids.getOrNull(index + 1)?.range?.first ?: minOf(body.length, start + 600)
-                val chunk = body.substring(start, minOf(end, body.length))
-                val title = titlePattern.find(chunk)?.groupValues?.get(1)
-                val id = normalisePlaylistId(match.groupValues[1])
-                result[id] = title ?: id
+            if (body.isBlank()) return emptyMap()
+            val root = runCatching { org.json.JSONObject(body) }.getOrNull() ?: return emptyMap()
+            val found = LinkedHashMap<String, String>()
+            walkForPlaylists(root, found)
+            return found
+        }
+
+        private fun walkForPlaylists(value: Any?, out: MutableMap<String, String>) {
+            when (value) {
+                is org.json.JSONObject -> {
+                    val raw =
+                        value.optString("playlistId")
+                            .ifBlank { value.optString("contentId") }
+                    if (raw.isNotBlank() && isPlaylistId(raw)) {
+                        val title = titleOf(value.opt("title"))
+                        if (title != null) out.putIfAbsent(normalisePlaylistId(raw), title)
+                    }
+                    for (key in value.keys()) walkForPlaylists(value.opt(key), out)
+                }
+
+                is org.json.JSONArray -> {
+                    for (index in 0 until value.length()) walkForPlaylists(value.opt(index), out)
+                }
             }
-            return result
+        }
+
+        private fun titleOf(title: Any?): String? {
+            val obj = title as? org.json.JSONObject ?: return null
+            obj.optString("simpleText").takeIf { it.isNotBlank() }?.let { return it }
+            val runs = obj.optJSONArray("runs") ?: return null
+            val text = buildString { for (i in 0 until runs.length()) append(runs.optJSONObject(i)?.optString("text").orEmpty()) }
+            return text.takeIf { it.isNotBlank() }
+        }
+
+        /** A real id has a fixed length for its prefix, so a word or a video id is refused. */
+        private fun isPlaylistId(raw: String): Boolean {
+            val id = normalisePlaylistId(raw)
+            return when {
+                id == "WL" || id == "LL" || id == "LM" -> true
+                id.startsWith("PL") -> id.length == 34
+                id.startsWith("UU") -> id.length == 24
+                id.startsWith("OL") -> id.length == 42
+                id.startsWith("FL") -> id.length == 34
+                else -> false
+            }
         }
 
         /**
