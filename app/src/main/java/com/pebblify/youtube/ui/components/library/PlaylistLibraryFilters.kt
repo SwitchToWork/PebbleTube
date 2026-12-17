@@ -1,5 +1,7 @@
 package com.pebblify.youtube.ui.components.library
 
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.Alignment
 import com.pebblify.youtube.ui.pebble.PebblifyIcons
 

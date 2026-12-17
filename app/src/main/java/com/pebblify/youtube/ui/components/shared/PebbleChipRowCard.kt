@@ -31,7 +31,7 @@ fun PebbleChipRowCard(
         Box(
             modifier =
                 modifier
-                    .then(if (fillWidth) Modifier.fillMaxWidth() else Modifier.wrapContentWidth())
+                    .then(if (fillWidth) Modifier.fillMaxWidth() else Modifier)
                     .padding(horizontal = ChipRowGutter, vertical = ChipRowVerticalGutter)
                     .clip(RoundedCornerShape(PebbleDim.card))
                     .background(pebble.card),
