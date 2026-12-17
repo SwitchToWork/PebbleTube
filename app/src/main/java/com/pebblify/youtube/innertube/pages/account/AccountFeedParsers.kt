@@ -16,7 +16,16 @@ private val accountJson = Json { ignoreUnknownKeys = true }
 
 /** The renderers a video row arrives under on the account's own pages. */
 private val VIDEO_RENDERERS =
-    listOf("videoRenderer", "gridVideoRenderer", "lockupViewModel", "shortsLockupViewModel", "reelItemRenderer")
+    listOf(
+        "videoRenderer",
+        "gridVideoRenderer",
+        // A playlist page lists its contents as playlistVideoRenderer, not videoRenderer. Without
+        // this the import read every playlist as empty.
+        "playlistVideoRenderer",
+        "lockupViewModel",
+        "shortsLockupViewModel",
+        "reelItemRenderer",
+    )
 
 /** The renderers a channel row arrives under on FEchannels. */
 private val CHANNEL_RENDERERS = listOf("channelRenderer", "gridChannelRenderer", "compactChannelRenderer", "lockupViewModel")
