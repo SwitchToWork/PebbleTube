@@ -65,9 +65,11 @@ class AccountLibrary
                 pages.clear()
                 if (force) libraryImportedAt = 0L
                 try {
-                    importChannels()
-                    importUploads()
-                    importPlaylists()
+                    // One line per stage, so a sync that changes nothing says where it stopped
+                    // instead of leaving an empty screen to interpret.
+                    Log.w(TAG, "sync: channels ${importChannels()}")
+                    Log.w(TAG, "sync: uploads ${importUploads()}")
+                    Log.w(TAG, "sync: playlists ${importPlaylists()}")
                     importWatchLater()
                     accountAvatar()?.let { preferences.setYoutubeAvatar(it) }
                     importAccountSearchHistory()
