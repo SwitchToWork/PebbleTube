@@ -1610,14 +1610,11 @@ class InnerTube {
         client: YouTubeClient,
         params: String,
         text: String,
-    ) = httpClient.post("comment/create_comment") {
-        ytClient(client, setLogin = true)
-        setBody(
-            com.pebblify.youtube.innertube.models.body.CreateCommentBody(
-                context = client.toContext(locale, visitorData, dataSyncId),
-                commentText = text,
-                createCommentParams = params,
-            ),
+    ) = postAccountAction("comment/create_comment") { context ->
+        com.pebblify.youtube.innertube.models.body.CreateCommentBody(
+            context = context,
+            commentText = text,
+            createCommentParams = params,
         )
     }
 
@@ -1626,14 +1623,11 @@ class InnerTube {
         client: YouTubeClient,
         params: String,
         text: String,
-    ) = httpClient.post("comment/create_comment_reply") {
-        ytClient(client, setLogin = true)
-        setBody(
-            com.pebblify.youtube.innertube.models.body.CreateCommentReplyBody(
-                context = client.toContext(locale, visitorData, dataSyncId),
-                commentText = text,
-                createReplyParams = params,
-            ),
+    ) = postAccountAction("comment/create_comment_reply") { context ->
+        com.pebblify.youtube.innertube.models.body.CreateCommentReplyBody(
+            context = context,
+            commentText = text,
+            createReplyParams = params,
         )
     }
 
