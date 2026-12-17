@@ -1616,7 +1616,14 @@ class InnerTube {
             }.getOrNull() ?: return null
         // Walked rather than matched: the key can appear inside a string value elsewhere in the
         // tree, and a pattern cannot tell the field from its mention.
-        return commentParamsIn(runCatching { kotlinx.serialization.json.Json.parseToJsonElement(body) }.getOrNull())
+        val found =
+            commentParamsIn(runCatching { kotlinx.serialization.json.Json.parseToJsonElement(body) }.getOrNull())
+        if (found == null) {
+            // A response with no comment box is the reason a post has nothing to send, so it says so
+            // rather than leaving the caller to guess at an empty result.
+            android.util.Log.w("InnerTube", "no createCommentParams in a ${body.length}-char next response")
+        }
+        return found
     }
 
     /** The first `createCommentParams` in the tree, or null. */
