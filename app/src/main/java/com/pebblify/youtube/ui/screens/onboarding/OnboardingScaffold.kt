@@ -2,6 +2,7 @@
 
 package com.pebblify.youtube.ui.screens.onboarding
 
+import androidx.compose.foundation.layout.Spacer
 import com.pebblify.youtube.ui.pebble.PebblifyIcons
 
 import androidx.compose.animation.core.animateFloatAsState
@@ -74,7 +75,7 @@ internal fun OnboardingTopBar(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (!step.showsProgress) return@Row
-        StepProgress(step, Modifier.weight(1f))
+        Spacer(Modifier.weight(1f))
         TextButton(onClick = onSkip) { Text(stringResource(R.string.onboarding_btn_skip)) }
     }
 }
