@@ -11,9 +11,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.unit.dp
 import com.pebblify.youtube.ui.pebble.pebble
@@ -24,17 +25,25 @@ import kotlin.math.sin
 /**
  * The rule between things, drawn by hand rather than ruled.
  *
- * A straight hairline between two cards looks like a table row; a scribble looks drawn. There are
- * five shapes because one repeated everywhere reads as a pattern, and the point of a scribble is
- * that it does not. [ScribbleVariant.forIndex] picks one from a stable number so a list alternates
- * without flickering as it scrolls.
+ * Five shapes, because one repeated everywhere reads as a pattern and the point of a scribble is
+ * that it does not. Every one enters and leaves flat, the way a pen reaches a rule before it
+ * starts: without the tails the mark looks like a border.
  */
 enum class ScribbleVariant {
-    Wave,
-    Zigzag,
-    Loop,
+    /** A coil: tall turns packed close, the way a pen scribbles a spring. */
+    Spring,
+
+    /** The same coil, tighter and shorter, so it reads as a comb. */
     Comb,
-    Drift,
+
+    /** A slow hand, a few wide turns. */
+    Wave,
+
+    /** A straight rule the pen looped once on its way across. */
+    Loop,
+
+    /** A rule that stepped up and carried on. */
+    Step,
     ;
 
     companion object {
@@ -46,7 +55,7 @@ enum class ScribbleVariant {
 @Composable
 fun PebbleWaveDivider(
     modifier: Modifier = Modifier,
-    variant: ScribbleVariant = ScribbleVariant.Wave,
+    variant: ScribbleVariant = ScribbleVariant.Spring,
 ) {
     val colour = pebble.hair
     val settle = remember { Animatable(0f) }
@@ -57,110 +66,93 @@ fun PebbleWaveDivider(
 
     Canvas(modifier = modifier.fillMaxWidth().padding(horizontal = LineGutter).height(LineHeight)) {
         val middle = size.height / 2f
-        val path = scribblePath(variant, size.width, middle)
-        // The draw-on is a clip rather than a partial path: every variant then reveals the same way.
+        val path = scribblePath(variant, size.width, middle, size.height)
+        // The draw-on is a clip rather than a partial path, so every shape reveals the same way.
         clipRect(right = size.width * settle.value) {
             drawPath(
                 path = path,
                 color = colour,
-                style =
-                    androidx.compose.ui.graphics.drawscope.Stroke(
-                        width = LineThickness.toPx(),
-                        cap = StrokeCap.Round,
-                        join = androidx.compose.ui.graphics.StrokeJoin.Round,
-                    ),
+                style = Stroke(width = LineThickness.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round),
             )
         }
     }
 }
 
-private fun scribblePath(variant: ScribbleVariant, width: Float, middle: Float): Path {
+private fun scribblePath(variant: ScribbleVariant, width: Float, middle: Float, height: Float): Path {
     val path = Path()
-    // Every scribble starts and ends flat, the way a pen enters and leaves a rule, and the mark
-    // sits in the middle of it. Without the tails the shape reads as a border, not a stroke.
     val tail = width * TailFraction
     val from = tail
     val to = width - tail
+    val tall = height * 0.38f
+    val short = height * 0.26f
+
     path.moveTo(0f, middle)
     path.lineTo(from, middle)
 
     when (variant) {
-        ScribbleVariant.Wave -> {
-            val step = (to - from) / 7f
-            var x = from
-            var up = true
-            while (x < to) {
-                val next = minOf(x + step, to)
-                path.quadraticTo((x + next) / 2f, if (up) middle - WaveAmplitude else middle + WaveAmplitude, next, middle)
-                up = !up
-                x = next
-            }
-        }
-
-        ScribbleVariant.Zigzag -> {
-            val step = (to - from) / 16f
-            var x = from
-            var up = true
-            while (x < to) {
-                val next = minOf(x + step, to)
-                path.lineTo(minOf((x + next) / 2f, to), if (up) middle - ZigAmplitude else middle + ZigAmplitude)
-                path.lineTo(next, middle)
-                up = !up
-                x = next
-            }
-        }
+        ScribbleVariant.Spring -> coil(path, from, to, middle, cycles = 8, amplitude = tall)
+        ScribbleVariant.Comb -> coil(path, from, to, middle, cycles = 26, amplitude = tall)
+        ScribbleVariant.Wave -> coil(path, from, to, middle, cycles = 3, amplitude = short, smooth = true)
 
         ScribbleVariant.Loop -> {
+            // Straight across, with one cursive loop lifted above the line.
             path.lineTo(to, middle)
-            val loopAt = from + (to - from) * 0.45f
-            path.moveTo(loopAt, middle)
-            path.cubicTo(
-                loopAt + LoopRadius, middle - LoopRadius,
-                loopAt + LoopRadius * 2f, middle - LoopRadius,
-                loopAt + LoopRadius * 2f, middle,
-            )
-            path.cubicTo(
-                loopAt + LoopRadius * 2f, middle + LoopRadius,
-                loopAt, middle + LoopRadius,
-                loopAt, middle,
-            )
-            path.moveTo(loopAt + LoopRadius * 2f, middle)
-            path.lineTo(to, middle)
+            val at = from + (to - from) * 0.42f
+            val r = height * 0.3f
+            path.moveTo(at, middle)
+            path.cubicTo(at + r * 0.4f, middle - r * 1.7f, at + r * 2.1f, middle - r * 1.5f, at + r * 1.6f, middle - r * 0.15f)
+            path.cubicTo(at + r * 1.2f, middle + r * 0.75f, at + r * 0.2f, middle + r * 0.4f, at, middle)
+            path.moveTo(at + r * 1.6f, middle)
             path.lineTo(width, middle)
             return path
         }
 
-        ScribbleVariant.Comb -> {
-            val step = (to - from) / 40f
-            var x = from
-            var up = true
-            while (x < to) {
-                path.lineTo(minOf(x + step / 2f, to), if (up) middle - CombAmplitude else middle + CombAmplitude)
-                up = !up
-                x += step
-            }
+        ScribbleVariant.Step -> {
+            // Two small rises near the left, then straight: a pen that caught on the paper.
+            val stepAt = from + (to - from) * 0.12f
+            val lift = height * 0.16f
+            path.lineTo(stepAt, middle)
+            path.lineTo(stepAt + width * 0.006f, middle - lift)
+            path.lineTo(stepAt + width * 0.024f, middle - lift)
+            path.lineTo(stepAt + width * 0.03f, middle)
             path.lineTo(to, middle)
         }
-
-        ScribbleVariant.Drift -> {
-            val points = 24
-            for (i in 1..points) {
-                val x = from + (to - from) * i / points
-                val y = middle + (sin(i * PI / 5.0) * DriftAmplitude).toFloat()
-                path.lineTo(x, y)
-            }
-        }
     }
+
     path.lineTo(width, middle)
     return path
+}
+
+/**
+ * A pen going up and down as it crosses: the turns are wide at the top of the stroke and the pen
+ * never stops, which is what separates a scribble from a sawtooth.
+ */
+private fun coil(
+    path: Path,
+    from: Float,
+    to: Float,
+    middle: Float,
+    cycles: Int,
+    amplitude: Float,
+    smooth: Boolean = false,
+) {
+    val span = to - from
+    val turns = cycles * 2
+    val dx = span / turns
+    for (i in 1..turns) {
+        val x = from + dx * i
+        val peak = if (i % 2 == 1) middle - amplitude else middle + amplitude
+        if (smooth) {
+            path.quadraticTo(x - dx / 2f, peak, x, middle)
+        } else {
+            // Up and back down within one turn: the near-vertical sides of a coil.
+            path.quadraticTo(x - dx * 0.42f, peak, x, middle)
+        }
+    }
+    path.lineTo(to, middle)
 }
 
 private val LineHeight = 34.dp
 private val LineGutter = 16.dp
 private val LineThickness = 3.6.dp
-private const val WaveAmplitude = 11f
-private const val CombAmplitude = 13f
-private const val ZigAmplitude = 13f
-private const val DriftAmplitude = 8f
-private const val TailFraction = 0.09f
-private const val LoopRadius = 13f
+private const val TailFraction = 0.07f
