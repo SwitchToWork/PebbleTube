@@ -67,6 +67,7 @@ fun PebbleWaveDivider(
                     androidx.compose.ui.graphics.drawscope.Stroke(
                         width = LineThickness.toPx(),
                         cap = StrokeCap.Round,
+                        join = androidx.compose.ui.graphics.StrokeJoin.Round,
                     ),
             )
         }
@@ -95,7 +96,7 @@ private fun scribblePath(variant: ScribbleVariant, width: Float, middle: Float):
             var up = true
             while (x < width) {
                 val next = minOf(x + step, width)
-                path.lineTo((x + next) / 2f, if (up) middle - WaveAmplitude else middle + WaveAmplitude)
+                path.lineTo((x + next) / 2f, if (up) middle - ZigAmplitude else middle + ZigAmplitude)
                 path.lineTo(next, middle)
                 up = !up
                 x = next
@@ -127,7 +128,12 @@ private fun scribblePath(variant: ScribbleVariant, width: Float, middle: Float):
             var x = 0f
             var up = true
             while (x < width) {
-                path.lineTo(x, if (up) middle - CombAmplitude else middle + CombAmplitude)
+                path.quadraticTo(
+                    x + step / 2f,
+                    if (up) middle - CombAmplitude else middle + CombAmplitude,
+                    x + step,
+                    middle,
+                )
                 up = !up
                 x += step
             }
@@ -145,10 +151,11 @@ private fun scribblePath(variant: ScribbleVariant, width: Float, middle: Float):
     return path
 }
 
-private val LineHeight = 18.dp
+private val LineHeight = 22.dp
 private val LineGutter = 16.dp
-private val LineThickness = 1.6.dp
-private const val WaveAmplitude = 4.5f
-private const val CombAmplitude = 5.5f
+private val LineThickness = 3.2.dp
+private const val WaveAmplitude = 7f
+private const val CombAmplitude = 8f
+private const val ZigAmplitude = 8f
 private const val DriftAmplitude = 5f
 private const val LoopRadius = 6.5f
