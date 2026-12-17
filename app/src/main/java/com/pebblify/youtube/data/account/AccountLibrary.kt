@@ -170,9 +170,9 @@ class AccountLibrary
          * YouTube fork, and the music page returns songs, not the videos a playlist holds.
          */
         suspend fun importPlaylists(): Int {
-            // Clear the rows an earlier, too-permissive parse left behind before importing again.
-            runCatching { playlists.purgeMalformedIds() }
-                .onSuccess { removed -> if (removed > 0) Log.w(TAG, "purged $removed malformed playlists") }
+            // The purge is off. It deletes on a guess about id shape, and it took real playlists with
+            // the junk — deleting what someone made is worse than showing a bad row.
+
             val body =
                 runCatching { YouTube.accountPlaylistsFeed() }.getOrElse { error ->
                     Log.w(TAG, "FEplaylist_aggregation failed: ${error.javaClass.simpleName}: ${error.message}")
