@@ -263,11 +263,11 @@ footer .row a:hover{color:var(--ink)}
     </div>
     <div class="card reveal">
       <div class="head">
-        <img class="avatar-sm" id="tg-photo" alt="MockUpToAlive Support"
+        <img class="avatar-sm" id="tg-photo" alt="MockUpToAlive"
              src="https://cdn5.telesco.pe/file/c0odT00MGhkaoAIokI6oRSnBwL-Z6LIDkR9UyV6UI3eRlhFcIeRu77MsLVjG2m-wb7FtTnB1Fec3Pm9acVtSKwkkiwXtzkX151lRB53DaBhLpTMvCvWEJSz5UOan7AVOR7VkaKw8Ii2I1nHgvb6I1SmjIwXfmBEsZqUncpKCPiq-MRJTQA4is5QeJ9kNbwlgSGQdKtAtR3sDaP9zLYycUiWMQFcCGuBPXJ4Q-epquK9oAZUTavj0avRG2bnnIfN_swHY9Q-Nm80X83TbJXk6lBmrHij_AwCuL31AXbLSi-dDRtVSYssASDEndvXRFLGAUvrXIwa7BvEoIUzwv8eWGQ.jpg">
         <div>
-          <h3 style="margin:0">MockUpToAlive Support</h3>
-          <p style="margin:2px 0 0"><a href="https://t.me/WorkFluentlySupport">@WorkFluentlySupport</a></p>
+          <h3 style="margin:0">MockUpToAlive</h3>
+          <p style="margin:2px 0 0"><a href="https://t.me/MockUpToAlive">@MockUpToAlive</a></p>
         </div>
       </div>
       <p style="margin-top:14px">Questions, bug reports and release notes are answered here.</p>
@@ -303,7 +303,7 @@ footer .row a:hover{color:var(--ink)}
     <a href="TERMS">Terms</a>
     <a href="https://github.com/SwitchToWork/PebbleTube">GitHub</a>
     <a href="https://github.com/SwitchToWork/PebbleTube/blob/main/NOTICE">Notice</a>
-    <a href="https://t.me/WorkFluentlySupport">Telegram</a>
+    <a href="https://t.me/MockUpToAlive">Telegram</a>
   </div>
   <p style="margin:14px 0 0;max-width:640px">Not affiliated with, endorsed by or sponsored by YouTube or Google. PebbleTube is an independent client; YouTube is a trademark of Google LLC.</p>
 </div></footer>
@@ -350,7 +350,7 @@ async function repo() {
 }
 async function telegram() {
   try {
-    const r = await fetch('https://r.jina.ai/https://t.me/WorkFluentlySupport');
+    const r = await fetch('https://r.jina.ai/https://t.me/MockUpToAlive');
     if (!r.ok) return;
     const t = await r.text();
     const m = t.match(/([\d\s.,]+)\s*(subscribers|members)/i);

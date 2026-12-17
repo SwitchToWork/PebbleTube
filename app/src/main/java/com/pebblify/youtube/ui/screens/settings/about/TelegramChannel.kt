@@ -13,7 +13,7 @@ internal data class TelegramChannel(
     val members: String?,
 )
 
-internal const val TELEGRAM_CHANNEL = "WorkFluentlySupport"
+internal const val TELEGRAM_CHANNEL = "MockUpToAlive"
 internal const val TELEGRAM_CHANNEL_URL = "https://t.me/$TELEGRAM_CHANNEL"
 
 private val client: OkHttpClient by lazy {

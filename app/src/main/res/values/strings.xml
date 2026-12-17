@@ -5809,7 +5809,7 @@
     <string name="about_owner">Owned by</string>
     <string name="about_owner_name">MockUpToAlive</string>
     <string name="about_telegram">Telegram</string>
-    <string name="about_telegram_handle">@WorkFluentlySupport</string>
+    <string name="about_telegram_handle">@MockUpToAlive</string>
     <string name="about_telegram_join">Join</string>
     <string name="onboarding_made_by">Made by</string>
     <string name="onboarding_dev_about">Builds Android apps in Kotlin and Compose — prompt engineering, debugging and UI/UX design. Say hello on Telegram.</string>

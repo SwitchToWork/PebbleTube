@@ -31,7 +31,7 @@ design language. No ads, no account needed to start, no tracking of its own.
 It is a fork: the client — playback, downloads, profiles, linked devices, scrobbling — is Flow's, and
 the design, the identity and the icon set are this fork's own. Both are GPL-3.0, so this is too.
 
-- **Author** — BonkerUnkil (Bonki), owned by MockUpToAlive · [Telegram](https://t.me/WorkFluentlySupport)
+- **Author** — BonkerUnkil (Bonki), owned by MockUpToAlive · [Telegram](https://t.me/MockUpToAlive)
 - **Original client** — Flow | A-EDev · [Flow-Tube/Flow](https://github.com/Flow-Tube/Flow)
 - **Design language** — Convx Project · [SwitchToWork/Auris](https://github.com/SwitchToWork/Auris)
 - **Licence** — GPL-3.0 · [License](License) and [NOTICE](NOTICE)
@@ -78,7 +78,7 @@ JDK 17+, the Android SDK, then:
 ## Credits
 
 **PebbleTube** — by **BonkerUnkil (Bonki)**, age 20. Prompt engineering, Android debugging, UI/UX
-design. Owned by **MockUpToAlive**. Telegram: [@WorkFluentlySupport](https://t.me/WorkFluentlySupport).
+design. Owned by **MockUpToAlive**. Telegram: [@MockUpToAlive](https://t.me/MockUpToAlive).
 
 **Flow** — the client this is forked from, by **Flow | A-EDev**
 ([Flow-Tube/Flow](https://github.com/Flow-Tube/Flow)). Every feature under the design is theirs; the

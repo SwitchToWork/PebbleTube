@@ -56,7 +56,7 @@ private enum class AboutDialog { CHANGELOG, DEVICE, NOTICES }
 
 private const val WEBSITE_URL = "https://github.com/SwitchToWork/PebbleTube"
 private const val GITHUB_URL = "https://github.com/SwitchToWork/PebbleTube"
-private const val CREATOR_URL = "https://t.me/WorkFluentlySupport"
+private const val CREATOR_URL = "https://t.me/MockUpToAlive"
 private const val NEWPIPE_URL = "https://github.com/TeamNewPipe/NewPipeExtractor"
 private const val LICENSE_URL = "https://github.com/SwitchToWork/PebbleTube/blob/main/License"
 // The portrait ships with the app: it is one small picture, and it should not depend on a
