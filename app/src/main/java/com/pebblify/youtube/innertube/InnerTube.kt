@@ -208,7 +208,10 @@ class InnerTube {
                 authUser = scope.authUser
             }
             if (pageId.isNullOrBlank()) pageId = scope.pageId
-            if (unreadLogin) dataSyncId = scope.pageId ?: scope.channelId
+            // dataSyncId becomes `onBehalfOfUser`, which wants a UC channel id. The delegated page
+            // id is a bare number, and a number there makes YouTube answer as a guest — which is
+            // what silently dropped every write.
+            if (unreadLogin) dataSyncId = scope.channelId ?: scope.pageId
             // The client version, key and visitor the page reported: the account pages ask with
             // those, so their answers can never depend on a version this app made up.
             accountClientVersion = scope.clientVersion
