@@ -1,5 +1,6 @@
 package com.pebblify.youtube.ui.components.library
 
+import androidx.compose.foundation.layout.Row
 import com.pebblify.youtube.ui.pebble.PebblifyIcons
 
 import androidx.compose.foundation.background
@@ -86,13 +87,13 @@ internal fun HistoryFilterRow(
             HistoryContentFilter.entries.filter { shortsEnabled || it != HistoryContentFilter.Shorts }
         }
 
-    PebbleChipRowCard {
-LazyRow(
-        modifier = Modifier.fillMaxWidth(),
-        contentPadding = FilterRowPadding,
-        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+    PebbleChipRowCard(fillWidth = false) {
+Row(
+        modifier = Modifier.padding(FilterRowPadding),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        items(items = visibleFilters, key = { it.name }) { filter ->
+        visibleFilters.forEach { filter ->
             PebbleFilterChip(
                 label = filter.label(),
                 selected = selectedFilter == filter,
@@ -100,7 +101,7 @@ LazyRow(
             )
         }
 
-        item(key = "sort") {
+        run {
             Box {
                 PebbleFilterChip(
                     label = selectedSort.label(),
@@ -124,7 +125,7 @@ LazyRow(
             }
         }
 
-        item(key = "year") {
+        run {
             Box {
                 PebbleFilterChip(
                     label = selectedYear?.toString() ?: stringResource(R.string.history_filter_all_years),
