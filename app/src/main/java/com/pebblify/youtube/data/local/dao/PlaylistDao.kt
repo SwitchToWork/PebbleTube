@@ -72,6 +72,17 @@ interface PlaylistDao {
     )
     fun getSavedVideoPlaylistsWithCount(): Flow<List<PlaylistWithCount>>
 
+    /**
+     * Corrects the flags on playlists imported before they were set. It changes two columns and
+     * deletes nothing: an account playlist stored as music and user-created was filtered out of
+     * every tab while its videos sat in the table.
+     */
+    @Query(
+        "UPDATE playlists SET isUserCreated = 0, isMusic = 0 " +
+            "WHERE isUserCreated = 1 AND (id LIKE 'PL%' OR id LIKE 'UU%' OR id LIKE 'OL%' OR id LIKE 'FL%')",
+    )
+    suspend fun repairImportedPlaylistFlags(): Int
+
     @Query(
         "SELECT playlists.*, COUNT(playlist_video_cross_ref.videoId) as video_count FROM playlists LEFT JOIN playlist_video_cross_ref ON playlists.id = playlist_video_cross_ref.playlistId WHERE isMusic = 1 AND isUserCreated = 1 GROUP BY playlists.id ORDER BY createdAt DESC",
     )

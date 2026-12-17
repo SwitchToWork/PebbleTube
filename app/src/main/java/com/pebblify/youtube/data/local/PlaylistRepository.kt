@@ -230,9 +230,12 @@ class PlaylistRepository
             isPrivate: Boolean,
             isMusic: Boolean = false,
         ) {
+            // Ask the account first and keep the id it assigns. A playlist that exists only here is
+            // invisible on YouTube, and anything saved into it afterwards has nowhere to go.
+            val remoteId = YouTube.createPlaylistRemote(name)
             val entity =
                 PlaylistEntity(
-                    id = playlistId,
+                    id = remoteId ?: playlistId,
                     name = name,
                     description = description,
                     thumbnailUrl = "",
@@ -353,6 +356,9 @@ class PlaylistRepository
         ) {
             playlistDao.updatePlaylistMetadata(playlistId, name, description, isPrivate)
         }
+
+        /** Fixes the flags on playlists imported before they were set. Deletes nothing. */
+        suspend fun repairImportedPlaylistFlags(): Int = playlistDao.repairImportedPlaylistFlags()
 
         suspend fun deletePlaylist(playlistId: String) {
             playlistDao.deletePlaylist(playlistId)

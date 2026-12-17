@@ -170,8 +170,10 @@ class AccountLibrary
          * YouTube fork, and the music page returns songs, not the videos a playlist holds.
          */
         suspend fun importPlaylists(): Int {
-            // The purge is off. It deletes on a guess about id shape, and it took real playlists with
-            // the junk — deleting what someone made is worse than showing a bad row.
+            // Rows imported before their flags were set are corrected in place: two columns change,
+            // nothing is deleted, and the videos they hold stay where they are.
+            runCatching { playlists.repairImportedPlaylistFlags() }
+                .onSuccess { fixed -> if (fixed > 0) Log.w(TAG, "repaired flags on $fixed playlists") }
 
             val body =
                 runCatching { YouTube.accountPlaylistsFeed() }.getOrElse { error ->

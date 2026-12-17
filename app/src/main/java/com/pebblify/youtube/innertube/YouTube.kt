@@ -2278,8 +2278,17 @@ object YouTube {
 
     fun createPlaylist(title: String) =
         runBlocking {
-            innerTube.createPlaylist(currentMusicClient(), title).body<CreatePlaylistResponse>().playlistId
+            innerTube.createPlaylist(YouTubeClient.WEB, title).body<CreatePlaylistResponse>().playlistId
         }
+
+    /**
+     * Creates the playlist on the account and returns the id YouTube gave it, or null when it could
+     * not be created. A playlist that exists only in this app is invisible everywhere else.
+     */
+    suspend fun createPlaylistRemote(title: String): String? =
+        runCatching {
+            innerTube.createPlaylist(YouTubeClient.WEB, title).body<CreatePlaylistResponse>().playlistId
+        }.getOrNull()?.takeIf { it.isNotBlank() }
 
     suspend fun renamePlaylist(
         playlistId: String,
