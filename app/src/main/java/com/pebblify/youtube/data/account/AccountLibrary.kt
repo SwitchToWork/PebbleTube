@@ -207,6 +207,11 @@ class AccountLibrary
                 Log.w(TAG, "FEplaylist_aggregation listed no playlists")
                 return 0
             }
+            // A playlist deleted on YouTube is gone from the account's own list, so it is removed
+            // here too. `ids` is non-empty at this point, so a failed fetch cannot clear the screen.
+            runCatching { playlists.removeImportedPlaylistsNotIn(ids.toSet()) }
+                .onSuccess { removed -> if (removed > 0) Log.w(TAG, "removed $removed playlists the account no longer lists") }
+
             var imported = 0
             for (id in ids) {
                 val videos =

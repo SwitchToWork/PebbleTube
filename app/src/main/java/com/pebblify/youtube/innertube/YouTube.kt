@@ -2340,7 +2340,7 @@ object YouTube {
 
     suspend fun deletePlaylist(playlistId: String) =
         runCatching {
-            innerTube.deletePlaylist(currentMusicClient(), playlistId)
+            innerTube.deletePlaylist(YouTubeClient.WEB, playlistId)
         }
 
     suspend fun player(

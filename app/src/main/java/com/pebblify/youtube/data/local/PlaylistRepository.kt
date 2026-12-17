@@ -368,7 +368,32 @@ class PlaylistRepository
         /** Fixes the flags on playlists imported before they were set. Deletes nothing. */
         suspend fun repairImportedPlaylistFlags(): Int = playlistDao.repairImportedPlaylistFlags()
 
+        /**
+         * Removes playlists the account no longer lists.
+         *
+         * Only rows this app imported — never one you made here — and only when the caller has a
+         * non-empty list to compare against, so a failed fetch cannot empty the library. Watch Later
+         * and Liked are `WL`/`LL` and are left alone.
+         */
+        suspend fun removeImportedPlaylistsNotIn(keep: Set<String>): Int {
+            if (keep.isEmpty()) return 0
+            val all = getAllPlaylistsFlow().first()
+            var removed = 0
+            for (playlist in all) {
+                if (playlist.id in keep) continue
+                if (!playlist.id.startsWith("PL")) continue
+                playlistDao.deletePlaylist(playlist.id)
+                removed++
+            }
+            return removed
+        }
+
         suspend fun deletePlaylist(playlistId: String) {
+            // Remove it on the account first. A local-only delete left the playlist on YouTube, and
+            // the next sync brought it straight back.
+            if (isAccountPlaylist(playlistId)) {
+                YouTube.deletePlaylist(playlistId.removePrefix("VL"))
+            }
             playlistDao.deletePlaylist(playlistId)
         }
 
