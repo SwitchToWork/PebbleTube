@@ -1,5 +1,6 @@
 package com.pebblify.youtube.ui.components.shared
 
+import com.pebblify.youtube.ui.pebble.pebble
 import com.pebblify.youtube.ui.pebble.PebblifyIcons
 
 import androidx.compose.foundation.background
@@ -83,7 +84,15 @@ fun MediaPostCard(
         }
 
     Column(
-        modifier = modifier.fillMaxWidth().padding(top = 12.dp),
+        // Each post is its own card: a gutter and a corner, so posts read as separate things
+        // rather than one continuous column.
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .padding(horizontal = PostCardGutter, vertical = PostCardGutter / 2)
+                .clip(PostCardCorner)
+                .background(pebble.card)
+                .padding(PostCardInner),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Row(
@@ -192,7 +201,7 @@ fun MediaPostCard(
         }
 
         if (showDivider) {
-            HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant, thickness = 0.5.dp)
+            PebbleWaveDivider()
         }
     }
 }
@@ -206,3 +215,9 @@ internal val PostHorizontalPadding = 16.dp
 private val ActionIconSize = 20.dp
 private const val FULL_TEXT_LINES = 6
 private const val COMPACT_TEXT_LINES = 4
+
+/** The corner and spacing a post card uses, matching the cards around it. */
+private val PostCardCorner =
+    androidx.compose.foundation.shape.RoundedCornerShape(com.pebblify.youtube.ui.pebble.PebbleDim.card)
+private val PostCardGutter = 16.dp
+private val PostCardInner = 12.dp
