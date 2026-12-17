@@ -2204,29 +2204,29 @@ object YouTube {
     suspend fun sendLiveChatMessage(
         params: String,
         text: String,
-    ) = runCatching { innerTube.sendLiveChatMessage(currentMusicClient(), params, text) }
+    ) = runCatching { innerTube.sendLiveChatMessage(YouTubeClient.WEB, params, text) }
 
     /** The video's own createCommentParams, taken from its watch page. */
     suspend fun commentParams(videoId: String): String? =
-        runCatching { innerTube.commentParams(currentMusicClient(), videoId) }.getOrNull()
+        runCatching { innerTube.commentParams(YouTubeClient.WEB, videoId) }.getOrNull()
 
     /** Answers a comment, given that comment's own createReplyParams. */
     suspend fun createCommentReply(
         params: String,
         text: String,
-    ) = runCatching { innerTube.createCommentReply(currentMusicClient(), params, text) }
+    ) = runCatching { innerTube.createCommentReply(YouTubeClient.WEB, params, text) }
 
     /** Likes, unlikes or removes a comment. */
     suspend fun performCommentAction(
         commentId: String,
         params: String,
         action: String,
-    ) = runCatching { innerTube.performCommentAction(currentMusicClient(), commentId, params, action) }
+    ) = runCatching { innerTube.performCommentAction(YouTubeClient.WEB, commentId, params, action) }
 
     suspend fun createComment(
         params: String,
         text: String,
-    ) = runCatching { innerTube.createComment(currentMusicClient(), params, text) }
+    ) = runCatching { innerTube.createComment(YouTubeClient.WEB, params, text) }
 
     suspend fun subscribeChannel(
         channelId: String,
