@@ -1457,17 +1457,16 @@ class InnerTube {
     ) = withRetry {
         val client = webClients.live(YouTubeClient.WEB)
         val endpoint = if (replay) "get_live_chat_replay" else "get_live_chat"
-        httpClient.post("https://www.youtube.com/youtubei/v1/live_chat/$endpoint") {
-            webYouTubeHeaders(client)
-            setBody(
-                GetLiveChatBody(
-                    context = client.toContext(locale, visitorData, null),
-                    continuation = continuation,
-                    currentPlayerState =
-                        offsetMs?.let {
-                            GetLiveChatBody.CurrentPlayerState(playerOffsetMs = it.toString())
-                        },
-                ),
+        // Read as the account: a guest chat carries no send params, so a message typed into it had
+        // nothing to post with and the send was dropped.
+        postAccountAction("live_chat/$endpoint") { context ->
+            GetLiveChatBody(
+                context = context,
+                continuation = continuation,
+                currentPlayerState =
+                    offsetMs?.let {
+                        GetLiveChatBody.CurrentPlayerState(playerOffsetMs = it.toString())
+                    },
             )
         }
     }
