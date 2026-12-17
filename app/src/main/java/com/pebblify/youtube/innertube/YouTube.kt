@@ -220,6 +220,9 @@ object YouTube {
     suspend fun accountPlaylistFeed(playlistId: String): String = innerTube.accountPlaylistFeed(playlistId)
 
     /** The library page: watch later, liked, and the playlists beside them. */
+    suspend fun accountLibraryContinuation(continuation: String): String =
+        runCatching { innerTube.accountLibraryContinuation(continuation) }.getOrDefault("")
+
     suspend fun accountLibraryFeed(): String = innerTube.accountLibraryFeed()
 
     /** The account's own home feed. */

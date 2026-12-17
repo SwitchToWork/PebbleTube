@@ -1025,6 +1025,10 @@ class InnerTube {
     /** One playlist, by its PL id, asked the way the account feed is asked. */
     suspend fun accountPlaylistFeed(playlistId: String): String = accountFeed("VL$playlistId")
 
+    /** The next page of the library: the first one is often a single section. */
+    suspend fun accountLibraryContinuation(continuation: String): String =
+        postAccountBrowse(YouTubeClient.WEB, "FElibrary", continuation)
+
     /** The library page: watch later, liked, and the playlists beside them. */
     suspend fun accountLibraryFeed(): String = accountFeed("FElibrary")
 
@@ -1179,6 +1183,7 @@ class InnerTube {
     private suspend fun postAccountBrowse(
         client: YouTubeClient,
         browseId: String,
+        continuation: String? = null,
     ): String {
         // The page's own version, not the app's pinned one: an authenticated session belongs to the
         // client the cookie was made for, and a version YouTube never handed out is answered guest.
@@ -1205,9 +1210,9 @@ class InnerTube {
                                 accountVisitorData ?: visitorData,
                                 pageId?.takeIf { it.isNotBlank() },
                             ),
-                        browseId = browseId,
+                        browseId = if (continuation == null) browseId else null,
                         params = null,
-                        continuation = null,
+                        continuation = continuation,
                     ),
                 )
                 parameter("prettyPrint", false)

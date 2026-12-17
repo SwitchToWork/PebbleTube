@@ -189,7 +189,17 @@ class AccountLibrary
                 runCatching { YouTube.accountLibraryFeed() }
                     .onFailure { Log.w(TAG, "FElibrary failed: ${it.javaClass.simpleName}") }
                     .getOrDefault("")
-            val titles = playlistTitles(body) + playlistTitles(libraryBody)
+            val titles = LinkedHashMap<String, String>()
+            titles.putAll(playlistTitles(body))
+            titles.putAll(playlistTitles(libraryBody))
+            // The first library page is often a single section, so follow one continuation the way
+            // YTXTube does: without it most of the account's playlists never arrive.
+            val token = continuationIn(body) ?: continuationIn(libraryBody)
+            if (token != null) {
+                runCatching { YouTube.accountLibraryContinuation(token) }
+                    .getOrNull()
+                    ?.let { titles.putAll(playlistTitles(it)) }
+            }
             val ids = titles.keys.toList().take(maxPlaylists)
             if (ids.isEmpty()) {
                 Log.w(TAG, "FEplaylist_aggregation listed no playlists")
@@ -508,6 +518,46 @@ private fun avatarUrlIn(value: Any?): String? =
             var index = 0
             while (index < value.length() && found == null) {
                 found = avatarUrlIn(value.opt(index))
+                index++
+            }
+            found
+        }
+
+        else -> null
+    }
+
+/** The first continuation token in a page, or null when there is no next page. */
+private fun continuationIn(body: String): String? {
+    if (body.isBlank()) return null
+    val root = runCatching { org.json.JSONObject(body) }.getOrNull() ?: return null
+    return tokenIn(root)
+}
+
+private fun tokenIn(value: Any?): String? =
+    when (value) {
+        is org.json.JSONObject -> {
+            val direct = value.optString("token").ifBlank { value.optString("continuation") }
+            if (value.has("continuationCommand") || value.has("nextContinuationData")) {
+                if (direct.isNotBlank()) return direct
+            }
+            var found: String? = null
+            val keys = value.keys()
+            while (keys.hasNext() && found == null) {
+                val key = keys.next()
+                if (key == "continuationCommand" || key == "nextContinuationData") {
+                    found = tokenIn(value.opt(key))
+                } else {
+                    found = tokenIn(value.opt(key))
+                }
+            }
+            found
+        }
+
+        is org.json.JSONArray -> {
+            var found: String? = null
+            var index = 0
+            while (index < value.length() && found == null) {
+                found = tokenIn(value.opt(index))
                 index++
             }
             found
