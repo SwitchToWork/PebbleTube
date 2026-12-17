@@ -145,10 +145,10 @@ private fun scribblePath(variant: ScribbleVariant, width: Float, middle: Float):
     return path
 }
 
-private val LineHeight = 14.dp
+private val LineHeight = 18.dp
 private val LineGutter = 16.dp
 private val LineThickness = 1.6.dp
 private const val WaveAmplitude = 4.5f
 private const val CombAmplitude = 5.5f
-private const val DriftAmplitude = 3.5f
-private const val LoopRadius = 4f
+private const val DriftAmplitude = 5f
+private const val LoopRadius = 6.5f
