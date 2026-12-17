@@ -1600,9 +1600,26 @@ class InnerTube {
                     )
                 }.body<String>()
             }.getOrNull() ?: return null
-        return Regex("\"createCommentParams\"\\s*:\\s*\"([^\"]+)\"")
-            .find(body)?.groupValues?.get(1)
+        // Walked rather than matched: the key can appear inside a string value elsewhere in the
+        // tree, and a pattern cannot tell the field from its mention.
+        return commentParamsIn(runCatching { kotlinx.serialization.json.Json.parseToJsonElement(body) }.getOrNull())
     }
+
+    /** The first `createCommentParams` in the tree, or null. */
+    private fun commentParamsIn(
+        element: kotlinx.serialization.json.JsonElement?,
+    ): String? =
+        when (element) {
+            is kotlinx.serialization.json.JsonObject ->
+                (element["createCommentParams"] as? kotlinx.serialization.json.JsonPrimitive)
+                    ?.contentOrNull
+                    ?: element.values.firstNotNullOfOrNull { commentParamsIn(it) }
+
+            is kotlinx.serialization.json.JsonArray ->
+                element.firstNotNullOfOrNull { commentParamsIn(it) }
+
+            else -> null
+        }
 
     /** Posts [text] on a video, with that video's own createCommentParams. */
     suspend fun createComment(
