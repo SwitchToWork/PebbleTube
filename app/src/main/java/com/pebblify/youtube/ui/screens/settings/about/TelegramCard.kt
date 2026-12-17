@@ -48,12 +48,15 @@ internal object TelegramChannelCache {
  * no network at all.
  */
 @Composable
-internal fun TelegramChannelCard(onJoin: () -> Unit) {
+internal fun TelegramChannelCard(
+    handle: String = TELEGRAM_CHANNEL,
+    onJoin: () -> Unit,
+) {
     val pal = pebble
     // Seeded from the last read, so scrolling the card off and back does not blank it while the page
     // is fetched again: the picture and the count are already known.
     val channel by produceState<TelegramChannel?>(initialValue = TelegramChannelCache.last) {
-        val fresh = fetchTelegramChannel()
+        val fresh = fetchTelegramChannel(handle)
         if (fresh != null) TelegramChannelCache.last = fresh
         value = fresh ?: TelegramChannelCache.last
     }
@@ -103,7 +106,7 @@ internal fun TelegramChannelCard(onJoin: () -> Unit) {
             Text(
                 // The member line is Telegram's own wording — "1 234 members" — so it is shown as
                 // it arrives rather than reformatted into a number the app guessed at.
-                text = channel?.members ?: "@$TELEGRAM_CHANNEL",
+                text = channel?.members ?: "@$handle",
                 style = MaterialTheme.typography.bodySmall,
                 color = pal.muted,
                 maxLines = 1,

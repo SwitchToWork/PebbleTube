@@ -85,9 +85,14 @@ internal fun AboutScreen(
         highlight = highlight,
     ) {
         item("about.header") { AboutHeader() }
-        item("about.telegram") {
+        item("about.telegram.channel") {
             Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
-                TelegramChannelCard(onJoin = { open(TELEGRAM_CHANNEL_URL) })
+                TelegramChannelCard(handle = TELEGRAM_CHANNEL, onJoin = { open(TELEGRAM_CHANNEL_URL) })
+            }
+        }
+        item("about.telegram.group") {
+            Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
+                TelegramChannelCard(handle = TELEGRAM_GROUP, onJoin = { open(TELEGRAM_GROUP_URL) })
             }
         }
         group(key = "about.creator") {
