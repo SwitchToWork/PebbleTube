@@ -21,38 +21,52 @@ data class AccountChannel(
  * walk breaks silently on the third move.
  */
 internal fun parseAccountChannels(body: String): List<AccountChannel> {
-    val channelIds =
-        Regex("\"(?:externalChannelId|browseId)\"\\s*:\\s*\"(UC[\\w-]{22})\"")
-            .findAll(body)
-            .map { it.groupValues[1] }
-            .distinct()
-            .toList()
-    if (channelIds.isEmpty()) return emptyList()
+    val root = runCatching { org.json.JSONObject(body) }.getOrNull() ?: return emptyList()
+    val found = mutableListOf<AccountChannel>()
+    collectAccounts(root, found)
+    val distinct = found.distinctBy { it.dataSyncId }
+    if (distinct.isEmpty()) return emptyList()
+    // The menu marks the channel you are on; when it marks none, the first is the one it opened at.
+    val selected = distinct.firstOrNull { it.selected } ?: distinct.first()
+    return distinct.map { it.copy(selected = it.dataSyncId == selected.dataSyncId) }
+}
 
-    val names =
-        Regex("\"accountName\"\\s*:\\s*\\{[^}]*\"(?:simpleText|content)\"\\s*:\\s*\"([^\"]{1,80})\"")
-            .findAll(body)
-            .map { it.groupValues[1] }
-            .toList()
+/**
+ * One account per object, so the name and the page id come from the same channel.
+ *
+ * Pairing them by position was the bug: a channel with no name shifted every name after it, and the
+ * page id is the account's identity, so a shifted one acts on the wrong channel.
+ */
+private fun collectAccounts(
+    value: Any?,
+    out: MutableList<AccountChannel>,
+) {
+    when (value) {
+        is org.json.JSONObject -> {
+            val id =
+                listOf("externalChannelId", "browseId")
+                    .firstNotNullOfOrNull { key ->
+                        value.optString(key).takeIf { it.startsWith("UC") && it.length > 20 }
+                    }
+            if (id != null) {
+                val name =
+                    value.optJSONObject("accountName")
+                        ?.let { it.optString("simpleText").ifBlank { it.optString("content") } }
+                        ?.takeIf { it.isNotBlank() }
+                out +=
+                    AccountChannel(
+                        name = name ?: id,
+                        pageId = value.optString("pageId").takeIf { it.isNotBlank() && it.all(Char::isDigit) },
+                        dataSyncId = id,
+                        selected = value.optBoolean("isSelected", false),
+                    )
+            }
+            val keys = value.keys()
+            while (keys.hasNext()) collectAccounts(value.opt(keys.next()), out)
+        }
 
-    val pageIds =
-        Regex("\"pageId\"\\s*:\\s*\"(\\d+)\"")
-            .findAll(body)
-            .map { it.groupValues[1] }
-            .toList()
-
-    val selectedId =
-        Regex("\"isSelected\"\\s*:\\s*true[\\s\\S]{0,400}?\"(UC[\\w-]{22})\"")
-            .find(body)
-            ?.groupValues
-            ?.get(1)
-
-    return channelIds.mapIndexed { index, id ->
-        AccountChannel(
-            name = names.getOrNull(index) ?: id,
-            pageId = pageIds.getOrNull(index),
-            dataSyncId = id,
-            selected = id == selectedId || (selectedId == null && index == 0),
-        )
+        is org.json.JSONArray -> {
+            for (index in 0 until value.length()) collectAccounts(value.opt(index), out)
+        }
     }
 }
