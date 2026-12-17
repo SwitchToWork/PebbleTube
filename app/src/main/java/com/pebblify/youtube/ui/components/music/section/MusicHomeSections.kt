@@ -6,6 +6,7 @@
 
 package com.pebblify.youtube.ui.components.music.section
 
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -410,16 +411,19 @@ fun MusicHomeChipRow(
 ) {
     if (chips.isEmpty()) return
 
-    PebbleChipRowCard {
-LazyRow(
-        modifier =
-            modifier
-                .fillMaxWidth()
-                .padding(vertical = 8.dp),
-        contentPadding = PaddingValues(horizontal = Dimensions.ContentPaddingHorizontal),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        items(items = chips.distinctBy { it.title }, key = { it.title }) { chip ->
+    PebbleChipRowCard(fillWidth = false) {
+        FlowRow(
+            modifier =
+                modifier.padding(
+                    start = Dimensions.ContentPaddingHorizontal,
+                    end = Dimensions.ContentPaddingHorizontal,
+                    top = 8.dp,
+                    bottom = 8.dp,
+                ),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            chips.distinctBy { it.title }.forEach { chip ->
             val isSelected = selectedChipTitle == chip.title
             PebbleFilterChip(
                 label = chip.title,
