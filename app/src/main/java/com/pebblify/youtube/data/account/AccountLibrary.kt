@@ -260,7 +260,7 @@ class AccountLibrary
                         // A playlist without a title here is still a playlist: the id is validated,
                         // and the name is corrected on the next pass. Dropping it lost the list.
                         val id = normalisePlaylistId(raw)
-                        out.putIfAbsent(id, titleOf(value.opt("title")) ?: id)
+                        out.putIfAbsent(id, titleDeep(value) ?: id)
                     }
                     for (key in value.keys()) walkForPlaylists(value.opt(key), out)
                 }
@@ -274,9 +274,48 @@ class AccountLibrary
         private fun titleOf(title: Any?): String? {
             val obj = title as? org.json.JSONObject ?: return null
             obj.optString("simpleText").takeIf { it.isNotBlank() }?.let { return it }
+            obj.optString("content").takeIf { it.isNotBlank() }?.let { return it }
             val runs = obj.optJSONArray("runs") ?: return null
             val text = buildString { for (i in 0 until runs.length()) append(runs.optJSONObject(i)?.optString("text").orEmpty()) }
             return text.takeIf { it.isNotBlank() }
+        }
+
+        /**
+         * The name of a playlist row, wherever the page nests it.
+         *
+         * Only a sibling `title` was read, and a lockup keeps its name under
+         * `metadata.lockupMetadataViewModel.title.content` — so those playlists were stored under
+         * their id. The nearest `title` wins, which keeps a row's own name ahead of anything deeper.
+         */
+        private fun titleDeep(
+            value: Any?,
+            depth: Int = 0,
+        ): String? {
+            if (depth > 5) return null
+            return when (value) {
+                is org.json.JSONObject -> {
+                    titleOf(value.opt("title")) ?: run {
+                        var found: String? = null
+                        val keys = value.keys()
+                        while (keys.hasNext() && found == null) {
+                            found = titleDeep(value.opt(keys.next()), depth + 1)
+                        }
+                        found
+                    }
+                }
+
+                is org.json.JSONArray -> {
+                    var found: String? = null
+                    var index = 0
+                    while (index < value.length() && found == null) {
+                        found = titleDeep(value.opt(index), depth + 1)
+                        index++
+                    }
+                    found
+                }
+
+                else -> null
+            }
         }
 
         /** A real id has a fixed length for its prefix, so a word or a video id is refused. */
