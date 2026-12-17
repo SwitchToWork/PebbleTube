@@ -134,6 +134,14 @@ class PlaylistRepository
             name: String? = null,
         ): Int {
             ensureFixedPlaylist(playlistId, name)
+            // A playlist stored before its name could be read carries its id as the name. Correct
+            // that, and only that: a name you set yourself is never overwritten.
+            if (name != null) {
+                val stored = playlistDao.getPlaylist(playlistId)
+                if (stored != null && stored.name == stored.id && stored.name != name) {
+                    playlistDao.updatePlaylistMetadata(playlistId, name, stored.description, stored.isPrivate)
+                }
+            }
             val present = playlistDao.getVideoIdsInPlaylist(playlistId).toHashSet()
             val added = videos.filter { present.add(it.id) }
             if (added.isEmpty()) return 0
