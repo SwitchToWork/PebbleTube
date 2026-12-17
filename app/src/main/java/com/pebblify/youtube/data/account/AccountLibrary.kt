@@ -320,19 +320,19 @@ class AccountLibrary
             }
         }
 
-        /** A real id has a fixed length for its prefix, so a word or a video id is refused. */
+        /**
+         * Whether an id is a playlist's.
+         *
+         * The test is YTXTube's: a video id is 11 characters, so anything longer than 12 that starts
+         * with a playlist prefix is a playlist. A fixed length per prefix was too strict — real ids
+         * vary, and the ones it rejected were the playlists that never appeared.
+         */
         private fun isPlaylistId(raw: String): Boolean {
             val id = normalisePlaylistId(raw)
-            return when {
-                // WL and LL are Watch Later and Liked, which have their own lists and their own
-                // importers. Taking them here listed them twice, under their raw ids.
-                id == "WL" || id == "LL" || id == "LM" -> false
-                id.startsWith("PL") -> id.length == 34
-                id.startsWith("UU") -> id.length == 24
-                id.startsWith("OL") -> id.length == 42
-                id.startsWith("FL") -> id.length == 34
-                else -> false
-            }
+            // Watch Later and Liked have their own lists and their own importers.
+            if (id == "WL" || id == "LL" || id == "LM") return false
+            return id.length > 12 &&
+                (id.startsWith("PL") || id.startsWith("VL") || id.startsWith("UU") || id.startsWith("OL"))
         }
 
         /**
