@@ -79,7 +79,10 @@ internal fun JsonElement?.toFeedItems(owner: FeedItemOwner): List<FeedItem> =
 private fun JsonObject.toVideoRendererItem(owner: FeedItemOwner): FeedItem? {
     val videoId = this["videoId"].stringOrNull()?.takeIf(String::isNotBlank) ?: return null
     val title = this["title"].youtubeText()?.takeIf(String::isNotBlank) ?: return null
-    val viewsText = this["viewCountText"].youtubeText()
+    // A playlist row carries "1.2M views" in videoInfo instead of a viewCountText field.
+    val viewsText =
+        this["viewCountText"].youtubeText()
+            ?: this["videoInfo"].youtubeText()?.substringBefore("•")?.trim()
     val uploadText = this["publishedTimeText"].youtubeText().orEmpty()
     val hl = YouTube.locale.hl
     val signals = ContentSignals.of(this)
