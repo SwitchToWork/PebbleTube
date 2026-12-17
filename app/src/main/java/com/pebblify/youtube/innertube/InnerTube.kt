@@ -1125,6 +1125,28 @@ class InnerTube {
      * The page's client version, its visitor id, and the bootstrap header are what separate a signed
      * request from a guest one; without them YouTube answers success and changes nothing.
      */
+    /**
+     * The headers that make a request come from the account rather than a guest.
+     *
+     * Shared by [postAccountAction] and by the uploads, which cannot use it: they are multipart
+     * requests on the music origin, so they build their own body and only need these.
+     */
+    private suspend fun HttpRequestBuilder.applyAccountHeaders() {
+        val effective =
+            if (accountClientVersion != null) {
+                YouTubeClient.WEB.copy(clientVersion = accountClientVersion!!)
+            } else {
+                YouTubeClient.WEB
+            }
+        ytClient(effective, setLogin = true, apiUrl = YouTubeClient.API_URL_YOUTUBE)
+        accountVisitorData?.let {
+            headers.remove("X-Goog-Visitor-Id")
+            header("X-Goog-Visitor-Id", it)
+        }
+        header("X-Youtube-Bootstrap-Logged-In", "true")
+        accountApiKey?.let { parameter("key", it) }
+    }
+
     private suspend fun postAccountAction(
         path: String,
         build: (com.pebblify.youtube.innertube.models.Context) -> Any,
@@ -1822,7 +1844,7 @@ class InnerTube {
         client: YouTubeClient,
         contentLength: Int,
     ) = httpClient.post("https://music.youtube.com/playlist_image_upload/playlist_custom_thumbnail") {
-        ytClient(client, setLogin = true)
+        applyAccountHeaders()
         headers {
             append("X-Goog-Upload-Command", "start")
             append("X-Goog-Upload-Protocol", "resumable")
@@ -1835,7 +1857,7 @@ class InnerTube {
         uploadId: String,
         image: ByteArray,
     ) = httpClient.post("https://music.youtube.com/playlist_image_upload/playlist_custom_thumbnail") {
-        ytClient(client, setLogin = true)
+        applyAccountHeaders()
         parameter("upload_id", uploadId)
         parameter("upload_protocol", "resumable")
         headers {
