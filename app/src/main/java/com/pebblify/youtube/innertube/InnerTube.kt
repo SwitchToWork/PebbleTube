@@ -834,9 +834,11 @@ class InnerTube {
         postId: String? = null,
         params: String? = null,
         continuation: String? = null,
-    ) = webBrowse(client) { requestVisitorData ->
+    ) = postAccountAction("browse") { context ->
+        // Read as the account: the reply box's params live in this response, and a guest browse
+        // does not carry them, so a reply had nothing to post with.
         BrowseBody(
-            context = client.toContext(locale, requestVisitorData, null),
+            context = context,
             browseId = if (continuation == null) "FEpost_detail" else null,
             params = if (continuation == null) params else null,
             continuation = continuation,
@@ -1634,11 +1636,9 @@ class InnerTube {
         commentId: String,
         params: String,
         action: String,
-    ) = httpClient.post("comment/perform_comment_action") {
-        ytClient(client, setLogin = true)
-        setBody(
-            com.pebblify.youtube.innertube.models.body.CommentActionBody(
-                context = client.toContext(locale, visitorData, dataSyncId),
+    ) = postAccountAction("comment/perform_comment_action") { context ->
+        com.pebblify.youtube.innertube.models.body.CommentActionBody(
+                context = context,
                 actions =
                     listOf(
                         com.pebblify.youtube.innertube.models.body.CommentActionBody.Action(
@@ -1650,8 +1650,7 @@ class InnerTube {
                                 ),
                         ),
                     ),
-            ),
-        )
+            )
     }
 
     /** Sends one message into a live chat, with that stream's own send params. */
