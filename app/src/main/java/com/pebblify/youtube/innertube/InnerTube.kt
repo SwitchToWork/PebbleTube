@@ -1662,26 +1662,24 @@ class InnerTube {
         client: YouTubeClient,
         params: String,
         text: String,
-    ) = httpClient.post("live_chat/send_message") {
-        ytClient(client, setLogin = true)
-        setBody(
-            kotlinx.serialization.json.buildJsonObject {
-                put(
-                    "context",
-                    kotlinx.serialization.json.Json.encodeToJsonElement(
-                        com.pebblify.youtube.innertube.models.Context.serializer(),
-                        client.toContext(locale, visitorData, dataSyncId),
-                    ),
-                )
-                put("params", kotlinx.serialization.json.JsonPrimitive(params))
-                put(
-                    "richMessage",
-                    kotlinx.serialization.json.buildJsonObject {
-                        put("text", kotlinx.serialization.json.JsonPrimitive(text))
-                    },
-                )
-            },
-        )
+    ) = postAccountAction("live_chat/send_message") { context ->
+        // The account action supplies the context, so the body carries the params and the message.
+        kotlinx.serialization.json.buildJsonObject {
+            put(
+                "context",
+                kotlinx.serialization.json.Json.encodeToJsonElement(
+                    com.pebblify.youtube.innertube.models.Context.serializer(),
+                    context,
+                ),
+            )
+            put("params", kotlinx.serialization.json.JsonPrimitive(params))
+            put(
+                "richMessage",
+                kotlinx.serialization.json.buildJsonObject {
+                    put("text", kotlinx.serialization.json.JsonPrimitive(text))
+                },
+            )
+        }
     }
 
     suspend fun subscribeChannel(
