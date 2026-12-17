@@ -1,5 +1,6 @@
 package com.pebblify.youtube.data.local
 
+import kotlinx.coroutines.flow.first
 import com.pebblify.youtube.data.local.dao.PlaylistDao
 import com.pebblify.youtube.data.local.dao.PlaylistWithCount
 import com.pebblify.youtube.data.local.dao.VideoDao
@@ -349,6 +350,35 @@ class PlaylistRepository
         suspend fun deletePlaylist(playlistId: String) {
             playlistDao.deletePlaylist(playlistId)
         }
+
+        /**
+         * Drops the playlists a broken import created.
+         *
+         * That import matched any word starting `PL`, `VL`, `UU` or `OL`, so titles, video ids and
+         * enum names were stored as playlists. A real id has a fixed length for its prefix, so
+         * anything else is removed. Playlists you made and have not filled yet keep a well-formed
+         * id and are left alone: this is about shape, not emptiness.
+         */
+        suspend fun purgeMalformedIds(): Int {
+            val all = getAllPlaylistsFlow().first()
+            var removed = 0
+            for (playlist in all) {
+                if (isWellFormedPlaylistId(playlist.id)) continue
+                playlistDao.deletePlaylist(playlist.id)
+                removed++
+            }
+            return removed
+        }
+
+        private fun isWellFormedPlaylistId(id: String): Boolean =
+            when {
+                id == WATCH_LATER_ID || id == "WL" || id == "LL" -> true
+                id.startsWith("PL") -> id.length == 34
+                id.startsWith("UU") -> id.length == 24
+                id.startsWith("OL") -> id.length == 42
+                id.startsWith("FL") -> id.length == 34
+                else -> false
+            }
 
         /** Watch Later is `WL`; a playlist the account owns keeps a `PL` id. */
         private fun isAccountPlaylist(playlistId: String): Boolean =
