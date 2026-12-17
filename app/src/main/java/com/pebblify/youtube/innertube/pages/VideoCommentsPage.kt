@@ -268,14 +268,11 @@ private fun JsonObject.toVideoComment(
     // comment rather than a fixed path: the key is stable, its position is not.
     val toolbar =
         model?.get("toolbarSurfaceKey").stringOrNull()?.let { entities[it] }
-    val tokens = (toolbar ?: this).toString()
-    val replyParams =
-        Regex("\"createReplyParams\"\\s*:\\s*\"([^\"]+)\"").find(tokens)?.groupValues?.get(1)
-    val actionParams =
-        Regex("\"commentActionParams\"\\s*:\\s*\\{[^}]*?\"params\"\\s*:\\s*\"([^\"]+)\"")
-            .find(tokens)
-            ?.groupValues
-            ?.get(1)
+    val tokens = toolbar ?: this
+    // Walked, not matched: the key's name can appear inside a string elsewhere in the toolbar, and a
+    // pattern cannot tell the field from a mention of it.
+    val replyParams = tokens.firstStringFor("createReplyParams")
+    val actionParams = tokens.firstActionParams()
     val withTokens = comment?.copy(replyParams = replyParams, actionParams = actionParams)
     return if (this["renderingPriority"].stringOrNull() == PINNED_RENDERING_PRIORITY) {
         withTokens?.copy(isPinned = true)
@@ -339,3 +336,28 @@ private fun JsonElement.continuationItems(): List<JsonElement> =
                     ?: return@flatMap emptyList<JsonElement>()
             command["continuationItems"].arrayOrNull() ?: JsonArray(emptyList())
         }
+
+/** The first value stored under [key] anywhere in the tree. */
+private fun kotlinx.serialization.json.JsonElement.firstStringFor(key: String): String? =
+    when (this) {
+        is kotlinx.serialization.json.JsonObject ->
+            (this[key] as? kotlinx.serialization.json.JsonPrimitive)?.contentOrNull
+                ?: values.firstNotNullOfOrNull { it.firstStringFor(key) }
+
+        is kotlinx.serialization.json.JsonArray -> firstNotNullOfOrNull { it.firstStringFor(key) }
+        else -> null
+    }
+
+/** The `params` inside a `commentActionParams`, wherever that object sits. */
+private fun kotlinx.serialization.json.JsonElement.firstActionParams(): String? =
+    when (this) {
+        is kotlinx.serialization.json.JsonObject -> {
+            val direct =
+                (this["commentActionParams"] as? kotlinx.serialization.json.JsonObject)
+                    ?.get("params") as? kotlinx.serialization.json.JsonPrimitive
+            direct?.contentOrNull ?: values.firstNotNullOfOrNull { it.firstActionParams() }
+        }
+
+        is kotlinx.serialization.json.JsonArray -> firstNotNullOfOrNull { it.firstActionParams() }
+        else -> null
+    }
