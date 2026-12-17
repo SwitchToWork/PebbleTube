@@ -1585,21 +1585,19 @@ class InnerTube {
     ): String? {
         val body =
             runCatching {
-                httpClient
-                    .post("next") {
-                        ytClient(client, setLogin = true)
-                        setBody(
-                            NextBody(
-                                context = client.toContext(locale, visitorData, dataSyncId),
-                                videoId = videoId,
-                                playlistId = null,
-                                playlistSetVideoId = null,
-                                index = null,
-                                params = null,
-                                continuation = null,
-                            ),
-                        )
-                    }.body<String>()
+                // Asked as the account: a guest `next` carries no comment box, so the params that
+                // let a comment be posted are only present on the signed-in response.
+                postAccountAction("next") { context ->
+                    NextBody(
+                        context = context,
+                        videoId = videoId,
+                        playlistId = null,
+                        playlistSetVideoId = null,
+                        index = null,
+                        params = null,
+                        continuation = null,
+                    )
+                }.body<String>()
             }.getOrNull() ?: return null
         return Regex("\"createCommentParams\"\\s*:\\s*\"([^\"]+)\"")
             .find(body)?.groupValues?.get(1)
