@@ -299,15 +299,10 @@ class AccountLibrary
                     .onFailure { Log.w(TAG, "account menu failed: ${it.javaClass.simpleName}: ${it.message}") }
                     .getOrNull()
                     ?: return null
-            val photo =
-                Regex(
-                    "\"accountPhoto\"\\s*:\\s*\\{\\s*\"thumbnails\"\\s*:\\s*\\[(.*?)\\]",
-                    RegexOption.DOT_MATCHES_ALL,
-                ).find(body)?.groupValues?.get(1)
             val url =
-                photo?.let {
-                    Regex("\"url\"\\s*:\\s*\"([^\"]+)\"").findAll(it).lastOrNull()?.groupValues?.get(1)
-                }?.replace("\\/", "/")
+                runCatching { org.json.JSONObject(body) }.getOrNull()
+                    ?.let(::avatarUrlIn)
+                    ?.replace("\\/", "/")
             Log.w(TAG, "account avatar: ${url ?: "none"} (menu ${body.length} chars)")
             return url
         }
@@ -435,4 +430,40 @@ class AccountLibrary
             /** History and likes are two extra requests; half an hour is often enough for them. */
             const val LIBRARY_IMPORT_INTERVAL_MS = 30L * 60L * 1000L
         }
+    }
+
+/** The largest thumbnail of the account photo, found wherever the menu nests it. */
+private fun avatarUrlIn(value: Any?): String? =
+    when (value) {
+        is org.json.JSONObject -> {
+            val thumbs = value.optJSONObject("accountPhoto")?.optJSONArray("thumbnails")
+            val largest =
+                if (thumbs != null && thumbs.length() > 0) {
+                    thumbs.optJSONObject(thumbs.length() - 1)?.optString("url")
+                } else {
+                    null
+                }
+            if (!largest.isNullOrBlank()) {
+                largest
+            } else {
+                var found: String? = null
+                val keys = value.keys()
+                while (keys.hasNext() && found == null) {
+                    found = avatarUrlIn(value.opt(keys.next()))
+                }
+                found
+            }
+        }
+
+        is org.json.JSONArray -> {
+            var found: String? = null
+            var index = 0
+            while (index < value.length() && found == null) {
+                found = avatarUrlIn(value.opt(index))
+                index++
+            }
+            found
+        }
+
+        else -> null
     }
