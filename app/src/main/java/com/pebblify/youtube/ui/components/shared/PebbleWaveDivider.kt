@@ -76,14 +76,21 @@ fun PebbleWaveDivider(
 
 private fun scribblePath(variant: ScribbleVariant, width: Float, middle: Float): Path {
     val path = Path()
+    // Every scribble starts and ends flat, the way a pen enters and leaves a rule, and the mark
+    // sits in the middle of it. Without the tails the shape reads as a border, not a stroke.
+    val tail = width * TailFraction
+    val from = tail
+    val to = width - tail
     path.moveTo(0f, middle)
+    path.lineTo(from, middle)
+
     when (variant) {
         ScribbleVariant.Wave -> {
-            val step = width / 18f
-            var x = 0f
+            val step = (to - from) / 7f
+            var x = from
             var up = true
-            while (x < width) {
-                val next = minOf(x + step, width)
+            while (x < to) {
+                val next = minOf(x + step, to)
                 path.quadraticTo((x + next) / 2f, if (up) middle - WaveAmplitude else middle + WaveAmplitude, next, middle)
                 up = !up
                 x = next
@@ -91,12 +98,12 @@ private fun scribblePath(variant: ScribbleVariant, width: Float, middle: Float):
         }
 
         ScribbleVariant.Zigzag -> {
-            val step = width / 24f
-            var x = 0f
+            val step = (to - from) / 16f
+            var x = from
             var up = true
-            while (x < width) {
-                val next = minOf(x + step, width)
-                path.lineTo((x + next) / 2f, if (up) middle - ZigAmplitude else middle + ZigAmplitude)
+            while (x < to) {
+                val next = minOf(x + step, to)
+                path.lineTo(minOf((x + next) / 2f, to), if (up) middle - ZigAmplitude else middle + ZigAmplitude)
                 path.lineTo(next, middle)
                 up = !up
                 x = next
@@ -104,58 +111,55 @@ private fun scribblePath(variant: ScribbleVariant, width: Float, middle: Float):
         }
 
         ScribbleVariant.Loop -> {
-            val step = width / 12f
-            var x = 0f
-            while (x < width) {
-                val next = minOf(x + step, width)
-                path.quadraticTo((x + next) / 2f, middle - WaveAmplitude, next, middle)
-                x = next
-            }
-            // One loop, the way a pen doubles back, so this variant is not a plain wave.
-            val loopAt = width * 0.42f
-            path.addOval(
-                androidx.compose.ui.geometry.Rect(
-                    left = loopAt,
-                    top = middle - LoopRadius,
-                    right = loopAt + LoopRadius * 2f,
-                    bottom = middle + LoopRadius,
-                ),
+            path.lineTo(to, middle)
+            val loopAt = from + (to - from) * 0.45f
+            path.moveTo(loopAt, middle)
+            path.cubicTo(
+                loopAt + LoopRadius, middle - LoopRadius,
+                loopAt + LoopRadius * 2f, middle - LoopRadius,
+                loopAt + LoopRadius * 2f, middle,
             )
+            path.cubicTo(
+                loopAt + LoopRadius * 2f, middle + LoopRadius,
+                loopAt, middle + LoopRadius,
+                loopAt, middle,
+            )
+            path.moveTo(loopAt + LoopRadius * 2f, middle)
+            path.lineTo(to, middle)
+            path.lineTo(width, middle)
+            return path
         }
 
         ScribbleVariant.Comb -> {
-            val step = width / 60f
-            var x = 0f
+            val step = (to - from) / 40f
+            var x = from
             var up = true
-            while (x < width) {
-                path.quadraticTo(
-                    x + step / 2f,
-                    if (up) middle - CombAmplitude else middle + CombAmplitude,
-                    x + step,
-                    middle,
-                )
+            while (x < to) {
+                path.lineTo(minOf(x + step / 2f, to), if (up) middle - CombAmplitude else middle + CombAmplitude)
                 up = !up
                 x += step
             }
         }
 
         ScribbleVariant.Drift -> {
-            val points = 40
+            val points = 24
             for (i in 1..points) {
-                val x = width * i / points
-                val y = middle + (sin(i * PI / 9.0) * DriftAmplitude).toFloat()
+                val x = from + (to - from) * i / points
+                val y = middle + (sin(i * PI / 5.0) * DriftAmplitude).toFloat()
                 path.lineTo(x, y)
             }
         }
     }
+    path.lineTo(width, middle)
     return path
 }
 
-private val LineHeight = 22.dp
+private val LineHeight = 26.dp
 private val LineGutter = 16.dp
 private val LineThickness = 3.2.dp
 private const val WaveAmplitude = 7f
-private const val CombAmplitude = 8f
-private const val ZigAmplitude = 8f
-private const val DriftAmplitude = 5f
-private const val LoopRadius = 6.5f
+private const val CombAmplitude = 9f
+private const val ZigAmplitude = 9f
+private const val DriftAmplitude = 6f
+private const val TailFraction = 0.09f
+private const val LoopRadius = 9f
