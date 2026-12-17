@@ -1152,18 +1152,14 @@ class InnerTube {
         build: (com.pebblify.youtube.innertube.models.Context) -> Any,
     ) = httpClient.post("https://www.youtube.com/youtubei/v1/$path") {
         expectSuccess = false
+        // One place for the account headers, so a write here and an upload cannot drift apart.
+        applyAccountHeaders()
         val effective =
             if (accountClientVersion != null) {
                 YouTubeClient.WEB.copy(clientVersion = accountClientVersion!!)
             } else {
                 YouTubeClient.WEB
             }
-        ytClient(effective, setLogin = true, apiUrl = YouTubeClient.API_URL_YOUTUBE)
-        accountVisitorData?.let {
-            headers.remove("X-Goog-Visitor-Id")
-            header("X-Goog-Visitor-Id", it)
-        }
-        header("X-Youtube-Bootstrap-Logged-In", "true")
         setBody(
             build(
                 effective.copy(loginSupported = true).toContext(
@@ -1174,7 +1170,6 @@ class InnerTube {
             ),
         )
         parameter("prettyPrint", false)
-        accountApiKey?.let { parameter("key", it) }
     }
 
     private suspend fun postAccountBrowse(
