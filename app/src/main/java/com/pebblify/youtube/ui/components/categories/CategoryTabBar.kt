@@ -1,5 +1,6 @@
 package com.pebblify.youtube.ui.components.categories
 
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -45,15 +46,13 @@ internal fun CategoryTabBar(
             item != null && item.offset >= info.viewportStartOffset && item.offset + item.size <= info.viewportEndOffset
         if (index >= 0 && !fullyVisible) rowState.animateScrollToItem(index)
     }
-    PebbleChipRowCard {
-LazyRow(
-        state = rowState,
-        modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(ChipSpacing, Alignment.CenterHorizontally),
-        contentPadding = PaddingValues(horizontal = RowHorizontalPadding),
-        verticalAlignment = Alignment.CenterVertically,
+    PebbleChipRowCard(fillWidth = false) {
+FlowRow(
+        modifier = modifier.padding(horizontal = RowHorizontalPadding, vertical = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(ChipSpacing),
+        verticalArrangement = Arrangement.spacedBy(ChipSpacing),
     ) {
-        items(CATEGORY_TABS, key = { it.destination.name }) { tab ->
+        CATEGORY_TABS.forEach { tab ->
             PebbleFilterChip(
                 label = stringResource(tab.labelRes),
                 selected = selected == tab.destination,
