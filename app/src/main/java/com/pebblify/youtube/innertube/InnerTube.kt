@@ -1,5 +1,6 @@
 package com.pebblify.youtube.innertube
 
+import kotlinx.serialization.json.contentOrNull
 import android.net.ConnectivityManager
 import android.util.Log
 import com.pebblify.youtube.PebbleApplication

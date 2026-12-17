@@ -1,5 +1,6 @@
 package com.pebblify.youtube.innertube.pages
 
+import kotlinx.serialization.json.contentOrNull
 import com.pebblify.youtube.data.model.Comment
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
