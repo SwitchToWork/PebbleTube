@@ -190,15 +190,17 @@ class AccountLibrary
                     .onFailure { Log.w(TAG, "FElibrary failed: ${it.javaClass.simpleName}") }
                     .getOrDefault("")
             val titles = LinkedHashMap<String, String>()
-            titles.putAll(playlistTitles(body))
-            titles.putAll(playlistTitles(libraryBody))
-            // The first library page is often a single section, so follow one continuation the way
-            // YTXTube does: without it most of the account's playlists never arrive.
-            val token = continuationIn(body) ?: continuationIn(libraryBody)
-            if (token != null) {
-                runCatching { YouTube.accountLibraryContinuation(token) }
-                    .getOrNull()
-                    ?.let { titles.putAll(playlistTitles(it)) }
+            // Each feed follows its own continuation: the first page of either is often a single
+            // section, and the rest of the account's playlists sit behind its own token.
+            for (page in listOf(body, libraryBody)) {
+                if (page.isBlank()) continue
+                titles.putAll(playlistTitles(page))
+                val token = continuationIn(page)
+                if (token != null) {
+                    runCatching { YouTube.accountLibraryContinuation(token) }
+                        .getOrNull()
+                        ?.let { titles.putAll(playlistTitles(it)) }
+                }
             }
             val ids = titles.keys.toList().take(maxPlaylists)
             if (ids.isEmpty()) {
@@ -268,7 +270,8 @@ class AccountLibrary
                     val raw =
                         value.optString("playlistId")
                             .ifBlank { value.optString("contentId") }
-                    if (raw.isNotBlank() && isPlaylistId(raw)) {
+                    val typedPlaylist = value.optString("contentType") == "LOCKUP_CONTENT_TYPE_PLAYLIST"
+                    if (raw.isNotBlank() && (typedPlaylist || isPlaylistId(raw))) {
                         // A playlist without a title here is still a playlist: the id is validated,
                         // and the name is corrected on the next pass. Dropping it lost the list.
                         val id = normalisePlaylistId(raw)
