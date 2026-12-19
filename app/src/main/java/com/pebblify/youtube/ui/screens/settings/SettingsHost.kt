@@ -51,6 +51,7 @@ fun SettingsHost(
     start: SettingsTarget?,
     onExit: () -> Unit,
     onOpenDonations: () -> Unit,
+    onOpenHallOfFame: () -> Unit = {},
     onOpenRecap: () -> Unit,
     onOpenUpdate: () -> Unit,
     onOpenSignIn: () -> Unit = {},
@@ -191,6 +192,7 @@ fun SettingsHost(
                                     onOpenRecap = onOpenRecap,
                                     onOpenSignIn = onOpenSignIn,
                                     onOpenDeviceSignIn = onOpenDeviceSignIn,
+                                    onOpenHallOfFame = onOpenHallOfFame,
                                     options = options,
                                 )
                             }

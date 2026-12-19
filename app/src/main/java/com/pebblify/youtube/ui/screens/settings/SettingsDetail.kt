@@ -55,6 +55,7 @@ internal fun SettingsDetail(
     onNavigate: (SettingsTarget) -> Unit,
     onOpenSignIn: () -> Unit = {},
     onOpenDeviceSignIn: () -> Unit = {},
+    onOpenHallOfFame: () -> Unit = {},
     onOpenRecap: () -> Unit,
     options: SettingsHostOptions = SettingsHostOptions(),
 ) {
@@ -218,7 +219,12 @@ internal fun SettingsDetail(
         }
 
         SettingsDestination.ABOUT -> {
-            AboutScreen(onBack = onBack, highlight = target.highlight, onNavigate = onNavigate)
+            AboutScreen(
+                onBack = onBack,
+                highlight = target.highlight,
+                onNavigate = onNavigate,
+                onOpenHallOfFame = onOpenHallOfFame,
+            )
         }
 
         SettingsDestination.ACCOUNT -> {
