@@ -126,43 +126,6 @@ fun WhatsNewScreen(
                     onJoin = { uriHandler.openUri(TELEGRAM_CHANNEL_URL) },
                 )
             }
-            item(key = "account_highlights") {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    listOf(
-                        "Your account, working both ways" to
-                            "Subscribing, unsubscribing, liking, Watch Later, playlists, comments " +
-                            "and live chat all reach YouTube now — not just this device.",
-                        "Your library arrives" to
-                            "Subscriptions, Watch Later, liked videos, history and your playlists are " +
-                            "imported, and re-read when you open the app or move between screens.",
-                        "Signing in is easy to find" to
-                            "A card on Home offers it, and the button opens Google's own login. The " +
-                            "code sign-in that never worked is gone.",
-                        "The player, tidied" to
-                            "The video keeps all four rounded corners, and the Description and " +
-                            "Comments sheets are rounded at the top like everything else.",
-                    ).forEach { (title, body) ->
-                        Column {
-                            androidx.compose.material3.Text(
-                                text = title,
-                                style = androidx.compose.material3.MaterialTheme.typography.titleSmall,
-                            )
-                            androidx.compose.material3.Text(
-                                text = body,
-                                style = androidx.compose.material3.MaterialTheme.typography.bodyMedium,
-                                color = androidx.compose.material3.MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                    }
-                    Spacer(Modifier.height(4.dp))
-                    PebbleActionButton(
-                        text = "Sign in with YouTube",
-                        onClick = onOpenAccount,
-                        leading = com.pebblify.youtube.ui.pebble.PebblifyIcons.Person,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                }
-            }
             item(key = "whatsnew_hall_of_fame") {
                 Column(
                     modifier =
@@ -191,6 +154,15 @@ fun WhatsNewScreen(
                     )
                 }
             }
+                    Spacer(Modifier.height(4.dp))
+                    PebbleActionButton(
+                        text = "Sign in with YouTube",
+                        onClick = onOpenAccount,
+                        leading = com.pebblify.youtube.ui.pebble.PebblifyIcons.Person,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+
+
             items(entries) { entry ->
                 when (entry) {
                     is WhatsNewEntry.ClassicDesign -> EntryRow(
