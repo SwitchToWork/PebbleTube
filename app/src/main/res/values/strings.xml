@@ -2399,6 +2399,7 @@
     <!-- Donations Screen -->
     <string name="support_donations_title">Support</string>
     <string name="hall_of_fame_title">Hall of Fame</string>
+    <string name="hall_of_fame_refresh_profiles">Refresh profiles</string>
     <string name="hall_of_fame_intro">The people who helped build PebbleTube. Names and pictures are read from their public GitHub and Telegram pages, and kept on this device so they show offline.</string>
     <string name="hall_of_fame_admin_title">Admin access</string>
     <string name="hall_of_fame_row_desc">The people who helped build PebbleTube</string>

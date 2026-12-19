@@ -1,5 +1,6 @@
 package com.pebblify.youtube.ui.screens.settings.about
 
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.foundation.layout.fillMaxSize
 import kotlinx.coroutines.delay
 import androidx.compose.runtime.mutableIntStateOf
@@ -122,9 +123,32 @@ fun HallOfFameScreen(
             }
         }
 
-        hall.members.forEachIndexed { index, member ->
-            item("hof.member.$index") {
-                MemberRow(
+        item("hof.refresh") {
+            Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
+                TextButton(onClick = { hall.refresh(force = true) }) {
+                    Text(stringResource(R.string.hall_of_fame_refresh_profiles))
+                }
+            }
+        }
+
+        item("hof.list") {
+            Column(
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 4.dp)
+                        .clip(RoundedCornerShape(PebbleDim.card))
+                        .background(pebble.card),
+            ) {
+                hall.members.forEachIndexed { index, member ->
+                    if (index > 0) {
+                        HorizontalDivider(
+                            color = MaterialTheme.colorScheme.surfaceVariant,
+                            thickness = 0.5.dp,
+                            modifier = Modifier.padding(start = 68.dp),
+                        )
+                    }
+                    MemberRow(
                     name = hall.label(member),
                     contribution = hall.contribution(member),
                     about = hall.about(member),
@@ -133,9 +157,10 @@ fun HallOfFameScreen(
                     telegram = member.optString("telegram"),
                     admin = hall.admin,
                     onOpen = { person = member },
-                    onEdit = { editing = member },
-                    onRemove = { hall.remove(member) },
-                )
+                        onEdit = { editing = member },
+                        onRemove = { hall.remove(member) },
+                    )
+                }
             }
         }
     }
@@ -199,10 +224,7 @@ private fun MemberRow(
             Modifier
                 .fillMaxWidth()
                 .clickable(onClick = onOpen)
-                .padding(horizontal = 16.dp, vertical = 4.dp)
-                .clip(RoundedCornerShape(PebbleDim.card))
-                .background(pebble.card)
-                .padding(14.dp),
+                .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
