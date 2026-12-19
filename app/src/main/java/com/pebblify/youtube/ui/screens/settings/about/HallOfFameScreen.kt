@@ -1,5 +1,9 @@
 package com.pebblify.youtube.ui.screens.settings.about
 
+import com.pebblify.youtube.ui.pebble.PebblifyIcons
+import androidx.compose.material3.Icon
+import androidx.compose.material.icons.filled.Send
+import androidx.compose.material.icons.Icons
 import androidx.compose.foundation.border
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.text.style.TextAlign
@@ -446,6 +450,8 @@ private fun PersonSheet(
                 }
             }
 
+            HandlesSection(github = github, telegram = telegram, onOpenLink = onOpenLink)
+
             if (about.isNotBlank()) {
                 Text(text = "About", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                 Text(
@@ -588,6 +594,8 @@ private fun PersonFull(
                         .background(MaterialTheme.colorScheme.surfaceVariant)
                         .padding(horizontal = 10.dp, vertical = 3.dp),
             )
+
+            HandlesSection(github = github, telegram = telegram, onOpenLink = onOpenLink)
 
             if (about.isNotBlank()) {
                 Column(
@@ -914,4 +922,98 @@ private fun SolidButton(
                 .clickable(onClick = onClick)
                 .padding(horizontal = 16.dp, vertical = 12.dp),
     )
+}
+
+/**
+ * One way to reach a person: the platform's mark, the handle, and the platform named underneath.
+ *
+ * The whole row is the target, so the chevron is a hint rather than the only place to press.
+ */
+@Composable
+private fun HandleRow(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    handle: String,
+    platform: String,
+    onClick: () -> Unit,
+) {
+    Row(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(PebbleDim.card))
+                .background(MaterialTheme.colorScheme.surfaceVariant)
+                .border(
+                    width = 1.dp,
+                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.14f),
+                    shape = RoundedCornerShape(PebbleDim.card),
+                )
+                .clickable(onClick = onClick)
+                .padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Box(
+            modifier =
+                Modifier
+                    .size(38.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(MaterialTheme.colorScheme.surface),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(imageVector = icon, contentDescription = platform, modifier = Modifier.size(20.dp))
+        }
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = handle,
+                style = MaterialTheme.typography.titleSmall,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = platform,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Text(
+            text = "\u203a",
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+/** The Handles block: a heading and a row per platform the person is reachable on. */
+@Composable
+private fun HandlesSection(
+    github: String,
+    telegram: String,
+    onOpenLink: (String) -> Unit,
+) {
+    val tg = telegram.trim().removePrefix("@")
+    val gh = github.trim().removePrefix("@")
+    if (tg.isBlank() && gh.isBlank()) return
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(
+            text = "Handles",
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold,
+        )
+        if (tg.isNotBlank()) {
+            HandleRow(
+                icon = Icons.Filled.Send,
+                handle = "@$tg",
+                platform = "Telegram",
+                onClick = { onOpenLink("https://t.me/$tg") },
+            )
+        }
+        if (gh.isNotBlank()) {
+            HandleRow(
+                icon = PebblifyIcons.Link,
+                handle = "@$gh",
+                platform = "GitHub",
+                onClick = { onOpenLink("https://github.com/$gh") },
+            )
+        }
+    }
 }
