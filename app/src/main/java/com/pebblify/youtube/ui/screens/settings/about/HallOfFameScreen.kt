@@ -795,7 +795,7 @@ private fun ContributorSpotlight(
                         MemberPhoto(
                             path = member.optString("picLocal").ifBlank { member.optString("ghAvatar") }.ifBlank { member.optString("tgAvatar") },
                             name = label(member),
-                            size = 54.dp,
+                            size = 46.dp,
                         )
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
@@ -863,7 +863,7 @@ private fun ContributorSpotlight(
 
 private const val SpotlightIntervalMs = 5200L
 private const val SpotlightLines = 3
-private val SpotlightHeight = 88.dp
+private val SpotlightHeight = 104.dp
 private val SpotlightSlide =
     tween<IntOffset>(durationMillis = 440, easing = CubicBezierEasing(0.22f, 0.8f, 0.24f, 1f))
 private val SpotlightFade =
