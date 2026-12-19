@@ -154,6 +154,9 @@ fun WhatsNewScreen(
                     )
                 }
             }
+
+            item(key = "whatsnew_sign_in") {
+                Column(modifier = Modifier.fillMaxWidth()) {
                     Spacer(Modifier.height(4.dp))
                     PebbleActionButton(
                         text = "Sign in with YouTube",
@@ -161,7 +164,8 @@ fun WhatsNewScreen(
                         leading = com.pebblify.youtube.ui.pebble.PebblifyIcons.Person,
                         modifier = Modifier.fillMaxWidth(),
                     )
-
+                }
+            }
 
             items(entries) { entry ->
                 when (entry) {
