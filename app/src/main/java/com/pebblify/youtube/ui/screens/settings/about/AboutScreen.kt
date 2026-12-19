@@ -1,5 +1,9 @@
 package com.pebblify.youtube.ui.screens.settings.about
 
+import com.pebblify.youtube.ui.pebble.pebble
+import com.pebblify.youtube.ui.pebble.PebbleDim
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.clickable
 import com.pebblify.youtube.ui.pebble.PebblifyIcons
 
 import android.os.Build
@@ -74,6 +78,7 @@ internal fun AboutScreen(
     onBack: (() -> Unit)?,
     highlight: String?,
     onNavigate: (SettingsTarget) -> Unit,
+    onOpenHallOfFame: () -> Unit = {},
 ) {
     val uriHandler = LocalUriHandler.current
     var dialog by rememberSaveable { mutableStateOf<AboutDialog?>(null) }
@@ -85,6 +90,29 @@ internal fun AboutScreen(
         highlight = highlight,
     ) {
         item("about.header") { AboutHeader() }
+        item("about.hall_of_fame") {
+            Column(
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 4.dp)
+                        .clip(RoundedCornerShape(PebbleDim.card))
+                        .background(pebble.card)
+                        .clickable(onClick = onOpenHallOfFame)
+                        .padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                Text(
+                    text = stringResource(R.string.hall_of_fame_title),
+                    style = MaterialTheme.typography.titleSmall,
+                )
+                Text(
+                    text = stringResource(R.string.hall_of_fame_row_desc),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
         item("about.telegram.channel") {
             Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
                 TelegramChannelCard(handle = TELEGRAM_CHANNEL, onJoin = { open(TELEGRAM_CHANNEL_URL) })

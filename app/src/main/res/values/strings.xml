@@ -2398,6 +2398,10 @@
     </plurals>
     <!-- Donations Screen -->
     <string name="support_donations_title">Support</string>
+    <string name="hall_of_fame_title">Hall of Fame</string>
+    <string name="hall_of_fame_intro">The people who helped build PebbleTube. Names and pictures are read from their public GitHub and Telegram pages, and kept on this device so they show offline.</string>
+    <string name="hall_of_fame_admin_title">Admin access</string>
+    <string name="hall_of_fame_row_desc">The people who helped build PebbleTube</string>
     <string name="support_about_app_title">About PebbleTube</string>
     <string name="support_about_app_desc">A YouTube client for Android, free and open source. No ads, no tracking, and nothing sent anywhere you did not ask for. It plays, searches, downloads and keeps your library, and it is built to be read: the source is public.</string>
     <string name="support_about_dev_title">About the developer</string>

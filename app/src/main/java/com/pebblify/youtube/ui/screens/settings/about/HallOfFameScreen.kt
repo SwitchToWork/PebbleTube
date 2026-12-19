@@ -1,0 +1,261 @@
+package com.pebblify.youtube.ui.screens.settings.about
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import com.pebblify.youtube.R
+import com.pebblify.youtube.ui.components.settings.SettingsPage
+import com.pebblify.youtube.ui.pebble.PebbleDim
+import com.pebblify.youtube.ui.pebble.pebble
+import org.json.JSONObject
+
+/**
+ * The people who helped build PebbleTube.
+ *
+ * The list arrives on a shared topic and is cached, so this page reads instantly and works offline;
+ * a refresh replaces it with whatever the owner last published. Admin is reached from the version
+ * line on About, which is why nothing here is behind a password until that tap counter fires.
+ */
+@Composable
+fun HallOfFameScreen(
+    onNavigateBack: () -> Unit,
+    hall: HallOfFame = rememberHallOfFame(),
+) {
+    val snackbarHostState = remember { SnackbarHostState() }
+    var showSignIn by remember { mutableStateOf(false) }
+    var editing by remember { mutableStateOf<JSONObject?>(null) }
+    var adding by remember { mutableStateOf(false) }
+
+    LaunchedEffect(Unit) {
+        hall.refresh()
+        hall.keepAlive()
+    }
+
+    SettingsPage(
+        title = stringResource(R.string.hall_of_fame_title),
+        onBack = onNavigateBack,
+        snackbarHostState = snackbarHostState,
+    ) {
+        item("hof.intro") {
+            Text(
+                text = stringResource(R.string.hall_of_fame_intro),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+            )
+        }
+
+        if (hall.admin) {
+            item("hof.admin") {
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    TextButton(onClick = { adding = true }) { Text("Add") }
+                    TextButton(onClick = { hall.refresh(force = true) }) { Text("Refresh all") }
+                    TextButton(onClick = { hall.publish() }) { Text("Publish") }
+                    TextButton(onClick = { hall.signOut() }) { Text("Sign out") }
+                }
+            }
+        }
+
+        if (hall.upload != null) {
+            item("hof.upload") {
+                Text(
+                    text = hall.upload.orEmpty(),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+                )
+            }
+        }
+
+        items(hall.members.size) { index ->
+            val member = hall.members[index]
+            MemberRow(
+                name = hall.label(member),
+                contribution = hall.contribution(member),
+                about = hall.about(member),
+                picture = member.optString("picLocal"),
+                admin = hall.admin,
+                onEdit = { editing = member },
+                onRemove = { hall.remove(member) },
+            )
+        }
+    }
+
+    if (showSignIn) {
+        SignInDialog(
+            onDismiss = { showSignIn = false },
+            onSignIn = { user, pass ->
+                if (hall.signIn(user, pass)) showSignIn = false
+            },
+        )
+    }
+
+    if (adding || editing != null) {
+        MemberDialog(
+            existing = editing,
+            onDismiss = { adding = false; editing = null },
+            onSave = { member ->
+                hall.upsert(editing, member)
+                adding = false
+                editing = null
+            },
+        )
+    }
+}
+
+@Composable
+private fun rememberHallOfFame(): HallOfFame {
+    val context = LocalContext.current
+    return remember { HallOfFame(context.applicationContext) }
+}
+
+@Composable
+private fun MemberRow(
+    name: String,
+    contribution: String,
+    about: String,
+    picture: String,
+    admin: Boolean,
+    onEdit: () -> Unit,
+    onRemove: () -> Unit,
+) {
+    Column(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 4.dp)
+                .clip(RoundedCornerShape(PebbleDim.card))
+                .background(pebble.card)
+                .padding(14.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            // The picture is a file this app downloaded, so it needs no network to show.
+            Box(
+                modifier = Modifier.size(44.dp).clip(CircleShape).background(MaterialTheme.colorScheme.surfaceVariant),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    text = name.trimStart('@').take(1).uppercase(),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                )
+            }
+            Column(modifier = Modifier.weight(1f)) {
+                Text(text = name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                if (contribution.isNotBlank()) {
+                    Text(
+                        text = contribution,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+        }
+        if (about.isNotBlank()) {
+            Text(
+                text = about,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        if (admin) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                TextButton(onClick = onEdit) { Text("Edit") }
+                TextButton(onClick = onRemove) { Text("Remove") }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SignInDialog(
+    onDismiss: () -> Unit,
+    onSignIn: (String, String) -> Unit,
+) {
+    var user by remember { mutableStateOf("") }
+    var pass by remember { mutableStateOf("") }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.hall_of_fame_admin_title)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedTextField(value = user, onValueChange = { user = it }, label = { Text("Name") })
+                OutlinedTextField(value = pass, onValueChange = { pass = it }, label = { Text("Password") })
+            }
+        },
+        confirmButton = { TextButton(onClick = { onSignIn(user, pass) }) { Text("Sign in") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+    )
+}
+
+@Composable
+private fun MemberDialog(
+    existing: JSONObject?,
+    onDismiss: () -> Unit,
+    onSave: (JSONObject) -> Unit,
+) {
+    var github by remember { mutableStateOf(existing?.optString("login").orEmpty()) }
+    var telegram by remember { mutableStateOf(existing?.optString("telegram").orEmpty()) }
+    var name by remember { mutableStateOf(existing?.optString("name").orEmpty()) }
+    var helped by remember { mutableStateOf(existing?.optString("helped").orEmpty()) }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(if (existing == null) "Add a person" else "Edit") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedTextField(value = github, onValueChange = { github = it }, label = { Text("GitHub username") })
+                OutlinedTextField(value = telegram, onValueChange = { telegram = it }, label = { Text("Telegram username") })
+                OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text("Name (optional)") })
+                OutlinedTextField(value = helped, onValueChange = { helped = it }, label = { Text("What they contributed") })
+            }
+        },
+        confirmButton = {
+            TextButton(
+                onClick = {
+                    // Start from the existing row so fetched pictures and bios are kept.
+                    val member = existing?.let { JSONObject(it.toString()) } ?: JSONObject()
+                    member.put("login", github.trim())
+                    member.put("telegram", telegram.trim())
+                    member.put("name", name.trim())
+                    member.put("helped", helped.trim())
+                    onSave(member)
+                },
+            ) { Text("Save") }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+    )
+}

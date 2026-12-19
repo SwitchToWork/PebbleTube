@@ -370,6 +370,7 @@ fun NavGraphBuilder.flowAppGraph(
             start = SettingsTarget.decode(backStackEntry.arguments?.getString("target")),
             onExit = { navController.popBackStack() },
             onOpenDonations = { navController.navigate("donations") },
+            onOpenHallOfFame = { navController.navigate("hall_of_fame") },
             onOpenRecap = { navController.navigate(RecapRoutes.stats()) },
             onOpenUpdate = { navController.navigate(UPDATE_ROUTE) },
         )
@@ -419,6 +420,12 @@ fun NavGraphBuilder.flowAppGraph(
 
     page("donations") {
         com.pebblify.youtube.ui.screens.settings.about.DonationsScreen(
+            onNavigateBack = { navController.popBackStack() },
+        )
+    }
+
+    page("hall_of_fame") {
+        com.pebblify.youtube.ui.screens.settings.about.HallOfFameScreen(
             onNavigateBack = { navController.popBackStack() },
         )
     }
