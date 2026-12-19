@@ -138,6 +138,11 @@ fun NavGraphBuilder.flowAppGraph(
                 navController.popBackStack()
                 navController.navigate(YOUTUBE_LOGIN_ROUTE) { launchSingleTop = true }
             },
+            // The Hall of Fame is a page, so this page opens it rather than switching it on.
+            onOpenHallOfFame = {
+                navController.popBackStack()
+                navController.navigate("hall_of_fame") { launchSingleTop = true }
+            },
         )
     }
 

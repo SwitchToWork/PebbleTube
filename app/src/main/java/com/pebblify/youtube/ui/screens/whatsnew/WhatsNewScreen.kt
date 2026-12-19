@@ -60,6 +60,7 @@ const val WHATS_NEW_ROUTE = "whats_new"
 fun WhatsNewScreen(
     onDone: () -> Unit,
     onOpenAccount: () -> Unit = {},
+    onOpenHallOfFame: () -> Unit = {},
     viewModel: WhatsNewViewModel = hiltViewModel(),
 ) {
     val pal = pebble
@@ -162,6 +163,34 @@ fun WhatsNewScreen(
                     )
                 }
             }
+            item(key = "whatsnew_hall_of_fame") {
+                Column(
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(PebbleDim.card))
+                            .background(pal.card)
+                            .padding(horizontal = 18.dp, vertical = 16.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    Text(
+                        text = stringResource(R.string.whats_new_hall_of_fame_title),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = pal.ink,
+                    )
+                    Text(
+                        text = stringResource(R.string.whats_new_hall_of_fame_body),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = pal.muted,
+                    )
+                    PebbleActionButton(
+                        text = stringResource(R.string.whats_new_hall_of_fame_open),
+                        onClick = onOpenHallOfFame,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+            }
             items(entries) { entry ->
                 when (entry) {
                     is WhatsNewEntry.ClassicDesign -> EntryRow(
@@ -183,13 +212,6 @@ fun WhatsNewScreen(
                         body = stringResource(R.string.whats_new_artwork_body),
                         checked = entry.enabled,
                         onCheckedChange = viewModel::setArtworkTheme,
-                    )
-
-                    is WhatsNewEntry.HallOfFame -> EntryRow(
-                        title = stringResource(R.string.whats_new_hall_of_fame_title),
-                        body = stringResource(R.string.whats_new_hall_of_fame_body),
-                        checked = entry.enabled,
-                        onCheckedChange = viewModel::setHallOfFame,
                     )
                 }
             }
