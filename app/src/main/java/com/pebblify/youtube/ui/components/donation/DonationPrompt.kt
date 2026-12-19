@@ -2,6 +2,7 @@
 
 package com.pebblify.youtube.ui.components.donation
 
+import com.pebblify.youtube.ui.screens.settings.about.TELEGRAM_CHANNEL_URL
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -56,8 +57,7 @@ fun DonationPromptHost(
     if (!visible) return
 
     var dontAskAgain by rememberSaveable { mutableStateOf(false) }
-    val platforms = listOf(stringResource(R.string.donation_method_open_collective), stringResource(R.string.donation_method_patreon))
-    val methods = (platforms + DonationWallets.map { stringResource(it.name) }).joinToString(METHOD_SEPARATOR)
+    val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
     PebbleAlertDialog(
         onDismissRequest = { viewModel.dismiss(dontAskAgain) },
         icon = { Heart() },
@@ -65,7 +65,6 @@ fun DonationPromptHost(
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(BodySpacing)) {
                 Text(stringResource(R.string.donation_prompt_message))
-                Text(methods, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Row(
                     modifier =
                         Modifier
@@ -82,7 +81,7 @@ fun DonationPromptHost(
             TextButton(
                 onClick = {
                     viewModel.dismiss(dontAskAgain)
-                    onNavigateToDonations()
+                    runCatching { uriHandler.openUri(TELEGRAM_CHANNEL_URL) }
                 },
             ) { Text(stringResource(R.string.donation_prompt_support)) }
         },

@@ -2397,7 +2397,7 @@
         <item quantity="other">%1$d threads</item>
     </plurals>
     <!-- Donations Screen -->
-    <string name="support_donations_title">Support &amp; Donations</string>
+    <string name="support_donations_title">Support</string>
     <string name="support_pebble_dev_title">Support PebbleTube Development</string>
     <string name="support_pebble_dev_desc">If PebbleTube is useful to you, you can support it on Open Collective, Patreon or with crypto below. Thank you!</string>
     <string name="support_pebble_open_collective">Support PebbleTube on Open Collective</string>
@@ -2406,12 +2406,12 @@
     <string name="address_copied_toast">Address copied to clipboard</string>
     <string name="donation_address_clip_label">Donation Address</string>
     <!-- One-time support prompt -->
-    <string name="donation_prompt_title">Enjoying PebbleTube?</string>
-    <string name="donation_prompt_message">PebbleTube is free, open source and ad-free. If it earned a spot on your phone, a little support keeps it going.</string>
+    <string name="donation_prompt_title">Join the channel</string>
+    <string name="donation_prompt_message">PebbleTube is free, open source and ad-free. Join the channel for new releases, fixes and help when something goes wrong.</string>
     <string name="donation_method_open_collective" translatable="false">Open Collective</string>
     <string name="donation_method_patreon" translatable="false">Patreon</string>
     <string name="donation_prompt_methods">Open Collective · Patreon · Bitcoin · Ethereum · Solana · USDT · Monero</string>
-    <string name="donation_prompt_support">Support development</string>
+    <string name="donation_prompt_support">Join channel</string>
     <string name="donation_prompt_later">Maybe later</string>
     <string name="donation_prompt_never">Don\'t show again</string>
     <!-- About Screen -->
