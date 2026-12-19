@@ -129,6 +129,8 @@ fun HallOfFameScreen(
                     contribution = hall.contribution(member),
                     about = hall.about(member),
                     picture = member.optString("picLocal").ifBlank { member.optString("ghAvatar") }.ifBlank { member.optString("tgAvatar") },
+                    github = member.optString("login"),
+                    telegram = member.optString("telegram"),
                     admin = hall.admin,
                     onOpen = { person = member },
                     onEdit = { editing = member },
@@ -185,6 +187,8 @@ private fun MemberRow(
     contribution: String,
     about: String,
     picture: String,
+    github: String,
+    telegram: String,
     admin: Boolean,
     onOpen: () -> Unit,
     onEdit: () -> Unit,
@@ -205,13 +209,14 @@ private fun MemberRow(
             MemberPhoto(path = picture, name = name, size = 44.dp)
             Column(modifier = Modifier.weight(1f)) {
                 Text(text = name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                if (contribution.isNotBlank()) {
-                    Text(
-                        text = contribution,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
+                val handleLine = handleLine(github = member.optString("login"), telegram = member.optString("telegram"))
+                Text(
+                    text = handleLine.ifBlank { contribution },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         }
         if (about.isNotBlank()) {
@@ -495,9 +500,15 @@ private fun ContributorSpotlight(
                                 overflow = TextOverflow.Ellipsis,
                             )
                             Text(
-                                text = "Contributor",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                text = "CONTRIBUTOR",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold,
+                                modifier =
+                                    Modifier
+                                        .padding(top = 3.dp)
+                                        .clip(CircleShape)
+                                        .background(pebble.card)
+                                        .padding(horizontal = 8.dp, vertical = 2.dp),
                             )
                         }
                     }
@@ -552,3 +563,15 @@ private const val SpotlightIntervalMs = 5200L
 private const val SpotlightLines = 3
 private val SpotlightHeight = 132.dp
 private val SpotlightSpec = tween<Float>(durationMillis = 440, easing = CubicBezierEasing(0.22f, 0.8f, 0.24f, 1f))
+
+/** "@name on Telegram", "@name on GitHub", or both, in the order the row shows them. */
+private fun handleLine(github: String, telegram: String): String {
+    val tg = telegram.trim().removePrefix("@")
+    val gh = github.trim().removePrefix("@")
+    return when {
+        tg.isNotBlank() && gh.isNotBlank() -> "@$tg on Telegram, @$gh on GitHub"
+        tg.isNotBlank() -> "@$tg on Telegram"
+        gh.isNotBlank() -> "@$gh on GitHub"
+        else -> ""
+    }
+}
