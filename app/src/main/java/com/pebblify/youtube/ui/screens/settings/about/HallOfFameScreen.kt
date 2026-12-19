@@ -331,7 +331,12 @@ private fun MemberPhoto(
     }
 }
 
-/** One person, full screen, for anyone who taps their row. */
+/**
+ * One person, for anyone who taps their row.
+ *
+ * The same parts the recording shows: the picture, the name, where they can be reached, their about,
+ * the thank-you banner, and what they contributed as whole bullet lines.
+ */
 @Composable
 private fun PersonSheet(
     name: String,
@@ -350,228 +355,101 @@ private fun PersonSheet(
                     .fillMaxSize()
                     .background(MaterialTheme.colorScheme.background)
                     .padding(20.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(14.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            MemberPhoto(path = picture, name = name, size = 96.dp)
-            Text(text = name, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-            if (contribution.isNotBlank()) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    text = contribution,
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.primary,
+                    text = "Hall of Fame",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.weight(1f),
                 )
+                TextButton(onClick = onDismiss) { Text("\u2715") }
             }
+
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                MemberPhoto(path = picture, name = name, size = 92.dp)
+                Text(text = name, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+                val reach = handleLine(github = github, telegram = telegram)
+                if (reach.isNotBlank()) {
+                    Text(
+                        text = reach,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+
             if (about.isNotBlank()) {
+                Text(text = "About", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
                 Text(
                     text = about,
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(PebbleDim.card))
+                            .background(pebble.card)
+                            .padding(14.dp),
                 )
             }
-            if (github.isNotBlank()) {
-                TextButton(onClick = { onOpenLink("https://github.com/" + github.trim().removePrefix("@")) }) {
-                    Text("github.com/" + github.trim().removePrefix("@"))
+
+            // The banner is the same sentence the spotlight carries.
+            Row(
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(PebbleDim.card))
+                        .background(MaterialTheme.colorScheme.surfaceVariant)
+                        .padding(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Text(text = "\u2665", color = MaterialTheme.colorScheme.primary)
+                Text(
+                    text = "Thank you for your contribution and your support.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+
+            val lines =
+                contribution.lines()
+                    .map { it.trim().trimStart('-', '\u2022', '*', '\u00b7').trim() }
+                    .filter { it.isNotEmpty() }
+            if (lines.isNotEmpty()) {
+                Column(
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(PebbleDim.card))
+                            .background(pebble.card)
+                            .padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    lines.forEach { line ->
+                        Text(text = "\u2022 $line", style = MaterialTheme.typography.bodyMedium)
+                    }
                 }
             }
-            if (telegram.isNotBlank()) {
-                TextButton(onClick = { onOpenLink("https://t.me/" + telegram.trim().removePrefix("@")) }) {
-                    Text("t.me/" + telegram.trim().removePrefix("@"))
+
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (telegram.isNotBlank()) {
+                    TextButton(onClick = { onOpenLink("https://t.me/" + telegram.trim().removePrefix("@")) }) {
+                        Text("Telegram")
+                    }
+                }
+                if (github.isNotBlank()) {
+                    TextButton(onClick = { onOpenLink("https://github.com/" + github.trim().removePrefix("@")) }) {
+                        Text("GitHub")
+                    }
                 }
             }
             TextButton(onClick = onDismiss) { Text("Close") }
         }
-    }
-}
-
-/**
- * One contributor at a time, moving on by itself.
- *
- * The card is a fixed height so a long contribution never pushes the page around, and only the inner
- * card moves: the arriving one comes in from the side the motion comes from while the leaving one
- * goes out the other way and fades. 5.2 seconds a slide, the same pace as the browser app, and it
- * stops when there are fewer than two people or the system asks for reduced motion.
- */
-@Composable
-private fun ContributorSpotlight(
-    members: List<JSONObject>,
-    label: (JSONObject) -> String,
-    contribution: (JSONObject) -> String,
-    about: (JSONObject) -> String,
-    onOpen: (JSONObject) -> Unit,
-) {
-    // Shuffled once, so the order is not always the same list order.
-    val order = remember(members.size) { members.indices.shuffled() }
-    var index by remember(members.size) { mutableIntStateOf(0) }
-    var step by remember(members.size) { mutableIntStateOf(1) }
-    // Android's own "remove animations" switch: when animations are off, the spotlight holds still.
-    val context = LocalContext.current
-    val reduced =
-        remember(context) {
-            runCatching {
-                android.provider.Settings.Global.getFloat(
-                    context.contentResolver,
-                    android.provider.Settings.Global.ANIMATOR_DURATION_SCALE,
-                    1f,
-                ) == 0f
-            }.getOrDefault(false)
-        }
-
-    if (order.isEmpty()) return
-    val current = members.getOrNull(order[index % order.size]) ?: return
-
-    // A manual step restarts the clock, so a tap is never followed a moment later by an automatic one.
-    LaunchedEffect(index, order.size, reduced) {
-        if (reduced || order.size < 2) return@LaunchedEffect
-        delay(SpotlightIntervalMs)
-        step = 1
-        index = (index + 1) % order.size
-    }
-
-    Column(
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 4.dp)
-                .clip(RoundedCornerShape(PebbleDim.card))
-                .background(pebble.card)
-                .padding(14.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
-    ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                text = "Contributor spotlight",
-                style = MaterialTheme.typography.labelSmall,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.weight(1f),
-            )
-            TextButton(onClick = { step = -1; index = (index - 1 + order.size) % order.size }) { Text("‹") }
-            TextButton(onClick = { step = 1; index = (index + 1) % order.size }) { Text("›") }
-        }
-
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(text = "\u2665", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelMedium)
-            Text(
-                text = "Thank you for your contribution and your support.",
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-
-        // Fixed height: the slide happens inside this box, so the page below never jumps.
-        Box(modifier = Modifier.fillMaxWidth().height(SpotlightHeight)) {
-            AnimatedContent(
-                targetState = current,
-                transitionSpec = {
-                    val forward = step >= 0
-                    val incoming = slideInHorizontally(SpotlightSpec) { width -> if (forward) width else -width } +
-                        fadeIn(SpotlightSpec)
-                    val outgoing = slideOutHorizontally(SpotlightSpec) { width -> if (forward) -width else width } +
-                        fadeOut(SpotlightSpec)
-                    incoming togetherWith outgoing
-                },
-                label = "spotlight",
-            ) { member ->
-                Column(
-                    modifier =
-                        Modifier
-                            .fillMaxSize()
-                            .clip(RoundedCornerShape(PebbleDim.card))
-                            .background(MaterialTheme.colorScheme.surfaceVariant)
-                            .clickable { onOpen(member) }
-                            .padding(12.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        MemberPhoto(
-                            path = member.optString("picLocal").ifBlank { member.optString("ghAvatar") }.ifBlank { member.optString("tgAvatar") },
-                            name = label(member),
-                            size = 54.dp,
-                        )
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = label(member),
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                            Text(
-                                text = "CONTRIBUTOR",
-                                style = MaterialTheme.typography.labelSmall,
-                                fontWeight = FontWeight.Bold,
-                                modifier =
-                                    Modifier
-                                        .padding(top = 3.dp)
-                                        .clip(CircleShape)
-                                        .background(pebble.card)
-                                        .padding(horizontal = 8.dp, vertical = 2.dp),
-                            )
-                        }
-                    }
-                    // Whole lines only: a contribution is never cut in half.
-                    val lines = contribution(member).lines().map { it.trim().trimStart('-', '•', '*', '·').trim() }.filter { it.isNotEmpty() }
-                    if (lines.isNotEmpty()) {
-                        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                            lines.take(SpotlightLines).forEach { line ->
-                                Text(
-                                    text = "• $line",
-                                    style = MaterialTheme.typography.bodySmall,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                            }
-                        }
-                    } else if (about(member).isNotBlank()) {
-                        Text(
-                            text = about(member),
-                            style = MaterialTheme.typography.bodySmall,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                }
-            }
-        }
-
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.Center,
-        ) {
-            order.indices.forEach { dot ->
-                val active = dot == index % order.size
-                Box(
-                    modifier =
-                        Modifier
-                            .padding(horizontal = 2.5.dp)
-                            .height(6.dp)
-                            .width(if (active) 18.dp else 6.dp)
-                            .clip(CircleShape)
-                            .background(
-                                if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant,
-                            ),
-                )
-            }
-        }
-    }
-}
-
-private const val SpotlightIntervalMs = 5200L
-private const val SpotlightLines = 3
-private val SpotlightHeight = 132.dp
-private val SpotlightSpec = tween<Float>(durationMillis = 440, easing = CubicBezierEasing(0.22f, 0.8f, 0.24f, 1f))
-
-/** "@name on Telegram", "@name on GitHub", or both, in the order the row shows them. */
-private fun handleLine(github: String, telegram: String): String {
-    val tg = telegram.trim().removePrefix("@")
-    val gh = github.trim().removePrefix("@")
-    return when {
-        tg.isNotBlank() && gh.isNotBlank() -> "@$tg on Telegram, @$gh on GitHub"
-        tg.isNotBlank() -> "@$tg on Telegram"
-        gh.isNotBlank() -> "@$gh on GitHub"
-        else -> ""
     }
 }
