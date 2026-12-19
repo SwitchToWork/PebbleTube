@@ -1,5 +1,6 @@
 package com.pebblify.youtube.ui.components.layout.topbar
 
+import androidx.compose.foundation.layout.Box
 import com.pebblify.youtube.ui.pebble.pebble
 import com.pebblify.youtube.ui.pebble.PebblifyIcons
 
@@ -68,7 +69,11 @@ fun PebbleTubeTopBar(
     PebbleTubeTopBar(
         modifier = modifier,
         title = {
-            PebbleTopBarTitle(title = title, subtitle = subtitle)
+            // The arrow sat against the first letter. A little air separates the two without
+            // putting a disc behind the arrow, which reads as a button among buttons.
+            Box(modifier = Modifier.padding(start = 6.dp)) {
+                PebbleTopBarTitle(title = title, subtitle = subtitle)
+            }
         },
         onBack = onBack,
         leading = leading,

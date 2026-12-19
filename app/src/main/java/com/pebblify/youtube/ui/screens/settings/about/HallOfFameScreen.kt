@@ -1,5 +1,6 @@
 package com.pebblify.youtube.ui.screens.settings.about
 
+import androidx.compose.foundation.border
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.verticalScroll
@@ -884,6 +885,11 @@ private fun PillButton(
             modifier
                 .clip(RoundedCornerShape(PebbleDim.card))
                 .background(MaterialTheme.colorScheme.surfaceVariant)
+                .border(
+                    width = 1.dp,
+                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.14f),
+                    shape = RoundedCornerShape(PebbleDim.card),
+                )
                 .clickable(onClick = onClick)
                 .padding(horizontal = 16.dp, vertical = 12.dp),
     )
