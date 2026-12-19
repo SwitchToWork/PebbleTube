@@ -101,6 +101,7 @@ internal object DestinationIndex {
             SettingsDestination.SECURITY -> R.string.settings_security_summary
             SettingsDestination.WIDGETS -> R.string.settings_widgets_summary
             SettingsDestination.ABOUT -> R.string.settings_about_summary
+            SettingsDestination.HALL_OF_FAME -> R.string.hall_of_fame_row_desc
             SettingsDestination.DIAGNOSTICS -> R.string.settings_item_diagnostics_subtitle
             SettingsDestination.REMOTE_GUIDE -> R.string.tv_remote_guide_subtitle
             SettingsDestination.ACCOUNT -> R.string.account_sign_in_summary
