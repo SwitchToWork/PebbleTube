@@ -1,5 +1,6 @@
 package com.pebblify.youtube.ui.screens.settings.about
 
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.rememberScrollState
@@ -727,10 +728,11 @@ private fun ContributorSpotlight(
                 targetState = current,
                 transitionSpec = {
                     val forward = step >= 0
-                    val incoming = slideInHorizontally(SpotlightSpec) { width -> if (forward) width else -width } +
-                        fadeIn(SpotlightSpec)
-                    val outgoing = slideOutHorizontally(SpotlightSpec) { width -> if (forward) -width else width } +
-                        fadeOut(SpotlightSpec)
+                    // A slide is measured in pixels and a fade in alpha, so they take different specs.
+                    val incoming = slideInHorizontally(SpotlightSlide) { width -> if (forward) width else -width } +
+                        fadeIn(SpotlightFade)
+                    val outgoing = slideOutHorizontally(SpotlightSlide) { width -> if (forward) -width else width } +
+                        fadeOut(SpotlightFade)
                     incoming togetherWith outgoing
                 },
                 label = "spotlight",
@@ -818,4 +820,7 @@ private fun ContributorSpotlight(
 private const val SpotlightIntervalMs = 5200L
 private const val SpotlightLines = 3
 private val SpotlightHeight = 132.dp
-private val SpotlightSpec = tween<Float>(durationMillis = 440, easing = CubicBezierEasing(0.22f, 0.8f, 0.24f, 1f))
+private val SpotlightSlide =
+    tween<IntOffset>(durationMillis = 440, easing = CubicBezierEasing(0.22f, 0.8f, 0.24f, 1f))
+private val SpotlightFade =
+    tween<Float>(durationMillis = 440, easing = CubicBezierEasing(0.22f, 0.8f, 0.24f, 1f))
