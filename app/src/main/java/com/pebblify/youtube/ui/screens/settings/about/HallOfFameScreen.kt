@@ -861,7 +861,7 @@ private fun ContributorSpotlight(
 
 private const val SpotlightIntervalMs = 5200L
 private const val SpotlightLines = 3
-private val SpotlightHeight = 104.dp
+private val SpotlightHeight = 74.dp
 private val SpotlightSlide =
     tween<IntOffset>(durationMillis = 440, easing = CubicBezierEasing(0.22f, 0.8f, 0.24f, 1f))
 private val SpotlightFade =
