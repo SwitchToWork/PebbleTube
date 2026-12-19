@@ -1,5 +1,8 @@
 package com.pebblify.youtube.ui.screens.settings.about
 
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.foundation.layout.fillMaxSize
 import kotlinx.coroutines.delay
@@ -75,6 +78,7 @@ fun HallOfFameScreen(
     var editing by remember { mutableStateOf<JSONObject?>(null) }
     var adding by remember { mutableStateOf(false) }
     var person by remember { mutableStateOf<JSONObject?>(null) }
+    var fullPerson by remember { mutableStateOf<JSONObject?>(null) }
 
     LaunchedEffect(Unit) {
         hall.refresh()
@@ -165,6 +169,19 @@ fun HallOfFameScreen(
         }
     }
 
+    fullPerson?.let { opened ->
+        PersonFull(
+            name = hall.label(opened),
+            contribution = hall.contribution(opened),
+            about = hall.about(opened),
+            picture = opened.optString("picLocal").ifBlank { opened.optString("ghAvatar") }.ifBlank { opened.optString("tgAvatar") },
+            github = opened.optString("login"),
+            telegram = opened.optString("telegram"),
+            onOpenLink = { url -> runCatching { uriHandler.openUri(url) } },
+            onBack = { fullPerson = null },
+        )
+    }
+
     person?.let { opened ->
         PersonSheet(
             name = hall.label(opened),
@@ -174,6 +191,10 @@ fun HallOfFameScreen(
             github = opened.optString("login"),
             telegram = opened.optString("telegram"),
             onOpenLink = { url -> runCatching { uriHandler.openUri(url) } },
+            onFullDetails = {
+                fullPerson = opened
+                person = null
+            },
             onDismiss = { person = null },
         )
     }
@@ -368,14 +389,17 @@ private fun PersonSheet(
     github: String,
     telegram: String,
     onOpenLink: (String) -> Unit,
+    onFullDetails: () -> Unit,
     onDismiss: () -> Unit,
 ) {
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Column(
             modifier =
                 Modifier
-                    .fillMaxSize()
-                    .background(MaterialTheme.colorScheme.background)
+                    .fillMaxWidth()
+                    .align(Alignment.BottomCenter)
+                    .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
+                    .background(MaterialTheme.colorScheme.surface)
                     .padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
@@ -459,6 +483,145 @@ private fun PersonSheet(
                 }
             }
 
+            // Two by two, the way the panel pairs them.
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                if (telegram.isNotBlank()) {
+                    TextButton(
+                        onClick = { onOpenLink("https://t.me/" + telegram.trim().removePrefix("@")) },
+                        modifier = Modifier.weight(1f),
+                    ) { Text("Telegram") }
+                }
+                TextButton(onClick = onFullDetails, modifier = Modifier.weight(1f)) { Text("Full details") }
+            }
+            TextButton(
+                onClick = onDismiss,
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(PebbleDim.card))
+                        .background(MaterialTheme.colorScheme.primary),
+            ) {
+                Text(text = "Close", color = MaterialTheme.colorScheme.onPrimary)
+            }
+        }
+    }
+}
+
+/**
+ * The full page: the same person, with room to breathe.
+ *
+ * The panel is a glance; this is where the whole contribution fits — a large picture, the name, where
+ * they can be reached, their about, the thank-you, and every line they are credited with.
+ */
+@Composable
+private fun PersonFull(
+    name: String,
+    contribution: String,
+    about: String,
+    picture: String,
+    github: String,
+    telegram: String,
+    onOpenLink: (String) -> Unit,
+    onBack: () -> Unit,
+) {
+    Dialog(onDismissRequest = onBack, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        Column(
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .background(MaterialTheme.colorScheme.background)
+                    .verticalScroll(rememberScrollState())
+                    .padding(24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                TextButton(onClick = onBack) { Text("\u2039 Back") }
+                Text(
+                    text = "Hall of Fame",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.weight(1f),
+                )
+            }
+
+            MemberPhoto(path = picture, name = name, size = 120.dp)
+            Text(
+                text = name,
+                style = MaterialTheme.typography.headlineMedium,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center,
+            )
+            val reach = handleLine(github = github, telegram = telegram)
+            if (reach.isNotBlank()) {
+                Text(
+                    text = reach,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
+            Text(
+                text = "CONTRIBUTOR",
+                style = MaterialTheme.typography.labelSmall,
+                fontWeight = FontWeight.Bold,
+                modifier =
+                    Modifier
+                        .clip(CircleShape)
+                        .background(pebble.card)
+                        .padding(horizontal = 10.dp, vertical = 3.dp),
+            )
+
+            if (about.isNotBlank()) {
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    Text(text = "About", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text(
+                        text = about,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+
+            Row(
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(PebbleDim.card))
+                        .background(MaterialTheme.colorScheme.surfaceVariant)
+                        .padding(14.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Text(text = "\u2665", color = MaterialTheme.colorScheme.primary)
+                Text(
+                    text = "Thank you for your contribution and your support.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+
+            val lines =
+                contribution.lines()
+                    .map { it.trim().trimStart('-', '\u2022', '*', '\u00b7').trim() }
+                    .filter { it.isNotEmpty() }
+            if (lines.isNotEmpty()) {
+                Column(
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(PebbleDim.card))
+                            .background(pebble.card)
+                            .padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    lines.forEach { line ->
+                        Text(text = "\u2022 $line", style = MaterialTheme.typography.bodyLarge)
+                    }
+                }
+            }
+
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (telegram.isNotBlank()) {
                     TextButton(onClick = { onOpenLink("https://t.me/" + telegram.trim().removePrefix("@")) }) {
@@ -471,7 +634,6 @@ private fun PersonSheet(
                     }
                 }
             }
-            TextButton(onClick = onDismiss) { Text("Close") }
         }
     }
 }
