@@ -109,10 +109,15 @@ fun HallOfFameScreen(
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    TextButton(onClick = { adding = true }) { Text("Add") }
-                    TextButton(onClick = { hall.refresh(force = true) }) { Text("Refresh all") }
-                    TextButton(onClick = { hall.publish() }) { Text("Publish") }
-                    TextButton(onClick = { hall.signOut() }) { Text("Sign out") }
+                    SolidButton(text = "Add a person", modifier = Modifier.weight(1f), onClick = { adding = true })
+                    PillButton(text = "Publish", modifier = Modifier.weight(1f), onClick = { hall.publish() })
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 2.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    PillButton(text = "Refresh all", modifier = Modifier.weight(1f), onClick = { hall.refresh(force = true) })
+                    PillButton(text = "Sign out", modifier = Modifier.weight(1f), onClick = { hall.signOut() })
                 }
             }
         }
@@ -142,9 +147,10 @@ fun HallOfFameScreen(
 
         item("hof.refresh") {
             Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
-                TextButton(onClick = { hall.refresh(force = true) }) {
-                    Text(stringResource(R.string.hall_of_fame_refresh_profiles))
-                }
+                PillButton(
+                    text = stringResource(R.string.hall_of_fame_refresh_profiles),
+                    onClick = { hall.refresh(force = true) },
+                )
             }
         }
 
@@ -504,23 +510,15 @@ private fun PersonSheet(
             // Two by two, the way the panel pairs them.
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                 if (telegram.isNotBlank()) {
-                    TextButton(
-                        onClick = { onOpenLink("https://t.me/" + telegram.trim().removePrefix("@")) },
+                    PillButton(
+                        text = "Telegram",
                         modifier = Modifier.weight(1f),
-                    ) { Text("Telegram") }
+                        onClick = { onOpenLink("https://t.me/" + telegram.trim().removePrefix("@")) },
+                    )
                 }
-                TextButton(onClick = onFullDetails, modifier = Modifier.weight(1f)) { Text("Full details") }
+                PillButton(text = "Full details", modifier = Modifier.weight(1f), onClick = onFullDetails)
             }
-            TextButton(
-                onClick = onDismiss,
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(PebbleDim.card))
-                        .background(MaterialTheme.colorScheme.primary),
-            ) {
-                Text(text = "Close", color = MaterialTheme.colorScheme.onPrimary)
-            }
+            SolidButton(text = "Close", modifier = Modifier.fillMaxWidth(), onClick = onDismiss)
         }
         }
     }
@@ -658,14 +656,16 @@ private fun PersonFull(
 
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (telegram.isNotBlank()) {
-                    TextButton(onClick = { onOpenLink("https://t.me/" + telegram.trim().removePrefix("@")) }) {
-                        Text("Telegram")
-                    }
+                    PillButton(
+                        text = "Telegram",
+                        onClick = { onOpenLink("https://t.me/" + telegram.trim().removePrefix("@")) },
+                    )
                 }
                 if (github.isNotBlank()) {
-                    TextButton(onClick = { onOpenLink("https://github.com/" + github.trim().removePrefix("@")) }) {
-                        Text("GitHub")
-                    }
+                    PillButton(
+                        text = "GitHub",
+                        onClick = { onOpenLink("https://github.com/" + github.trim().removePrefix("@")) },
+                    )
                 }
             }
         }
@@ -857,3 +857,45 @@ private val SpotlightSlide =
     tween<IntOffset>(durationMillis = 440, easing = CubicBezierEasing(0.22f, 0.8f, 0.24f, 1f))
 private val SpotlightFade =
     tween<Float>(durationMillis = 440, easing = CubicBezierEasing(0.22f, 0.8f, 0.24f, 1f))
+
+/** A secondary action: a pale pill, the way the panel pairs its buttons. */
+@Composable
+private fun PillButton(
+    text: String,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.labelLarge,
+        color = MaterialTheme.colorScheme.onSurface,
+        textAlign = TextAlign.Center,
+        modifier =
+            modifier
+                .clip(RoundedCornerShape(PebbleDim.card))
+                .background(MaterialTheme.colorScheme.surfaceVariant)
+                .clickable(onClick = onClick)
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+    )
+}
+
+/** A primary action: filled, so it reads as the one to take. */
+@Composable
+private fun SolidButton(
+    text: String,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.labelLarge,
+        color = MaterialTheme.colorScheme.onPrimary,
+        textAlign = TextAlign.Center,
+        modifier =
+            modifier
+                .clip(RoundedCornerShape(PebbleDim.card))
+                .background(MaterialTheme.colorScheme.primary)
+                .clickable(onClick = onClick)
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+    )
+}
