@@ -1,5 +1,6 @@
 package com.pebblify.youtube.ui.screens.settings.about
 
+import androidx.compose.ui.res.painterResource
 import com.pebblify.youtube.ui.pebble.PebblifyIcons
 import androidx.compose.material3.Icon
 import androidx.compose.material.icons.filled.Send
@@ -931,7 +932,7 @@ private fun SolidButton(
  */
 @Composable
 private fun HandleRow(
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    icon: androidx.compose.ui.graphics.painter.Painter,
     handle: String,
     platform: String,
     onClick: () -> Unit,
@@ -960,7 +961,12 @@ private fun HandleRow(
                     .background(MaterialTheme.colorScheme.surface),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(imageVector = icon, contentDescription = platform, modifier = Modifier.size(20.dp))
+            Icon(
+                painter = icon,
+                contentDescription = platform,
+                tint = androidx.compose.ui.graphics.Color.Unspecified,
+                modifier = Modifier.size(20.dp),
+            )
         }
         Column(modifier = Modifier.weight(1f)) {
             Text(
@@ -1001,7 +1007,7 @@ private fun HandlesSection(
         )
         if (tg.isNotBlank()) {
             HandleRow(
-                icon = Icons.Filled.Send,
+                icon = painterResource(R.drawable.ic_brand_telegram),
                 handle = "@$tg",
                 platform = "Telegram",
                 onClick = { onOpenLink("https://t.me/$tg") },
@@ -1009,7 +1015,7 @@ private fun HandlesSection(
         }
         if (gh.isNotBlank()) {
             HandleRow(
-                icon = PebblifyIcons.Link,
+                icon = painterResource(R.drawable.ic_brand_github),
                 handle = "@$gh",
                 platform = "GitHub",
                 onClick = { onOpenLink("https://github.com/$gh") },
