@@ -111,6 +111,7 @@ fun HallOfFameScreen(
 
         if (hall.admin) {
             item("hof.admin") {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Row(
                     modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -124,6 +125,7 @@ fun HallOfFameScreen(
                 ) {
                     PillButton(text = "Refresh all", modifier = Modifier.weight(1f), onClick = { hall.refresh(force = true) })
                     PillButton(text = "Sign out", modifier = Modifier.weight(1f), onClick = { hall.signOut() })
+                }
                 }
             }
         }
