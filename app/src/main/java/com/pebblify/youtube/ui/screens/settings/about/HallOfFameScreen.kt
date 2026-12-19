@@ -117,6 +117,18 @@ fun HallOfFameScreen(
             }
         }
 
+        if (hall.admin) {
+            item("hof.admin.footer") {
+                Text(
+                    text = stringResource(R.string.hall_of_fame_admin_footer),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp),
+                )
+            }
+        }
+
         if (hall.upload != null) {
             item("hof.upload") {
                 Text(
@@ -262,14 +274,10 @@ private fun MemberRow(
                     overflow = TextOverflow.Ellipsis,
                 )
             }
-        }
-        if (about.isNotBlank()) {
             Text(
-                text = about,
-                style = MaterialTheme.typography.bodySmall,
+                text = "\u203a",
+                style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 3,
-                overflow = TextOverflow.Ellipsis,
             )
         }
         if (admin) {
