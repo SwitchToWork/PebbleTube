@@ -2398,6 +2398,10 @@
     </plurals>
     <!-- Donations Screen -->
     <string name="support_donations_title">Support</string>
+    <string name="support_about_app_title">About PebbleTube</string>
+    <string name="support_about_app_desc">A YouTube client for Android, free and open source. No ads, no tracking, and nothing sent anywhere you did not ask for. It plays, searches, downloads and keeps your library, and it is built to be read: the source is public.</string>
+    <string name="support_about_dev_title">About the developer</string>
+    <string name="support_about_dev_desc">Built by BonkerUnkil (Bonki), owned by MockUpToAlive. One person, writing it in the open and answering in the channel above. Bug reports, feature requests and questions all belong there.</string>
     <string name="support_pebble_dev_title">Support PebbleTube Development</string>
     <string name="support_pebble_dev_desc">If PebbleTube is useful to you, you can support it on Open Collective, Patreon or with crypto below. Thank you!</string>
     <string name="support_pebble_open_collective">Support PebbleTube on Open Collective</string>
