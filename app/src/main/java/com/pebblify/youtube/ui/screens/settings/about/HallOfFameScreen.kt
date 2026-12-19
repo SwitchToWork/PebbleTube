@@ -1,5 +1,6 @@
 package com.pebblify.youtube.ui.screens.settings.about
 
+import androidx.compose.foundation.layout.fillMaxSize
 import kotlinx.coroutines.delay
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.foundation.layout.width
