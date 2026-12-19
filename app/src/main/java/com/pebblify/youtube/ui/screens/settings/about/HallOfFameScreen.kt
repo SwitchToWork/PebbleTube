@@ -592,6 +592,12 @@ private fun PersonFull(
                         text = about,
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier =
+                            Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(PebbleDim.card))
+                                .background(pebble.card)
+                                .padding(horizontal = 14.dp, vertical = 12.dp),
                     )
                 }
             }
@@ -602,7 +608,7 @@ private fun PersonFull(
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(PebbleDim.card))
                         .background(MaterialTheme.colorScheme.surfaceVariant)
-                        .padding(14.dp),
+                        .padding(horizontal = 14.dp, vertical = 12.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Text(text = "\u2665", color = MaterialTheme.colorScheme.primary)
@@ -623,12 +629,21 @@ private fun PersonFull(
                         Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(PebbleDim.card))
-                            .background(pebble.card)
-                            .padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                            .background(pebble.card),
                 ) {
-                    lines.forEach { line ->
-                        Text(text = "\u2022 $line", style = MaterialTheme.typography.bodyLarge)
+                    lines.forEachIndexed { index, line ->
+                        if (index > 0) {
+                            HorizontalDivider(
+                                color = MaterialTheme.colorScheme.surfaceVariant,
+                                thickness = 0.5.dp,
+                                modifier = Modifier.padding(horizontal = 14.dp),
+                            )
+                        }
+                        Text(
+                            text = "\u2022 $line",
+                            style = MaterialTheme.typography.bodyLarge,
+                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+                        )
                     }
                 }
             }
