@@ -106,14 +106,14 @@ fun HallOfFameScreen(
         if (hall.admin) {
             item("hof.admin") {
                 Row(
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     SolidButton(text = "Add a person", modifier = Modifier.weight(1f), onClick = { adding = true })
                     PillButton(text = "Publish", modifier = Modifier.weight(1f), onClick = { hall.publish() })
                 }
                 Row(
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 2.dp),
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     PillButton(text = "Refresh all", modifier = Modifier.weight(1f), onClick = { hall.refresh(force = true) })
@@ -140,13 +140,13 @@ fun HallOfFameScreen(
                     text = hall.upload.orEmpty(),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+                    modifier = Modifier.padding(vertical = 4.dp),
                 )
             }
         }
 
         item("hof.refresh") {
-            Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
+            Row(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
                 PillButton(
                     text = stringResource(R.string.hall_of_fame_refresh_profiles),
                     onClick = { hall.refresh(force = true) },
@@ -159,7 +159,7 @@ fun HallOfFameScreen(
                 modifier =
                     Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 4.dp)
+                        .padding(vertical = 4.dp)
                         .clip(RoundedCornerShape(PebbleDim.card))
                         .background(MaterialTheme.colorScheme.surfaceVariant),
             ) {
@@ -287,9 +287,9 @@ private fun MemberRow(
             )
         }
         if (admin) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                TextButton(onClick = onEdit) { Text("Edit") }
-                TextButton(onClick = onRemove) { Text("Remove") }
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                PillButton(text = "Edit", onClick = onEdit)
+                PillButton(text = "Remove", onClick = onRemove)
             }
         }
     }
@@ -553,7 +553,7 @@ private fun PersonFull(
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                TextButton(onClick = onBack) { Text("\u2039 Back") }
+                PillButton(text = "\u2039 Back", onClick = onBack)
                 Text(
                     text = "Hall of Fame",
                     style = MaterialTheme.typography.titleMedium,
@@ -729,7 +729,7 @@ private fun ContributorSpotlight(
         modifier =
             Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 4.dp)
+                .padding(vertical = 4.dp)
                 .clip(RoundedCornerShape(PebbleDim.card))
                 .background(MaterialTheme.colorScheme.surfaceVariant)
                 .padding(horizontal = 12.dp, vertical = 9.dp),
@@ -742,8 +742,18 @@ private fun ContributorSpotlight(
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.weight(1f),
             )
-            TextButton(onClick = { step = -1; index = (index - 1 + order.size) % order.size }) { Text("\u2039") }
-            TextButton(onClick = { step = 1; index = (index + 1) % order.size }) { Text("\u203a") }
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                PillButton(
+                    text = "\u2039",
+                    modifier = Modifier.width(40.dp),
+                    onClick = { step = -1; index = (index - 1 + order.size) % order.size },
+                )
+                PillButton(
+                    text = "\u203a",
+                    modifier = Modifier.width(40.dp),
+                    onClick = { step = 1; index = (index + 1) % order.size },
+                )
+            }
         }
 
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
