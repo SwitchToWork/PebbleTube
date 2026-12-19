@@ -167,7 +167,7 @@ fun HallOfFameScreen(
                 hall.members.forEachIndexed { index, member ->
                     if (index > 0) {
                         HorizontalDivider(
-                            color = MaterialTheme.colorScheme.surfaceVariant,
+                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.14f),
                             thickness = 0.5.dp,
                             modifier = Modifier.padding(start = 68.dp),
                         )
@@ -494,7 +494,7 @@ private fun PersonSheet(
                     lines.forEachIndexed { index, line ->
                         if (index > 0) {
                             HorizontalDivider(
-                                color = MaterialTheme.colorScheme.surfaceVariant,
+                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.14f),
                                 thickness = 0.5.dp,
                                 modifier = Modifier.padding(horizontal = 12.dp),
                             )
@@ -641,7 +641,7 @@ private fun PersonFull(
                     lines.forEachIndexed { index, line ->
                         if (index > 0) {
                             HorizontalDivider(
-                                color = MaterialTheme.colorScheme.surfaceVariant,
+                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.14f),
                                 thickness = 0.5.dp,
                                 modifier = Modifier.padding(horizontal = 14.dp),
                             )
@@ -765,7 +765,7 @@ private fun ContributorSpotlight(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant, thickness = 0.5.dp)
+        HorizontalDivider(color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.14f), thickness = 0.5.dp)
 
         Box(modifier = Modifier.fillMaxWidth().height(SpotlightHeight)) {
             AnimatedContent(
