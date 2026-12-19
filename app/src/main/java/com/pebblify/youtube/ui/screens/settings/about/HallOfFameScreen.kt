@@ -246,7 +246,7 @@ private fun MemberRow(
             Modifier
                 .fillMaxWidth()
                 .clickable(onClick = onOpen)
-                .padding(horizontal = 14.dp, vertical = 12.dp),
+                .padding(horizontal = 12.dp, vertical = 9.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -401,7 +401,7 @@ private fun PersonSheet(
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
                     .background(MaterialTheme.colorScheme.surface)
-                    .padding(20.dp),
+                    .padding(horizontal = 18.dp, vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -442,7 +442,7 @@ private fun PersonSheet(
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(PebbleDim.card))
                             .background(pebble.card)
-                            .padding(14.dp),
+                            .padding(horizontal = 12.dp, vertical = 10.dp),
                 )
             }
 
@@ -453,7 +453,7 @@ private fun PersonSheet(
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(PebbleDim.card))
                         .background(MaterialTheme.colorScheme.surfaceVariant)
-                        .padding(12.dp),
+                        .padding(horizontal = 12.dp, vertical = 10.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Text(text = "\u2665", color = MaterialTheme.colorScheme.primary)
@@ -474,12 +474,21 @@ private fun PersonSheet(
                         Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(PebbleDim.card))
-                            .background(pebble.card)
-                            .padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                            .background(pebble.card),
                 ) {
-                    lines.forEach { line ->
-                        Text(text = "\u2022 $line", style = MaterialTheme.typography.bodyMedium)
+                    lines.forEachIndexed { index, line ->
+                        if (index > 0) {
+                            HorizontalDivider(
+                                color = MaterialTheme.colorScheme.surfaceVariant,
+                                thickness = 0.5.dp,
+                                modifier = Modifier.padding(horizontal = 12.dp),
+                            )
+                        }
+                        Text(
+                            text = "\u2022 $line",
+                            style = MaterialTheme.typography.bodyMedium,
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                        )
                     }
                 }
             }
@@ -700,8 +709,8 @@ private fun ContributorSpotlight(
                 .padding(horizontal = 16.dp, vertical = 4.dp)
                 .clip(RoundedCornerShape(PebbleDim.card))
                 .background(pebble.card)
-                .padding(14.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+                .padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text(
@@ -722,6 +731,7 @@ private fun ContributorSpotlight(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
+        HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant, thickness = 0.5.dp)
 
         Box(modifier = Modifier.fillMaxWidth().height(SpotlightHeight)) {
             AnimatedContent(
@@ -819,7 +829,7 @@ private fun ContributorSpotlight(
 
 private const val SpotlightIntervalMs = 5200L
 private const val SpotlightLines = 3
-private val SpotlightHeight = 132.dp
+private val SpotlightHeight = 108.dp
 private val SpotlightSlide =
     tween<IntOffset>(durationMillis = 440, easing = CubicBezierEasing(0.22f, 0.8f, 0.24f, 1f))
 private val SpotlightFade =

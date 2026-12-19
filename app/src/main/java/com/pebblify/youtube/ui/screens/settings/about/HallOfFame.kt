@@ -111,7 +111,7 @@ class HallOfFame(private val context: Context) {
 
     /** The name once one is known, else the handle. */
     fun label(m: JSONObject): String {
-        val name = m.optString("name")
+        val name = str(m, "name")
         val h = handle(m)
         return when {
             name.isNotBlank() && !name.equals(h, true) && !name.equals("@$h", true) -> name
@@ -120,9 +120,13 @@ class HallOfFame(private val context: Context) {
         }
     }
 
-    fun about(m: JSONObject): String = m.optString("bio")
+    /** A JSON null reads back as the word "null", so it is treated as empty everywhere. */
+    private fun str(m: JSONObject, key: String): String =
+        m.optString(key).takeIf { it.isNotBlank() && it != "null" }.orEmpty()
 
-    fun contribution(m: JSONObject): String = m.optString("helped")
+    fun about(m: JSONObject): String = str(m, "bio")
+
+    fun contribution(m: JSONObject): String = str(m, "helped")
 
     // ---------------------------------------------------------------- admin
     fun versionTap(): String? {
