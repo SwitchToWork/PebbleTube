@@ -184,6 +184,13 @@ fun WhatsNewScreen(
                         checked = entry.enabled,
                         onCheckedChange = viewModel::setArtworkTheme,
                     )
+
+                    is WhatsNewEntry.HallOfFame -> EntryRow(
+                        title = stringResource(R.string.whats_new_hall_of_fame_title),
+                        body = stringResource(R.string.whats_new_hall_of_fame_body),
+                        checked = entry.enabled,
+                        onCheckedChange = viewModel::setHallOfFame,
+                    )
                 }
             }
         }

@@ -560,13 +560,19 @@ private fun PersonFull(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
                 PillButton(text = "\u2039 Back", onClick = onBack)
                 Text(
                     text = "Hall of Fame",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
-                    modifier = Modifier.weight(1f),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false),
                 )
             }
 
@@ -827,26 +833,7 @@ private fun ContributorSpotlight(
                             )
                         }
                     }
-                    val lines = contribution(member).lines().map { it.trim().trimStart('-', '\u2022', '*', '\u00b7').trim() }.filter { it.isNotEmpty() }
-                    if (lines.isNotEmpty()) {
-                        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                            lines.take(SpotlightLines).forEach { line ->
-                                Text(
-                                    text = "\u2022 $line",
-                                    style = MaterialTheme.typography.bodySmall,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                            }
-                        }
-                    } else if (about(member).isNotBlank()) {
-                        Text(
-                            text = about(member),
-                            style = MaterialTheme.typography.bodySmall,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
+                    // The spotlight names the person. What they did lives one tap away, in the panel.
                 }
             }
         }

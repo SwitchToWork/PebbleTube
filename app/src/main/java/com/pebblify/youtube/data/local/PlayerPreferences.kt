@@ -217,6 +217,7 @@ class PlayerPreferences(
         val INNER_PAGES_SHOW_NAV_BAR = booleanPreferencesKey("inner_pages_show_nav_bar")
         val MUSIC_NAVIGATION_ENABLED = booleanPreferencesKey("music_navigation_enabled")
         val ARTWORK_THEME_ENABLED = booleanPreferencesKey("artwork_theme_enabled")
+        val HALL_OF_FAME_ENABLED = booleanPreferencesKey("hall_of_fame_enabled")
         val SEARCH_NAV_TAB_ENABLED = booleanPreferencesKey("search_nav_tab_enabled")
         val CATEGORIES_NAV_TAB_ENABLED = booleanPreferencesKey("categories_nav_tab_enabled")
         val DOWNLOADS_NAV_TAB_ENABLED = booleanPreferencesKey("downloads_nav_tab_enabled")
@@ -2033,6 +2034,19 @@ class PlayerPreferences(
     suspend fun setArtworkThemeEnabled(enabled: Boolean) {
         context.playerPreferencesDataStore.edit { preferences ->
             preferences[Keys.ARTWORK_THEME_ENABLED] = enabled
+        }
+    }
+
+    /** Whether Settings offers the Hall of Fame page. On unless the reader turns it off. */
+    val hallOfFameEnabled: Flow<Boolean> =
+        context.playerPreferencesDataStore.data
+            .map { preferences ->
+                preferences[Keys.HALL_OF_FAME_ENABLED] ?: true
+            }
+
+    suspend fun setHallOfFameEnabled(enabled: Boolean) {
+        context.playerPreferencesDataStore.edit { preferences ->
+            preferences[Keys.HALL_OF_FAME_ENABLED] = enabled
         }
     }
 

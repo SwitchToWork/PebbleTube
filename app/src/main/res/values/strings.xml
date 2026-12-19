@@ -2399,6 +2399,8 @@
     <!-- Donations Screen -->
     <string name="support_donations_title">Support</string>
     <string name="hall_of_fame_title">Hall of Fame</string>
+    <string name="whats_new_hall_of_fame_title">Hall of Fame</string>
+    <string name="whats_new_hall_of_fame_body">A page of its own in Settings, under About: a spotlight of the people who built PebbleTube, with their real pictures and handles. Turn this off to hide it from the menu.</string>
     <string name="hall_of_fame_refresh_profiles">Refresh profiles</string>
     <string name="hall_of_fame_admin_footer">Admin is on. Every save is published to the shared channel, and every device reads the newest copy. Name, picture and about are fetched from the public GitHub and Telegram pages of each handle.</string>
     <string name="hall_of_fame_intro">The people who helped build PebbleTube. Names and pictures are read from their public GitHub and Telegram pages, and kept on this device so they show offline.</string>

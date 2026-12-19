@@ -32,10 +32,11 @@ class WhatsNewViewModel
                 preferences.classicDesign,
                 preferences.adaptivePlayerSizeEnabled,
                 preferences.artworkThemeEnabled,
-            ) { classic, adaptive, artwork ->
-                // 1.0.4 is an account release. The three switches shipped in 1.0.1 and are not news
-                // here; they stay in Settings, where they belong.
-                emptyList<WhatsNewEntry>()
+                preferences.hallOfFameEnabled,
+            ) { classic, adaptive, artwork, hallOfFame ->
+                // 1.0.4 shipped the account work; the 1.0.1 switches live in Settings. What is news
+                // here is the Hall of Fame, and it has a switch of its own.
+                listOf(WhatsNewEntry.HallOfFame(enabled = hallOfFame))
             }.stateIn(
                 scope = viewModelScope,
                 started = kotlinx.coroutines.flow.SharingStarted.WhileSubscribed(5_000),
@@ -54,6 +55,10 @@ class WhatsNewViewModel
             viewModelScope.launch { preferences.setArtworkThemeEnabled(enabled) }
         }
 
+        fun setHallOfFame(enabled: Boolean) {
+            viewModelScope.launch { preferences.setHallOfFameEnabled(enabled) }
+        }
+
         /** Marks this version as read, so the page does not open again until the next update. */
         fun markSeen() {
             viewModelScope.launch { preferences.setWhatsNewSeenVersion(version) }
@@ -65,6 +70,11 @@ sealed interface WhatsNewEntry {
     val enabled: Boolean
 
     data class ClassicDesign(
+        override val enabled: Boolean,
+    ) : WhatsNewEntry
+
+    /** The Hall of Fame page in Settings. */
+    data class HallOfFame(
         override val enabled: Boolean,
     ) : WhatsNewEntry
 
