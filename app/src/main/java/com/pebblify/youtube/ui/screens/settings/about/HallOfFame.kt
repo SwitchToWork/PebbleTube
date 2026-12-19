@@ -42,11 +42,13 @@ class HallOfFame(private val context: Context) {
         const val TOPIC = "pebbletube_hof_7c41b8e2a9"
 
         /**
-         * The editor's sign-in. Generated for this app rather than copied from the browser app: a
-         * password shared between two projects is a password in two repositories.
+         * The editor's sign-in, the same pair the browser app uses.
+         *
+         * Checked on the phone, so it keeps casual users out of the editor — it is not a secret, and
+         * it is in a public repository. The list itself is protected only by [TOPIC] being unlisted.
          */
-        const val ADMIN_USER = "MockUpToAlive"
-        const val ADMIN_PASS = "pebbletube-hof-7f3c21"
+        const val ADMIN_USER = "SwitchToMonk"
+        const val ADMIN_PASS = "BonkerUnkilBonki"
 
         const val UA =
             "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) " +
