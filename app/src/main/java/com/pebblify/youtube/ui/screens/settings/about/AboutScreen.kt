@@ -81,15 +81,37 @@ internal fun AboutScreen(
     onOpenHallOfFame: () -> Unit = {},
 ) {
     val uriHandler = LocalUriHandler.current
+    val context = LocalContext.current
+    val hall = remember { HallOfFame(context.applicationContext) }
+    var adminSignIn by remember { mutableStateOf(false) }
     var dialog by rememberSaveable { mutableStateOf<AboutDialog?>(null) }
     val open = { url: String -> runCatching { uriHandler.openUri(url) } }
+
+    // Drawn before the page: a dialog is an overlay, so its position in the body does not matter.
+    if (adminSignIn) {
+        SignInDialog(
+            onDismiss = { adminSignIn = false },
+            onSignIn = { user, pass -> if (hall.signIn(user, pass)) adminSignIn = false },
+        )
+    }
 
     SettingsPage(
         title = stringResource(R.string.settings_item_about_pebble),
         onBack = onBack,
         highlight = highlight,
     ) {
-        item("about.header") { AboutHeader() }
+        item("about.header") {
+            AboutHeader(
+                onVersionTap = {
+                    // Seven taps on the version line open the editor. Before that it says how many
+                    // are left, so a reader who taps by accident is not left guessing.
+                    when (hall.versionTap()) {
+                        "login" -> adminSignIn = true
+                        else -> Unit
+                    }
+                },
+            )
+        }
         item("about.hall_of_fame") {
             Column(
                 modifier =
@@ -165,7 +187,7 @@ internal fun AboutScreen(
 }
 
 @Composable
-private fun AboutHeader() {
+private fun AboutHeader(onVersionTap: () -> Unit = {}) {
     val context = LocalContext.current
     val unknown = stringResource(R.string.unknown)
     val version =
@@ -194,6 +216,7 @@ private fun AboutHeader() {
             text = stringResource(R.string.v_version_template, version?.first ?: unknown, version?.second ?: "0"),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.clickable(onClick = onVersionTap),
         )
     }
 }

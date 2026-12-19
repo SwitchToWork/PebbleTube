@@ -97,17 +97,18 @@ fun HallOfFameScreen(
             }
         }
 
-        items(hall.members.size) { index ->
-            val member = hall.members[index]
-            MemberRow(
-                name = hall.label(member),
-                contribution = hall.contribution(member),
-                about = hall.about(member),
-                picture = member.optString("picLocal"),
-                admin = hall.admin,
-                onEdit = { editing = member },
-                onRemove = { hall.remove(member) },
-            )
+        hall.members.forEachIndexed { index, member ->
+            item("hof.member.$index") {
+                MemberRow(
+                    name = hall.label(member),
+                    contribution = hall.contribution(member),
+                    about = hall.about(member),
+                    picture = member.optString("picLocal"),
+                    admin = hall.admin,
+                    onEdit = { editing = member },
+                    onRemove = { hall.remove(member) },
+                )
+            }
         }
     }
 
@@ -201,7 +202,7 @@ private fun MemberRow(
 }
 
 @Composable
-private fun SignInDialog(
+internal fun SignInDialog(
     onDismiss: () -> Unit,
     onSignIn: (String, String) -> Unit,
 ) {
