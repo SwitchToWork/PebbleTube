@@ -424,7 +424,9 @@ class HallOfFame(private val context: Context) {
         if (index >= 0) list[index] = m else list.add(m)
         dirty = true
         saveList(list)
-        publish { refresh(false) }
+        // Not followed by a refresh: the publish is acknowledged before the new message is the one a
+        // poll returns, so pulling straight away read the old list back and the edit disappeared.
+        publish()
     }
 
     fun remove(m: JSONObject) {

@@ -1,5 +1,11 @@
 package com.pebblify.youtube.ui.screens.settings.about
 
+import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -26,6 +32,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -49,9 +56,11 @@ fun HallOfFameScreen(
     hall: HallOfFame = rememberHallOfFame(),
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
+    val uriHandler = LocalUriHandler.current
     var showSignIn by remember { mutableStateOf(false) }
     var editing by remember { mutableStateOf<JSONObject?>(null) }
     var adding by remember { mutableStateOf(false) }
+    var person by remember { mutableStateOf<JSONObject?>(null) }
 
     LaunchedEffect(Unit) {
         hall.refresh()
@@ -103,13 +112,27 @@ fun HallOfFameScreen(
                     name = hall.label(member),
                     contribution = hall.contribution(member),
                     about = hall.about(member),
-                    picture = member.optString("picLocal"),
+                    picture = member.optString("picLocal").ifBlank { member.optString("ghAvatar") }.ifBlank { member.optString("tgAvatar") },
                     admin = hall.admin,
+                    onOpen = { person = member },
                     onEdit = { editing = member },
                     onRemove = { hall.remove(member) },
                 )
             }
         }
+    }
+
+    person?.let { opened ->
+        PersonSheet(
+            name = hall.label(opened),
+            contribution = hall.contribution(opened),
+            about = hall.about(opened),
+            picture = opened.optString("picLocal").ifBlank { opened.optString("ghAvatar") }.ifBlank { opened.optString("tgAvatar") },
+            github = opened.optString("login"),
+            telegram = opened.optString("telegram"),
+            onOpenLink = { url -> runCatching { uriHandler.openUri(url) } },
+            onDismiss = { person = null },
+        )
     }
 
     if (showSignIn) {
@@ -147,6 +170,7 @@ private fun MemberRow(
     about: String,
     picture: String,
     admin: Boolean,
+    onOpen: () -> Unit,
     onEdit: () -> Unit,
     onRemove: () -> Unit,
 ) {
@@ -154,6 +178,7 @@ private fun MemberRow(
         modifier =
             Modifier
                 .fillMaxWidth()
+                .clickable(onClick = onOpen)
                 .padding(horizontal = 16.dp, vertical = 4.dp)
                 .clip(RoundedCornerShape(PebbleDim.card))
                 .background(pebble.card)
@@ -161,17 +186,7 @@ private fun MemberRow(
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            // The picture is a file this app downloaded, so it needs no network to show.
-            Box(
-                modifier = Modifier.size(44.dp).clip(CircleShape).background(MaterialTheme.colorScheme.surfaceVariant),
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(
-                    text = name.trimStart('@').take(1).uppercase(),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                )
-            }
+            MemberPhoto(path = picture, name = name, size = 44.dp)
             Column(modifier = Modifier.weight(1f)) {
                 Text(text = name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 if (contribution.isNotBlank()) {
@@ -259,4 +274,91 @@ private fun MemberDialog(
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
     )
+}
+
+/** The cached picture, or the person's first letter until one is downloaded. */
+@Composable
+private fun MemberPhoto(
+    path: String,
+    name: String,
+    size: androidx.compose.ui.unit.Dp,
+) {
+    val bitmap =
+        remember(path) {
+            path.takeIf { it.isNotBlank() }
+                ?.let { file -> runCatching { android.graphics.BitmapFactory.decodeFile(file) }.getOrNull() }
+                ?.asImageBitmap()
+        }
+    Box(
+        modifier = Modifier.size(size).clip(CircleShape).background(MaterialTheme.colorScheme.surfaceVariant),
+        contentAlignment = Alignment.Center,
+    ) {
+        if (bitmap != null) {
+            Image(
+                bitmap = bitmap,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.size(size).clip(CircleShape),
+            )
+        } else {
+            Text(
+                text = name.trimStart('@').take(1).uppercase(),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+            )
+        }
+    }
+}
+
+/** One person, full screen, for anyone who taps their row. */
+@Composable
+private fun PersonSheet(
+    name: String,
+    contribution: String,
+    about: String,
+    picture: String,
+    github: String,
+    telegram: String,
+    onOpenLink: (String) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        Column(
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .background(MaterialTheme.colorScheme.background)
+                    .padding(20.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            MemberPhoto(path = picture, name = name, size = 96.dp)
+            Text(text = name, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+            if (contribution.isNotBlank()) {
+                Text(
+                    text = contribution,
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
+            if (about.isNotBlank()) {
+                Text(
+                    text = about,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            if (github.isNotBlank()) {
+                TextButton(onClick = { onOpenLink("https://github.com/" + github.trim().removePrefix("@")) }) {
+                    Text("github.com/" + github.trim().removePrefix("@"))
+                }
+            }
+            if (telegram.isNotBlank()) {
+                TextButton(onClick = { onOpenLink("https://t.me/" + telegram.trim().removePrefix("@")) }) {
+                    Text("t.me/" + telegram.trim().removePrefix("@"))
+                }
+            }
+            TextButton(onClick = onDismiss) { Text("Close") }
+        }
+    }
 }
