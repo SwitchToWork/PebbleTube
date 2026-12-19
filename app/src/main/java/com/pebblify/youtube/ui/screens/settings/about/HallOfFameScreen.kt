@@ -161,7 +161,7 @@ fun HallOfFameScreen(
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp, vertical = 4.dp)
                         .clip(RoundedCornerShape(PebbleDim.card))
-                        .background(pebble.card),
+                        .background(MaterialTheme.colorScheme.surfaceVariant),
             ) {
                 hall.members.forEachIndexed { index, member ->
                     if (index > 0) {
@@ -455,7 +455,7 @@ private fun PersonSheet(
                         Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(PebbleDim.card))
-                            .background(pebble.card)
+                            .background(MaterialTheme.colorScheme.surfaceVariant)
                             .padding(horizontal = 12.dp, vertical = 10.dp),
                 )
             }
@@ -488,7 +488,7 @@ private fun PersonSheet(
                         Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(PebbleDim.card))
-                            .background(pebble.card),
+                            .background(MaterialTheme.colorScheme.surfaceVariant),
                 ) {
                     lines.forEachIndexed { index, line ->
                         if (index > 0) {
@@ -584,7 +584,7 @@ private fun PersonFull(
                 modifier =
                     Modifier
                         .clip(CircleShape)
-                        .background(pebble.card)
+                        .background(MaterialTheme.colorScheme.surfaceVariant)
                         .padding(horizontal = 10.dp, vertical = 3.dp),
             )
 
@@ -602,7 +602,7 @@ private fun PersonFull(
                             Modifier
                                 .fillMaxWidth()
                                 .clip(RoundedCornerShape(PebbleDim.card))
-                                .background(pebble.card)
+                                .background(MaterialTheme.colorScheme.surfaceVariant)
                                 .padding(horizontal = 14.dp, vertical = 12.dp),
                     )
                 }
@@ -635,7 +635,7 @@ private fun PersonFull(
                         Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(PebbleDim.card))
-                            .background(pebble.card),
+                            .background(MaterialTheme.colorScheme.surfaceVariant),
                 ) {
                     lines.forEachIndexed { index, line ->
                         if (index > 0) {
@@ -731,9 +731,9 @@ private fun ContributorSpotlight(
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp, vertical = 4.dp)
                 .clip(RoundedCornerShape(PebbleDim.card))
-                .background(pebble.card)
-                .padding(horizontal = 12.dp, vertical = 10.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+                .background(MaterialTheme.colorScheme.surfaceVariant)
+                .padding(horizontal = 12.dp, vertical = 9.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text(
@@ -802,7 +802,7 @@ private fun ContributorSpotlight(
                                     Modifier
                                         .padding(top = 3.dp)
                                         .clip(CircleShape)
-                                        .background(pebble.card)
+                                        .background(MaterialTheme.colorScheme.surfaceVariant)
                                         .padding(horizontal = 8.dp, vertical = 2.dp),
                             )
                         }
@@ -852,7 +852,7 @@ private fun ContributorSpotlight(
 
 private const val SpotlightIntervalMs = 5200L
 private const val SpotlightLines = 3
-private val SpotlightHeight = 108.dp
+private val SpotlightHeight = 88.dp
 private val SpotlightSlide =
     tween<IntOffset>(durationMillis = 440, easing = CubicBezierEasing(0.22f, 0.8f, 0.24f, 1f))
 private val SpotlightFade =
