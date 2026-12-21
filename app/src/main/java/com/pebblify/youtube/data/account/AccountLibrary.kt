@@ -202,6 +202,23 @@ class AccountLibrary
                         ?.let { titles.putAll(playlistTitles(it)) }
                 }
             }
+            // Music playlists live in a library of their own, so they never appeared in the video
+            // tab. Read them separately and keep them marked as music.
+            val musicTitles = LinkedHashMap<String, String>()
+            runCatching { YouTube.accountMusicPlaylistsFeed() }
+                .onSuccess { page ->
+                    if (page.isNotBlank()) {
+                        musicTitles.putAll(playlistTitles(page))
+                        continuationIn(page)?.let { token ->
+                            runCatching { YouTube.accountLibraryContinuation(token) }
+                                .getOrNull()
+                                ?.let { musicTitles.putAll(playlistTitles(it)) }
+                        }
+                    }
+                }
+                .onFailure { Log.w(TAG, "FEmusic_liked_playlists failed: ${it.javaClass.simpleName}") }
+            Log.w(TAG, "music playlists found: ${musicTitles.size}")
+
             val ids = titles.keys.toList().take(maxPlaylists)
             if (ids.isEmpty()) {
                 Log.w(TAG, "FEplaylist_aggregation listed no playlists")
@@ -222,7 +239,14 @@ class AccountLibrary
                 // still one of your playlists, and skipping it made them look missing.
                 imported += playlists.importIntoFixedList(id, videos, titles[id])
             }
-            Log.w(TAG, "imported $imported videos across ${ids.size} playlists")
+            for ((id, name) in musicTitles) {
+                if (id in ids) continue
+                val videos =
+                    runCatching { accountFeedVideos(YouTube.accountPlaylistFeed(id)) }
+                        .getOrDefault(emptyList())
+                imported += playlists.importIntoFixedList(id, videos, name, isMusic = true)
+            }
+            Log.w(TAG, "imported $imported videos across ${ids.size} video and ${musicTitles.size} music playlists")
             return imported
         }
 

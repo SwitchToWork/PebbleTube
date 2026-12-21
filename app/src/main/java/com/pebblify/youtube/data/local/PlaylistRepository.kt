@@ -132,8 +132,9 @@ class PlaylistRepository
             playlistId: String,
             videos: List<Video>,
             name: String? = null,
+            isMusic: Boolean = false,
         ): Int {
-            ensureFixedPlaylist(playlistId, name)
+            ensureFixedPlaylist(playlistId, name, isMusic)
             // A playlist stored before its name could be read carries its id as the name. Correct
             // that, and only that: a name you set yourself is never overwritten.
             if (name != null) {
@@ -168,7 +169,7 @@ class PlaylistRepository
                     isPrivate = true,
                     // A playlist imported from the account is a video playlist. Marked music, it is
                     // filtered out of the Videos tab and appears nowhere the reader looks.
-                    isMusic = false,
+                    isMusic = isMusic,
                     // Not created in this app: `isUserCreated` defaults to true, and the Playlists
                     // screen lists only rows where it is false — so every imported playlist was
                     // stored and then never shown.

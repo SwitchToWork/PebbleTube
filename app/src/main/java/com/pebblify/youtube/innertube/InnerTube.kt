@@ -1022,6 +1022,9 @@ class InnerTube {
     /** The account's own and saved playlists. */
     suspend fun accountPlaylistsFeed(): String = accountFeed("FEplaylist_aggregation")
 
+    /** The account's music library: the playlists that only YouTube Music shows. */
+    suspend fun accountMusicPlaylistsFeed(): String = accountFeed("FEmusic_liked_playlists")
+
     /** One playlist, by its PL id, asked the way the account feed is asked. */
     suspend fun accountPlaylistFeed(playlistId: String): String = accountFeed("VL$playlistId")
 

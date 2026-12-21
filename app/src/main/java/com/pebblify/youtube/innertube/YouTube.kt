@@ -210,6 +210,8 @@ object YouTube {
     /** The account's own and saved playlists. */
     suspend fun accountPlaylistsFeed(): String = innerTube.accountPlaylistsFeed()
 
+    suspend fun accountMusicPlaylistsFeed(): String = innerTube.accountMusicPlaylistsFeed()
+
     /** The account's own menu: name, handle, email and avatar. */
     suspend fun accountMenuFeed(): String = innerTube.accountMenuFeed()
 
