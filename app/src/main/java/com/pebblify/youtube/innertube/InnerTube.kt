@@ -1181,6 +1181,11 @@ class InnerTube {
             ),
         )
         parameter("prettyPrint", false)
+    }.also { response ->
+        if (!response.status.isSuccess()) {
+            val body = runCatching { response.bodyAsText().take(300) }.getOrDefault("")
+            android.util.Log.w("PebbleTube", "account write $path failed: ${response.status} $body")
+        }
     }
 
     private suspend fun postAccountBrowse(
