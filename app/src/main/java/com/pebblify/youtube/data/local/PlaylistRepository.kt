@@ -157,7 +157,11 @@ class PlaylistRepository
             return added.size
         }
 
-        private suspend fun ensureFixedPlaylist(playlistId: String, name: String? = null) {
+        private suspend fun ensureFixedPlaylist(
+            playlistId: String,
+            name: String? = null,
+            isMusic: Boolean = false,
+        ) {
             if (playlistDao.getPlaylist(playlistId) != null) return
             val watchLater = playlistId == WATCH_LATER_ID
             playlistDao.insertPlaylist(
