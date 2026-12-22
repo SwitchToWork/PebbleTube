@@ -191,6 +191,14 @@ fun ChannelScreen(
                 },
                 onBack = onBackClick,
                 actions = {
+                    // The channel's own search existed but had no way in: the toggle was passed down
+                    // and nothing ever called it, so a reader had no magnifier to press.
+                    IconButton(onClick = { viewModel.setSearchActive(!uiState.searchActive) }) {
+                        Icon(
+                            imageVector = PebblifyIcons.Search,
+                            contentDescription = stringResource(R.string.search),
+                        )
+                    }
                     if (showLayoutToggle) {
                         IconButton(onClick = { coroutineScope.launch { preferences.setChannelIsGridView(!isGridView) } }) {
                             Icon(
