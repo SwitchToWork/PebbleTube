@@ -31,6 +31,21 @@ class YoutubeLoginViewModel
         private val homeFeedCache: com.pebblify.youtube.data.local.HomeFeedCacheRepository,
         @dagger.hilt.android.qualifiers.ApplicationContext private val appContext: android.content.Context,
     ) : ViewModel() {
+        /** Private browsing: nothing recorded, and the app browses signed out. */
+        val incognito: StateFlow<Boolean> =
+            preferences.incognitoEnabled.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+
+        fun setIncognito(enabled: Boolean) {
+            viewModelScope.launch {
+                preferences.setIncognitoEnabled(enabled)
+                // The switch itself: signed out while private, back to the session when it is off.
+                YouTube.useLoginForBrowse = !enabled && hasSession()
+            }
+        }
+
+        private fun hasSession(): Boolean =
+            !YouTube.cookie.isNullOrBlank() || !YouTube.accessToken.isNullOrBlank()
+
         /** True once a session with a signing secret (or access token) is stored. */
         val signedIn: StateFlow<Boolean> =
             combine(

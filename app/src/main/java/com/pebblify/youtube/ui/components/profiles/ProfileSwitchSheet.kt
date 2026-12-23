@@ -1,5 +1,15 @@
 package com.pebblify.youtube.ui.components.profiles
 
+import com.pebblify.youtube.ui.pebble.pebble
+import com.pebblify.youtube.ui.pebble.PebbleDim
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.Alignment
+import androidx.compose.material3.Switch
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
 import com.pebblify.youtube.ui.pebble.PebblifyIcons
 
 import androidx.compose.animation.AnimatedVisibility
@@ -139,6 +149,39 @@ internal fun ProfileSwitchSheet(
         )
         // The account, in the place Pebblify puts it: the sheet you switch profiles from.
         val accountViewModel: YoutubeLoginViewModel = hiltViewModel()
+        // Private browsing, beside the account it protects: on, nothing is recorded and the app
+        // browses signed out.
+        val incognito by accountViewModel.incognito.collectAsStateWithLifecycle()
+        Row(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(PebbleDim.card))
+                    .background(pebble.card)
+                    .clickable { accountViewModel.setIncognito(!incognito) }
+                    .padding(horizontal = 14.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Icon(
+                imageVector = PebblifyIcons.Info,
+                contentDescription = null,
+                tint = pebble.ink,
+            )
+            Column(Modifier.weight(1f)) {
+                Text(
+                    text = stringResource(R.string.incognito_title),
+                    style = MaterialTheme.typography.titleSmall,
+                    color = pebble.ink,
+                )
+                Text(
+                    text = stringResource(R.string.incognito_summary),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = pebble.muted,
+                )
+            }
+            Switch(checked = incognito, onCheckedChange = { accountViewModel.setIncognito(it) })
+        }
         val accountSignedIn by accountViewModel.signedIn.collectAsStateWithLifecycle()
         val accountLine by accountViewModel.diagnostics.collectAsStateWithLifecycle()
         val accountInfo by accountViewModel.accountInfo.collectAsStateWithLifecycle()
