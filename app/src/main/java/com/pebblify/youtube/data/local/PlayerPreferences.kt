@@ -217,6 +217,7 @@ class PlayerPreferences(
         val INNER_PAGES_SHOW_NAV_BAR = booleanPreferencesKey("inner_pages_show_nav_bar")
         val MUSIC_NAVIGATION_ENABLED = booleanPreferencesKey("music_navigation_enabled")
         val ARTWORK_THEME_ENABLED = booleanPreferencesKey("artwork_theme_enabled")
+        val INCOGNITO_ENABLED = booleanPreferencesKey("incognito_enabled")
         val HALL_OF_FAME_ENABLED = booleanPreferencesKey("hall_of_fame_enabled")
         val SEARCH_NAV_TAB_ENABLED = booleanPreferencesKey("search_nav_tab_enabled")
         val CATEGORIES_NAV_TAB_ENABLED = booleanPreferencesKey("categories_nav_tab_enabled")
@@ -2034,6 +2035,25 @@ class PlayerPreferences(
     suspend fun setArtworkThemeEnabled(enabled: Boolean) {
         context.playerPreferencesDataStore.edit { preferences ->
             preferences[Keys.ARTWORK_THEME_ENABLED] = enabled
+        }
+    }
+
+    /**
+     * Private browsing: nothing is recorded and nothing reaches the account.
+     *
+     * Off by default, and deliberately not remembered as "on" after a restart being anything other
+     * than what the reader last chose — a private mode that silently turns itself off is worse than
+     * no private mode.
+     */
+    val incognitoEnabled: Flow<Boolean> =
+        context.playerPreferencesDataStore.data
+            .map { preferences ->
+                preferences[Keys.INCOGNITO_ENABLED] ?: false
+            }
+
+    suspend fun setIncognitoEnabled(enabled: Boolean) {
+        context.playerPreferencesDataStore.edit { preferences ->
+            preferences[Keys.INCOGNITO_ENABLED] = enabled
         }
     }
 
@@ -6218,7 +6238,9 @@ class PlayerPreferences(
 
     /** Whether a watch may be written to history: paused history and Deep Flow both stop it. */
     suspend fun isWatchHistorySavingBlocked(): Boolean =
-        watchHistoryPaused.first() || (isDeepFlowCurrentlyActive() && !isDeepFlowSaveToHistoryEnabled())
+        incognitoEnabled.first() ||
+            watchHistoryPaused.first() ||
+            (isDeepFlowCurrentlyActive() && !isDeepFlowSaveToHistoryEnabled())
 
     suspend fun isDeepFlowCurrentlyActive(): Boolean {
         val prefs = context.playerPreferencesDataStore.data.first()
