@@ -292,6 +292,8 @@ class ViewHistory private constructor(
      * appears in the continue-watching mini-player popup on the next app launch.
      */
     suspend fun markAsWatched(videoId: String) {
+        // Private browsing: a finished video is not recorded either.
+        if (PlayerPreferences(context).isWatchHistorySavingBlocked()) return
         dao.markAsWatched(videoId)
         announce(videoId)
     }

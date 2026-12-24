@@ -1,5 +1,7 @@
 package com.pebblify.youtube.data.stats
 
+import kotlinx.coroutines.flow.first
+import com.pebblify.youtube.data.local.PlayerPreferences
 import android.content.Context
 import android.util.Log
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -86,7 +88,11 @@ class VideoStatsRecorder
 
         /** A submitted search; [query] is null when search history is off, so only the count is kept. */
         fun onSearch(query: String?) =
-            record(RecapEntry.ACTIVITY) { locked { VideoStatsLedgerOps.recordSearch(it, System.currentTimeMillis(), query) } }
+            record(RecapEntry.ACTIVITY) {
+                // Private browsing: a search is not written down.
+                if (PlayerPreferences(appContext).incognitoEnabled.first()) return@record
+                locked { VideoStatsLedgerOps.recordSearch(it, System.currentTimeMillis(), query) }
+            }
 
         fun onSponsorSkip(
             category: String,
