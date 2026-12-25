@@ -1,0 +1,24 @@
+# 1.0.7
+DATE: 2026-12-26
+
+## Private browsing
+
+- **A switch in the profile sheet.** Beside the account it protects: on, nothing is recorded and the app browses signed out.
+- **History, progress and finished videos** stop being written while it is on.
+- **Search queries, scrobbling and the recap ledger** stop too — the gate every writer asks now answers no.
+- **The music history** follows the same rule.
+
+## The profile sheet
+
+- **Opens in full.** The half-height state was cutting off the account and manage rows.
+- **The private browsing row matches the others** — same inset, same icon slot, the switch where a chevron goes.
+
+## Small fixes
+
+- **The changelog shows a date for every version again.** 1.0.3 onward were written without the DATE line the reader looks for.
+- **"All releases on GitHub" opens this project** — it still pointed at the upstream app's releases page.
+
+## Also in this release
+
+- **Music playlists are imported.** They live in a library of their own, so the video feed never listed them.
+- **A channel's search is reachable** — the magnifier was missing from the top bar.
