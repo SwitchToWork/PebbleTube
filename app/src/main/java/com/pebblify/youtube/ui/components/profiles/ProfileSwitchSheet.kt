@@ -187,77 +187,57 @@ internal fun ProfileSwitchSheet(
                 }?.takeIf { it.isNotBlank() } ?: stringResource(R.string.account_use)
             val accountSubtitle = accountInfo?.email?.takeIf { it.isNotBlank() } ?: accountLine
             Spacer(Modifier.height(GroupSpacing))
-            QuickActionsGroup(
-                title = null,
-                rows =
-                    listOf(
-                        QuickActionRow("account.use") { shape ->
-                            PebbleTubeNavRow(
-                                title = accountTitle,
-                                supportingText = accountSubtitle,
-                                onClick = {
-                                    accountViewModel.applyStoredSession()
-                                    sheet.close()
-                                },
-                                showChevron = false,
-                                leadingIcon = PebblifyIcons.Person,
-                                shape = shape,
-                            )
-                        },
-                    ),
-            )
+            PebbleRowGroup {
+                PebbleTubeNavRow(
+                    title = accountTitle,
+                    supportingText = accountSubtitle,
+                    onClick = {
+                        accountViewModel.applyStoredSession()
+                        sheet.close()
+                    },
+                    showChevron = false,
+                    leadingIcon = PebblifyIcons.Person,
+                    shape = flowRowGroupShape(index = 0, count = 1),
+                )
+            }
         }
         Spacer(Modifier.height(GroupSpacing))
-        QuickActionsGroup(
-            title = null,
-            rows =
-                listOf(
-                    QuickActionRow("profiles.add") { shape ->
-                        PebbleTubeNavRow(
+        PebbleRowGroup {
+            PebbleTubeNavRow(
                             title = stringResource(R.string.profiles_add),
                             supportingText = stringResource(R.string.profiles_limit, ProfileRegistry.MAX_PROFILES).takeIf { atLimit },
                             onClick = {
                                 sheet.close()
                                 onAdd()
                             },
-                            enabled = !atLimit,
-                            showChevron = false,
-                            leadingIcon = Icons.Filled.PersonAdd,
-                            shape = shape,
-                        )
-                    },
-                    QuickActionRow("profiles.manage") { shape ->
-                        PebbleTubeNavRow(
+                enabled = !atLimit,
+                showChevron = false,
+                leadingIcon = Icons.Filled.PersonAdd,
+                shape = flowRowGroupShape(index = 0, count = 2),
+            )
+            PebbleTubeNavRow(
                             title = stringResource(R.string.profiles_manage),
                             onClick = {
                                 sheet.close()
                                 onManage()
                             },
-                            leadingIcon = Icons.Filled.ManageAccounts,
-                            shape = shape,
-                        )
-                    },
-                ),
-        )
+                leadingIcon = Icons.Filled.ManageAccounts,
+                shape = flowRowGroupShape(index = 1, count = 2),
+            )
+        }
         if (onOpenSettings != null) {
             Spacer(Modifier.height(GroupSpacing))
-            QuickActionsGroup(
-                title = null,
-                rows =
-                    listOf(
-                        QuickActionRow("profiles.settings") { shape ->
-                            PebbleTubeNavRow(
-                                title = stringResource(R.string.settings),
-                                onClick = {
-                                    sheet.close()
-                                    onOpenSettings()
-                                },
-                                leadingIcon = PebblifyIcons.Settings,
-                                shape = shape,
-                            )
-                        },
-                    ),
-            )
+            PebbleRowGroup {
+                PebbleTubeNavRow(
+                    title = stringResource(R.string.settings),
+                    onClick = {
+                        sheet.close()
+                        onOpenSettings()
+                    },
+                    leadingIcon = PebblifyIcons.Settings,
+                    shape = flowRowGroupShape(index = 0, count = 1),
+                )
+            }
         }
         Text(
             text = stringResource(R.string.profiles_sheet_footer),
