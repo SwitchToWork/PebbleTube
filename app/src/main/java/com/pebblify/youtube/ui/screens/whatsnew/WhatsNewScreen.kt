@@ -169,6 +169,13 @@ fun WhatsNewScreen(
 
             items(entries) { entry ->
                 when (entry) {
+                    is WhatsNewEntry.PrivateBrowsing -> EntryRow(
+                        title = stringResource(R.string.incognito_title),
+                        body = stringResource(R.string.incognito_summary),
+                        checked = entry.enabled,
+                        onCheckedChange = viewModel::setPrivateBrowsing,
+                    )
+
                     is WhatsNewEntry.ClassicDesign -> EntryRow(
                         title = stringResource(R.string.settings_classic_design_title),
                         body = stringResource(R.string.settings_classic_design_summary),

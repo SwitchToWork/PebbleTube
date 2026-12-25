@@ -32,10 +32,11 @@ class WhatsNewViewModel
                 preferences.classicDesign,
                 preferences.adaptivePlayerSizeEnabled,
                 preferences.artworkThemeEnabled,
-            ) { classic, adaptive, artwork ->
-                // The Hall of Fame is a page, not a setting, so it has no switch here. It is opened
-                // from the button on this page and from Settings.
-                emptyList<WhatsNewEntry>()
+                preferences.incognitoEnabled,
+            ) { classic, adaptive, artwork, incognito ->
+                // The Hall of Fame is a page, not a setting, so it has no switch here — it opens
+                // from its button. Private browsing is a real switch, so it gets the real control.
+                listOf(WhatsNewEntry.PrivateBrowsing(enabled = incognito))
             }.stateIn(
                 scope = viewModelScope,
                 started = kotlinx.coroutines.flow.SharingStarted.WhileSubscribed(5_000),
@@ -48,6 +49,10 @@ class WhatsNewViewModel
 
         fun setAdaptivePlayerSize(enabled: Boolean) {
             viewModelScope.launch { preferences.setAdaptivePlayerSizeEnabled(enabled) }
+        }
+
+        fun setPrivateBrowsing(enabled: Boolean) {
+            viewModelScope.launch { preferences.setIncognitoEnabled(enabled) }
         }
 
         fun setArtworkTheme(enabled: Boolean) {
@@ -73,6 +78,10 @@ sealed interface WhatsNewEntry {
     ) : WhatsNewEntry
 
     data class ArtworkTheme(
+        override val enabled: Boolean,
+    ) : WhatsNewEntry
+
+    data class PrivateBrowsing(
         override val enabled: Boolean,
     ) : WhatsNewEntry
 }
