@@ -1,4 +1,5 @@
 # 1.0.3
+DATE: 2026-12-13
 
 Everything since 1.0.1, plus a first pass at signing in.
 
