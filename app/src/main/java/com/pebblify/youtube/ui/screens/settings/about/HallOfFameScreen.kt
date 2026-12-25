@@ -834,6 +834,8 @@ private fun ContributorSpotlight(
                                         .padding(horizontal = 8.dp, vertical = 2.dp),
                             )
                         }
+                        // An explicit way in: tapping the card works, but nothing said so.
+                        PillButton(text = "Open", onClick = { onOpen(member) })
                     }
                     // The spotlight names the person. What they did lives one tap away, in the panel.
                 }
