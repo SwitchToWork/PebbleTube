@@ -1,5 +1,6 @@
 package com.pebblify.youtube.ui.screens.home
 
+import com.pebblify.youtube.innertube.YouTube
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.grid.GridItemSpan
@@ -73,6 +74,16 @@ internal fun HomeFeedGrid(
             itemsKey = rows,
         )
     val stripCardWidth = feedStripCardWidth(feedLayout.rowWidth, ContinueWatchingShelfDefaults.CardWidth)
+
+    // Resolve the first few videos' stream URLs while the reader is still looking at the feed, so
+    // opening one skips the round trip that otherwise costs the first seconds.
+    LaunchedEffect(rows.firstOrNull()?.key) {
+        rows.asSequence()
+            .filterIsInstance<HomeFeedRow.VideoCard>()
+            .map { it.video.id }
+            .take(PrefetchCount)
+            .forEach { runCatching { YouTube.prefetchPlayer(it) } }
+    }
 
     LazyVerticalGrid(
         columns = plan.cells,
@@ -178,3 +189,6 @@ internal fun HomeFeedGrid(
 
 // A row-layout card and a stacked one have different trees, so each gets its own reuse pool.
 private enum class HomeContentType { VideoRow, VideoStacked, ContinueWatching, Shorts, LoadingMore, LoadMoreFailed, EndFooter }
+
+/** How many cards are resolved ahead of a tap. Three is enough to cover the first screen. */
+private const val PrefetchCount = 3
