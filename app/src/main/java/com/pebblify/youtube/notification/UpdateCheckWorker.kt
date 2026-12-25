@@ -69,7 +69,9 @@ class UpdateCheckWorker(
 
     override suspend fun doWork(): Result =
         withContext(Dispatchers.IO) {
-            if (!BuildConfig.UPDATER_ENABLED || BuildConfig.DEBUG) return@withContext Result.success()
+            // The APK people install is the debug variant, so DEBUG cannot be the reason to stay quiet —
+            // UPDATER_ENABLED is the switch that decides whether this build announces releases.
+            if (!BuildConfig.UPDATER_ENABLED) return@withContext Result.success()
             val preferences = PlayerPreferences(applicationContext)
             if (!BackgroundCheckScheduler.updateCheckWanted(
                     preferences.notificationsEnabled.first(),
