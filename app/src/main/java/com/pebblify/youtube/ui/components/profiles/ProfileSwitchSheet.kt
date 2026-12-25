@@ -137,7 +137,9 @@ internal fun ProfileSwitchSheet(
 ) {
     val context = LocalContext.current
     val atLimit = profiles.size >= ProfileRegistry.MAX_PROFILES
-    QuickActionsSheet(onDismiss = onDismiss) { sheet ->
+    // Opens in full: the sheet now holds the profiles, the account and private browsing, and the
+    // half-height state cut the last rows off.
+    QuickActionsSheet(onDismiss = onDismiss, expandFully = true) { sheet ->
         PebbleSectionHeader(text = stringResource(R.string.profiles_title))
         ProfileDropdown(
             profiles = profiles,
