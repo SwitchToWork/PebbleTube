@@ -221,5 +221,6 @@ internal enum class RecapEntry {
         }
 
     suspend fun allowed(gate: PrivacyGate): Boolean =
-        this == FORGET || allows(gate.isDeepFlowActive(), this == VIEW && gate.isWatchHistoryPaused())
+        // Private browsing records nothing. FORGET still goes through: erasing is not recording.
+        this == FORGET || (!gate.isIncognito() && allows(gate.isDeepFlowActive(), this == VIEW && gate.isWatchHistoryPaused()))
 }

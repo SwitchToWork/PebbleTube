@@ -163,6 +163,8 @@ class PlaylistRepository(
 
     // Add to history
     suspend fun addToHistory(track: MusicTrack) {
+        // Private browsing: a track played is not written into the music history.
+        if (com.pebblify.youtube.data.local.PlayerPreferences(context).incognitoEnabled.first()) return
         android.util.Log.d("PlaylistRepository", "Adding to history: ${track.title}")
         val currentHistory = history.first().toMutableList()
         // Remove if exists (to move to top)
