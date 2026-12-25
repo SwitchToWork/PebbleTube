@@ -154,36 +154,28 @@ internal fun ProfileSwitchSheet(
         // Private browsing, beside the account it protects: on, nothing is recorded and the app
         // browses signed out.
         val incognito by accountViewModel.incognito.collectAsStateWithLifecycle()
-        Row(
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(PebbleDim.card))
-                    .background(pebble.card)
-                    .clickable { accountViewModel.setIncognito(!incognito) }
-                    .padding(horizontal = 14.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Icon(
-                imageVector = PebblifyIcons.Info,
-                contentDescription = null,
-                tint = pebble.ink,
-            )
-            Column(Modifier.weight(1f)) {
-                Text(
-                    text = stringResource(R.string.incognito_title),
-                    style = MaterialTheme.typography.titleSmall,
-                    color = pebble.ink,
-                )
-                Text(
-                    text = stringResource(R.string.incognito_summary),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = pebble.muted,
-                )
-            }
-            Switch(checked = incognito, onCheckedChange = { accountViewModel.setIncognito(it) })
-        }
+        // The same row shape as the account and profile rows: a grouped row with a leading icon, a
+        // supporting line, and the switch in the trailing slot where a chevron would go.
+        Spacer(Modifier.height(GroupSpacing))
+        QuickActionsGroup(
+            title = null,
+            rows =
+                listOf(
+                    QuickActionRow("profiles.incognito") { shape ->
+                        PebbleTubeNavRow(
+                            title = stringResource(R.string.incognito_title),
+                            supportingText = stringResource(R.string.incognito_summary),
+                            onClick = { accountViewModel.setIncognito(!incognito) },
+                            showChevron = false,
+                            leadingIcon = PebblifyIcons.Info,
+                            shape = shape,
+                            trailingContent = {
+                                Switch(checked = incognito, onCheckedChange = { accountViewModel.setIncognito(it) })
+                            },
+                        )
+                    },
+                ),
+        )
         val accountSignedIn by accountViewModel.signedIn.collectAsStateWithLifecycle()
         val accountLine by accountViewModel.diagnostics.collectAsStateWithLifecycle()
         val accountInfo by accountViewModel.accountInfo.collectAsStateWithLifecycle()
