@@ -143,6 +143,12 @@ fun NavGraphBuilder.flowAppGraph(
                 navController.popBackStack()
                 navController.navigate("hall_of_fame") { launchSingleTop = true }
             },
+            onOpenProfiles = {
+                navController.popBackStack()
+                navController.navigate(
+                    "settings?target=${SettingsTarget(SettingsDestination.PROFILES).encode()}",
+                ) { launchSingleTop = true }
+            },
         )
     }
 

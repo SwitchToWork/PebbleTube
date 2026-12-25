@@ -2399,6 +2399,8 @@
     <!-- Donations Screen -->
     <string name="support_donations_title">Support</string>
     <string name="hall_of_fame_title">Hall of Fame</string>
+    <string name="whats_new_profile_sheet_open">Open the profile sheet</string>
+    <string name="whats_new_profile_sheet_body">The sheet behind the avatar: it opens in full now, and the private browsing row matches the others.</string>
     <string name="incognito_title">Private browsing</string>
     <string name="incognito_summary">Nothing is recorded and the app browses signed out, so nothing reaches your account.</string>
     <string name="whats_new_hall_of_fame_title">Hall of Fame</string>

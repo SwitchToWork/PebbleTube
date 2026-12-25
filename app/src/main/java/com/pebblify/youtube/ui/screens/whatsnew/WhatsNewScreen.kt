@@ -61,6 +61,7 @@ fun WhatsNewScreen(
     onDone: () -> Unit,
     onOpenAccount: () -> Unit = {},
     onOpenHallOfFame: () -> Unit = {},
+    onOpenProfiles: () -> Unit = {},
     viewModel: WhatsNewViewModel = hiltViewModel(),
 ) {
     val pal = pebble
@@ -128,6 +129,34 @@ fun WhatsNewScreen(
             }
 
 
+            item(key = "whatsnew_profile_sheet") {
+                Column(
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(PebbleDim.card))
+                            .background(pal.card)
+                            .padding(horizontal = 18.dp, vertical = 16.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    Text(
+                        text = stringResource(R.string.profiles_title),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = pal.ink,
+                    )
+                    Text(
+                        text = stringResource(R.string.whats_new_profile_sheet_body),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = pal.muted,
+                    )
+                    PebbleActionButton(
+                        text = stringResource(R.string.whats_new_profile_sheet_open),
+                        onClick = onOpenProfiles,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+            }
             item(key = "whatsnew_sign_in") {
                 Column(modifier = Modifier.fillMaxWidth()) {
                     Spacer(Modifier.height(4.dp))
