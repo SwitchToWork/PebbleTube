@@ -2358,6 +2358,25 @@ object YouTube {
             innerTube.player(client, videoId, playlistId, signatureTimestamp, poToken, localeOverride, apiUrl).parsedBody<PlayerResponse>()
         }
 
+    /**
+     * A player response kept for a short while.
+     *
+     * The stream URLs in it are valid for hours; the response itself costs a network round trip plus
+     * a signature decipher before the first byte of video can be asked for. Two minutes is short
+     * enough that a stale URL never reaches the player and long enough to cover the time between a
+     * card being looked at and being tapped.
+     */
+    private val playerResponseCache =
+        java.util.concurrent.ConcurrentHashMap<String, Pair<Long, PlayerResponse>>()
+
+    private const val PLAYER_CACHE_TTL_MS = 120_000L
+
+    /** Resolves [videoId] ahead of the tap, so opening it skips the round trip. */
+    suspend fun prefetchPlayer(videoId: String) {
+        if (playerResponseCache[videoId]?.let { System.currentTimeMillis() - it.first < PLAYER_CACHE_TTL_MS } == true) return
+        runCatching { playerWeb(videoId, null, null, null, locale, null) }
+    }
+
     suspend fun playerWeb(
         videoId: String,
         signatureTimestamp: Int?,
@@ -2369,9 +2388,14 @@ object YouTube {
         client: YouTubeClient = YouTubeClient.WEB,
     ): Result<PlayerResponse> =
         runCatching {
+            val cached = playerResponseCache[videoId]
+            if (cached != null && System.currentTimeMillis() - cached.first < PLAYER_CACHE_TTL_MS) {
+                return@runCatching cached.second
+            }
             innerTube
                 .playerWeb(videoId, signatureTimestamp, poToken, visitorData, locale, cpn, reloadToken, webClients.live(client))
                 .parsedBody<PlayerResponse>()
+                .also { playerResponseCache[videoId] = System.currentTimeMillis() to it }
         }
 
     /**
