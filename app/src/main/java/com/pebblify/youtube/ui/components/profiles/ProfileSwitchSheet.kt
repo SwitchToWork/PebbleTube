@@ -157,25 +157,20 @@ internal fun ProfileSwitchSheet(
         // The same row shape as the account and profile rows: a grouped row with a leading icon, a
         // supporting line, and the switch in the trailing slot where a chevron would go.
         Spacer(Modifier.height(GroupSpacing))
-        QuickActionsGroup(
-            title = null,
-            rows =
-                listOf(
-                    QuickActionRow("profiles.incognito") { shape ->
-                        PebbleTubeNavRow(
-                            title = stringResource(R.string.incognito_title),
-                            supportingText = stringResource(R.string.incognito_summary),
-                            onClick = { accountViewModel.setIncognito(!incognito) },
-                            showChevron = false,
-                            leadingIcon = PebblifyIcons.Info,
-                            shape = shape,
-                            trailingContent = {
-                                Switch(checked = incognito, onCheckedChange = { accountViewModel.setIncognito(it) })
-                            },
-                        )
-                    },
-                ),
-        )
+        // The same group the profile card above uses, so the two cards share a shape.
+        PebbleRowGroup {
+            PebbleTubeNavRow(
+                title = stringResource(R.string.incognito_title),
+                supportingText = stringResource(R.string.incognito_summary),
+                onClick = { accountViewModel.setIncognito(!incognito) },
+                showChevron = false,
+                leadingIcon = PebblifyIcons.Info,
+                shape = flowRowGroupShape(index = 0, count = 1),
+                trailingContent = {
+                    Switch(checked = incognito, onCheckedChange = { accountViewModel.setIncognito(it) })
+                },
+            )
+        }
         val accountSignedIn by accountViewModel.signedIn.collectAsStateWithLifecycle()
         val accountLine by accountViewModel.diagnostics.collectAsStateWithLifecycle()
         val accountInfo by accountViewModel.accountInfo.collectAsStateWithLifecycle()
