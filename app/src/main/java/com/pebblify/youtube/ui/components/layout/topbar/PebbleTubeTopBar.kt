@@ -1,5 +1,8 @@
 package com.pebblify.youtube.ui.components.layout.topbar
 
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.ui.Alignment
 import androidx.compose.foundation.layout.Box
 import com.pebblify.youtube.ui.pebble.pebble
 import com.pebblify.youtube.ui.pebble.PebblifyIcons
