@@ -168,7 +168,7 @@ class PebbleApplication :
         super.onCreate()
         // COUI's Material 3 adapter: its defaults follow the host MaterialTheme, so the app's own
         // colours and type reach every COUI control without wiring each one.
-        io.github.itoseo.coui.Coui.initialize(defaultStyle = io.github.itoseo.coui.material3.CouiMaterial3Style())
+        com.itos.coui.theme.Coui.initialize(defaultStyle = com.itos.coui.material3.CouiMaterial3Style())
         // A sheet re-anchored mid-animation (a menu that became shorter than half the window) throws
         // AnchoredDraggableUninitializedException with this on; off, M3 places it a frame later (#2065).
         ComposeMaterial3Flags.isAnchoredDraggableComponentsStrictOffsetCheckEnabled = false
