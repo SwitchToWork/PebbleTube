@@ -1,0 +1,19 @@
+# 1.0.8
+DATE: 2026-12-30
+
+## From a feature request
+
+- **A Transcript button in the watch page.** Asked for by @magi44ken in issue #6: the transcript used to take two steps — open the description, scroll, tap the chip. It is in the action row under the video now, one tap.
+- **A Feature requests page.** The requests readers sent in, who asked for each, and a link to the issue.
+
+## Hall of Fame
+
+- **The list stops expiring.** It used to live on a channel that forgets after about twelve hours, so it only survived while the admin's phone re-posted it. It is kept now — no account, no key — and stays until someone changes it.
+
+## The account sheet
+
+- **Every row has its own card.** Add profile and Manage profiles were one joined slab; the sheet sits on the page colour now, so each card reads as a card.
+
+## Smaller fixes
+
+- **Update notifications show up in the build you install.** The check was skipped in every debug build, and the APK people install is one.

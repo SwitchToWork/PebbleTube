@@ -648,6 +648,15 @@
     <string name="close_player">Close player</string>
     <string name="views_template">%1$s views</string>
     <string name="chapters">Chapters</string>
+    <string name="feature_requests_title">Feature requests</string>
+    <string name="feature_requests_subtitle">Requests readers sent in — and who asked for them.</string>
+    <string name="feature_request_shipped">Shipped</string>
+    <string name="feature_request_open">Open</string>
+    <string name="feature_request_by">Requested by @%1$s · issue #%2$d</string>
+    <string name="feature_request_open_on_github">Open on GitHub</string>
+    <string name="whats_new_feature_request_title">Feature request · shipped</string>
+    <string name="whats_new_feature_request_body">@%1$s asked for a transcript button in the watch page. It is in the action row now — one tap instead of two.</string>
+    <string name="whats_new_feature_requests_open">All feature requests</string>
     <string name="transcript">Transcript</string>
     <string name="transcript_show">Show transcript</string>
     <string name="transcript_subtitle">Follow along using the transcript.</string>

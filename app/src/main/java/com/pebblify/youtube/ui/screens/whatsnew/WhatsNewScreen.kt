@@ -62,6 +62,7 @@ fun WhatsNewScreen(
     onOpenAccount: () -> Unit = {},
     onOpenHallOfFame: () -> Unit = {},
     onOpenProfiles: () -> Unit = {},
+    onOpenFeatureRequests: () -> Unit = {},
     viewModel: WhatsNewViewModel = hiltViewModel(),
 ) {
     val pal = pebble
@@ -121,15 +122,8 @@ fun WhatsNewScreen(
             // 1.0.4, and a reader should see it even if they never open a setting.
             // The channel this release points at, with its own photo and member count, so a reader
             // can join from the page that tells them what changed.
-            item(key = "whatsnew_telegram") {
-                TelegramChannelCard(
-                    handle = TELEGRAM_CHANNEL,
-                    onJoin = { uriHandler.openUri(TELEGRAM_CHANNEL_URL) },
-                )
-            }
-
-
-            item(key = "whatsnew_profile_sheet") {
+            // Only what is new in this release: the request that shipped, and who asked for it.
+            item(key = "whatsnew_feature_request") {
                 Column(
                     modifier =
                         Modifier
@@ -140,30 +134,19 @@ fun WhatsNewScreen(
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     Text(
-                        text = stringResource(R.string.profiles_title),
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.SemiBold,
-                        color = pal.ink,
+                        text = stringResource(R.string.whats_new_feature_request_title),
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = pal.accent,
                     )
                     Text(
-                        text = stringResource(R.string.whats_new_profile_sheet_body),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = pal.muted,
+                        text = stringResource(R.string.whats_new_feature_request_body, "magi44ken"),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = pal.ink,
                     )
                     PebbleActionButton(
-                        text = stringResource(R.string.whats_new_profile_sheet_open),
-                        onClick = onOpenProfiles,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                }
-            }
-            item(key = "whatsnew_sign_in") {
-                Column(modifier = Modifier.fillMaxWidth()) {
-                    Spacer(Modifier.height(4.dp))
-                    PebbleActionButton(
-                        text = "Sign in with YouTube",
-                        onClick = onOpenAccount,
-                        leading = com.pebblify.youtube.ui.pebble.PebblifyIcons.Person,
+                        text = stringResource(R.string.whats_new_feature_requests_open),
+                        onClick = onOpenFeatureRequests,
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }

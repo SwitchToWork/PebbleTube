@@ -56,6 +56,8 @@ import com.pebblify.youtube.ui.screens.account.DeviceSignInScreen
 import com.pebblify.youtube.ui.screens.account.YOUTUBE_LOGIN_ROUTE
 import com.pebblify.youtube.ui.screens.account.YoutubeLoginScreen
 import com.pebblify.youtube.ui.screens.update.UPDATE_ROUTE
+import com.pebblify.youtube.ui.screens.whatsnew.FEATURE_REQUESTS_ROUTE
+import com.pebblify.youtube.ui.screens.whatsnew.FeatureRequestsScreen
 import com.pebblify.youtube.ui.screens.whatsnew.WHATS_NEW_ROUTE
 import com.pebblify.youtube.ui.screens.whatsnew.WhatsNewScreen
 import com.pebblify.youtube.ui.screens.update.UpdateScreen
@@ -149,7 +151,12 @@ fun NavGraphBuilder.flowAppGraph(
                     "settings?target=${SettingsTarget(SettingsDestination.PROFILES).encode()}",
                 ) { launchSingleTop = true }
             },
+            onOpenFeatureRequests = { navController.navigate(FEATURE_REQUESTS_ROUTE) { launchSingleTop = true } },
         )
+    }
+
+    page(FEATURE_REQUESTS_ROUTE) {
+        FeatureRequestsScreen(onDone = { navController.popBackStack() })
     }
 
     page(YOUTUBE_LOGIN_ROUTE) {
