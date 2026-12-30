@@ -248,7 +248,14 @@ fun PebbleTheme(
             typography = pebbleTypography(fontFamily),
             shapes = pebbleShapes(),
         ) {
-            ProvidePebblePal(pebblePal, content = content)
+            // COUI follows the app's own light/dark decision, not the system's: the app has a theme
+            // switch of its own and the two must not disagree.
+            val dark = colorScheme.background.luminance() < 0.5f
+            androidx.compose.runtime.CompositionLocalProvider(
+                io.github.itoseo.coui.LocalCouiDarkTheme provides dark,
+            ) {
+                ProvidePebblePal(pebblePal, content = content)
+            }
         }
     }
 }
