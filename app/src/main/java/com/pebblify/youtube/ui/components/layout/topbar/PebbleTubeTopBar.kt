@@ -154,28 +154,25 @@ private fun PebbleTopBarTitle(
     // name stays whole, and only the size gives way.
     val titleStyle = PebbleTopBarDefaults.titleStyleFor(title.length)
 
-    if (subtitle == null) {
-        Text(
-            text = title,
-            style = titleStyle,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
-    } else {
-        Column {
+    // Bounded, so a long name or a large font scale ellipsizes instead of being cut mid-letter:
+    // the bar shares its width with up to four actions.
+    Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,
                 style = titleStyle,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
-            Text(
-                text = subtitle,
-                style = PebbleTopBarDefaults.subtitleStyle,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
+            if (subtitle != null) {
+                Text(
+                    text = subtitle,
+                    style = PebbleTopBarDefaults.subtitleStyle,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
         }
     }
 }

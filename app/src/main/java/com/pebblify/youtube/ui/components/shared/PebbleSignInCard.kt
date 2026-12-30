@@ -61,7 +61,10 @@ fun PebbleSignInCard(
                 text = stringResource(R.string.account_sign_in_card_body),
                 style = MaterialTheme.typography.bodySmall,
                 color = pebble.muted,
-                maxLines = 1,
+                // Two lines: the sentence was cut mid-word on a narrow phone, and a card that says
+                // "Your subscriptions," is worse than one line taller.
+                maxLines = 2,
+                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
             )
         }
         androidx.compose.material3.Button(
