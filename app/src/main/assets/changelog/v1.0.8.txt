@@ -17,3 +17,8 @@ DATE: 2026-12-30
 ## Smaller fixes
 
 - **Update notifications show up in the build you install.** The check was skipped in every debug build, and the APK people install is one.
+
+## The What's New page
+
+- **The channel card is always there** — real photo, real member count, and Join, on every update.
+- **Your account and the Hall of Fame have their Open buttons** on the page itself, so the thing a release talks about is one tap away.
