@@ -251,10 +251,26 @@ fun PebbleTheme(
             // COUI follows the app's own light/dark decision, not the system's: the app has a theme
             // switch of its own and the two must not disagree.
             val dark = colorScheme.background.luminance() < 0.5f
+            // COUI's own colours, taken from the Pebble palette: without this every COUI control
+            // would render in the library's default blue instead of the app's accent.
+            val couiScheme =
+                io.github.itoseo.coui.CouiColorScheme(
+                    accent = pebblePal.accent,
+                    onAccent = pebblePal.onAccent,
+                    surface = pebblePal.bg,
+                    container = pebblePal.card,
+                    ink = pebblePal.ink,
+                    muted = pebblePal.muted,
+                    hairline = pebblePal.hair,
+                    accentDeep = pebblePal.accentDeep,
+                    controlAccent = pebblePal.accent,
+                )
             androidx.compose.runtime.CompositionLocalProvider(
                 io.github.itoseo.coui.LocalCouiDarkTheme provides dark,
             ) {
-                ProvidePebblePal(pebblePal, content = content)
+                io.github.itoseo.coui.CouiTheme(colorScheme = couiScheme) {
+                    ProvidePebblePal(pebblePal, content = content)
+                }
             }
         }
     }
