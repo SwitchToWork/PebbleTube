@@ -1,0 +1,20 @@
+# 1.0.8.1
+DATE: 2026-12-31
+
+## The navigation bar
+
+- **The tap glow follows the theme.** It took Material's default colour, so after a theme change it was still the old one.
+- **No box around the full-width bar.** A 1dp rim was drawn around it; the full-width bar sits on the page now. The floating bar keeps its edge.
+
+## Text that was cut on a narrow phone
+
+- **The page title in the top bar** ellipsizes instead of being cut mid-letter, at a large font size or on a narrow screen.
+- **The sign-in card's line** has two lines now; it used to stop at "Your subscriptions,".
+
+## Settings
+
+- **Feature requests has its own page** in Settings → About, next to the Hall of Fame.
+
+## Themes
+
+- **The house palette is called PebbleTube** in the theme list; it was named Pebble.
