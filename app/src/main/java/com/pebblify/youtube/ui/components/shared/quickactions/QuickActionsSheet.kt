@@ -136,6 +136,10 @@ fun QuickActionsSheet(
         properties = properties,
         modifier = PebbleModalSheetDefaults.modifier,
         contentWindowInsets = PebbleModalSheetDefaults.contentWindowInsets,
+        // The sheet sits on the page's own ground so a row's card has something to stand against:
+        // the M3 default is surfaceContainerLow, which is the same colour the rows are, and the
+        // containers vanished into the sheet.
+        containerColor = MaterialTheme.colorScheme.background,
     ) {
         BackHandler(enabled = onBack != null) { onBack?.invoke() }
         Column(
