@@ -53,6 +53,7 @@ internal fun VideoInfoContent(
     scope: CoroutineScope,
     snackbarHostState: SnackbarHostState,
     onChannelClick: (String) -> Unit,
+    hasTranscript: Boolean = false,
 ) {
     var showAddToPlaylistDialog by remember(video.id) { mutableStateOf(false) }
     val shareVideoAction = rememberVideoShareAction()
@@ -216,6 +217,8 @@ internal fun VideoInfoContent(
         onDownloadClick = { screenState.open(PlayerSheet.Download) },
         isSaved = isVideoSaved,
         isDownloaded = isVideoDownloaded,
+        // The transcript is one tap from the action row now, not two through the description.
+        onTranscriptClick = { screenState.open(PlayerSheet.Transcript) }.takeIf { hasTranscript },
         onNoteClick = { showNoteEditor = true }.takeIf { videoNotesEnabled },
         hasNote = !videoNote.isNullOrBlank(),
         onReportAiClick = { showAiReport = true }.takeIf { aiReportEnabled && video.channelId.isNotBlank() },

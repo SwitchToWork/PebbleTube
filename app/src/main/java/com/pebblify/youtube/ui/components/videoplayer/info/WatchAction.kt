@@ -5,6 +5,7 @@ internal enum class WatchAction {
     LIKE_DISLIKE,
     SAVE,
     DOWNLOAD,
+    TRANSCRIPT,
     NOTE,
     BACKGROUND,
     SHARE,

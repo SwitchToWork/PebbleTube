@@ -11,6 +11,7 @@ internal object WatchActionOrder {
             WatchAction.LIKE_DISLIKE,
             WatchAction.SAVE,
             WatchAction.DOWNLOAD,
+            WatchAction.TRANSCRIPT,
             WatchAction.WATCHED,
             WatchAction.SHARE,
             WatchAction.COPY_LINK,
@@ -102,10 +103,12 @@ internal object WatchActionOrder {
         isDeviceFile: Boolean,
         aiReportAvailable: Boolean = false,
         markWatchedAvailable: Boolean = true,
+        transcriptAvailable: Boolean = false,
     ): List<WatchAction> {
         if (isDeviceFile) return actions.filter { it in deviceFileActions }
         val withNotes = if (notesAvailable) actions else actions - WatchAction.NOTE
-        val withWatched = if (markWatchedAvailable) withNotes else withNotes - WatchAction.WATCHED
+        val withTranscript = if (transcriptAvailable) withNotes else withNotes - WatchAction.TRANSCRIPT
+        val withWatched = if (markWatchedAvailable) withTranscript else withTranscript - WatchAction.WATCHED
         return available(withWatched, aiReportAvailable)
     }
 }

@@ -91,6 +91,7 @@ internal fun VideoInfoSection(
     onDescriptionClick: () -> Unit,
     isSaved: Boolean = false,
     isDownloaded: Boolean = false,
+    onTranscriptClick: (() -> Unit)? = null,
     onNoteClick: (() -> Unit)? = null,
     hasNote: Boolean = false,
     onReportAiClick: (() -> Unit)? = null,
@@ -310,13 +311,14 @@ internal fun VideoInfoSection(
         val aiReportAvailable = onReportAiClick != null
         val markWatchedAvailable = onWatchedClick != null
         val rowActions =
-            remember(actions, notesAvailable, isDeviceFile, aiReportAvailable, markWatchedAvailable) {
+            remember(actions, notesAvailable, isDeviceFile, aiReportAvailable, markWatchedAvailable, onTranscriptClick) {
                 WatchActionOrder.forVideo(
                     actions,
                     notesAvailable = notesAvailable,
                     isDeviceFile = isDeviceFile,
                     aiReportAvailable = aiReportAvailable,
                     markWatchedAvailable = markWatchedAvailable,
+                    transcriptAvailable = onTranscriptClick != null,
                 )
             }
         if (rowActions.isNotEmpty()) {
@@ -336,6 +338,7 @@ internal fun VideoInfoSection(
                 onCopyLinkAtTimeClick = onCopyLinkAtTimeClick,
                 isSaved = isSaved,
                 isDownloaded = isDownloaded,
+                onTranscriptClick = onTranscriptClick,
                 onNoteClick = onNoteClick,
                 hasNote = hasNote,
                 onReportAiClick = onReportAiClick,

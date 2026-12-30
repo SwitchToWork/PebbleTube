@@ -76,6 +76,7 @@ internal fun VideoActionRow(
     onCopyLinkAtTimeClick: () -> Unit = {},
     isSaved: Boolean = false,
     isDownloaded: Boolean = false,
+    onTranscriptClick: (() -> Unit)? = null,
     onNoteClick: (() -> Unit)? = null,
     hasNote: Boolean = false,
     onReportAiClick: (() -> Unit)? = null,
@@ -122,6 +123,18 @@ internal fun VideoActionRow(
                         checked = isDownloaded,
                         onCheckedChange = onDownloadClick,
                     )
+                }
+
+                WatchAction.TRANSCRIPT -> {
+                    onTranscriptClick?.let {
+                        ActionToggle(
+                            iconOnly = iconOnly,
+                            icon = PebblifyIcons.Article,
+                            label = stringResource(R.string.transcript),
+                            checked = false,
+                            onCheckedChange = it,
+                        )
+                    }
                 }
 
                 WatchAction.NOTE -> {

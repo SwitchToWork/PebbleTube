@@ -1,5 +1,6 @@
 package com.pebblify.youtube.ui.screens.player
 
+import com.pebblify.youtube.ui.screens.player.state.hasTranscriptTrack
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -185,6 +186,7 @@ internal fun EnhancedVideoPlayerScreen(
                                 scope = scope,
                                 snackbarHostState = snackbarHostState,
                                 onChannelClick = onChannelClick,
+                                hasTranscript = hasTranscriptTrack(playerState),
                             )
                         }
                     }
@@ -269,6 +271,7 @@ internal fun EnhancedVideoPlayerScreen(
                                 scope = scope,
                                 snackbarHostState = snackbarHostState,
                                 onChannelClick = onChannelClick,
+                                hasTranscript = hasTranscriptTrack(playerState),
                             )
                         }
                         if (showRelatedVideos) {
