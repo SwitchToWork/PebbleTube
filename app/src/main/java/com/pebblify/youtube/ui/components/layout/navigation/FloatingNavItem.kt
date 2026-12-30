@@ -127,7 +127,9 @@ internal fun FloatingNavItem(
                     onClick = onClick,
                     role = Role.Tab,
                     interactionSource = interaction,
-                    indication = ripple(),
+                    // The tap glow is the theme's accent, not Material's default ripple colour: it
+                    // stayed the old one after a theme change.
+                    indication = ripple(color = MaterialTheme.colorScheme.primary),
                 ),
     ) { measurables, constraints ->
         val w = constraints.maxWidth
