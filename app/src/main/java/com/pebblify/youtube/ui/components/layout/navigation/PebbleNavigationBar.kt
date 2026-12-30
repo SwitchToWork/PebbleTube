@@ -100,7 +100,9 @@ internal fun PebbleNavBar(
                     backdrop = backdrop,
                     shape = shape,
                     tint = glassTint(pal),
-                    border = glassRim(pal),
+                    // The full-width bar is the page's own edge, not a slab floating over it: a rim
+                    // drew a box around the bottom of the screen.
+                    border = androidx.compose.ui.graphics.Color.Transparent,
                     frozen = glassFrozen,
                 )
                 .padding(horizontal = 6.dp),
