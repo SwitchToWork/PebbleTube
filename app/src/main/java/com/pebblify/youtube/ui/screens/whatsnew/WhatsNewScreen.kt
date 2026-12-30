@@ -122,6 +122,33 @@ fun WhatsNewScreen(
             // 1.0.4, and a reader should see it even if they never open a setting.
             // The channel this release points at, with its own photo and member count, so a reader
             // can join from the page that tells them what changed.
+            // The channel is always here, whatever the release: its real photo, member count and a
+            // join button, so a reader can join from the page that tells them what changed.
+            item(key = "whatsnew_telegram") {
+                TelegramChannelCard(
+                    handle = TELEGRAM_CHANNEL,
+                    onJoin = { uriHandler.openUri(TELEGRAM_CHANNEL_URL) },
+                )
+            }
+
+            item(key = "whatsnew_account") {
+                WhatsNewOpenCard(
+                    title = stringResource(R.string.whats_new_account_title),
+                    body = stringResource(R.string.whats_new_account_body),
+                    button = stringResource(R.string.open),
+                    onClick = onOpenAccount,
+                )
+            }
+
+            item(key = "whatsnew_hall_of_fame") {
+                WhatsNewOpenCard(
+                    title = stringResource(R.string.whats_new_hall_of_fame_title),
+                    body = stringResource(R.string.whats_new_hall_of_fame_body),
+                    button = stringResource(R.string.open),
+                    onClick = onOpenHallOfFame,
+                )
+            }
+
             // Only what is new in this release: the request that shipped, and who asked for it.
             item(key = "whatsnew_feature_request") {
                 Column(
@@ -236,5 +263,29 @@ private fun EntryRow(
             onCheckedChange = onCheckedChange,
             colors = SwitchDefaults.colors(checkedTrackColor = pal.accent, checkedThumbColor = pal.onAccent),
         )
+    }
+}
+
+/** A card that says what a page holds and opens it. */
+@Composable
+private fun WhatsNewOpenCard(
+    title: String,
+    body: String,
+    button: String,
+    onClick: () -> Unit,
+) {
+    val pal = pebble
+    Column(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(PebbleDim.card))
+                .background(pal.card)
+                .padding(horizontal = 18.dp, vertical = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Text(text = title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = pal.ink)
+        Text(text = body, style = MaterialTheme.typography.bodySmall, color = pal.muted)
+        PebbleActionButton(text = button, onClick = onClick, modifier = Modifier.fillMaxWidth())
     }
 }

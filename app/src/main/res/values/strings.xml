@@ -648,6 +648,8 @@
     <string name="close_player">Close player</string>
     <string name="views_template">%1$s views</string>
     <string name="chapters">Chapters</string>
+    <string name="whats_new_account_title">Your account</string>
+    <string name="whats_new_account_body">Sign in to YouTube to bring your subscriptions, history and playlists across.</string>
     <string name="feature_requests_title">Feature requests</string>
     <string name="feature_requests_subtitle">Requests readers sent in — and who asked for them.</string>
     <string name="feature_request_shipped">Shipped</string>
