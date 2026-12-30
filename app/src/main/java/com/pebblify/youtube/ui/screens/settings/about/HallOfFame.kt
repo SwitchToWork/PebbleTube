@@ -42,6 +42,13 @@ class HallOfFame(private val context: Context) {
         const val TOPIC = "pebbletube_hof_7c41b8e2a9"
 
         /**
+         * Where the list really lives: a plain key-value URL that keeps what is written to it.
+         * No account and no key — anyone who knows the path can read and write it, the same trust
+         * the ntfy topic has, except nothing expires. ntfy stays as the fallback.
+         */
+        const val STORE = "https://mantledb.sh/v2/pebbletube-hof-7c41b8e2a9/list"
+
+        /**
          * The editor's sign-in, the same pair the browser app uses.
          *
          * Checked on the phone, so it keeps casual users out of the editor — it is not a secret, and
@@ -183,8 +190,24 @@ class HallOfFame(private val context: Context) {
         }
     }
 
+    private fun pullUrl(url: String): String {
+        val c = URL(url).openConnection() as HttpURLConnection
+        try {
+            c.connectTimeout = 15000
+            c.readTimeout = 20000
+            c.setRequestProperty("Accept", "application/json")
+            if (c.responseCode !in 200..299) throw IllegalStateException("Server answered ${c.responseCode}")
+            return c.inputStream.bufferedReader().readText()
+        } finally {
+            c.disconnect()
+        }
+    }
+
     /** The newest message on the topic, or "" when there is none. */
     private fun pull(): String {
+        // The kept copy first; ntfy is only the fallback for when it cannot be read.
+        val kept = runCatching { pullUrl(STORE) }.getOrDefault("").trim()
+        if (kept.startsWith("{")) return kept
         var body = ""
         for (path in listOf("/raw?poll=1&since=24h", "/raw?poll=1&since=all", "/raw?poll=1")) {
             if (body.isEmpty()) body = runCatching { pullOnce(path) }.getOrDefault("")
@@ -231,19 +254,37 @@ class HallOfFame(private val context: Context) {
                         )
                     }
                     main.post { upload = "Sending to the server…" }
-                    val c = URL(BASE + TOPIC).openConnection() as HttpURLConnection
-                    try {
-                        c.requestMethod = "POST"
-                        c.doOutput = true
-                        c.connectTimeout = 15000
-                        c.readTimeout = 20000
-                        c.setRequestProperty("Content-Type", "text/plain; charset=utf-8")
-                        c.setRequestProperty("X-Cache", "yes")
-                        c.setRequestProperty("X-Title", "PebbleTube")
-                        c.outputStream.use { it.write(body.toByteArray()) }
-                        if (c.responseCode !in 200..299) throw IllegalStateException("Server answered ${c.responseCode}")
-                    } finally {
-                        c.disconnect()
+                    // The kept store first; ntfy is the fallback, and it forgets after about 12 hours.
+                    val posted =
+                        runCatching {
+                            val k = URL(STORE).openConnection() as HttpURLConnection
+                            try {
+                                k.requestMethod = "POST"
+                                k.doOutput = true
+                                k.connectTimeout = 15000
+                                k.readTimeout = 20000
+                                k.setRequestProperty("Content-Type", "application/json; charset=utf-8")
+                                k.outputStream.use { it.write(body.toByteArray()) }
+                                k.responseCode in 200..299
+                            } finally {
+                                k.disconnect()
+                            }
+                        }.getOrDefault(false)
+                    if (!posted) {
+                        val c = URL(BASE + TOPIC).openConnection() as HttpURLConnection
+                        try {
+                            c.requestMethod = "POST"
+                            c.doOutput = true
+                            c.connectTimeout = 15000
+                            c.readTimeout = 20000
+                            c.setRequestProperty("Content-Type", "text/plain; charset=utf-8")
+                            c.setRequestProperty("X-Cache", "yes")
+                            c.setRequestProperty("X-Title", "PebbleTube")
+                            c.outputStream.use { it.write(body.toByteArray()) }
+                            if (c.responseCode !in 200..299) throw IllegalStateException("Server answered ${c.responseCode}")
+                        } finally {
+                            c.disconnect()
+                        }
                     }
                     null
                 } catch (e: Exception) {
