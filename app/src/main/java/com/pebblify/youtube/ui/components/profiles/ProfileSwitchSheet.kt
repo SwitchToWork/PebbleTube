@@ -201,28 +201,32 @@ internal fun ProfileSwitchSheet(
                 )
             }
         }
+        // Each row gets its own container, as the prototype draws it: a stack of cards, not one slab.
         Spacer(Modifier.height(GroupSpacing))
         PebbleRowGroup {
             PebbleTubeNavRow(
-                            title = stringResource(R.string.profiles_add),
-                            supportingText = stringResource(R.string.profiles_limit, ProfileRegistry.MAX_PROFILES).takeIf { atLimit },
-                            onClick = {
-                                sheet.close()
-                                onAdd()
-                            },
+                title = stringResource(R.string.profiles_add),
+                supportingText = stringResource(R.string.profiles_limit, ProfileRegistry.MAX_PROFILES).takeIf { atLimit },
+                onClick = {
+                    sheet.close()
+                    onAdd()
+                },
                 enabled = !atLimit,
                 showChevron = false,
                 leadingIcon = Icons.Filled.PersonAdd,
-                shape = flowRowGroupShape(index = 0, count = 2),
+                shape = flowRowGroupShape(index = 0, count = 1),
             )
+        }
+        Spacer(Modifier.height(GroupSpacing))
+        PebbleRowGroup {
             PebbleTubeNavRow(
-                            title = stringResource(R.string.profiles_manage),
-                            onClick = {
-                                sheet.close()
-                                onManage()
-                            },
+                title = stringResource(R.string.profiles_manage),
+                onClick = {
+                    sheet.close()
+                    onManage()
+                },
                 leadingIcon = Icons.Filled.ManageAccounts,
-                shape = flowRowGroupShape(index = 1, count = 2),
+                shape = flowRowGroupShape(index = 0, count = 1),
             )
         }
         if (onOpenSettings != null) {

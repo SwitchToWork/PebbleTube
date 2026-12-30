@@ -218,6 +218,7 @@ internal val WatchAction.label: Int
             WatchAction.LIKE_DISLIKE -> R.string.watch_action_like_dislike
             WatchAction.SAVE -> R.string.save
             WatchAction.DOWNLOAD -> R.string.download
+            WatchAction.TRANSCRIPT -> R.string.transcript
             WatchAction.NOTE -> R.string.note_title
             WatchAction.BACKGROUND -> R.string.player_action_background
             WatchAction.SHARE -> R.string.share
@@ -233,6 +234,7 @@ private val WatchAction.icon: ImageVector
             WatchAction.LIKE_DISLIKE -> Icons.Filled.ThumbUp
             WatchAction.SAVE -> PebblifyIcons.Bookmark
             WatchAction.DOWNLOAD -> PebblifyIcons.Download
+            WatchAction.TRANSCRIPT -> PebblifyIcons.Article
             WatchAction.NOTE -> Icons.Filled.StickyNote2
             WatchAction.BACKGROUND -> PebblifyIcons.Headphones
             WatchAction.SHARE -> PebblifyIcons.Share
