@@ -58,7 +58,7 @@ android {
 
     defaultConfig {
         applicationId = "com.pebblify.youtube"
-        minSdk = 26
+        minSdk = 31
         targetSdk = 36
         // PebbleTube own numbering, not the upstream client: this is its first release.
         // Device-authorisation credentials for the TV sign-in. Left empty on purpose: they are
@@ -335,6 +335,10 @@ composeCompiler {
 }
 
 dependencies {
+    // --- COUI (ColorOS 17 look) ---
+    implementation("io.github.itoseo:coui:17.0.2")
+    implementation("io.github.itoseo:coui-material3:17.0.2")
+
     // --- Core Android ---
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.core.splashscreen)
