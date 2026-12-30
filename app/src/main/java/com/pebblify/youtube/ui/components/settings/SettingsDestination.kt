@@ -54,6 +54,7 @@ enum class SettingsDestination(
     SECURITY("security", R.string.settings_security_title),
     ABOUT("about", R.string.settings_item_about_pebble),
     HALL_OF_FAME("hall_of_fame", R.string.hall_of_fame_title),
+    FEATURE_REQUESTS("feature_requests", R.string.feature_requests_title),
     REMOTE_GUIDE("remote_guide", R.string.tv_remote_guide_title, ABOUT),
     DIAGNOSTICS("diagnostics", R.string.settings_item_diagnostics),
 

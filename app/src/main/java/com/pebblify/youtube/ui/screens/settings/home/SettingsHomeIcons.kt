@@ -58,6 +58,7 @@ internal fun destinationIcon(destination: SettingsDestination): ImageVector =
         SettingsDestination.WIDGETS -> Icons.Filled.Widgets
         SettingsDestination.ABOUT -> PebblifyIcons.Info
         SettingsDestination.HALL_OF_FAME -> PebblifyIcons.Star
+        SettingsDestination.FEATURE_REQUESTS -> PebblifyIcons.Article
         SettingsDestination.DIAGNOSTICS -> PebblifyIcons.BugReport
         else -> PebblifyIcons.Settings
     }

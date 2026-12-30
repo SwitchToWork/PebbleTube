@@ -137,6 +137,7 @@ internal fun SettingsListScope.homeContent(
     group(key = "home.about", header = R.string.settings_header_about) {
         page(SettingsDestination.ABOUT)
         page(SettingsDestination.HALL_OF_FAME)
+        page(SettingsDestination.FEATURE_REQUESTS)
         page(SettingsDestination.DIAGNOSTICS)
         if (BuildConfig.UPDATER_ENABLED) {
             nav(

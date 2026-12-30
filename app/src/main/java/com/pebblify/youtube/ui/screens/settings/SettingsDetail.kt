@@ -1,6 +1,7 @@
 package com.pebblify.youtube.ui.screens.settings
 
 import com.pebblify.youtube.ui.screens.settings.about.HallOfFameScreen
+import com.pebblify.youtube.ui.screens.whatsnew.FeatureRequestsScreen
 import androidx.compose.runtime.Composable
 import com.pebblify.youtube.ui.components.settings.SettingsDestination
 import com.pebblify.youtube.ui.components.settings.SettingsTarget
@@ -230,6 +231,10 @@ internal fun SettingsDetail(
 
         SettingsDestination.HALL_OF_FAME -> {
             HallOfFameScreen(onNavigateBack = onBack ?: {})
+        }
+
+        SettingsDestination.FEATURE_REQUESTS -> {
+            FeatureRequestsScreen(onDone = onBack ?: {})
         }
 
         SettingsDestination.ACCOUNT -> {
