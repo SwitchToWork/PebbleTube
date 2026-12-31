@@ -86,6 +86,13 @@ class YoutubeLoginViewModel
         private val _accountInfo = MutableStateFlow<AccountInfo?>(null)
         val accountInfo: StateFlow<AccountInfo?> = _accountInfo.asStateFlow()
 
+        private val _savedAccounts = MutableStateFlow<List<com.pebblify.youtube.data.account.SavedAccount>>(emptyList())
+        val savedAccounts: StateFlow<List<com.pebblify.youtube.data.account.SavedAccount>> =
+            _savedAccounts.asStateFlow()
+
+        private val _activeSavedId = MutableStateFlow<String?>(null)
+        val activeSavedId: StateFlow<String?> = _activeSavedId.asStateFlow()
+
         private val _statusMessage = MutableStateFlow<String?>(null)
         val statusMessage: StateFlow<String?> = _statusMessage.asStateFlow()
 
@@ -93,6 +100,15 @@ class YoutubeLoginViewModel
             kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.IO)
 
         init {
+            viewModelScope.launch {
+                runCatching {
+                    val running = ActiveProfile.get(appContext)
+                    _savedAccounts.value =
+                        com.pebblify.youtube.data.account.SavedAccounts.load(appContext, running.id)
+                    _activeSavedId.value =
+                        com.pebblify.youtube.data.account.SavedAccounts.activeId(appContext, running.id)
+                }
+            }
             // Apply whatever was saved last run before the first request goes out.
             viewModelScope.launch {
                 val profileSession =
@@ -242,6 +258,26 @@ class YoutubeLoginViewModel
                     )
                 }
                 _channels.value = _channels.value.map { it.copy(selected = it.dataSyncId == channel.dataSyncId) }
+                runCatching {
+                    val running = ActiveProfile.get(appContext)
+                    com.pebblify.youtube.data.account.SavedAccounts.put(
+                        appContext,
+                        running.id,
+                        com.pebblify.youtube.data.account.SavedAccount(
+                            id = dataSyncId.ifBlank { authUser.ifBlank { "0" } },
+                            label = _accountInfo.value?.name.orEmpty().ifBlank { "YouTube" },
+                            handle = _accountInfo.value?.channelHandle.orEmpty(),
+                            cookie = cookie,
+                            dataSyncId = dataSyncId,
+                            authUser = authUser,
+                            pageId = pageId,
+                        ),
+                    )
+                    _savedAccounts.value =
+                        com.pebblify.youtube.data.account.SavedAccounts.load(appContext, running.id)
+                    _activeSavedId.value =
+                        com.pebblify.youtube.data.account.SavedAccounts.activeId(appContext, running.id)
+                }
                 runCatching { homeFeedCache.clearAll() }
                 importAccountSubscriptions(force = true)
                 loadChannels()
@@ -294,6 +330,49 @@ class YoutubeLoginViewModel
                 if (finished == null) {
                     android.util.Log.w("PebbleAuth", "sign-in timed out after 25s")
                     kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) { onSaved() }
+                }
+            }
+        }
+
+        /** Switches to a saved account: the same four values go in as a sign-in writes. */
+        fun switchTo(account: com.pebblify.youtube.data.account.SavedAccount) {
+            viewModelScope.launch {
+                YoutubeSession.apply(
+                    cookie = account.cookie,
+                    dataSyncId = account.dataSyncId,
+                    authUser = account.authUser,
+                    accessToken = "",
+                    pageId = account.pageId,
+                )
+                preferences.setYoutubeSessionCookie(account.cookie)
+                preferences.setYoutubeDataSyncId(account.dataSyncId)
+                preferences.setYoutubeAuthUser(account.authUser)
+                runCatching {
+                    val running = ActiveProfile.get(appContext)
+                    ActiveProfile.registry(appContext).setYoutubeSession(
+                        id = running.id,
+                        cookie = account.cookie,
+                        dataSyncId = account.dataSyncId,
+                        authUser = account.authUser,
+                        pageId = account.pageId,
+                    )
+                    com.pebblify.youtube.data.account.SavedAccounts.setActive(appContext, running.id, account.id)
+                    _savedAccounts.value =
+                        com.pebblify.youtube.data.account.SavedAccounts.load(appContext, running.id)
+                }
+                runCatching { homeFeedCache.clearAll() }
+                runCatching { importAccountSubscriptions(force = true) }
+            }
+        }
+
+        /** Forgets one saved account; another takes over when it was the active one. */
+        fun removeAccount(id: String) {
+            viewModelScope.launch {
+                runCatching {
+                    val running = ActiveProfile.get(appContext)
+                    com.pebblify.youtube.data.account.SavedAccounts.remove(appContext, running.id, id)
+                    _savedAccounts.value =
+                        com.pebblify.youtube.data.account.SavedAccounts.load(appContext, running.id)
                 }
             }
         }

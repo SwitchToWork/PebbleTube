@@ -5861,6 +5861,9 @@
     <string name="whats_new_adaptive_body">Let a tall video take a taller player inline instead of a fixed 16:9 frame.</string>
     <string name="whats_new_artwork_title">Colour from artwork</string>
     <string name="whats_new_artwork_body">Tint the app from the thumbnail of what you are watching.</string>
+    <string name="account_saved_title">Google accounts</string>
+    <string name="account_saved_active">In use</string>
+    <string name="account_saved_remove">Remove</string>
     <string name="account_title">Account</string>
     <string name="account_sign_in">Sign in to YouTube</string>
     <string name="account_sign_in_short">Sign in</string>

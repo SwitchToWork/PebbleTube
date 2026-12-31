@@ -120,6 +120,39 @@ internal fun AccountScreen(
                 }
             }
         }
+        val savedAccounts by viewModel.savedAccounts.collectAsStateWithLifecycle()
+        val activeSavedId by viewModel.activeSavedId.collectAsStateWithLifecycle()
+        if (savedAccounts.size > 1) {
+            group(key = "account.saved", header = R.string.account_saved_title) {
+                savedAccounts.forEach { account ->
+                    row("account.saved.${account.id}") { shape ->
+                        val active = account.id == activeSavedId
+                        PebbleTubeNavRow(
+                            title = account.label.ifBlank { account.handle.ifBlank { "YouTube" } },
+                            supportingText =
+                                if (active) stringResource(R.string.account_saved_active)
+                                else account.handle.takeIf { it.isNotBlank() },
+                            onClick = { if (!active) viewModel.switchTo(account) },
+                            showChevron = false,
+                            leadingIcon = com.pebblify.youtube.ui.pebble.PebblifyIcons.Person,
+                            shape = shape,
+                            trailingContent =
+                                if (active) {
+                                    null
+                                } else {
+                                    {
+                                        androidx.compose.material3.TextButton(
+                                            onClick = { viewModel.removeAccount(account.id) },
+                                        ) {
+                                            Text(stringResource(R.string.account_saved_remove))
+                                        }
+                                    }
+                                },
+                        )
+                    }
+                }
+            }
+        }
         if (!signedIn) {
             group(key = "account.paste") {
                 row("account.paste") { shape ->
