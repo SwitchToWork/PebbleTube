@@ -47,6 +47,8 @@ internal fun AccountScreen(
     val channels by viewModel.channels.collectAsStateWithLifecycle()
     val accountInfo by viewModel.accountInfo.collectAsStateWithLifecycle()
     val statusMessage by viewModel.statusMessage.collectAsStateWithLifecycle()
+    val savedAccounts by viewModel.savedAccounts.collectAsStateWithLifecycle()
+    val activeSavedId by viewModel.activeSavedId.collectAsStateWithLifecycle()
     var showPasteCookieDialog by remember { mutableStateOf(false) }
     var pastedCookie by remember { mutableStateOf("") }
     var pasteError by remember { mutableStateOf<String?>(null) }
@@ -120,8 +122,6 @@ internal fun AccountScreen(
                 }
             }
         }
-        val savedAccounts by viewModel.savedAccounts.collectAsStateWithLifecycle()
-        val activeSavedId by viewModel.activeSavedId.collectAsStateWithLifecycle()
         if (savedAccounts.size > 1) {
             group(key = "account.saved", header = R.string.account_saved_title) {
                 savedAccounts.forEach { account ->
