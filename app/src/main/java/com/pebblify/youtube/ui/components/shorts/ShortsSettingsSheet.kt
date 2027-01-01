@@ -28,7 +28,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -165,7 +164,6 @@ internal fun ShortsSettingsSheet(
         state = sheetState,
         expandedHeight = expandedHeight ?: defaultSheetExpandedHeight(),
         dismissOnOutsideTap = true,
-        shape = RectangleShape,
         containerColor = MaterialTheme.colorScheme.surface,
         onBack = backPage?.let { page -> { state.page = page } },
         onProgressChange = onSheetProgressChange,

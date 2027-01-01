@@ -120,7 +120,7 @@ private fun SwipeBackground(
         modifier =
             Modifier
                 .fillMaxSize()
-                .background(container)
+                .background(container, MaterialTheme.shapes.medium)
                 .padding(horizontal = SwipeLabelPadding),
         contentAlignment = if (alignEnd) Alignment.CenterEnd else Alignment.CenterStart,
     ) {

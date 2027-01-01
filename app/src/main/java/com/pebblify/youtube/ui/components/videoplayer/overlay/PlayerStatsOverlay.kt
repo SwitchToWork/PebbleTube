@@ -21,7 +21,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -55,8 +55,8 @@ internal fun PlayerStatsOverlay(
             modifier
                 .widthIn(max = PanelMaxWidth)
                 .fillMaxWidth()
-                .background(PlayerScrimPanel)
-                .clipToBounds(),
+                .clip(MaterialTheme.shapes.medium)
+                .background(PlayerScrimPanel),
     ) {
         Column(
             modifier =

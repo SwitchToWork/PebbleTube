@@ -100,7 +100,10 @@ internal fun LyricsProvidersSheet(
         ) { index, provider, isDragging ->
             key(provider.name) {
                 ReorderableItem {
-                    Surface(color = if (isDragging) MaterialTheme.colorScheme.surfaceContainerHighest else Color.Transparent) {
+                    Surface(
+                        shape = MaterialTheme.shapes.medium,
+                        color = if (isDragging) MaterialTheme.colorScheme.surfaceContainerHighest else Color.Transparent,
+                    ) {
                         Row(
                             modifier =
                                 Modifier

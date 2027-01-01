@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.ZeroCornerSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -279,6 +280,7 @@ internal fun BoxScope.FullscreenSidePanel(
                 .fillMaxHeight()
                 .then(panelState.dragModifier)
                 .zIndex(8f),
+        shape = MaterialTheme.shapes.extraLarge.copy(topEnd = ZeroCornerSize, bottomEnd = ZeroCornerSize),
         color = MaterialTheme.colorScheme.surface,
     ) {
         if (panelState.showSettings) {
